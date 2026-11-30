@@ -1,0 +1,11 @@
+{"sifra":"000601","include":false,"name":"Test kesica papirna","category":"za-domacinstvo","unit":"kom","confidence":"high","exclude_reason":"ambalaza"}
+{"sifra":"000602","include":false,"name":"Test popust kupon","category":"za-domacinstvo","unit":"kom","confidence":"high","exclude_reason":"Usluga"}
+{"sifra":"000702","include":true,"name":"Test artikal bez cene","category":"za-domacinstvo","unit":"kom","confidence":"high"}
+{"sifra":"000703","include":true,"name":"Test sok od aronije 0,75 l","category":"sokovi-i-napici","unit":"kom","confidence":"high","pickup_only":false}
+{"sifra":"704","include":true,"name":"Test nepoznata kategorija","category":"nepostojeca-kategorija","unit":"kom","confidence":"high","note":"šifra bez vodećih nula"}
+{"sifra":"000801","include":true,"name":"Test protein vanila 1 kg","category":"sportska-ishrana","unit":"kom","confidence":"high","tags":["proteinsko","bez-secera"],"max_per_order":5}
+{"sifra":"000802","include":true,"name":"Test šampon \"Prirodni\" 250 ml","category":"prirodna-kozmetika","unit":"kom","confidence":"maybe"}
+{"sifra":"000803","include":true,"name":"Test loš broj","category":"za-domacinstvo","unit":"kom","confidence":"high"}
+{"sifra":"000102","include":true,"name":"Test čaj od kamilice 50 g","category":"cajevi-i-kafa","unit":"kom","confidence":"high","note":"ponovljena šifra — važi poslednji red"}
+{"sifra":"000999","include":true,"name":"Test bez reda u CSV-u","category":"za-domacinstvo","unit":"kom","confidence":"high"}
+this line is not json

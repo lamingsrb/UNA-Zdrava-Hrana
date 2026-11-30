@@ -3,7 +3,7 @@
 import { advisoryLock, getSql, iso, isoRequired, withTransaction, type ShopDb, type ShopTx } from './db'
 import { ERROR_MESSAGES, ShopError } from './errors'
 import { sha256Hex, trackingToken, verifyTrackingToken } from './crypto'
-import { formatQty, parseOrderCode, roundMoney, roundQty } from './format'
+import { courierDisplayName, formatQty, parseOrderCode, roundMoney, roundQty } from './format'
 import { ORDER_STATUSES, canTransition, isBackward } from './order-status'
 import { readSettings } from './catalog'
 import { likePattern } from './search'
@@ -231,6 +231,19 @@ function isMultipleOf(value: number, step: number): boolean {
 }
 
 /**
+ * Već napravljena porudžbina za isti idempotencyKey i isti sadržaj (ponovljen zahtev posle loše mreže),
+ * ili null. Ruta je proverava pre ograničenja broja porudžbina, da ponovljen zahtev ne troši kvotu.
+ */
+export async function findRepeatedOrder(input: OrderInput): Promise<CreateOrderResult | null> {
+  const rows = await getSql()<{ id: string; code: number; status: OrderStatus; total: number; request_hash: string | null }[]>`
+    select id, code, status, total, request_hash from shop.orders where request_key = ${input.idempotencyKey}
+  `
+  const row = rows[0]
+  if (!row || row.request_hash !== requestHash(input)) return null
+  return { code: row.code, token: trackingToken(row.id), total: Number(row.total), status: row.status, idempotent: true }
+}
+
+/**
  * Pravi porudžbinu u jednoj transakciji. Ruta pre poziva radi enforceRateLimit('order', ipHash, LIMITS.order).
  * Greške: STORE_CLOSED, DELIVERY_UNAVAILABLE, INVALID_CART {productIds|reason}, OUT_OF_STOCK {productIds},
  * PICKUP_ONLY_ITEMS {productIds}, PRICE_CHANGED {subtotal}, MIN_ORDER {minOrder}, IDEMPOTENCY_CONFLICT.
@@ -358,6 +371,10 @@ export async function createOrder(
     else if (settings.freeDeliveryOver !== null && subtotal >= settings.freeDeliveryOver) deliveryFee = 0
     else deliveryFee = settings.deliveryFee
     const total = roundMoney(subtotal + (deliveryFee === null ? 0 : deliveryFee))
+    // kasa šalje i ukupno sa dostavom: promena cene dostave posle obračuna ne sme da prođe neprimećeno
+    if (input.expectedTotal !== undefined && Math.abs(input.expectedTotal - total) > 0.01) {
+      throw new ShopError('PRICE_CHANGED', 409, ERROR_MESSAGES.PRICE_CHANGED, { subtotal, total })
+    }
 
     const c = input.customer
     const inserted = await tx<{ id: string; code: number }[]>`
@@ -370,7 +387,7 @@ export async function createOrder(
         ${pickup ? null : c.address}, ${pickup ? null : c.city}, ${pickup ? null : c.postalCode}, ${c.note},
         ${pickup ? 'u_radnji' : 'pouzece'}, ${subtotal}, ${subtotal}, ${deliveryFee}, ${total}, ${lines.length},
         ${hasWeighted}, ${settings.termsVersion}, now(), ${input.idempotencyKey}, ${hash},
-        ${pickup ? null : settings.courierName}, ${ctx.ipHash}
+        ${pickup ? null : courierDisplayName(settings.courierName)}, ${ctx.ipHash}
       )
       returning id, code
     `
@@ -471,7 +488,6 @@ export async function getPublicOrder(code: number, token: string | null | undefi
 
 export interface CustomerOrderSummary {
   code: number
-  token: string
   status: OrderStatus
   deliveryMethod: DeliveryMethod
   total: number
@@ -480,7 +496,7 @@ export interface CustomerOrderSummary {
   createdAt: string
 }
 
-/** Porudžbine prijavljenog kupca (najnovije prvo), sa tokenom za link praćenja. */
+/** Porudžbine prijavljenog kupca (najnovije prvo). Praćenje ih otvara po sesiji, bez tokena. */
 export async function listCustomerOrders(customerId: string, limit = 50): Promise<CustomerOrderSummary[]> {
   const rows = await getSql()<
     { id: string; code: number; status: OrderStatus; delivery_method: DeliveryMethod; total: number; delivery_fee: number | null; item_count: number; created_at: Date }[]
@@ -493,7 +509,6 @@ export async function listCustomerOrders(customerId: string, limit = 50): Promis
   `
   return rows.map((r) => ({
     code: r.code,
-    token: trackingToken(r.id),
     status: r.status,
     deliveryMethod: r.delivery_method,
     total: Number(r.total),
@@ -734,14 +749,41 @@ export async function applyStaffAction(
   staff: StaffUser,
 ): Promise<StaffOrderDetail> {
   await withTransaction(async (tx) => {
-    const rows = await tx<{ id: string; status: OrderStatus; delivery_method: DeliveryMethod }[]>`
-      select id, status, delivery_method from shop.orders where id = ${orderId} for update
+    const rows = await tx<
+      {
+        id: string
+        status: OrderStatus
+        delivery_method: DeliveryMethod
+        assigned_to: string | null
+        assigned_name: string | null
+      }[]
+    >`
+      select o.id, o.status, o.delivery_method, o.assigned_to, s.display_name as assigned_name
+      from shop.orders o
+      left join shop.staff s on s.id = o.assigned_to
+      where o.id = ${orderId}
+      for update of o
     `
     const order = rows[0]
     if (!order) throw new ShopError('NOT_FOUND', 404, 'Porudžbina nije pronađena.')
 
     if (action.action === 'set_status') {
-      if (action.to === order.status) return // ponovljen klik — već je u tom statusu
+      if (action.to === order.status) {
+        // „Preuzmi" porudžbine koju je u međuvremenu preuzela druga radnica nije uspeh
+        if (action.to === 'u_pripremi' && order.assigned_to && order.assigned_to !== staff.id) {
+          throw new ShopError('CONFLICT', 409, `Ovu porudžbinu je već preuzela ${order.assigned_name || 'druga radnica'}.`, {
+            status: order.status,
+          })
+        }
+        return // ponovljen klik — već je u tom statusu
+      }
+      // ekran šalje status koji prikazuje: ako ga je neko u međuvremenu promenio, klik „napred" ne sme da
+      // postane korak nazad (npr. poslata → spakovana) niti lažan uspeh
+      if (action.from !== undefined && action.from !== order.status) {
+        throw new ShopError('CONFLICT', 409, 'Porudžbinu je u međuvremenu promenio neko drugi. Proverite novo stanje.', {
+          status: order.status,
+        })
+      }
       await changeStatus(tx, order, action.to, staff, action.reason)
       return
     }
@@ -802,6 +844,10 @@ export async function applyStaffAction(
         throw new ShopError('INVALID_INPUT', 400, 'Težina se upisuje samo za artikle na meru (kg).')
       }
       const packed = action.packedQuantity === null ? null : roundQty(action.packedQuantity)
+      // posle zaokruživanja (npr. 0,0004 kg → 0) baza bi odbila red sa 500; ovo je greška unosa
+      if (packed !== null && !(packed > 0)) {
+        throw new ShopError('INVALID_INPUT', 400, 'Upišite težinu veću od nule.')
+      }
       await tx`
         update shop.order_items
         set packed_quantity = ${packed},

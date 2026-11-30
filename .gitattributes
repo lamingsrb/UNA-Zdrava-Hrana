@@ -1,0 +1,2 @@
+# Bash skripte uvek sa LF, i na Windows checkout-u (core.autocrlf) — hp-dev ih pokreće kakve jesu.
+*.sh text eol=lf

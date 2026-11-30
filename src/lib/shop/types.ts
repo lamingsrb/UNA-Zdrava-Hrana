@@ -82,7 +82,8 @@ export interface PublicSettings {
   deliveryFee: number | null
   freeDeliveryOver: number | null
   courierName: string
-  deliveryTimeText: string
+  /** null = vlasnik još nije upisao rok isporuke (tada se rok ne prikazuje) */
+  deliveryTimeText: string | null
   orderCutoffText: string | null
   sellerName: string | null
   sellerPib: string | null

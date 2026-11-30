@@ -1,0 +1,92 @@
+{
+  "note": "Sintetički podaci SAMO za automatske testove (scripts/shop/seed-fake.mjs). Nisu pravi artikli, cene ni zalihe. Šifre E2E-KOM, E2E-KG, E2E-PICKUP, E2E-NEMA, E2E-INACTIVE, E2E-PRICE, E2E-SEARCH i E2E-MALO koriste testovi u tests/e2e — ne menjati ih bez izmene testova.",
+  "settings": {
+    "storeOpen": true,
+    "closedMessage": null,
+    "minOrder": 0,
+    "courierEnabled": true,
+    "pickupEnabled": true,
+    "deliveryFee": 390,
+    "freeDeliveryOver": 5000
+  },
+  "products": [
+    { "sku": "E2E-KOM", "name": "Test čaj od nane 50 g", "category": "cajevi-i-kafa", "price": 189, "featured": true, "popularity": 500, "tags": ["organsko"], "brand": "Probni brend", "description": "Probni artikal za automatske testove. Nije u prodaji." },
+    { "sku": "E2E-KG", "name": "Test bademi rinfuz", "category": "orasasti-plodovi-semenke", "price": 1890, "unit": "kg", "qtyStep": 0.1, "minQty": 0.1, "maxPerOrder": 5, "featured": true, "popularity": 420, "tags": ["vegansko", "bez-glutena"], "description": "Probni artikal na meru (cena po kilogramu) za automatske testove." },
+    { "sku": "E2E-PICKUP", "name": "Test jogurt od ovsa 1 l", "category": "mlecni-i-rashladjeni", "price": 259, "pickupOnly": true, "popularity": 300, "tags": ["vegansko", "bez-laktoze"] },
+    { "sku": "E2E-NEMA", "name": "Test sok od borovnice 0,75 l", "category": "sokovi-i-napici", "price": 599, "stockStatus": "nema", "popularity": 120 },
+    { "sku": "E2E-INACTIVE", "name": "Test neaktivan artikal", "category": "za-domacinstvo", "price": 100, "active": false, "popularity": 0 },
+    { "sku": "E2E-PRICE", "name": "Test med livadski 450 g", "category": "med-i-namazi", "price": 890, "featured": true, "popularity": 380, "brand": "Probni pčelar" },
+    { "sku": "E2E-SEARCH", "name": "Test kinoa bela 500 g", "category": "brasno-zitarice-testenine", "price": 459, "popularity": 210, "tags": ["bez-glutena", "vegansko"] },
+    { "sku": "E2E-MALO", "name": "Test kokosovo ulje 500 ml", "category": "ulja-i-sirce", "price": 799, "stockStatus": "malo", "popularity": 260, "tags": ["organsko", "vegansko"] },
+
+    { "sku": "E2E-001", "name": "Test čokolada sa bademom 80 g", "category": "slatkisi-i-grickalice", "price": 249, "featured": true, "tags": ["bez-glutena"] },
+    { "sku": "E2E-002", "name": "Test čips od leblebija 100 g", "category": "slatkisi-i-grickalice", "price": 179 },
+    { "sku": "E2E-003", "name": "Test štanglica od urmi 40 g", "category": "slatkisi-i-grickalice", "price": 99, "tags": ["vegansko", "bez-secera"] },
+    { "sku": "E2E-052", "name": "Test keto pločica 45 g", "category": "slatkisi-i-grickalice", "price": 259, "tags": ["keto", "bez-secera"] },
+
+    { "sku": "E2E-004", "name": "Test heljdino brašno 500 g", "category": "brasno-zitarice-testenine", "price": 249, "featured": true, "tags": ["bez-glutena", "integralno"] },
+    { "sku": "E2E-005", "name": "Test ovsene pahuljice 500 g", "category": "brasno-zitarice-testenine", "price": 159, "tags": ["integralno"] },
+    { "sku": "E2E-006", "name": "Test integralna testenina 400 g", "category": "brasno-zitarice-testenine", "price": 219, "tags": ["integralno"] },
+
+    { "sku": "E2E-007", "name": "Test pirinčana testenina 400 g", "category": "bez-glutena", "price": 329, "featured": true, "tags": ["bez-glutena"] },
+    { "sku": "E2E-008", "name": "Test hleb bez glutena 300 g", "category": "bez-glutena", "price": 389, "stockStatus": "malo", "tags": ["bez-glutena"] },
+    { "sku": "E2E-009", "name": "Test keks od rogača 150 g", "category": "bez-glutena", "price": 279, "tags": ["bez-glutena", "vegansko"] },
+
+    { "sku": "E2E-010", "name": "Test indijski orah rinfuz", "category": "orasasti-plodovi-semenke", "price": 2490, "unit": "kg", "qtyStep": 0.1, "minQty": 0.2, "maxPerOrder": 3 },
+    { "sku": "E2E-011", "name": "Test urme rinfuz", "category": "orasasti-plodovi-semenke", "price": 990, "unit": "kg" },
+    { "sku": "E2E-012", "name": "Test suvo grožđe rinfuz", "category": "orasasti-plodovi-semenke", "price": 790, "unit": "kg" },
+    { "sku": "E2E-013", "name": "Test semenke bundeve 200 g", "category": "orasasti-plodovi-semenke", "price": 289 },
+
+    { "sku": "E2E-014", "name": "Test čaj od kamilice 50 g", "category": "cajevi-i-kafa", "price": 169 },
+    { "sku": "E2E-015", "name": "Test kafa od cikorije 200 g", "category": "cajevi-i-kafa", "price": 399 },
+    { "sku": "E2E-016", "name": "Test zeleni čaj 100 g", "category": "cajevi-i-kafa", "price": 459, "compareAtPrice": 520 },
+
+    { "sku": "E2E-017", "name": "Test sok od aronije 0,75 l", "category": "sokovi-i-napici", "price": 549, "featured": true },
+    { "sku": "E2E-018", "name": "Test kombuha sa đumbirom 330 ml", "category": "sokovi-i-napici", "price": 229 },
+    { "sku": "E2E-019", "name": "Test ovseni napitak 1 l", "category": "sokovi-i-napici", "price": 289, "tags": ["vegansko", "bez-laktoze"] },
+
+    { "sku": "E2E-020", "name": "Test krem od lešnika 200 g", "category": "med-i-namazi", "price": 499, "tags": ["bez-secera"] },
+    { "sku": "E2E-021", "name": "Test tahini 300 g", "category": "med-i-namazi", "price": 459, "tags": ["vegansko"] },
+
+    { "sku": "E2E-022", "name": "Test maslinovo ulje 750 ml", "category": "ulja-i-sirce", "price": 1290, "featured": true },
+    { "sku": "E2E-023", "name": "Test jabukovo sirće 500 ml", "category": "ulja-i-sirce", "price": 249 },
+
+    { "sku": "E2E-024", "name": "Test kurkuma u prahu 50 g", "category": "zacini-i-dodaci", "price": 149, "tags": ["organsko"] },
+    { "sku": "E2E-025", "name": "Test himalajska so 500 g", "category": "zacini-i-dodaci", "price": 199 },
+    { "sku": "E2E-026", "name": "Test cimet mleveni 40 g", "category": "zacini-i-dodaci", "price": 139 },
+
+    { "sku": "E2E-027", "name": "Test vitamin C 30 tableta", "category": "suplementi-i-vitamini", "price": 690, "featured": true },
+    { "sku": "E2E-028", "name": "Test magnezijum 60 kapsula", "category": "suplementi-i-vitamini", "price": 1190 },
+    { "sku": "E2E-029", "name": "Test spirulina u tabletama 100 g", "category": "suplementi-i-vitamini", "price": 990, "tags": ["vegansko"] },
+
+    { "sku": "E2E-030", "name": "Test protein vanila 1 kg", "category": "sportska-ishrana", "price": 3490, "maxPerOrder": 5, "featured": true, "tags": ["proteinsko", "bez-secera"] },
+    { "sku": "E2E-031", "name": "Test proteinska pločica 60 g", "category": "sportska-ishrana", "price": 239, "tags": ["proteinsko"] },
+    { "sku": "E2E-032", "name": "Test kreatin 300 g", "category": "sportska-ishrana", "price": 1890, "stockStatus": "nema" },
+
+    { "sku": "E2E-033", "name": "Test šampon od koprive 250 ml", "category": "prirodna-kozmetika", "price": 459 },
+    { "sku": "E2E-034", "name": "Test sapun od lavande 100 g", "category": "prirodna-kozmetika", "price": 299, "featured": true },
+    { "sku": "E2E-035", "name": "Test krema od nevena 50 ml", "category": "prirodna-kozmetika", "price": 549 },
+
+    { "sku": "E2E-036", "name": "Test kaša od prosa 200 g", "category": "za-bebe-i-decu", "price": 329, "tags": ["bez-glutena"] },
+    { "sku": "E2E-037", "name": "Test voćni pire od jabuke 120 g", "category": "za-bebe-i-decu", "price": 149 },
+    { "sku": "E2E-038", "name": "Test dečji keks 150 g", "category": "za-bebe-i-decu", "price": 219 },
+
+    { "sku": "E2E-039", "name": "Test tofu prirodni 250 g", "category": "veganski-proizvodi", "price": 349, "pickupOnly": true, "tags": ["vegansko"] },
+    { "sku": "E2E-040", "name": "Test seitan 200 g", "category": "veganski-proizvodi", "price": 399, "tags": ["vegansko", "proteinsko"] },
+    { "sku": "E2E-041", "name": "Test veganski namaz 150 g", "category": "veganski-proizvodi", "price": 289, "tags": ["vegansko"] },
+
+    { "sku": "E2E-042", "name": "Test kefir 0,5 l", "category": "mlecni-i-rashladjeni", "price": 149 },
+    { "sku": "E2E-043", "name": "Test kozji sir 200 g", "category": "mlecni-i-rashladjeni", "price": 690, "pickupOnly": true },
+
+    { "sku": "E2E-044", "name": "Test pasulj u konzervi 400 g", "category": "gotova-hrana-i-konzerve", "price": 189 },
+    { "sku": "E2E-045", "name": "Test ajvar blagi 350 g", "category": "gotova-hrana-i-konzerve", "price": 399 },
+    { "sku": "E2E-046", "name": "Test humus 200 g", "category": "gotova-hrana-i-konzerve", "price": 299, "tags": ["vegansko"] },
+
+    { "sku": "E2E-047", "name": "Test eko deterdžent 1 l", "category": "za-domacinstvo", "price": 590 },
+    { "sku": "E2E-048", "name": "Test sunđer od lufe", "category": "za-domacinstvo", "price": 189, "stockStatus": "nema" },
+
+    { "sku": "E2E-049", "name": "Test kakao prah 200 g", "category": "za-torte-i-proslave", "price": 349 },
+    { "sku": "E2E-050", "name": "Test šećer u prahu 500 g", "category": "za-torte-i-proslave", "price": 159 },
+    { "sku": "E2E-051", "name": "Test kokosovo brašno 500 g", "category": "za-torte-i-proslave", "price": 459, "tags": ["bez-glutena", "keto"] }
+  ]
+}

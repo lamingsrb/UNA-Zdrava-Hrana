@@ -59,6 +59,28 @@ export async function enforceRateLimit(
   }
 }
 
+/** true = granica je u tekućem prozoru već dostignuta (ništa se ne troši). Bez baze: odbija (503). */
+export async function quotaExhausted(
+  scope: string,
+  identity: string,
+  limit: number,
+  windowSeconds: number = WINDOW_SECONDS,
+): Promise<boolean> {
+  const key = quotaKey(scope, identity)
+  try {
+    const rows = await getSql()<{ requests: number }[]>`
+      select requests from shop.request_quotas
+      where key = ${key}
+        and window_start = to_timestamp(floor(extract(epoch from now()) / ${windowSeconds}::int) * ${windowSeconds}::int)
+    `
+    return Boolean(rows[0] && rows[0].requests >= limit)
+  } catch (err) {
+    if (isShopError(err)) throw err
+    console.error('[shop] rate-limit nedostupan', err)
+    throw new ShopError('SHOP_UNAVAILABLE', 503, ERROR_MESSAGES.SHOP_UNAVAILABLE)
+  }
+}
+
 /** Briše brojače (npr. posle uspešne prijave). */
 export async function clearQuota(scope: string, identity: string, db?: ShopDb): Promise<void> {
   const key = quotaKey(scope, identity)

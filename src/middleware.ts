@@ -15,16 +15,18 @@ function trackingRedirect(req: NextRequest): NextResponse {
   const code = pathname.slice(TRACKING_PREFIX.length)
   const token = req.nextUrl.searchParams.get('t')
   if (!/^\d{1,9}$/.test(code) || !token || !/^[A-Za-z0-9_-]{24}$/.test(token)) return NextResponse.next()
+  // isti oblik broja kao na stranici (Number), da ime i putanja kolačića budu isti i za "01006"
+  const canonical = String(Number(code))
 
   const url = req.nextUrl.clone()
-  url.pathname = orderTrackingPath(code)
+  url.pathname = orderTrackingPath(canonical)
   url.search = ''
   const res = NextResponse.redirect(url, 303)
-  res.cookies.set(trackingCookieName(code), token, {
+  res.cookies.set(trackingCookieName(canonical), token, {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.SHOP_COOKIE_SECURE !== '0',
-    path: orderTrackingPath(code),
+    path: orderTrackingPath(canonical),
     maxAge: TRACKING_COOKIE_MAX_AGE,
   })
   res.headers.set('Cache-Control', 'no-store')
@@ -50,6 +52,8 @@ export function middleware(req: NextRequest) {
   return NextResponse.redirect(url)
 }
 
+// Poslednji parametar mora imati modifikator (+ ili *): Next na kraj matcher-a dodaje "(.json)?",
+// pa bi gola ":code" postala ":code(.json)" i stranica praćenja ne bi prošla kroz middleware.
 export const config = {
-  matcher: ['/admin', '/admin/:path*', '/pult', '/pult/:path*', '/prodavnica/porudzbina/:code'],
+  matcher: ['/admin', '/admin/:path*', '/pult', '/pult/:path*', '/prodavnica/porudzbina/:code+'],
 }

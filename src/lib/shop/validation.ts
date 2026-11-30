@@ -102,7 +102,10 @@ export const orderInputSchema = z
       errorMap: () => ({ message: 'Potrebno je da prihvatite uslove kupovine.' }),
     }),
     expectedSubtotal: z.number().nonnegative().optional(),
-    website: z.string().max(0).optional(),
+    /** ukupno sa dostavom koje je kupac video u kasi (PRICE_CHANGED ako se razlikuje) */
+    expectedTotal: z.number().nonnegative().optional(),
+    // skriveno polje-zamka za botove; ako ga ipak popuni menadžer lozinki, poruka je na srpskom
+    website: z.string().max(0, 'Porudžbina nije poslata. Osvežite stranicu i pokušajte ponovo ili poručite telefonom.').optional(),
   })
   .strict()
   .superRefine((value, ctx) => {
@@ -189,7 +192,7 @@ export const customerRegisterSchema = z
     termsAccepted: z.literal(true, {
       errorMap: () => ({ message: 'Potrebno je da prihvatite uslove i politiku privatnosti.' }),
     }),
-    website: z.string().max(0).optional(),
+    website: z.string().max(0, 'Nalog nije napravljen. Osvežite stranicu i pokušajte ponovo.').optional(),
   })
   .strict()
 
@@ -237,6 +240,8 @@ export const staffOrderActionSchema = z.discriminatedUnion('action', [
   z
     .object({
       action: z.literal('set_status'),
+      /** status koji ekran prikazuje; ako se razlikuje od stvarnog → 409 (zastareo prikaz) */
+      from: z.enum(ORDER_STATUSES).optional(),
       to: z.enum(ORDER_STATUSES),
       reason: optionalText(300, 'Razlog'),
     })

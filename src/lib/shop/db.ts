@@ -18,6 +18,18 @@ export type ShopTx = postgres.TransactionSql<ShopTypes>
  */
 export type ShopDb = postgres.ISql<ShopTypes>
 
+/**
+ * TLS do baze. 'require' (podrazumevano) šifruje vezu, ali postgres.js tada ne proverava sertifikat
+ * servera; DATABASE_SSL=verify-full uključuje i proveru (sistemski CA i ime hosta) — uključiti tek
+ * kad se proveri da sertifikat poolera prolazi. 'disable' samo za lokalnu bazu bez TLS-a.
+ */
+function sslOption(): false | 'require' | 'verify-full' {
+  const mode = process.env.DATABASE_SSL
+  if (mode === 'disable') return false
+  if (mode === 'verify-full') return 'verify-full'
+  return 'require'
+}
+
 function createSql(url: string): ShopSql {
   return postgres(url, {
     prepare: false,
@@ -25,7 +37,7 @@ function createSql(url: string): ShopSql {
     idle_timeout: 20,
     connect_timeout: 10,
     max_lifetime: 1800,
-    ssl: process.env.DATABASE_SSL === 'disable' ? false : 'require',
+    ssl: sslOption(),
     onnotice: () => {},
     types: {
       numeric: {

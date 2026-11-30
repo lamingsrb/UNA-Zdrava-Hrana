@@ -1,0 +1,11 @@
+{"sifra":"000101","include":true,"name":"Test čaj od nane 50 g","category":"cajevi-i-kafa","unit":"kom","confidence":"high","brand":"Probni brend","tags":["organsko"]}
+{"sifra":"000102","include":true,"name":"Test čaj od kamilice 50 g","category":"cajevi-i-kafa","unit":"kom","confidence":"medium"}
+{"sifra":"000103","include":true,"name":"Test čaj od nane 50 g","category":"cajevi-i-kafa","unit":"kom","confidence":"high","note":"isti naziv kao 000101 — proverava sudar slug-a"}
+{"sifra":"000201","include":true,"name":"Test bademi rinfuz","category":"orasasti-plodovi-semenke","unit":"kg","confidence":"high","tags":["vegansko","bez-glutena"]}
+{"sifra":"000202","include":true,"name":"Test orah jezgro rinfuz","category":"orasasti-plodovi-semenke","unit":"kg","confidence":"high","qty_step":0.25,"min_qty":0.25,"max_per_order":3}
+{"sifra":"000301","include":true,"name":"Test jogurt od ovsa 1 l","category":"mlecni-i-rashladjeni","unit":"kom","confidence":"high","tags":["vegansko","bez-laktoze"]}
+{"sifra":"000302","include":true,"name":"Test kefir 0,5 l","category":"mlecni-i-rashladjeni","unit":"kom","confidence":"high"}
+{"sifra":"000401","include":true,"name":"Test heljdino brašno 500 g","category":"brasno-zitarice-testenine","unit":"kom","confidence":"high","tags":["bez-glutena","integralno","nepoznata-oznaka"]}
+{"sifra":"000402","include":true,"name":"Test pirinčana testenina 400 g","category":"bez-glutena","unit":"kom","confidence":"medium","tags":["bez-glutena"]}
+{"sifra":"000501","include":true,"name":"Test med livadski 450 g","category":"med-i-namazi","unit":"kom","confidence":"high","brand":"Probni pčelar"}
+{"sifra":"000502","include":true,"name":"Test namaz od lešnika 200 g","category":"med-i-namazi","unit":"kom","confidence":"low","note":"naziv nije siguran"}

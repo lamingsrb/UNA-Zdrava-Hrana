@@ -51,7 +51,7 @@ export interface SettingsRow {
   delivery_fee: number | null
   free_delivery_over: number | null
   courier_name: string
-  delivery_time_text: string
+  delivery_time_text: string | null
   order_cutoff_text: string | null
   seller_name: string | null
   seller_pib: string | null

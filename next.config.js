@@ -35,6 +35,12 @@ const nextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
         ],
       },
+      // slike proizvoda su u JSON-LD i OG oznakama, pa pretraživači smeju da ih indeksiraju
+      // (kasnije pravilo za isti ključ zaglavlja zamenjuje ono iz '/api/:path*')
+      {
+        source: '/api/prodavnica/slika/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'all' }],
+      },
     ]
   },
   // Kanonski domen je unazdravahrana.com — stari .vercel.app i www

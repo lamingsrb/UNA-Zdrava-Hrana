@@ -128,6 +128,14 @@ export function deliveryMethodLabel(method: DeliveryMethod): string {
   return method === 'kurir' ? 'Dostava kurirom' : 'Lično preuzimanje'
 }
 
+const GENERIC_COURIER = 'kurirska služba'
+
+/** Naziv kurirske službe kada ga je vlasnik upisao; null za podrazumevani opšti naziv ili prazno. */
+export function courierDisplayName(name: string | null | undefined): string | null {
+  const clean = (name || '').trim()
+  return clean && clean.toLowerCase() !== GENERIC_COURIER ? clean : null
+}
+
 /** Rečenica o ceni dostave za prikaz kupcu. */
 export function deliveryFeeSentence(opts: {
   deliveryFee: number | null
@@ -135,7 +143,8 @@ export function deliveryFeeSentence(opts: {
   courierName: string
 }): string {
   if (opts.deliveryFee === null) {
-    return `Troškove dostave plaćate kuriru prilikom preuzimanja, po cenovniku kurirske službe (${opts.courierName}).`
+    const named = courierDisplayName(opts.courierName)
+    return `Troškove dostave plaćate kuriru prilikom preuzimanja, po cenovniku kurirske službe${named ? ` (${named})` : ''}.`
   }
   if (opts.deliveryFee === 0) return 'Dostava je besplatna.'
   const free =

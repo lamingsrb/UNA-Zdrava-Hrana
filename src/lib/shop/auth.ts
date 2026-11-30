@@ -4,8 +4,8 @@ import { cookies } from 'next/headers'
 import { cache } from 'react'
 import { getSql, isUniqueViolation, withTransaction, type ShopDb } from './db'
 import { ERROR_MESSAGES, ShopError } from './errors'
-import { getDummyHash, hashPassword, randomToken, sha256Hex, verifyPassword } from './crypto'
-import { LIMITS, clearQuota, consumeQuota, enforceRateLimit } from './rate-limit'
+import { getDummyHash, hashPassword, hmacHex, randomToken, safeEqual, sha256Hex, verifyPassword } from './crypto'
+import { LIMITS, clearQuota, consumeQuota, enforceRateLimit, quotaExhausted } from './rate-limit'
 import { newPasswordProblem } from './validation'
 import type { ClientMeta } from './http'
 import type { CustomerUser, StaffRole, StaffUser } from './types'
@@ -43,6 +43,75 @@ function readToken(name: string): string | null {
   const value = cookies().get(name)?.value
   if (!value || value.length < 20 || value.length > 128) return null
   return value
+}
+
+// ---------- poznat uređaj ----------
+// Brojač neuspelih prijava po nalogu štiti od pogađanja lozinke sa mnogo adresa, ali bi ga bilo ko
+// mogao namerno napuniti i zaključati prijavu vlasniku i radnicama (imena naloga su javna). Zato se
+// ne primenjuje na uređaj sa kog je taj nalog već uspešno prijavljen: kolačić sa HMAC oznakom naloga
+// (bez imena naloga), samo za putanju prijave. Limiti po IP adresi i paru IP+nalog važe uvek.
+
+type DeviceKind = 'staff' | 'customer'
+
+const DEVICE_COOKIE: Record<DeviceKind, { name: string; path: string }> = {
+  staff: { name: 'una_uredjaj_osoblje', path: '/api/osoblje/prijava' },
+  customer: { name: 'una_uredjaj_kupac', path: '/api/prodavnica/nalog/prijava' },
+}
+const DEVICE_TTL_DAYS = 180
+const DEVICE_MAX_ACCOUNTS = 4
+const DEVICE_MARK_RE = /^[0-9a-f]{32}$/
+
+function deviceMark(kind: DeviceKind, identity: string): string {
+  return hmacHex(`device:${kind}`, identity).slice(0, 32)
+}
+
+function deviceMarks(kind: DeviceKind): string[] {
+  const raw = cookies().get(DEVICE_COOKIE[kind].name)?.value || ''
+  return raw
+    .split('.')
+    .filter((v) => DEVICE_MARK_RE.test(v))
+    .slice(0, DEVICE_MAX_ACCOUNTS)
+}
+
+function isKnownDevice(kind: DeviceKind, identity: string): boolean {
+  const mark = deviceMark(kind, identity)
+  return deviceMarks(kind).some((v) => safeEqual(v, mark))
+}
+
+function rememberDevice(kind: DeviceKind, identity: string): void {
+  const mark = deviceMark(kind, identity)
+  const marks = [mark].concat(deviceMarks(kind).filter((v) => v !== mark)).slice(0, DEVICE_MAX_ACCOUNTS)
+  cookies().set(DEVICE_COOKIE[kind].name, marks.join('.'), {
+    httpOnly: true,
+    secure: cookieSecure(),
+    sameSite: 'strict',
+    path: DEVICE_COOKIE[kind].path,
+    maxAge: DEVICE_TTL_DAYS * 86400,
+  })
+}
+
+/**
+ * Limiti pre provere lozinke: IP i par IP+nalog se troše pri svakom pokušaju; brojač po nalogu
+ * (samo neuspeli pokušaji, vidi failedLogin) se proverava osim za poznat uređaj.
+ */
+async function guardLogin(
+  kind: DeviceKind,
+  identity: string,
+  meta: ClientMeta,
+  scopes: { ip: string; pair: string; user: string },
+): Promise<boolean> {
+  const ipOk = await consumeQuota(scopes.ip, meta.ipHash, LIMITS.loginIp)
+  const pairOk = ipOk && (await consumeQuota(scopes.pair, `${meta.ipHash}|${identity}`, LIMITS.loginPair))
+  if (!ipOk || !pairOk) throw new ShopError('RATE_LIMITED', 429, ERROR_MESSAGES.RATE_LIMITED)
+  const known = isKnownDevice(kind, identity)
+  if (!known && (await quotaExhausted(scopes.user, identity, LIMITS.loginUser))) {
+    throw new ShopError('RATE_LIMITED', 429, ERROR_MESSAGES.RATE_LIMITED)
+  }
+  return known
+}
+
+async function failedLogin(userScope: string, identity: string, knownDevice: boolean): Promise<void> {
+  if (!knownDevice) await consumeQuota(userScope, identity, LIMITS.loginUser)
 }
 
 // ---------- sesije ----------
@@ -146,10 +215,7 @@ export async function requireStaff(
 
 export async function loginStaff(usernameInput: string, password: string, meta: ClientMeta): Promise<StaffUser> {
   const username = usernameInput.trim().toLowerCase().slice(0, 64)
-  const pairOk = await consumeQuota('lp', `${meta.ipHash}|${username}`, LIMITS.loginPair)
-  const userOk = await consumeQuota('lu', username, LIMITS.loginUser)
-  const ipOk = await consumeQuota('li', meta.ipHash, LIMITS.loginIp)
-  if (!pairOk || !userOk || !ipOk) throw new ShopError('RATE_LIMITED', 429, ERROR_MESSAGES.RATE_LIMITED)
+  const knownDevice = await guardLogin('staff', username, meta, { ip: 'li', pair: 'lp', user: 'lu' })
 
   const sql = getSql()
   const rows = await sql<(StaffRow & { password_hash: string; active: boolean })[]>`
@@ -159,7 +225,10 @@ export async function loginStaff(usernameInput: string, password: string, meta: 
   const row = rows[0]
   const usable = Boolean(row && row.active)
   const valid = await verifyPassword(password, usable ? row.password_hash : await getDummyHash())
-  if (!usable || !valid) throw new ShopError('UNAUTHORIZED', 401, STAFF_DENIED)
+  if (!usable || !valid) {
+    await failedLogin('lu', username, knownDevice)
+    throw new ShopError('UNAUTHORIZED', 401, STAFF_DENIED)
+  }
 
   const token = await withTransaction(async (tx) => {
     await tx`update shop.staff set last_login_at = now() where id = ${row.id}`
@@ -168,6 +237,7 @@ export async function loginStaff(usernameInput: string, password: string, meta: 
   await clearQuota('lp', `${meta.ipHash}|${username}`)
   await clearQuota('lu', username)
   setSessionCookie(STAFF_COOKIE, token, STAFF_TTL_DAYS)
+  rememberDevice('staff', username)
   return toStaffUser(row)
 }
 
@@ -291,10 +361,7 @@ export async function requireCustomer(): Promise<CustomerUser> {
 
 export async function loginCustomer(emailInput: string, password: string, meta: ClientMeta): Promise<CustomerUser> {
   const email = emailInput.trim().toLowerCase().slice(0, 254)
-  const pairOk = await consumeQuota('cp', `${meta.ipHash}|${email}`, LIMITS.loginPair)
-  const userOk = await consumeQuota('cu', email, LIMITS.loginUser)
-  const ipOk = await consumeQuota('ci', meta.ipHash, LIMITS.loginIp)
-  if (!pairOk || !userOk || !ipOk) throw new ShopError('RATE_LIMITED', 429, ERROR_MESSAGES.RATE_LIMITED)
+  const knownDevice = await guardLogin('customer', email, meta, { ip: 'ci', pair: 'cp', user: 'cu' })
 
   const rows = await getSql()<(CustomerRow & { password_hash: string; active: boolean })[]>`
     select id, email, first_name, last_name, phone, address, city, postal_code, password_hash, active
@@ -303,7 +370,10 @@ export async function loginCustomer(emailInput: string, password: string, meta: 
   const row = rows[0]
   const usable = Boolean(row && row.active)
   const valid = await verifyPassword(password, usable ? row.password_hash : await getDummyHash())
-  if (!usable || !valid) throw new ShopError('UNAUTHORIZED', 401, CUSTOMER_DENIED)
+  if (!usable || !valid) {
+    await failedLogin('cu', email, knownDevice)
+    throw new ShopError('UNAUTHORIZED', 401, CUSTOMER_DENIED)
+  }
 
   const token = await withTransaction(async (tx) => {
     await tx`update shop.customers set last_login_at = now() where id = ${row.id}`
@@ -312,6 +382,7 @@ export async function loginCustomer(emailInput: string, password: string, meta: 
   await clearQuota('cp', `${meta.ipHash}|${email}`)
   await clearQuota('cu', email)
   setSessionCookie(CUSTOMER_COOKIE, token, CUSTOMER_TTL_DAYS)
+  rememberDevice('customer', email)
   return toCustomerUser(row)
 }
 

@@ -108,15 +108,30 @@ export async function readJson(req: Request, maxBytes = 24 * 1024): Promise<unkn
     throw new ShopError('PAYLOAD_TOO_LARGE', 413, ERROR_MESSAGES.PAYLOAD_TOO_LARGE)
   }
   if (!text) return {}
+  let parsed: unknown
   try {
-    return JSON.parse(text) as unknown
+    parsed = JSON.parse(text) as unknown
   } catch {
     throw new ShopError('INVALID_INPUT', 400, ERROR_MESSAGES.INVALID_INPUT)
   }
+  // Postgres ne prima znak \u0000 u tekstu (greška 22021 bi postala 500)
+  if (containsNul(parsed, 0)) throw new ShopError('INVALID_INPUT', 400, ERROR_MESSAGES.INVALID_INPUT)
+  return parsed
+}
+
+function containsNul(value: unknown, depth: number): boolean {
+  if (typeof value === 'string') return value.indexOf('\u0000') !== -1
+  if (value === null || typeof value !== 'object' || depth > 20) return false
+  if (Array.isArray(value)) return value.some((v) => containsNul(v, depth + 1))
+  const record = value as Record<string, unknown>
+  return Object.keys(record).some((key) => key.indexOf('\u0000') !== -1 || containsNul(record[key], depth + 1))
 }
 
 // ---------- klijent ----------
 
+// Na Vercelu x-vercel-forwarded-for i x-forwarded-for postavlja platforma. Na drugom hostingu proxy
+// mora da PREPISUJE X-Forwarded-For (ne da dopisuje na vrednost klijenta), inače bi lažna adresa
+// zaobišla ograničenja po IP-u (prijava, porudžbine).
 export function clientIp(req: Request): string {
   const candidates = [
     req.headers.get('x-vercel-forwarded-for'),
