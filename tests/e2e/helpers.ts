@@ -78,13 +78,17 @@ export async function postOrder(
     idempotencyKey?: string
     expectedSubtotal?: number
     expectedTotal?: number
-    /** posebna adresa klijenta (X-Forwarded-For) — sopstvena kvota porudžbina za test */
+    /** posebna adresa klijenta (CF-Connecting-IP, kao iza Cloudflare tunela) — sopstvena kvota porudžbina */
     clientIp?: string
   },
 ): Promise<{ status: number; body: any }> {
   const c = input.customer || COURIER_CUSTOMER
   const headers: Record<string, string> = { Origin: input.origin || BASE_URL, 'Content-Type': 'application/json' }
-  if (input.clientIp) headers['X-Forwarded-For'] = input.clientIp
+  if (input.clientIp) {
+    headers['CF-Connecting-IP'] = input.clientIp
+    // lažna adresa koju server iza tunela mora da zanemari
+    headers['X-Forwarded-For'] = '203.0.113.250'
+  }
   const expected: Record<string, number> = {}
   if (input.expectedSubtotal !== undefined) expected.expectedSubtotal = input.expectedSubtotal
   if (input.expectedTotal !== undefined) expected.expectedTotal = input.expectedTotal

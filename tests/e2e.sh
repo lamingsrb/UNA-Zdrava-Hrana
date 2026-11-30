@@ -258,6 +258,8 @@ fi
 export DATABASE_URL="$APP_URL"
 export SHOP_SECRET="$SHOP_SECRET_VALUE"
 export SHOP_COOKIE_SECURE=0
+# kao u produkciji iza Cloudflare tunela: IP klijenta samo iz CF-Connecting-IP
+export SHOP_CLIENT_IP_HEADER=cf-connecting-ip
 export NEXT_PUBLIC_SITE_URL="$BASE_URL"
 export NEXT_TELEMETRY_DISABLED=1
 

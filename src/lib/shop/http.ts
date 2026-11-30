@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server'
 import { ZodError } from 'zod'
 import { ERROR_MESSAGES, ShopError, isShopError } from './errors'
 import { hashIp } from './crypto'
+import { pickClientIp } from './client-ip'
 
 const NO_STORE = 'no-store, max-age=0'
 
@@ -129,23 +130,10 @@ function containsNul(value: unknown, depth: number): boolean {
 
 // ---------- klijent ----------
 
-// Na Vercelu x-vercel-forwarded-for i x-forwarded-for postavlja platforma. Na drugom hostingu proxy
-// mora da PREPISUJE X-Forwarded-For (ne da dopisuje na vrednost klijenta), inače bi lažna adresa
-// zaobišla ograničenja po IP-u (prijava, porudžbine).
+// Vercel: zaglavlja postavlja platforma. Iza Cloudflare tunela: SHOP_CLIENT_IP_HEADER=cf-connecting-ip
+// (vidi client-ip.ts i db/README.md).
 export function clientIp(req: Request): string {
-  const candidates = [
-    req.headers.get('x-vercel-forwarded-for'),
-    req.headers.get('x-forwarded-for'),
-    req.headers.get('x-real-ip'),
-  ]
-  for (let i = 0; i < candidates.length; i++) {
-    const value = candidates[i]
-    if (value) {
-      const first = value.split(',')[0].trim()
-      if (first) return first
-    }
-  }
-  return 'unknown'
+  return pickClientIp((name) => req.headers.get(name), process.env.SHOP_CLIENT_IP_HEADER)
 }
 
 export interface ClientMeta {

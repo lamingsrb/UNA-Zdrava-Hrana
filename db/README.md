@@ -1,6 +1,6 @@
 # Baza online prodavnice (šema `shop`)
 
-Postgres 15+ (produkcija: Supabase, region eu-central-1). Aplikacija se povezuje kao rola
+Postgres 15+ (produkcija: zaseban Postgres samo za prodavnicu). Aplikacija se povezuje kao rola
 `shop_app` (samo prava nad šemom `shop`); migracije i početne naloge pokreće vlasnik baze.
 Lozinke, URL-ovi baze i tajne se **nikad** ne upisuju u repozitorijum — repozitorijum je javan.
 
@@ -8,11 +8,12 @@ Lozinke, URL-ovi baze i tajne se **nikad** ne upisuju u repozitorijum — repozi
 
 | Ime | Ko koristi | Značenje |
 |---|---|---|
-| `DATABASE_URL` | aplikacija (Vercel) | konekcija role `shop_app` (Supabase: pooler, port 6543) |
+| `DATABASE_URL` | aplikacija | konekcija role `shop_app` |
 | `DATABASE_SSL` | aplikacija i skripte | `disable` samo za lokalnu bazu bez TLS-a; `verify-full` uključuje i proveru sertifikata servera (podrazumevano `require` šifruje bez provere) — uključiti posle provere sa pooler-om |
 | `DATABASE_POOL_MAX` | aplikacija | najviše konekcija po instanci (podrazumevano malo) |
 | `SHOP_SECRET` | aplikacija | tajna za tokene i HMAC (najmanje 32 znaka, nasumična) |
 | `SHOP_COOKIE_SECURE` | aplikacija | `0` samo za lokalni http (testovi); u produkciji se ne postavlja |
+| `SHOP_CLIENT_IP_HEADER` | aplikacija | iza Cloudflare tunela `cf-connecting-ip`: IP klijenta (ograničenja prijava i porudžbina) čita se samo iz tog zaglavlja, a port aplikacije ne sme biti dostupan mimo tunela; na Vercelu se ne postavlja |
 | `NEXT_PUBLIC_SITE_URL` | aplikacija | javna adresa sajta |
 | `ADMIN_DATABASE_URL` | skripte | konekcija vlasnika baze (migracije, nalozi) — direktna ili session (5432), ne transaction pooler (6543): `migrate.mjs` drži advisory lock kroz sesiju |
 | `STAFF_TEMP_PASSWORD_LAZAR`, `STAFF_TEMP_PASSWORD_RADNICE` | `bootstrap-staff.mjs` | privremena lozinka po nalogu (menja se pri prvoj prijavi); `STAFF_TEMP_PASSWORD` je zajednička rezerva. Van lokalne baze i za `--emit-sql`: najmanje 12 znakova i vlasnik ne deli lozinku sa radnicama |
