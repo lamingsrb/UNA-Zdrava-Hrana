@@ -1,4 +1,11 @@
 {
+  "regions": ["fra1"],
+  "crons": [
+    {
+      "path": "/api/prodavnica/zdravlje",
+      "schedule": "0 6 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/_stats/:path*",

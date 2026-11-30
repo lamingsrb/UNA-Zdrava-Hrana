@@ -45,6 +45,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 0.8,
     },
+    {
+      // online prodavnica — artikli i kategorije su u /prodavnica/sitemap.xml
+      url: `${SITE_URL}/prodavnica`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
     ...postEntries,
     ...recipeEntries,
   ]

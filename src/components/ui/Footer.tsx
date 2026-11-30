@@ -1,9 +1,11 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import Image from 'next/image'
+import { LEGAL_LINKS, SHOP_BASE } from '@/lib/shop/urls'
 import { site } from '@/lib/site'
 
 // "/#sekcija" umesto "#sekcija" — linkovi rade i sa /blog stranica
 const quickLinks = [
+  { name: 'Online prodavnica', href: SHOP_BASE },
   { name: 'Naša priča', href: '/#prica' },
   { name: 'Proizvodi', href: '/#proizvodi' },
   { name: 'O nama', href: '/#o-nama' },
@@ -131,6 +133,20 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-cream-50/10 py-8">
+          <nav
+            aria-label="Uslovi online prodavnice"
+            className="mb-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-cream-100/60"
+          >
+            {LEGAL_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="transition-colors hover:text-honey-300"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <p className="text-center text-xs text-cream-100/60">
             © {currentYear} {site.name}, {site.address.city}. Sva prava
             zadržana.

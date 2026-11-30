@@ -23,7 +23,13 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
 .env*.local
+
+# prodavnica: test izlazi i generisani uvoz kataloga (podaci ne idu u javni repo)
+/test-results/
+/playwright-report/
+/scripts/shop/out/
 
 # vercel
 .vercel
