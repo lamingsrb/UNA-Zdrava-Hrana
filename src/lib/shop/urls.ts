@@ -23,6 +23,19 @@ export function orderTrackingUrl(code: number, token: string): string {
   return `${SHOP_BASE}/porudzbina/${code}?t=${encodeURIComponent(token)}`
 }
 
+/** Putanja praćenja bez tokena (na nju middleware preusmerava posle čuvanja tokena u kolačiću). */
+export function orderTrackingPath(code: number | string): string {
+  return `${SHOP_BASE}/porudzbina/${code}`
+}
+
+/**
+ * Kolačić u kome middleware čuva token praćenja (httpOnly, samo za putanju te porudžbine),
+ * da token ne ostane u adresi stranice, istoriji pregledača ni u analitici.
+ */
+export function trackingCookieName(code: number | string): string {
+  return `una_pracenje_${code}`
+}
+
 /** t = sličica 360 px, m = glavna 800 px (webp, keš godinu dana). */
 export function productImageUrl(imageId: string, variant: 't' | 'm' = 'm'): string {
   return `/api/prodavnica/slika/${imageId}?v=${variant}`
