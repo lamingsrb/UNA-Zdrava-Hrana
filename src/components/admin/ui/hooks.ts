@@ -3,6 +3,10 @@
 // Klijentski hook-ovi za Kontrolnu tablu i Pult.
 import { useCallback, useEffect, useRef, useState, type SetStateAction } from 'react'
 import { apiGet, isAbortError } from '@/lib/shop/api-client'
+import { handleSessionError } from './session'
+
+/** zaglavljen GET (npr. pri promeni Wi-Fi mreže) se prekida, da ne blokira pozadinsko osvežavanje */
+const REQUEST_TIMEOUT_MS = 15000
 
 export interface ApiDataState<T> {
   data: T | null
@@ -43,6 +47,11 @@ export function useApiData<T>(path: string | null, options: { refreshMs?: number
     if (controllerRef.current) controllerRef.current.abort()
     const controller = new AbortController()
     controllerRef.current = controller
+    let timedOut = false
+    const timer = window.setTimeout(() => {
+      timedOut = true
+      controller.abort()
+    }, REQUEST_TIMEOUT_MS)
     if (hasDataRef.current) setRefreshing(true)
     else setLoading(true)
     try {
@@ -53,9 +62,16 @@ export function useApiData<T>(path: string | null, options: { refreshMs?: number
       setError(null)
       setUpdatedAt(Date.now())
     } catch (err) {
+      if (timedOut) {
+        setError(new Error('Zahtev je trajao predugo.'))
+        return
+      }
       if (controller.signal.aborted || isAbortError(err)) return
       setError(err)
+      // istekla prijava i u pozadinskom osvežavanju vodi na prijavu (ekran se ne zamrzava tiho)
+      handleSessionError(err)
     } finally {
+      window.clearTimeout(timer)
       if (controllerRef.current === controller) {
         controllerRef.current = null
         setLoading(false)
@@ -104,6 +120,54 @@ export function useApiData<T>(path: string | null, options: { refreshMs?: number
   }, [])
 
   return { data, error, loading, refreshing, updatedAt, reload, setData }
+}
+
+/**
+ * Upozorenje pre napuštanja stranice sa nesačuvanim izmenama: zatvaranje ili osvežavanje kartice
+ * (beforeunload) i klik na link unutar aplikacije (Next Link ne okida beforeunload).
+ * skipRef.current = true isključuje upozorenje (npr. odmah posle čuvanja ili brisanja).
+ */
+export function useLeaveGuard(
+  dirty: boolean,
+  skipRef?: { current: boolean },
+  message = 'Imate nesačuvane izmene. Napustiti stranicu bez čuvanja?',
+): void {
+  useEffect(() => {
+    if (!dirty) return
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      if (skipRef && skipRef.current) return
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    const onClick = (event: MouseEvent) => {
+      if (skipRef && skipRef.current) return
+      if (event.defaultPrevented || event.button !== 0) return
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const target = event.target as Element | null
+      const anchor =
+        target && typeof target.closest === 'function' ? (target.closest('a[href]') as HTMLAnchorElement | null) : null
+      if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return
+      let url: URL
+      try {
+        url = new URL(anchor.href, window.location.href)
+      } catch {
+        return
+      }
+      if (url.origin !== window.location.origin) return
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return
+      // capture faza na document-u: odbijen klik ne stiže do Next Link-a
+      if (!window.confirm(message)) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+    }
+    window.addEventListener('beforeunload', onBeforeUnload)
+    document.addEventListener('click', onClick, true)
+    return () => {
+      window.removeEventListener('beforeunload', onBeforeUnload)
+      document.removeEventListener('click', onClick, true)
+    }
+  }, [dirty, skipRef, message])
 }
 
 /** Vrednost koja kasni za ulazom (pretraga dok se kuca). */
