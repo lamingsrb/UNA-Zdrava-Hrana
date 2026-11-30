@@ -1,9 +1,37 @@
 import type { MetadataRoute } from 'next'
 import { listPosts } from '@/lib/blog'
 import { listRecipes } from '@/lib/recipes'
+import { getSitemapEntries } from '@/lib/shop/catalog'
+import { isShopConfigured } from '@/lib/shop/db'
+import { categoryUrl, productUrl } from '@/lib/shop/urls'
 import { SITE_URL } from '@/lib/site'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Artikli i kategorije online prodavnice. Sitemap se generiše pri svakom deploy-u (blog objavljuje
+// više puta dnevno), pa je spisak artikala svež; ako baza tada nije dostupna, sitemap ostaje bez njih
+// umesto da build padne.
+async function shopEntries(): Promise<MetadataRoute.Sitemap> {
+  if (!isShopConfigured()) return []
+  try {
+    const { products, categories } = await getSitemapEntries()
+    const categoryEntries: MetadataRoute.Sitemap = categories.map((slug) => ({
+      url: `${SITE_URL}${categoryUrl(slug)}`,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    }))
+    const productEntries: MetadataRoute.Sitemap = products.map((p) => ({
+      url: `${SITE_URL}${productUrl(p.slug)}`,
+      lastModified: new Date(p.updatedAt),
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    }))
+    return [...categoryEntries, ...productEntries]
+  } catch (err) {
+    console.warn('[sitemap] artikli prodavnice nisu dodati:', err instanceof Error ? err.message : err)
+    return []
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Blog postovi — lastmod iz frontmatter `date` polja (server-side fs read)
   const posts = listPosts()
 
@@ -46,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      // online prodavnica — artikli i kategorije su u /prodavnica/sitemap.xml
+      // online prodavnica — kategorije i artikli su na kraju liste (shopEntries)
       url: `${SITE_URL}/prodavnica`,
       lastModified: new Date(),
       changeFrequency: 'daily',
@@ -54,5 +82,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...postEntries,
     ...recipeEntries,
+    ...(await shopEntries()),
   ]
 }
