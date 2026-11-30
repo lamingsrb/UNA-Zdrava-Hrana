@@ -1,19 +1,21 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import Image from 'next/image'
+import { shopHref, siteHref } from '@/lib/shop/hosting'
 import { LEGAL_LINKS, SHOP_BASE } from '@/lib/shop/urls'
 import { site } from '@/lib/site'
 
-// "/#sekcija" umesto "#sekcija" — linkovi rade i sa /blog stranica
+// "/#sekcija" umesto "#sekcija" — linkovi rade i sa /blog stranica; shopHref/siteHref vode na pravi
+// domen kad je prodavnica na svom (src/lib/shop/hosting.ts)
 const quickLinks = [
-  { name: 'Online prodavnica', href: SHOP_BASE },
-  { name: 'Naša priča', href: '/#prica' },
-  { name: 'Proizvodi', href: '/#proizvodi' },
-  { name: 'O nama', href: '/#o-nama' },
-  { name: 'Galerija', href: '/#galerija' },
-  { name: 'Blog', href: '/blog' },
-  { name: 'Recepti', href: '/recepti' },
-  { name: 'Lokacija', href: '/#lokacija' },
-  { name: 'Kontakt', href: '/#kontakt' },
+  { name: 'Online prodavnica', href: shopHref(SHOP_BASE) },
+  { name: 'Naša priča', href: siteHref('/#prica') },
+  { name: 'Proizvodi', href: siteHref('/#proizvodi') },
+  { name: 'O nama', href: siteHref('/#o-nama') },
+  { name: 'Galerija', href: siteHref('/#galerija') },
+  { name: 'Blog', href: siteHref('/blog') },
+  { name: 'Recepti', href: siteHref('/recepti') },
+  { name: 'Lokacija', href: siteHref('/#lokacija') },
+  { name: 'Kontakt', href: siteHref('/#kontakt') },
 ]
 
 export default function Footer() {
@@ -140,7 +142,7 @@ export default function Footer() {
             {LEGAL_LINKS.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={shopHref(link.href)}
                 className="transition-colors hover:text-honey-300"
               >
                 {link.label}

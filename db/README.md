@@ -14,7 +14,9 @@ Lozinke, URL-ovi baze i tajne se **nikad** ne upisuju u repozitorijum — repozi
 | `SHOP_SECRET` | aplikacija | tajna za tokene i HMAC (najmanje 32 znaka, nasumična) |
 | `SHOP_COOKIE_SECURE` | aplikacija | `0` samo za lokalni http (testovi); u produkciji se ne postavlja |
 | `SHOP_CLIENT_IP_HEADER` | aplikacija | iza Cloudflare tunela `cf-connecting-ip`: IP klijenta (ograničenja prijava i porudžbina) čita se samo iz tog zaglavlja, a port aplikacije ne sme biti dostupan mimo tunela; na Vercelu se ne postavlja |
-| `NEXT_PUBLIC_SITE_URL` | aplikacija | javna adresa sajta |
+| `NEXT_PUBLIC_SITE_URL` | aplikacija | javna adresa ove instance (na serveru prodavnice: adresa prodavnice) |
+| `NEXT_PUBLIC_SHOP_ORIGIN` | sajt i prodavnica (build) | adresa prodavnice kad je na svom domenu (`https://prodavnica.unazdravahrana.com`): sajt šalje putanje prodavnice tamo i linkuje je; za sajt je u `.env.production`, a bez nje je sve na jednom mestu (`next dev`) |
+| `NEXT_PUBLIC_MAIN_SITE_ORIGIN` | prodavnica (build) | adresa sajta za linkove i preusmerenja iz prodavnice (podrazumevano `https://unazdravahrana.com`) |
 | `ADMIN_DATABASE_URL` | skripte | konekcija vlasnika baze (migracije, nalozi) — direktna ili session (5432), ne transaction pooler (6543): `migrate.mjs` drži advisory lock kroz sesiju |
 | `STAFF_TEMP_PASSWORD_LAZAR`, `STAFF_TEMP_PASSWORD_RADNICE` | `bootstrap-staff.mjs` | privremena lozinka po nalogu (menja se pri prvoj prijavi); `STAFF_TEMP_PASSWORD` je zajednička rezerva. Van lokalne baze i za `--emit-sql`: najmanje 12 znakova i vlasnik ne deli lozinku sa radnicama |
 | `SHOP_APP_PASSWORD` | `bootstrap-staff.mjs` | lozinka role `shop_app` (16–200 ASCII znakova) |

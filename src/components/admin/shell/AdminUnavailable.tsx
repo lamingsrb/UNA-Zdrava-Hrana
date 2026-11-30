@@ -3,6 +3,7 @@
 import { RefreshCw } from 'lucide-react'
 import Link from 'next/link'
 import { ADMIN, buttonClasses } from '@/components/admin/ui'
+import { siteHref } from '@/lib/shop/hosting'
 import { LeafMark } from './LeafMark'
 
 export function AdminUnavailable({ retryHref = '/admin' }: { retryHref?: string }) {
@@ -26,7 +27,7 @@ export function AdminUnavailable({ retryHref = '/admin' }: { retryHref?: string 
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
             Pokušajte ponovo
           </Link>
-          <Link href="/" className={buttonClasses('ghost', 'lg', ADMIN.focus)}>
+          <Link href={siteHref('/')} className={buttonClasses('ghost', 'lg', ADMIN.focus)}>
             Nazad na sajt
           </Link>
         </div>

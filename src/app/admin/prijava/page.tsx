@@ -7,6 +7,7 @@ import { AdminUnavailable } from '@/components/admin/shell/AdminUnavailable'
 import { AdminWordmark } from '@/components/admin/shell/LeafMark'
 import { StaffLoginForm } from '@/components/staff/StaffLoginForm'
 import { getStaff } from '@/lib/shop/auth'
+import { siteHref } from '@/lib/shop/hosting'
 import { isShopConfigured } from '@/lib/shop/db'
 import type { StaffUser } from '@/lib/shop/types'
 
@@ -61,7 +62,7 @@ export default async function AdminLoginPage({
     <div className="relative">
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center px-4 py-5 sm:px-8 [@media(max-height:719px)]:hidden">
         <Link
-          href="/"
+          href={siteHref('/')}
           aria-label="UNA — nazad na sajt prodavnice"
           className="pointer-events-auto rounded-2xl opacity-90 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-300 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
         >

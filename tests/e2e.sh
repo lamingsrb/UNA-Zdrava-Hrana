@@ -261,6 +261,9 @@ export SHOP_COOKIE_SECURE=0
 # kao u produkciji iza Cloudflare tunela: IP klijenta samo iz CF-Connecting-IP
 export SHOP_CLIENT_IP_HEADER=cf-connecting-ip
 export NEXT_PUBLIC_SITE_URL="$BASE_URL"
+# kao na serveru prodavnice: ova instanca je prodavnica, a strane sajta vode na sajt
+export NEXT_PUBLIC_SHOP_ORIGIN="$BASE_URL"
+export NEXT_PUBLIC_MAIN_SITE_ORIGIN=https://unazdravahrana.com
 export NEXT_TELEMETRY_DISABLED=1
 
 if [ "${E2E_SKIP_BUILD:-0}" = 1 ]; then
@@ -299,6 +302,34 @@ for _ in $(seq 1 120); do
 done
 [ "$healthy" = 1 ] || { tail -n 60 "$LOGS/server.log" >&2; die 'zdravlje prodavnice nije 200 ni posle 120 s'; }
 step_done 'next start (zdravlje 200)' "$t0"
+
+log 'domen prodavnice: preusmerenja, sitemap, robots'
+t0=$(date +%s)
+redirect_of() {
+  node_eval "fetch(process.argv[1],{redirect:'manual'}).then((r)=>process.stdout.write(r.status+' '+(r.headers.get('location')||''))).catch(()=>process.exit(1))" "$1"
+}
+expect_redirect() {
+  local got
+  got=$(redirect_of "$BASE_URL$1") || die "zahtev $1 nije uspeo"
+  case "$got" in
+    "307 $2" | "307 $BASE_URL$2") printf '  %s -> %s\n' "$1" "${got#307 }" ;;
+    *) die "preusmerenje $1: očekivano 307 na $2, dobijeno '$got'" ;;
+  esac
+}
+body_of() {
+  node_eval "fetch(process.argv[1]).then(async(r)=>{if(r.status!==200)process.exit(2);process.stdout.write(await r.text())}).catch(()=>process.exit(1))" "$1"
+}
+expect_redirect / /prodavnica
+expect_redirect '/blog?strana=2' 'https://unazdravahrana.com/blog?strana=2'
+expect_redirect /recepti/proba https://unazdravahrana.com/recepti/proba
+expect_redirect /rss.xml https://unazdravahrana.com/rss.xml
+sitemap=$(body_of "$BASE_URL/sitemap.xml") || die 'sitemap.xml nije 200'
+case "$sitemap" in *"<loc>$BASE_URL/prodavnica</loc>"*) ;; *) die 'sitemap prodavnice nema /prodavnica' ;; esac
+case "$sitemap" in *"<loc>$BASE_URL/prodavnica/proizvod/"*) ;; *) die 'sitemap prodavnice nema artikle iz baze' ;; esac
+case "$sitemap" in *"/blog"* | *"/recepti"*) die 'sitemap prodavnice navodi strane sajta' ;; esac
+robots=$(body_of "$BASE_URL/robots.txt") || die 'robots.txt nije 200'
+case "$robots" in *"Sitemap: $BASE_URL/sitemap.xml"*) ;; *) die 'robots.txt ne pokazuje na sitemap prodavnice' ;; esac
+step_done 'domen prodavnice (preusmerenja, sitemap, robots)' "$t0"
 
 log 'Playwright'
 t0=$(date +%s)

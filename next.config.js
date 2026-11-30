@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 
+const { shopHostingRedirects, shopHostingRewrites } = require('./src/lib/shop/hosting-redirects')
+
 // Privatne strane prodavnice (osoblje, korpa/porudžbina, nalog kupca) ne idu u pretragu
 // i ne smeju da se ugrađuju u tuđe stranice.
 const PRIVATE_PAGE_HEADERS = [
@@ -43,6 +45,10 @@ const nextConfig = {
       },
     ]
   },
+  // na domenu prodavnice /sitemap.xml je sitemap prodavnice (src/lib/shop/hosting-redirects.js)
+  async rewrites() {
+    return { beforeFiles: shopHostingRewrites(process.env), afterFiles: [], fallback: [] }
+  },
   // Kanonski domen je unazdravahrana.com — stari .vercel.app i www
   // se trajno preusmeravaju (SEO: bez dupliranog sadržaja)
   async redirects() {
@@ -59,6 +65,8 @@ const nextConfig = {
         destination: 'https://unazdravahrana.com/:path*',
         permanent: true,
       },
+      // online prodavnica na svom domenu (src/lib/shop/hosting-redirects.js)
+      ...shopHostingRedirects(process.env),
     ]
   },
 }

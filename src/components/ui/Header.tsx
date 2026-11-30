@@ -6,6 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useCartCount } from '@/lib/shop/cart-store'
+import { shopHref, siteHref } from '@/lib/shop/hosting'
 import { SHOP_BASE } from '@/lib/shop/urls'
 import { site } from '@/lib/site'
 
@@ -95,7 +96,7 @@ export default function Header({ solid = false }: HeaderProps) {
       <nav className="container-custom" aria-label="Glavna navigacija">
         <div className="flex h-16 items-center justify-between sm:h-[76px]">
           <Link
-            href="/#pocetna"
+            href={siteHref('/#pocetna')}
             className="group flex items-center gap-2.5"
             aria-label="UNA Zdrava Hrana — početak stranice"
           >
@@ -128,14 +129,14 @@ export default function Header({ solid = false }: HeaderProps) {
             {navItems.map((item) => (
               <a
                 key={item.name}
-                href={item.href}
+                href={siteHref(item.href)}
                 className={`text-sm font-semibold transition-colors ${linkTone}`}
               >
                 {item.name}
               </a>
             ))}
             <a
-              href={SHOP_BASE}
+              href={shopHref(SHOP_BASE)}
               data-cart-target="header"
               aria-label={shopLabel}
               className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-all duration-300 ${
@@ -161,7 +162,7 @@ export default function Header({ solid = false }: HeaderProps) {
 
           <div className="flex items-center gap-1 lg:hidden">
             <a
-              href={SHOP_BASE}
+              href={shopHref(SHOP_BASE)}
               data-cart-target="header"
               aria-label={shopLabel}
               className={`relative rounded-xl p-2 transition-colors ${
@@ -198,7 +199,7 @@ export default function Header({ solid = false }: HeaderProps) {
             >
               <div className="flex flex-col gap-1 border-t border-ink/10 py-4">
                 <motion.a
-                  href={SHOP_BASE}
+                  href={shopHref(SHOP_BASE)}
                   onClick={() => setIsOpen(false)}
                   initial={{ opacity: 0, x: -14 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -217,7 +218,7 @@ export default function Header({ solid = false }: HeaderProps) {
                 {navItems.map((item, index) => (
                   <motion.a
                     key={item.name}
-                    href={item.href}
+                    href={siteHref(item.href)}
                     onClick={() => setIsOpen(false)}
                     initial={{ opacity: 0, x: -14 }}
                     animate={{ opacity: 1, x: 0 }}

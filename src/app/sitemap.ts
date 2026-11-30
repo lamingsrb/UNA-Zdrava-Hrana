@@ -1,37 +1,16 @@
 import type { MetadataRoute } from 'next'
 import { listPosts } from '@/lib/blog'
 import { listRecipes } from '@/lib/recipes'
-import { getSitemapEntries } from '@/lib/shop/catalog'
-import { isShopConfigured } from '@/lib/shop/db'
-import { categoryUrl, productUrl } from '@/lib/shop/urls'
+import { HOSTING } from '@/lib/shop/hosting'
+import { shopSitemapEntries } from '@/lib/shop/sitemap-entries'
 import { SITE_URL } from '@/lib/site'
 
-// Artikli i kategorije online prodavnice. Sitemap se generiše pri svakom deploy-u (blog objavljuje
-// više puta dnevno), pa je spisak artikala svež; ako baza tada nije dostupna, sitemap ostaje bez njih
-// umesto da build padne.
-async function shopEntries(): Promise<MetadataRoute.Sitemap> {
-  if (!isShopConfigured()) return []
-  try {
-    const { products, categories } = await getSitemapEntries()
-    const categoryEntries: MetadataRoute.Sitemap = categories.map((slug) => ({
-      url: `${SITE_URL}${categoryUrl(slug)}`,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    }))
-    const productEntries: MetadataRoute.Sitemap = products.map((p) => ({
-      url: `${SITE_URL}${productUrl(p.slug)}`,
-      lastModified: new Date(p.updatedAt),
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    }))
-    return [...categoryEntries, ...productEntries]
-  } catch (err) {
-    console.warn('[sitemap] artikli prodavnice nisu dodati:', err instanceof Error ? err.message : err)
-    return []
-  }
-}
-
+// Sitemap se generiše pri svakom deploy-u (blog objavljuje više puta dnevno). Kad je prodavnica na
+// svom domenu (src/lib/shop/hosting.ts), ovde su samo strane sajta, a domen prodavnice ima svoj
+// sitemap iz baze (src/app/prodavnica/sitemap.ts). Bez posebnog domena prodavnica je na kraju liste.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (HOSTING.isShopHost) return shopSitemapEntries()
+
   // Blog postovi — lastmod iz frontmatter `date` polja (server-side fs read)
   const posts = listPosts()
 
@@ -73,15 +52,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.8,
     },
-    {
-      // online prodavnica — kategorije i artikli su na kraju liste (shopEntries)
-      url: `${SITE_URL}/prodavnica`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
     ...postEntries,
     ...recipeEntries,
-    ...(await shopEntries()),
+    ...(HOSTING.isSiteHost ? [] : await shopSitemapEntries()),
   ]
 }
