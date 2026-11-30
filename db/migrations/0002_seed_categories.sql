@@ -1,6 +1,6 @@
 -- Početne kategorije online prodavnice (javni podaci; vlasnik ih menja iz Kontrolne table).
 insert into shop.categories (slug, name, description, icon, tone, position) values
-  ('zdravi-slatkisi', 'Zdravi slatkiši', 'Čokolade, keksi, pločice i slatkiši za svaki dan.', 'candy', 'rose', 10),
+  ('slatkisi-i-grickalice', 'Slatkiši i grickalice', 'Čokolade, keksi, pločice, krekeri i grickalice za svaki dan.', 'candy', 'rose', 10),
   ('brasno-zitarice-testenine', 'Brašno, žitarice i testenine', 'Integralna brašna, pahuljice, pirinač, kinoa i testenine.', 'wheat', 'amber', 20),
   ('bez-glutena', 'Bez glutena', 'Proizvodi bez glutena za svakodnevnu ishranu.', 'wheat-off', 'lime', 30),
   ('orasasti-plodovi-semenke', 'Orašasti plodovi, semenke i suvo voće', 'Bademi, lešnici, semenke, suvo voće i mešavine.', 'nut', 'orange', 40),
@@ -17,5 +17,5 @@ insert into shop.categories (slug, name, description, icon, tone, position) valu
   ('mlecni-i-rashladjeni', 'Mlečni i rashlađeni', 'Rashlađeni proizvodi — samo za lično preuzimanje u radnji.', 'milk', 'sky', 150),
   ('gotova-hrana-i-konzerve', 'Gotova hrana i konzerve', 'Paštete, konzerve, supe i brza zdrava jela.', 'soup', 'amber', 160),
   ('za-domacinstvo', 'Za domaćinstvo', 'Ekološka sredstva za čišćenje i proizvodi za dom.', 'home', 'stone', 170),
-  ('za-torte-i-proslave', 'Za torte i proslave', 'Kore, ukrasi i sastojci za torte i kolače.', 'cake', 'honey', 180)
+  ('za-torte-i-proslave', 'Za torte i proslave', 'Kore, ukrasi, svećice i sve za rođendane i proslave.', 'cake', 'honey', 180)
 on conflict (slug) do nothing;
