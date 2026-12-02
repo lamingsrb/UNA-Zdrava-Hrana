@@ -16,6 +16,7 @@ test.describe('kasa', () => {
 
     const form = page.getByTestId('checkout-form')
     await expect(form).toBeVisible()
+    await expect(page.getByTestId('checkout-submit')).toContainText('Poručite uz obavezu plaćanja')
     await expect(page.getByTestId('checkout-method-kurir')).toHaveAttribute('aria-checked', 'true')
     // 2 × 189 RSD + dostava 390 RSD (besplatna tek od 5.000 RSD)
     await expect(page.getByTestId('checkout-total')).toContainText('768')

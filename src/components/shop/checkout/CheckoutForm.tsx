@@ -117,6 +117,7 @@ interface PlacedState {
 const ORDER_URL = '/api/prodavnica/porudzbina'
 const ME_URL = '/api/prodavnica/nalog/ja'
 const SUBMIT_TIMEOUT_MS = 25000
+const ORDER_SUBMIT_LABEL = 'Poručite uz obavezu plaćanja'
 /** zamenski ključ samo za proveru u pregledaču — pravi ključ se dodeljuje pri slanju */
 const CHECK_KEY = '00000000-0000-4000-8000-000000000000'
 /** greška koju pravimo u pregledaču kada korpa ima stavke koje ne mogu da se pošalju */
@@ -510,7 +511,7 @@ export function CheckoutForm({ settings, initialMethod }: { settings: PublicSett
     if (isAbortError(err)) {
       setFormError({
         message:
-          'Odgovor kasni. Proverite vezu sa internetom i kliknite „Poruči" ponovo — ista porudžbina neće biti poslata dvaput.',
+          `Odgovor kasni. Proverite vezu sa internetom i kliknite „${ORDER_SUBMIT_LABEL}“ ponovo. Ista porudžbina neće biti poslata dvaput.`,
       })
       revealError()
       return
@@ -591,8 +592,8 @@ export function CheckoutForm({ settings, initialMethod }: { settings: PublicSett
       if (!quoteLoading) refresh()
       setFormError({
         message: quoteError
-          ? 'Iznos porudžbine nije osvežen. Proverite vezu sa internetom, sačekajte da se pregled osveži i kliknite „Poruči" ponovo.'
-          : 'Osvežavamo iznos porudžbine — sačekajte trenutak i kliknite „Poruči" ponovo.',
+          ? `Iznos porudžbine nije osvežen. Proverite vezu sa internetom, sačekajte da se pregled osveži i kliknite „${ORDER_SUBMIT_LABEL}“ ponovo.`
+          : `Osvežavamo iznos porudžbine. Sačekajte trenutak i kliknite „${ORDER_SUBMIT_LABEL}“ ponovo.`,
         code: QUOTE_NOT_READY,
       })
       revealError()
@@ -681,7 +682,7 @@ export function CheckoutForm({ settings, initialMethod }: { settings: PublicSett
     setFormError(null)
     const form = formRef.current
     if (form && typeof form.requestSubmit === 'function') form.requestSubmit()
-    else setFormError({ message: 'Kliknite „Poruči" da pošaljete novu porudžbinu.' })
+    else setFormError({ message: `Kliknite „${ORDER_SUBMIT_LABEL}“ da pošaljete novu porudžbinu.` })
   }
 
   if (!mounted) return <CheckoutSkeleton />
@@ -1080,7 +1081,7 @@ export function CheckoutForm({ settings, initialMethod }: { settings: PublicSett
                 </>
               ) : (
                 <>
-                  Poruči
+                  {ORDER_SUBMIT_LABEL}
                   {quoteReady && quote ? <span className="tabular-nums"> · {formatRsd(quote.total)}</span> : null}
                 </>
               )}

@@ -55,7 +55,7 @@ export default async function TermsPage() {
       <ol>
         <li>Dodajte proizvode u korpu.</li>
         <li>Izaberite način preuzimanja: dostavu na adresu ili preuzimanje u radnji.</li>
-        <li>Upišite svoje podatke, pregledajte porudžbinu i potvrdite je dugmetom „Poruči“.</li>
+        <li>Upišite svoje podatke, pregledajte porudžbinu i pošaljite je dugmetom „Poručite uz obavezu plaćanja“.</li>
       </ol>
       <p>
         Posle slanja dobijate broj porudžbine (na primer UNA-1001) i lični link za praćenje. Sačuvajte taj link — preko

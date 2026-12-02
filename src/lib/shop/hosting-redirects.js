@@ -41,7 +41,20 @@ function shopHostingRedirects(env) {
   const own = originOf(env.NEXT_PUBLIC_SITE_URL) || DEFAULT_MAIN_SITE
   const main = originOf(env.NEXT_PUBLIC_MAIN_SITE_ORIGIN) || DEFAULT_MAIN_SITE
   if (own === shop) {
-    return [{ source: '/', destination: '/prodavnica', permanent: false }].concat(
+    const redirects = [{ source: '/', destination: '/prodavnica', permanent: false }]
+    if (shop.startsWith('https://')) {
+      const hostname = new URL(shop).hostname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      redirects.unshift({
+        source: '/:path*',
+        has: [
+          { type: 'host', value: hostname },
+          { type: 'header', key: 'x-forwarded-proto', value: 'http' },
+        ],
+        destination: shop + '/:path*',
+        permanent: false,
+      })
+    }
+    return redirects.concat(
       SITE_PATHS.map((source) => ({ source, destination: main + source, permanent: false })),
     )
   }

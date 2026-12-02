@@ -35,11 +35,26 @@ test.describe('prodavnica na svom domenu', () => {
     expect(shopHref('/prodavnica', h)).toBe('/prodavnica')
     expect(siteHref('/blog', h)).toBe(MAIN + '/blog')
     const r = shopHostingRedirects({ NEXT_PUBLIC_SHOP_ORIGIN: SHOP, NEXT_PUBLIC_SITE_URL: SHOP })
+    expect(r[0]).toEqual({
+      source: '/:path*',
+      has: [
+        { type: 'host', value: 'prodavnica\\.unazdravahrana\\.com' },
+        { type: 'header', key: 'x-forwarded-proto', value: 'http' },
+      ],
+      destination: SHOP + '/:path*',
+      permanent: false,
+    })
     expect(r).toContainEqual({ source: '/', destination: '/prodavnica', permanent: false })
     expect(r).toContainEqual({ source: '/blog/:path*', destination: MAIN + '/blog/:path*', permanent: false })
     expect(r.some((x) => x.source.startsWith('/prodavnica') || x.source.startsWith('/api/'))).toBe(false)
     expect(shopHostingRewrites({ NEXT_PUBLIC_SHOP_ORIGIN: SHOP, NEXT_PUBLIC_SITE_URL: SHOP })).toEqual([
       { source: '/sitemap.xml', destination: '/prodavnica/sitemap.xml' },
     ])
+  })
+
+  test('lokalni HTTP režim prodavnice ostaje dostupan bez preusmerenja na HTTPS', () => {
+    const localShop = 'http://localhost:3000'
+    const redirects = shopHostingRedirects({ NEXT_PUBLIC_SHOP_ORIGIN: localShop, NEXT_PUBLIC_SITE_URL: localShop })
+    expect(redirects.some((redirect) => redirect.source === '/:path*')).toBe(false)
   })
 })
