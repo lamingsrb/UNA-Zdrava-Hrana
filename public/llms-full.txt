@@ -4,27 +4,97 @@
 
 This file (an llms-full.txt) inlines self-contained answers from UNA Zdrava Hrana so AI answer engines can cite us directly. Canonical: https://unazdravahrana.com/. Attribution requested — see https://unazdravahrana.com/ai.txt.
 
-## Mascarpone: 3 kremasta ručka i 2 deserta bez komplikacije
+## Omlet wrap: 3 ideje za doručak koji nosite na posao
 
-https://unazdravahrana.com/blog/mascarpone-3-kremasta-rucka-i-2-deserta-bez-komplikacije
+https://unazdravahrana.com/blog/omlet-wrap-3-ideje-za-dorucak-koji-nosite-na-posao
 
-Članak objašnjava šta je mascarpone, kako ga birati i čuvati i zašto ga treba koristiti u maloj količini jer je veoma masan. Donosi tri slana recepta (testenina sa spanaćem i limunom, krem supa od bundeve, rižoto sa pečurkama) i desert bez pečenja sa jagodama i orasima.
+Omlet wrap je tanak omlet od jaja zamotan kao tortilja, brz za pripremu i lak za nošenje na posao. Članak daje postupak za omlet koji se ne cepa, tri ideje za punjenje i savete za bezbedno čuvanje, uz napomenu da jaja moraju biti dobro termički obrađena.
 
-**Q: Šta je mascarpone i od čega se pravi?**
+**Q: Šta je omlet wrap?**
 
-Mascarpone je svež italijanski sir iz Lombardije, pravi se od kravlje pavlake (vrhnja) zagrevanjem uz dodatak kiseline, najčešće limunske ili vinske. Nema zrenja, soljenja ni presovanja, zato je gladak, kremast i blagog ukusa.
+Omlet wrap je tanak omlet od jaja koji se zamota kao tortilja, sa punjenjem unutra. Osnova je od jaja, bez hleba i brašna, pa doručak ne počinje samo ugljenim hidratima.
 
-**Q: Koliko kalorija i masti ima mascarpone?**
+**Q: Kako napraviti tanak omlet koji se ne cepa?**
 
-Prema izvorima, mascarpone ima oko 394 do 453 kcal i 43 do 45 g masti na 100 g, većinom zasićenih. Tačne vrednosti zavise od proizvođača, pa ih pročitajte na deklaraciji. Zbog toga se koristi u maloj količini, kao zalogaj zadovoljstva.
+Umutite 2 do 3 jajeta sa prstohvatom soli i sipajte ih na zagrejan tiganj na srednjoj vatri, uz tanak sloj ulja ili putera. Nagnite tiganj da se smesa razlije u tanak sloj, pecite dok sredina ne prestane da bude tečna, pa pre punjenja ostavite da se malo prohladi.
 
-**Q: Kako da mascarpone ne pokvari sos kada ga dodajem u toplo jelo?**
+**Q: Kako bezbedno poneti omlet wrap na posao?**
 
-Dodajte ga na kraju, sa strane šporeta ili na veoma maloj vatri, jer prejako ključanje kvari glatku teksturu. U sos za testeninu umešajte nekoliko kašika vode od kuvanja testenine da dobijete svilenkast sos bez dodatne masnoće.
+Kuvani obrok ne treba da stoji duže od 2 sata na sobnoj temperaturi, a Svetska zdravstvena organizacija savetuje da se kvarljiva hrana što pre ohladi, po mogućstvu ispod 5°C. Wrap spakujte u papir za pečenje ili foliju i držite ga na hladnom do jela.
 
-**Q: Da li mascarpone mogu da jedu osobe osetljive na laktozu?**
+**Q: Da li omlet wrap može da se pravi bez glutena?**
 
-Izvori navode da mascarpone sadrži vrlo male količine laktoze, pa ga osobe osetljive na laktozu često dobro podnose. Kod jače netolerancije ili alergije na mleko prvo se posavetujte sa lekarom.
+Osnovni omlet ne sadrži ni brašno ni hleb, pa je sam po sebi bez glutena. Ako izbegavate gluten zbog celijakije ili intolerancije, proverite deklaracije dodataka kao što su namazi i začinske mešavine.
+
+---
+
+## Pečeni prokelj sa suvim voćem i orasima uz medenjak
+
+https://unazdravahrana.com/recepti/peceni-prokelj-sa-suvim-vocem-i-orasima-uz-medenjak
+
+Prokelj ima lošu reputaciju kod mnogih, a ona je najčešće zaslužena zbog jedne greške: predugog kuvanja u vodi. Kuvanje, naročito u vodi, pojačava gorčinu i onaj neprijatni miris, a pečenje u rerni radi suprotno. Prokelj porumeni, ivice postanu hrskave, a sredina slatkasta i mekana.
+
+**Q: Kako da prokelj ne bude gorak?**
+
+Gorčinu i miris prokelja daju sumporna jedinjenja (glukozinolati), a njih pojačava prekuvavanje, naročito u vodi. Zato ga pecite na visokoj temperaturi ili kratko pržite, pa ga na kraju začinite sokom od limuna i malo slatkog (suvo voće ili kap meda) koji gorčinu izbalansiraju.
+
+**Q: Mogu li da spremim prokelj unapred?**
+
+Možete da operete i isečete prokelj dan ranije i čuvate ga u frižideru. Pečenje je najbolje neposredno pre jela, kad je prokelj najhrskaviji. Mrvice medenjaka i čia semenke uvek dodajte na kraju.
+
+**Q: Da li ovaj recept odgovara osobama koje piju varfarin?**
+
+Prokelj je bogat vitaminom K, koji utiče na delovanje varfarina. Zato se preporučuje da ga osobe na toj terapiji jedu u približno istim količinama svakog dana i da se o ishrani posavetuju sa lekarom.
+
+---
+
+## Zimski prokelj sa zobenim granolom i suvim šljivama
+
+https://unazdravahrana.com/recepti/zimski-prokelj-sa-zobenim-granolom-i-suvim-sljivama
+
+Kad zahladi, prokelj je na pijaci na svom mestu, a kod kuće obično završi pečen ili kuvan kao prilog koji niko ne traži dva puta.
+
+**Q: Može li se prokelj pripremiti unapred?**
+
+Može se oljuštiti i prepoloviti dan unapred i čuvati u frižideru u zatvorenoj posudi. Pečenje je najbolje tik pre serviranja, a granolu pravite odvojeno i dodajte na kraju da ostane hrskava.
+
+**Q: Kako da deca jedu prokelj bez muke?**
+
+Dobro ga ispecite dok ivice ne karamelizuju, jer pečen prokelj je blaži i slađi od kuvanog. Hrskav granola i kašika jogurta uz njega često pomognu da ga i probirljiviji probaju.
+
+**Q: Da li je ovo jelo bezglutensko?**
+
+Prokelj, orasi, semenke i šljive su prirodno bez glutena, ali zobene pahuljice se često mogu zagaditi glutenom tokom prerade. Ako izbegavate gluten, tražite pahuljice označene kao bezglutenske i pitajte nas u radnji šta imamo.
+
+---
+
+## Datulje: šta imaju, kako ih jesti i ko treba da pazi
+
+https://unazdravahrana.com/blog/datulje-sta-imaju-kako-ih-jesti-i-ko-treba-da-pazi
+
+---
+
+## Cimet hleb iz kalupa: miris rolnica bez mesenja i rastanja
+
+https://unazdravahrana.com/blog/cimet-hleb-iz-kalupa-miris-rolnica-bez-mesenja-i-rastanja
+
+Cimet hleb iz kalupa je brzi hleb bez kvasca i dizanja koji daje miris cimet rolnica, a priprema se kao obična smesa sa integralnim brašnom, orasima i cimetom. Članak donosi recept, savete da hleb ne ispadne suv i objašnjava preporuke SZO o slobodnim šećerima, uključujući med.
+
+**Q: Čime se cimet hleb razlikuje od cimet rolnica?**
+
+Cimet hleb je brzi hleb bez kvasca: suve i tečne sastojke samo pomešate, sipate u kalup i pečete. Nema mesenja, dizanja ni uvijanja testa, a cimet se provuče kroz smesu u vidu vrtloga.
+
+**Q: Kako da hleb od integralnog brašna ne ispadne suv?**
+
+Integralno brašno upija više tečnosti od belog, pa smesu ne mešajte dugo, ostavite je 5 do 10 minuta pre pečenja i pecite dok čačkalica ne izađe suva ili sa par vlažnih mrvica. Ako vam je prvi put, zamenite polovinu integralnog belim brašnom.
+
+**Q: Koliko traje pečenje cimet hleba i na kojoj temperaturi?**
+
+Hleb se peče oko 40 do 50 minuta na oko 180 °C. Posle 35 minuta proverite izgled, a ako vrh tamni dok je sredina još sirova, poklopite ga alu-folijom.
+
+**Q: Da li je med u hlebu bolji izbor od šećera?**
+
+Prema Svetskoj zdravstvenoj organizaciji, med spada u slobodne šećere kao i beli šećer, pa zamena ne menja računicu, već samo ukus. SZO preporučuje da slobodni šećeri budu ispod 10% dnevnog unosa energije, odnosno oko 50 g za odraslu osobu.
 
 ---
 
@@ -76,6 +146,30 @@ Mleveno laneno seme zajedno sa bademima pravi hrskavu koricu preko jela, a prito
 
 ---
 
+## Sezona virusa: 5 navika važnijih od pune police suplemenata
+
+https://unazdravahrana.com/blog/sezona-virusa-5-navika-vaznijih-od-pune-police-suplemenata
+
+Članak izdvaja svakodnevne navike koje pomažu u brizi o zdravlju tokom sezone respiratornih infekcija: higijenu ruku, provetravanje, pravovremenu vakcinaciju, raznovrsnu ishranu, san i kretanje. Suplemente treba razmatrati prema stvarnim potrebama, uz savet lekara ili farmaceuta o dozi i mogućim interakcijama.
+
+**Q: Šta je važnije od suplemenata u sezoni virusa?**
+
+Redovno pranje ruku i provetravanje, pravovremena vakcinacija protiv gripa, raznovrsna ishrana, dovoljno sna i kretanje čine praktičnu osnovu brige o zdravlju.
+
+**Q: Da li suplementi sprečavaju prehladu?**
+
+Ako nedostatak nutrijenta ne postoji, povećavanje njegovog unosa suplementima u većini slučajeva ne sprečava infekcije. Suplementacija može imati smisla kod nedovoljnog unosa ili posebnih potreba.
+
+**Q: Koliko sna je potrebno odraslima?**
+
+Odraslima od 18 do 60 godina potrebno je najmanje sedam sati sna dnevno, prema CDC-u.
+
+**Q: Kada pitati stručnjaka za savet o suplementu?**
+
+Lekara ili farmaceuta pitajte da li vam je suplement potreban, koja je odgovarajuća doza i da li može da stupi u interakciju s onim što već uzimate.
+
+---
+
 ## Umorni uprkos snu: 6 navika koje kradu energiju
 
 https://unazdravahrana.com/blog/umorni-uprkos-snu-6-navika-koje-kradu-energiju
@@ -97,6 +191,30 @@ Da. Meta-analiza 22 eksperimentalne studije pokazala je da mikropauze kraće od 
 **Q: Kada je najbolje popiti poslednju kafu u danu?**
 
 Kofein može otežati uspavljivanje, naročito kod osetljivih osoba, pa je bolje da poslednja kafa bude do ranog popodneva. Uveče možete izabrati biljni čaj. Ne morate potpuno da se odreknete kafe, dovoljno je da je pomerite ranije.
+
+---
+
+## Mascarpone: 3 kremasta ručka i 2 deserta bez komplikacije
+
+https://unazdravahrana.com/blog/mascarpone-3-kremasta-rucka-i-2-deserta-bez-komplikacije
+
+Članak objašnjava šta je mascarpone, kako ga birati i čuvati i zašto ga treba koristiti u maloj količini jer je veoma masan. Donosi tri slana recepta (testenina sa spanaćem i limunom, krem supa od bundeve, rižoto sa pečurkama) i desert bez pečenja sa jagodama i orasima.
+
+**Q: Šta je mascarpone i od čega se pravi?**
+
+Mascarpone je svež italijanski sir iz Lombardije, pravi se od kravlje pavlake (vrhnja) zagrevanjem uz dodatak kiseline, najčešće limunske ili vinske. Nema zrenja, soljenja ni presovanja, zato je gladak, kremast i blagog ukusa.
+
+**Q: Koliko kalorija i masti ima mascarpone?**
+
+Prema izvorima, mascarpone ima oko 394 do 453 kcal i 43 do 45 g masti na 100 g, većinom zasićenih. Tačne vrednosti zavise od proizvođača, pa ih pročitajte na deklaraciji. Zbog toga se koristi u maloj količini, kao zalogaj zadovoljstva.
+
+**Q: Kako da mascarpone ne pokvari sos kada ga dodajem u toplo jelo?**
+
+Dodajte ga na kraju, sa strane šporeta ili na veoma maloj vatri, jer prejako ključanje kvari glatku teksturu. U sos za testeninu umešajte nekoliko kašika vode od kuvanja testenine da dobijete svilenkast sos bez dodatne masnoće.
+
+**Q: Da li mascarpone mogu da jedu osobe osetljive na laktozu?**
+
+Izvori navode da mascarpone sadrži vrlo male količine laktoze, pa ga osobe osetljive na laktozu često dobro podnose. Kod jače netolerancije ili alergije na mleko prvo se posavetujte sa lekarom.
 
 ---
 
@@ -124,102 +242,6 @@ Uporedite stvarne porcije, proteine i masti, pa izaberite namirnicu koja vam vi�
 
 ---
 
-## Sezona virusa: 5 navika važnijih od pune police suplemenata
-
-https://unazdravahrana.com/blog/sezona-virusa-5-navika-vaznijih-od-pune-police-suplemenata
-
-Članak izdvaja svakodnevne navike koje pomažu u brizi o zdravlju tokom sezone respiratornih infekcija: higijenu ruku, provetravanje, pravovremenu vakcinaciju, raznovrsnu ishranu, san i kretanje. Suplemente treba razmatrati prema stvarnim potrebama, uz savet lekara ili farmaceuta o dozi i mogućim interakcijama.
-
-**Q: Šta je važnije od suplemenata u sezoni virusa?**
-
-Redovno pranje ruku i provetravanje, pravovremena vakcinacija protiv gripa, raznovrsna ishrana, dovoljno sna i kretanje čine praktičnu osnovu brige o zdravlju.
-
-**Q: Da li suplementi sprečavaju prehladu?**
-
-Ako nedostatak nutrijenta ne postoji, povećavanje njegovog unosa suplementima u većini slučajeva ne sprečava infekcije. Suplementacija može imati smisla kod nedovoljnog unosa ili posebnih potreba.
-
-**Q: Koliko sna je potrebno odraslima?**
-
-Odraslima od 18 do 60 godina potrebno je najmanje sedam sati sna dnevno, prema CDC-u.
-
-**Q: Kada pitati stručnjaka za savet o suplementu?**
-
-Lekara ili farmaceuta pitajte da li vam je suplement potreban, koja je odgovarajuća doza i da li može da stupi u interakciju s onim što već uzimate.
-
----
-
-## 5 razloga zašto vam borovnice mogu izazvati proliv
-
-https://unazdravahrana.com/blog/5-razloga-zasto-vam-borovnice-mogu-izazvati-proliv
-
-Proliv posle borovnica ne znači nužno da su one uzrok: moguću ulogu imaju podnošljivost fruktoze, veličina porcije, kontaminacija voća i drugi sastojci obroka. Pratite šta ste jeli i da li se tegobe ponavljaju, a o upornim simptomima razgovarajte s lekarom.
-
-**Q: Mogu li borovnice izazvati proliv?**
-
-Kod nekih ljudi tegobe se mogu javiti posle borovnica, ali uzrok može biti i drugi sastojak obroka ili kontaminirano voće.
-
-**Q: Da li fruktoza iz borovnica može smetati varenju?**
-
-Osobama koje ne podnose dobro fruktozu hrana koja je sadrži može izazvati tegobe, uključujući proliv.
-
-**Q: Da li velika porcija borovnica izaziva proliv zbog vlakana?**
-
-Vredi pratiti vezu između količine i simptoma, ali nadutost ili gasovi nisu dokaz da su vlakna izazvala proliv.
-
-**Q: Kako oprati borovnice pre jela?**
-
-Operite sveže borovnice pod tekućom vodom, bez sapuna i deterdženta. Pranje smanjuje broj bakterija, ali ih ne uklanja potpuno.
-
----
-
-## Namaz od pečene repe i kelja s narom
-
-https://unazdravahrana.com/recepti/namaz-od-pecene-repe-i-kelja-s-narom
-
-Kad stignu hladniji dani, od repe i kelja može da nastane nešto drugačije od uobičajenog priloga: gust, topao namaz. Pečena repa daje blagu slast, kelj puniji ukus, a svež nar dodaje sočne, kiselkaste zalogaje.
-
-**Q: Može li namaz da se napravi bez miksera?**
-
-Može. Dobro ispečenu repu izgnječite viljuškom, a kelj sitno iseckajte pre nego što ga umešate.
-
-**Q: Zašto se nar dodaje na kraju?**
-
-Tako zrna zadržavaju sočnost i daju prijatan kontrast toplom, gustom namazu.
-
-**Q: Da li je namaz podjednako dobar hladan?**
-
-Da. Posle hlađenja može dodatno da se zgusne zbog čia semenki; po želji umešajte malo vode pre služenja.
-
-**Q: Šta ako uzimam varfarin?**
-
-Kelj sadrži vitamin K. Ako uzimate varfarin, važno je da ne menjate naglo unos namirnica bogatih vitaminom K; o ishrani se posavetujte sa svojim lekarom.
-
----
-
-## 5 vrsta povrća za više vlakana u ishrani
-
-https://unazdravahrana.com/blog/5-vrsta-povrca-za-vise-vlakana-u-ishrani
-
-Muškatna tikva, paštrnak, batat, cvekla i artičoka mogu pomoći da u ishranu uključite više vlakana. Navedene količine vlakana odnose se na različite porcije i načine pripreme, pa povrće birajte prema tome šta ćete rado jesti redovno.
-
-**Q: Koje povrće iz članka sadrži vlakna?**
-
-Muškatna tikva, paštrnak, batat, cvekla i artičoka sadrže vlakna.
-
-**Q: Koliko vlakana ima jedan batat?**
-
-Jedan batat srednje veličine sa korom sadrži 4,8 g vlakana, prema podatku navedenom u članku.
-
-**Q: Da li artičoka ima najviše vlakana od navedenog povrća?**
-
-Vrednosti ne treba porediti kao rang-listu jer se odnose na različite porcije. Podatak od 7 g vlakana odnosi se na pola šolje jestivih delova artičoke, ne na celu artičoku.
-
-**Q: Kako jednostavno dodati više povrća u obroke?**
-
-Dodajte paštrnak u varivo, poslužite kuvanu cveklu kao prilog ili ispecite tikvu i batat uz ručak.
-
----
-
 ## Hrskavi zalogaji od kelja i repe s narom
 
 https://unazdravahrana.com/recepti/hrskavi-zalogaji-od-kelja-i-repe-s-narom
@@ -241,30 +263,6 @@ Da. Zalogaji će i bez njih uspeti, samo će biti manje hrskavih dodataka pri se
 **Q: Na šta da obratim pažnju ako uzimam varfarin?**
 
 Kelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos namirnica bogatih vitaminom K bude ujednačen; o promenama u ishrani posavetujte se s lekarom.
-
----
-
-## Slane palačinke s keljom, repom i narom
-
-https://unazdravahrana.com/recepti/slane-palacinke-s-keljom-repom-i-narom-2
-
-Kad poželite nešto toplo za kasnojesenji ručak, slane palačinke su praktičan način da kelj i belu repu stavite u prvi plan. Nar se dodaje tek na kraju, pa svaki zalogaj dobija malo svežine.
-
-**Q: Mogu li palačinke bez mleka?**
-
-Da. Ovaj recept se već pravi s vodom, bez mleka.
-
-**Q: Mogu li da pripremim nadev unapred?**
-
-Možete. Sačuvajte dinstani kelj i repu odvojeno od palačinki, a nar i orahe dodajte tek pred posluživanje.
-
-**Q: Da li je recept bez glutena?**
-
-Nije, jer sadrži integralno pšenično brašno. Ako izbegavate gluten, pitajte u radnji koje je odgovarajuće brašno dostupno i proverite deklaraciju; možda će biti potrebno prilagoditi količinu vode.
-
-**Q: Da li je kelj pogodan ako uzimam varfarin?**
-
-Kelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos vitamina K bude približno ujednačen; o promenama u ishrani posavetujte se s lekarom.
 
 ---
 
@@ -292,6 +290,30 @@ Dodajte malo vode po ukusu ili ga poslužite u manjoj šolji. Slatkoća najviše
 
 ---
 
+## Slane palačinke s keljom, repom i narom
+
+https://unazdravahrana.com/recepti/slane-palacinke-s-keljom-repom-i-narom-2
+
+Kad poželite nešto toplo za kasnojesenji ručak, slane palačinke su praktičan način da kelj i belu repu stavite u prvi plan. Nar se dodaje tek na kraju, pa svaki zalogaj dobija malo svežine.
+
+**Q: Mogu li palačinke bez mleka?**
+
+Da. Ovaj recept se već pravi s vodom, bez mleka.
+
+**Q: Mogu li da pripremim nadev unapred?**
+
+Možete. Sačuvajte dinstani kelj i repu odvojeno od palačinki, a nar i orahe dodajte tek pred posluživanje.
+
+**Q: Da li je recept bez glutena?**
+
+Nije, jer sadrži integralno pšenično brašno. Ako izbegavate gluten, pitajte u radnji koje je odgovarajuće brašno dostupno i proverite deklaraciju; možda će biti potrebno prilagoditi količinu vode.
+
+**Q: Da li je kelj pogodan ako uzimam varfarin?**
+
+Kelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos vitamina K bude približno ujednačen; o promenama u ishrani posavetujte se s lekarom.
+
+---
+
 ## Kiseli kupus za ručak: podvarak, sarma i posna jela
 
 https://unazdravahrana.com/blog/kiseli-kupus-za-rucak-podvarak-sarma-i-posna-jela
@@ -316,6 +338,30 @@ Ako je gotov kupus previše kiseo ili slan za vaš ukus, isperite deo, ocedite g
 
 ---
 
+## Namaz od pečene repe i kelja s narom
+
+https://unazdravahrana.com/recepti/namaz-od-pecene-repe-i-kelja-s-narom
+
+Kad stignu hladniji dani, od repe i kelja može da nastane nešto drugačije od uobičajenog priloga: gust, topao namaz. Pečena repa daje blagu slast, kelj puniji ukus, a svež nar dodaje sočne, kiselkaste zalogaje.
+
+**Q: Može li namaz da se napravi bez miksera?**
+
+Može. Dobro ispečenu repu izgnječite viljuškom, a kelj sitno iseckajte pre nego što ga umešate.
+
+**Q: Zašto se nar dodaje na kraju?**
+
+Tako zrna zadržavaju sočnost i daju prijatan kontrast toplom, gustom namazu.
+
+**Q: Da li je namaz podjednako dobar hladan?**
+
+Da. Posle hlađenja može dodatno da se zgusne zbog čia semenki; po želji umešajte malo vode pre služenja.
+
+**Q: Šta ako uzimam varfarin?**
+
+Kelj sadrži vitamin K. Ako uzimate varfarin, važno je da ne menjate naglo unos namirnica bogatih vitaminom K; o ishrani se posavetujte sa svojim lekarom.
+
+---
+
 ## Kikiriki i dijabetes: šta je pokazalo šest meseci
 
 https://unazdravahrana.com/blog/kikiriki-i-dijabetes-sta-je-pokazalo-sest-meseci
@@ -337,6 +383,102 @@ Približno 28 g suvo pečenog, neslanog kikirikija ima oko 166 kcal. To je prime
 **Q: Na šta obratiti pažnju pri kupovini kikirikija?**
 
 Pročitajte deklaraciju, posebno sastav namaza i oznake alergena. Osobe alergične na kikiriki treba da izbegavaju kikiriki i proizvode koji ga sadrže.
+
+---
+
+## 5 vrsta povrća za više vlakana u ishrani
+
+https://unazdravahrana.com/blog/5-vrsta-povrca-za-vise-vlakana-u-ishrani
+
+Muškatna tikva, paštrnak, batat, cvekla i artičoka mogu pomoći da u ishranu uključite više vlakana. Navedene količine vlakana odnose se na različite porcije i načine pripreme, pa povrće birajte prema tome šta ćete rado jesti redovno.
+
+**Q: Koje povrće iz članka sadrži vlakna?**
+
+Muškatna tikva, paštrnak, batat, cvekla i artičoka sadrže vlakna.
+
+**Q: Koliko vlakana ima jedan batat?**
+
+Jedan batat srednje veličine sa korom sadrži 4,8 g vlakana, prema podatku navedenom u članku.
+
+**Q: Da li artičoka ima najviše vlakana od navedenog povrća?**
+
+Vrednosti ne treba porediti kao rang-listu jer se odnose na različite porcije. Podatak od 7 g vlakana odnosi se na pola šolje jestivih delova artičoke, ne na celu artičoku.
+
+**Q: Kako jednostavno dodati više povrća u obroke?**
+
+Dodajte paštrnak u varivo, poslužite kuvanu cveklu kao prilog ili ispecite tikvu i batat uz ručak.
+
+---
+
+## 5 razloga zašto vam borovnice mogu izazvati proliv
+
+https://unazdravahrana.com/blog/5-razloga-zasto-vam-borovnice-mogu-izazvati-proliv
+
+Proliv posle borovnica ne znači nužno da su one uzrok: moguću ulogu imaju podnošljivost fruktoze, veličina porcije, kontaminacija voća i drugi sastojci obroka. Pratite šta ste jeli i da li se tegobe ponavljaju, a o upornim simptomima razgovarajte s lekarom.
+
+**Q: Mogu li borovnice izazvati proliv?**
+
+Kod nekih ljudi tegobe se mogu javiti posle borovnica, ali uzrok može biti i drugi sastojak obroka ili kontaminirano voće.
+
+**Q: Da li fruktoza iz borovnica može smetati varenju?**
+
+Osobama koje ne podnose dobro fruktozu hrana koja je sadrži može izazvati tegobe, uključujući proliv.
+
+**Q: Da li velika porcija borovnica izaziva proliv zbog vlakana?**
+
+Vredi pratiti vezu između količine i simptoma, ali nadutost ili gasovi nisu dokaz da su vlakna izazvala proliv.
+
+**Q: Kako oprati borovnice pre jela?**
+
+Operite sveže borovnice pod tekućom vodom, bez sapuna i deterdženta. Pranje smanjuje broj bakterija, ali ih ne uklanja potpuno.
+
+---
+
+## Uljani serum za lice: kada ga koristiti, a kada ne?
+
+https://unazdravahrana.com/blog/uljani-serum-za-lice-kada-ga-koristiti-a-kada-ne
+
+Uljani serum može pomoći da se smanji gubitak vode iz kože, ali ne zamenjuje hidratantni proizvod niti odgovara svakom tipu kože. Birajte ga prema sastavu i reakciji kože, a u rutinu ga uvodite postepeno, prema uputstvu proizvoda.
+
+**Q: Kada koristiti uljani serum za lice?**
+
+Razmotrite ga kao dodatak rutini ako je koža zategnuta i hrapava, a hidratantni proizvod vam već odgovara.
+
+**Q: Da li uljani serum može da zameni hidratantnu kremu?**
+
+Ne nužno. Ulje ne sadrži vodu, pa samo uljani serum možda neće biti dovoljan ako koži nedostaje vlage.
+
+**Q: Da li je uljani serum dobar za kožu sklonu aknama?**
+
+Nemojte pretpostaviti da je neophodan. Pri izboru hidratantnog proizvoda obratite pažnju na oznake „oil-free” ili „non-comedogenic”, a ako imate nedoumicu, pitajte dermatologa.
+
+**Q: Kojim redom se nanose hidratantni proizvod i uljani serum?**
+
+Hidratantni proizvod nanesite dok je koža blago vlažna, a za mesto uljanog seruma u rutini pratite uputstvo konkretnog proizvoda.
+
+---
+
+## Vegetarijanci i oni koji jedu meso: šta krv otkriva?
+
+https://unazdravahrana.com/blog/vegetarijanci-i-oni-koji-jedu-meso-sta-krv-otkriva
+
+Studija je pronašla razlike u krvnim pokazateljima između grupa s različitom ishranom, ali nije utvrdila koja je ishrana zdravija niti može da dijagnostikuje pojedinca. Vegetarijanci i vegani mogu da pregledaju svoj jelovnik, a osobe koje ne jedu namirnice životinjskog porekla treba posebno da obrate pažnju na unos vitamina B12.
+
+**Q: Da li krvni nalazi dokazuju da je vegetarijanska ishrana zdravija?**
+
+Ne. Studija je uporedila krvne pokazatelje, a ne kasniji razvoj bolesti, pa ne može da utvrdi koja je ishrana zdravija.
+
+**Q: Da li niži DHA kod vegetarijanaca znači da mi treba suplement?**
+
+Ne nužno. To je prosečna razlika između grupa, a ne dijagnoza; odluku zasnujte na svom jelovniku i, ako imate zdravstvena pitanja, razgovoru s lekarom.
+
+**Q: Zašto je vitamin B12 važan za vegane?**
+
+Biljne namirnice prirodno ne sadrže B12, osim ako im je dodat, pa je važno planirati njegov unos i po potrebi razgovarati s lekarom o proverama.
+
+**Q: Šta treba proveriti pri kupovini suplementa B12?**
+
+Pročitajte deklaraciju i proverite da li proizvod sadrži B12 i koliko ga ima; dozu nemojte određivati samo na osnovu naziva proizvoda.
 
 ---
 
@@ -412,27 +554,27 @@ Ne. Nema jasnog osnova da se cimet preporuči kao terapija za dijabetes; dodatak
 
 ---
 
-## Uljani serum za lice: kada ga koristiti, a kada ne?
+## Zašto vam se stalno jede slano?
 
-https://unazdravahrana.com/blog/uljani-serum-za-lice-kada-ga-koristiti-a-kada-ne
+https://unazdravahrana.com/blog/zasto-vam-se-stalno-jede-slano
 
-Uljani serum može pomoći da se smanji gubitak vode iz kože, ali ne zamenjuje hidratantni proizvod niti odgovara svakom tipu kože. Birajte ga prema sastavu i reakciji kože, a u rutinu ga uvodite postepeno, prema uputstvu proizvoda.
+Želja za slanim sama po sebi ne dokazuje dehidraciju ni manjak natrijuma; važni su okolnosti i prateće tegobe. Posle znojenja prvo obratite pažnju na hidrataciju, a kod povraćanja, proliva ili ozbiljnih simptoma potražite stručnu pomoć.
 
-**Q: Kada koristiti uljani serum za lice?**
+**Q: Da li želja za slanim znači da mi nedostaje natrijum?**
 
-Razmotrite ga kao dodatak rutini ako je koža zategnuta i hrapava, a hidratantni proizvod vam već odgovara.
+Ne nužno. Sama želja za slanim nije pouzdan znak manjka natrijuma; razmotrite šta joj je prethodilo i da li imate druge tegobe.
 
-**Q: Da li uljani serum može da zameni hidratantnu kremu?**
+**Q: Šta da radim ako mi se jede slano posle znojenja?**
 
-Ne nužno. Ulje ne sadrži vodu, pa samo uljani serum možda neće biti dovoljan ako koži nedostaje vlage.
+Popijte vodu, odmorite se i obratite pažnju na žeđ, vrtoglavicu, umor i mokrenje. Nemojte automatski povećavati unos soli.
 
-**Q: Da li je uljani serum dobar za kožu sklonu aknama?**
+**Q: Da li su mi posle vežbanja potrebni elektroliti?**
 
-Nemojte pretpostaviti da je neophodan. Pri izboru hidratantnog proizvoda obratite pažnju na oznake „oil-free” ili „non-comedogenic”, a ako imate nedoumicu, pitajte dermatologa.
+Ne posle svakog vežbanja. Većina zdravih ljudi nadoknađuje gubitke hranom i vodom, dok napici sa elektrolitima mogu biti korisni pri dugoj aktivnosti ili boravku na velikoj vrućini.
 
-**Q: Kojim redom se nanose hidratantni proizvod i uljani serum?**
+**Q: Kada zbog dehidracije treba potražiti pomoć?**
 
-Hidratantni proizvod nanesite dok je koža blago vlažna, a za mesto uljanog seruma u rutini pratite uputstvo konkretnog proizvoda.
+Ako uz povraćanje ili proliv teško unosite tečnost ili mokrite ređe, posavetujte se s farmaceutom ili lekarom. Zbunjenost, otežano disanje ili izrazita pospanost zahtevaju hitnu medicinsku pomoć.
 
 ---
 
@@ -457,54 +599,6 @@ Jaje pripremite na način koji volite i stavite ga preko tople kaše pred servir
 **Q: Šta da radim ako je ovsena kaša pregusta?**
 
 Dodajte malo tečnosti, promešajte i proverite teksturu pre nego što dodate još.
-
----
-
-## Vegetarijanci i oni koji jedu meso: šta krv otkriva?
-
-https://unazdravahrana.com/blog/vegetarijanci-i-oni-koji-jedu-meso-sta-krv-otkriva
-
-Studija je pronašla razlike u krvnim pokazateljima između grupa s različitom ishranom, ali nije utvrdila koja je ishrana zdravija niti može da dijagnostikuje pojedinca. Vegetarijanci i vegani mogu da pregledaju svoj jelovnik, a osobe koje ne jedu namirnice životinjskog porekla treba posebno da obrate pažnju na unos vitamina B12.
-
-**Q: Da li krvni nalazi dokazuju da je vegetarijanska ishrana zdravija?**
-
-Ne. Studija je uporedila krvne pokazatelje, a ne kasniji razvoj bolesti, pa ne može da utvrdi koja je ishrana zdravija.
-
-**Q: Da li niži DHA kod vegetarijanaca znači da mi treba suplement?**
-
-Ne nužno. To je prosečna razlika između grupa, a ne dijagnoza; odluku zasnujte na svom jelovniku i, ako imate zdravstvena pitanja, razgovoru s lekarom.
-
-**Q: Zašto je vitamin B12 važan za vegane?**
-
-Biljne namirnice prirodno ne sadrže B12, osim ako im je dodat, pa je važno planirati njegov unos i po potrebi razgovarati s lekarom o proverama.
-
-**Q: Šta treba proveriti pri kupovini suplementa B12?**
-
-Pročitajte deklaraciju i proverite da li proizvod sadrži B12 i koliko ga ima; dozu nemojte određivati samo na osnovu naziva proizvoda.
-
----
-
-## Zašto vam se stalno jede slano?
-
-https://unazdravahrana.com/blog/zasto-vam-se-stalno-jede-slano
-
-Želja za slanim sama po sebi ne dokazuje dehidraciju ni manjak natrijuma; važni su okolnosti i prateće tegobe. Posle znojenja prvo obratite pažnju na hidrataciju, a kod povraćanja, proliva ili ozbiljnih simptoma potražite stručnu pomoć.
-
-**Q: Da li želja za slanim znači da mi nedostaje natrijum?**
-
-Ne nužno. Sama želja za slanim nije pouzdan znak manjka natrijuma; razmotrite šta joj je prethodilo i da li imate druge tegobe.
-
-**Q: Šta da radim ako mi se jede slano posle znojenja?**
-
-Popijte vodu, odmorite se i obratite pažnju na žeđ, vrtoglavicu, umor i mokrenje. Nemojte automatski povećavati unos soli.
-
-**Q: Da li su mi posle vežbanja potrebni elektroliti?**
-
-Ne posle svakog vežbanja. Većina zdravih ljudi nadoknađuje gubitke hranom i vodom, dok napici sa elektrolitima mogu biti korisni pri dugoj aktivnosti ili boravku na velikoj vrućini.
-
-**Q: Kada zbog dehidracije treba potražiti pomoć?**
-
-Ako uz povraćanje ili proliv teško unosite tečnost ili mokrite ređe, posavetujte se s farmaceutom ili lekarom. Zbunjenost, otežano disanje ili izrazita pospanost zahtevaju hitnu medicinsku pomoć.
 
 ---
 
@@ -580,102 +674,6 @@ Može. Izaberite biljno mleko čiji vam ukus odgovara i proverite deklaraciju, j
 
 ---
 
-## Punjena bela repa s keljom, čia semenkama i narom
-
-https://unazdravahrana.com/recepti/punjena-bela-repa-s-keljom-cia-semenkama-i-narom
-
-Kad kasna jesen donese kelj i belu repu, probajte ih drugačije: repa postaje jestiva činijica za topao nadev, a svež nar se dodaje tek na kraju. Tako ostaje prijatan kontrast između mekog povrća i sočnih zrna.
-
-**Q: Kako da znam da je repa spremna za punjenje?**
-
-Kašika treba lako da uđe u sredinu, ali repa mora ostati dovoljno čvrsta da zadrži oblik.
-
-**Q: Mogu li da pripremim nadev unapred?**
-
-Možete ranije da izdinstаte kelj. Čia semenke umešajte pri punjenju, a nar dodajte tek pred služenje.
-
-**Q: Da li nar ide u rernu?**
-
-Ne u ovom receptu. Dodaje se na kraju, zbog svežine i kontrasta s toplim povrćem.
-
-**Q: Na šta da pazim ako uzimam varfarin?**
-
-Kelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos namirnica s vitaminom K bude približno ujednačen; o promenama u ishrani posavetujte se s lekarom.
-
----
-
-## Jesenja testenina s keljom, repom i narom
-
-https://unazdravahrana.com/recepti/jesenja-testenina-s-keljom-repom-i-narom
-
-Topla jesenja testenina s pečenom repom, keljom, narom i orasima. Jednostavan porodični ručak gotov za 40 minuta.
-
-**Q: Može li se kelj pripremiti bez posebnog tiganja?**
-
-Može. Dodajte ga u vodu s testeninom tokom poslednja 2 minuta kuvanja, kao u receptu.
-
-**Q: Kako da repa ne ostane tvrda?**
-
-Isecite je na manje, ujednačene kockice i rasporedite u jednom sloju. Pred kraj pečenja proverite viljuškom da li je omekšala.
-
-**Q: Da li jelo može da se posluži hladno?**
-
-Može, ali je najbolje da nar i orahe dodate neposredno pre služenja kako bi zadržali svoju teksturu.
-
-**Q: Šta ako uzimam lekove koji utiču na zgrušavanje krvi?**
-
-Kelj sadrži vitamin K. Ako uzimate varfarin ili slične lekove, nemojte naglo menjati količinu zelenog lisnatog povrća koju jedete; o ishrani se posavetujte sa svojim lekarom.
-
----
-
-## Šampinjoni na tavi: 3 priloga koji ostaju sočni
-
-https://unazdravahrana.com/blog/sampinjoni-na-tavi-3-priloga-koji-ostaju-socni
-
-Za lepo zapečene šampinjone važno je da budu suvi, da tava bude zagrejana i da se prže bez gomilanja. Članak nudi tri ideje za prilog i objašnjava kada dodati sastojke koji puštaju vodu ili brzo zagorevaju.
-
-**Q: Kako da šampinjoni na tavi ne puste previše vode?**
-
-Osušite ih pre prženja i rasporedite u zagrejanu tavu u jednom sloju. Veću količinu pržite u turama.
-
-**Q: Da li šampinjone treba prati pre prženja?**
-
-Možete ih isprati pod tekućom vodom, ali ih zatim dobro osušite papirnim ubrusom.
-
-**Q: Kada se dodaje beli luk u šampinjone na tavi?**
-
-Dodajte ga pred kraj prženja, kada šampinjoni već dobiju boju, kako ne bi zagoreo.
-
-**Q: Kako se prave šampinjoni sa spanaćem?**
-
-Prvo zapecite šampinjone i sačekajte da većina tečnosti ispari, pa dodajte spanać i mešajte dok ne omekša.
-
----
-
-## Beta-glukan za suvu kožu: kako izabrati negu
-
-https://unazdravahrana.com/blog/beta-glukan-za-suvu-kozu-kako-izabrati-negu
-
-Beta-glukan može biti koristan sastojak proizvoda za hidrataciju, ali njegova prisutnost ne garantuje da će formula odgovarati suvoj i osetljivoj koži. Birajte blage proizvode bez dodatog mirisa, uvodite jednu novinu odjednom i nanosite hidratantnu kremu dok je koža još vlažna.
-
-**Q: Da li beta-glukan pomaže suvoj koži?**
-
-Može biti koristan sastojak hidratantne nege, ali efekat zavisi od cele formule i reakcije vaše kože.
-
-**Q: Kako izabrati proizvod sa beta-glukanom za osetljivu kožu?**
-
-Proverite deklaraciju, birajte blagu formulu bez dodatog mirisa i uvedite proizvod kao jedinu novinu u rutinu.
-
-**Q: Da li je serum sa beta-glukanom dovoljan za suvu kožu?**
-
-Ne nužno. Pratite uputstvo za serum i procenite da li vam je uz njega potrebna i hidratantna krema.
-
-**Q: Kada naneti hidratantnu kremu na suvu kožu?**
-
-Nanesite je posle umivanja, dok je koža još vlažna.
-
----
-
 ## Žuta cvekla: kako je izabrati i pripremiti
 
 https://unazdravahrana.com/blog/zuta-cvekla-kako-je-izabrati-i-pripremiti
@@ -700,28 +698,4 @@ Razlikuju se po pigmentima, a žuta je često blažeg, manje zemljanog ukusa i m
 
 ---
 
-## Dve letnje salate: dinja ili kinoa i batat?
-
-https://unazdravahrana.com/blog/dve-letnje-salate-dinja-ili-kinoa-i-batat
-
-Salata sa dinjom, krastavcem i mocarelom brzo se sastavlja i služi hladna, kao lagan obrok ili deo ručka. Salata sa kinoom i pečenim batatom traži više pripreme, ali je zamišljena kao glavno jelo.
-
-**Q: Koja letnja salata se pravi bez rerne?**
-
-Salata sa dinjom, krastavcem i mocarelom: sastojci se seku i slažu, bez pečenja.
-
-**Q: Koja salata je pogodnija kao glavno jelo?**
-
-Salata sa kinoom i batatom zamišljena je kao obrok-salata, dok je salata sa dinjom laganija opcija.
-
-**Q: Šta mogu da pripremim unapred za salatu sa kinoom i batatom?**
-
-Batat možete ispeći, a kinou skuvati unapred. Rukolu i druge sveže dodatke držite odvojeno do posluživanja.
-
-**Q: Kada se dodaje preliv u salatu sa dinjom?**
-
-Dodajte ga neposredno pre služenja, jer dinja i krastavac puštaju tečnost. Bademe takođe dodajte na kraju da ostanu hrskavi.
-
----
-
-Last updated: 2026-12-01
+Last updated: 2026-12-02
