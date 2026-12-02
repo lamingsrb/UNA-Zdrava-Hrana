@@ -20,7 +20,7 @@ import { ProductPurchase } from '@/components/shop/storefront/ProductPurchase'
 import { StoreBanner } from '@/components/shop/storefront/StoreBanner'
 import { UnavailablePage } from '@/components/shop/storefront/UnavailablePage'
 import { ProductImage } from '@/components/shop/ui/ProductImage'
-import { getProductBySlug, getPublicSettings, getRelatedProducts } from '@/lib/shop/catalog'
+import { getCartAddOns, getPriceAlternatives, getProductBySlug, getPublicSettings } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
 import { formatRsd, unitSuffix } from '@/lib/shop/format'
 import { tagLabel } from '@/lib/shop/tags'
@@ -100,12 +100,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (loaded.kind === 'missing') notFound()
 
   const { product, settings } = loaded
-  // Slični proizvodi i šifra su dodatak — ako zakažu, strana proizvoda i dalje radi.
-  const [related, sku] = await Promise.all([
-    getRelatedProducts(product.id, product.categoryId, 8).catch((err: unknown): PublicProduct[] => {
-      console.error('[prodavnica] slični proizvodi nisu učitani:', errorMessage(err))
-      return []
-    }),
+  const [paired, alternatives, sku] = await Promise.all([
+    getCartAddOns([product.id], !product.pickupOnly).catch((): PublicProduct[] => []),
+    getPriceAlternatives(product).catch(() => ({ lower: [], higher: [] })),
     getProductSku(product.id).catch((): string | null => null),
   ])
 
@@ -141,7 +138,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               icon={product.categoryIcon}
               variant="m"
               eager
-              className="aspect-square w-full"
+              className="aspect-[4/3] max-h-[42svh] w-full sm:aspect-square sm:max-h-none"
             />
             {discount !== null || product.pickupOnly ? (
               <div aria-hidden="true" className="pointer-events-none absolute left-4 top-4 flex flex-col items-start gap-2">
@@ -240,23 +237,25 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </div>
 
-      {related.length > 0 ? (
-        <section aria-labelledby="slicni-naslov" className="mt-16 sm:mt-24">
-          <p className={EYEBROW_CLASS}>Iz iste ponude</p>
-          <h2
-            id="slicni-naslov"
-            className="mt-1.5 font-display text-2xl font-semibold text-forest-900 sm:text-3xl"
-          >
-            Možda vam se dopadne i
-          </h2>
-          <ProductGrid
-            products={related}
-            scope="related"
-            eagerCount={0}
-            label="Slični proizvodi"
-            className="mt-6 sm:mt-8"
-          />
+      {paired.length ? (
+        <section aria-labelledby="dopune" className="mt-10 rounded-3xl border border-leaf-200 bg-leaf-50/70 p-4 sm:mt-16 sm:p-6">
+          <h2 id="dopune" className="font-display text-2xl font-semibold text-forest-900">Dobro ide uz ovaj proizvod</h2>
+          <ProductGrid products={paired} scope="related" eagerCount={0} label="Dopunski proizvodi" className="mt-4" />
         </section>
+      ) : null}
+
+      {alternatives.lower.length || alternatives.higher.length ? (
+        <div className="mt-9 grid gap-7 lg:grid-cols-2">
+          {([
+            ['Niza', 'Povoljniji izbor', alternatives.lower],
+            ['Visa', 'Viši cenovni rang', alternatives.higher],
+          ] as const).map(([id, title, products]) => products.length ? (
+            <section key={id} aria-labelledby={id}>
+              <h2 id={id} className="font-display text-xl font-semibold text-forest-900 sm:text-2xl">{title}</h2>
+              <ProductGrid products={products} scope="related" eagerCount={0} label={title} className="mt-4 !grid-cols-2" />
+            </section>
+          ) : null)}
+        </div>
       ) : null}
     </div>
   )

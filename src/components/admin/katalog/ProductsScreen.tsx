@@ -930,7 +930,15 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
             Istaknuti
             <span className="rounded-full bg-cream-50/10 px-1.5 text-xs tabular-nums">{formatNumber(counts.featured)}</span>
           </button>
-          {filtersActive ? (
+          <button
+            type="button"
+            aria-pressed={!!query.offers}
+            onClick={() => updateQuery({ offers: !query.offers })}
+            className={`min-h-11 rounded-xl px-3.5 text-sm font-semibold ring-1 ${ADMIN.focus} ${query.offers ? 'bg-honey-400/15 text-honey-100 ring-honey-400/45' : 'ring-cream-100/15'}`}
+          >
+            Akcije
+          </button>
+          {filtersActive || query.offers ? (
             <Button
               variant="ghost"
               className="min-h-11"

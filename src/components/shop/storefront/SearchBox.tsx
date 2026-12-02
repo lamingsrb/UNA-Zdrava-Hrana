@@ -120,11 +120,12 @@ export function SearchBox({ initialQuery = '', className = '' }: SearchBoxProps)
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (activeIndex >= 0) {
+    const submitted = cleanSearch(inputRef.current?.value ?? text)
+    if (activeIndex >= 0 && exact && submitted === query) {
       choose(activeIndex)
       return
     }
-    go(query ? searchUrl(query) : SHOP_BASE, false)
+    go(submitted ? searchUrl(submitted) : SHOP_BASE, false)
   }
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

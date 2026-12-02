@@ -63,7 +63,7 @@ export function CartDrawer() {
             tabIndex={-1}
             data-testid="cart-drawer"
             {...panelMotion}
-            className="relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-[28px] bg-cream-50 shadow-lift focus:outline-none sm:h-full sm:max-h-none sm:w-[440px] sm:rounded-l-[28px] sm:rounded-tr-none"
+            className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-cream-50 shadow-lift focus:outline-none sm:h-full sm:max-h-none sm:w-[440px] sm:rounded-l-[28px] sm:rounded-tr-none"
           >
             <span aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-12 shrink-0 rounded-full bg-forest-900/15 sm:hidden" />
             <div className="flex shrink-0 items-center justify-between gap-3 px-4 pb-2 pt-2 sm:px-5 sm:pb-3 sm:pt-5">

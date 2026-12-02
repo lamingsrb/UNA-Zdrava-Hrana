@@ -11,6 +11,7 @@ import { ADMIN, AdminPageHeader, Button, Skeleton, buttonClasses } from '@/compo
 import type { AdminStats, StatsPeriod } from '@/lib/shop/admin/stats'
 import { formatTime } from '@/lib/shop/format'
 import { DailyChart } from './DailyChart'
+import { FounderControls } from './FounderControls'
 import { Heatmap } from './Heatmap'
 import { KpiTiles } from './KpiTiles'
 import {
@@ -234,7 +235,7 @@ export function PregledScreen({
     <div>
       <AdminPageHeader
         eyebrow="Kontrolna tabla"
-        title="Pregled"
+        title="Founder centar"
         description={description}
         actions={<PeriodSwitch value={period} onChange={choosePeriod} />}
       />
@@ -271,6 +272,7 @@ export function PregledScreen({
             </div>
           ) : null}
 
+          <FounderControls data={data} />
           <AlertsPanel alerts={data.alerts} now={now} />
 
           {launch ? (

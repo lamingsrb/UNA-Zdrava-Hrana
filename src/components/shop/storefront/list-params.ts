@@ -33,6 +33,7 @@ export interface ListQuery {
   q?: string
   sort?: string
   strana?: number
+  akcije?: boolean
 }
 
 /**
@@ -41,6 +42,7 @@ export interface ListQuery {
  */
 export function listHref(basePath: string, query: ListQuery): string {
   const parts: string[] = []
+  if (query.akcije) parts.push('akcije=1')
   const q = query.q ? cleanSearch(query.q) : ''
   if (q) parts.push(`q=${encodeURIComponent(q)}`)
   if (query.sort && query.sort !== 'popularno') parts.push(`sort=${encodeURIComponent(query.sort)}`)

@@ -136,6 +136,7 @@ export function ProductCard({ product, scope = 'grid', eager = false }: ProductC
         <h3 className="mt-0.5 min-h-[2.5rem] font-sans text-sm font-semibold leading-snug text-forest-900 sm:text-[15px]">
           <Link
             href={productUrl(product.slug)}
+            prefetch={false}
             className="line-clamp-2 rounded-md after:absolute after:inset-0 after:rounded-3xl after:content-[''] hover:text-leaf-800"
           >
             {product.name}

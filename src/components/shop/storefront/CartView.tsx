@@ -21,6 +21,7 @@ import { EmptyState } from './EmptyState'
 import { getRememberedProduct } from './product-registry'
 import { qtyRules } from './qty'
 import { QuantityStepper } from './QuantityStepper'
+import { CartAddOns } from './CartAddOns'
 import { useCartQuote } from './use-cart-quote'
 
 export type CartViewVariant = 'drawer' | 'page'
@@ -589,6 +590,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
           {pickupNotice}
           {lineList}
           {methodFieldset}
+          {settings?.storeOpen && method && <CartAddOns courier={method === 'kurir'} onNavigate={onNavigate} />}
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={onNavigate} className={secondaryButton}>
               Nastavi kupovinu
@@ -663,6 +665,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
             </div>
             {lineList}
           </section>
+          {settings?.storeOpen && method && <CartAddOns courier={method === 'kurir'} />}
           {methodFieldset ? (
             <section className="rounded-3xl border border-cream-200 bg-paper p-4 shadow-soft sm:p-6">{methodFieldset}</section>
           ) : null}

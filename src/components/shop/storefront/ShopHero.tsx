@@ -28,7 +28,7 @@ export function ShopHero({ settings }: ShopHeroProps) {
   return (
     <section
       aria-labelledby="prodavnica-naslov"
-      className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-leaf-700 via-leaf-800 to-forest-900 px-5 py-9 text-cream-50 shadow-lift sm:px-10 sm:py-12 lg:px-14"
+      className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-leaf-700 via-leaf-800 to-forest-900 px-5 py-5 text-cream-50 shadow-lift sm:px-10 sm:py-12 lg:px-14"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full bg-honey-400/25 blur-3xl" />
@@ -44,16 +44,16 @@ export function ShopHero({ settings }: ShopHeroProps) {
         </p>
         <h1
           id="prodavnica-naslov"
-          className="mt-4 font-display text-[2rem] font-semibold leading-[1.08] text-balance sm:text-5xl lg:text-[3.4rem]"
+          className="mt-3 font-display text-[1.7rem] font-semibold leading-[1.08] text-balance sm:text-5xl lg:text-[3.4rem]"
         >
           Zdrava hrana,{' '}
           <span className="text-honey-300">{settings.courierEnabled ? 'na vašim vratima.' : 'spremna za vas.'}</span>
         </h1>
-        <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-cream-50/85 sm:text-lg">
+        <p className="mt-2 max-w-xl font-sans text-sm sm:mt-4 leading-relaxed text-cream-50/85 sm:text-lg">
           {introSentence(settings.courierEnabled, settings.pickupEnabled)}
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-2.5">
+        <div className="mt-4 flex flex-wrap gap-2.5 sm:mt-6">
           <a
             href="#kategorije"
             className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-honey-400 px-6 font-sans text-sm font-extrabold text-forest-950 shadow-glow-honey transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
@@ -70,7 +70,7 @@ export function ShopHero({ settings }: ShopHeroProps) {
         </div>
       </div>
 
-      <ul className="mt-8 flex flex-wrap gap-2" aria-label="Zašto kod nas">
+      <ul className="mt-4 hidden flex-wrap gap-2 sm:mt-8 sm:flex" aria-label="Zašto kod nas">
         {chips.map((chip, index) => {
           const Icon = chip.icon
           return (

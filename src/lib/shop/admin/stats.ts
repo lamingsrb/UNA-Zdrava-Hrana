@@ -156,6 +156,9 @@ export interface StatsAlert {
 }
 
 export interface CatalogStats {
+  priceCaptureAt: string | null
+  priceCaptureFresh: boolean
+  activeOffers: number
   activeProducts: number
   inactiveProducts: number
   activeWithPhoto: number
@@ -670,6 +673,9 @@ async function queryOperations(sql: ShopDb): Promise<OperationsRow | undefined> 
 }
 
 interface CatalogRow {
+  price_capture_at: Date | null
+  price_capture_fresh: boolean | null
+  active_offers: number
   active_products: number
   inactive_products: number
   active_without_photo: number
@@ -686,6 +692,12 @@ interface CatalogRow {
 async function queryCatalog(sql: ShopDb): Promise<CatalogRow | undefined> {
   const rows = await sql<CatalogRow[]>`
     select
+      (select last_capture_at from shop.pezar_price_sync where singleton) as price_capture_at,
+      (select last_capture_at between now() - interval '2 hours' and now() + interval '1 minute'
+        from shop.pezar_price_sync where singleton) as price_capture_fresh,
+      (select count(*) from shop.products p left join shop.categories c on c.id = p.category_id
+        where p.active and (c.id is null or c.active) and p.stock_status <> 'nema'
+          and (p.promotion_price < p.price or p.compare_at_price > p.price))::int as active_offers,
       (select count(*) from shop.products p where p.active)::int as active_products,
       (select count(*) from shop.products p where not p.active)::int as inactive_products,
       (select count(*) from shop.products p where p.active and p.image_id is null)::int as active_without_photo,
@@ -847,6 +859,9 @@ export async function getAdminStats(period: StatsPeriod, db: ShopDb = getSql()):
   const activeProducts = catalogRow ? num(catalogRow.active_products) : 0
   const activeWithoutPhoto = catalogRow ? num(catalogRow.active_without_photo) : 0
   const catalog: CatalogStats = {
+    priceCaptureAt: catalogRow?.price_capture_at ? new Date(catalogRow.price_capture_at).toISOString() : null,
+    priceCaptureFresh: catalogRow?.price_capture_fresh === true,
+    activeOffers: catalogRow ? num(catalogRow.active_offers) : 0,
     activeProducts,
     inactiveProducts: catalogRow ? num(catalogRow.inactive_products) : 0,
     activeWithPhoto: Math.max(0, activeProducts - activeWithoutPhoto),

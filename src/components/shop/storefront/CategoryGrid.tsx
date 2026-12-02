@@ -29,7 +29,7 @@ export function CategoryGrid({ categories, className = '' }: { categories: GridC
             transition={revealTransition(reduce, index, 6)}
           >
             <Link
-              href={categoryUrl(category.slug)}
+              href={categoryUrl(category.slug)} prefetch={false}
               data-testid="shop-category-card"
               className={`group relative flex h-full min-h-[112px] flex-col justify-between overflow-hidden rounded-3xl border border-cream-200 bg-paper p-3.5 shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-4`}
             >

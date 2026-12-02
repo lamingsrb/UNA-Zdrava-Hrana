@@ -1,7 +1,7 @@
 // Početna strana prodavnice: uvod, kategorije, izdvojeni proizvodi i lista svih proizvoda
 // (sortiranje, strane), a sa ?q= rezultati pretrage. Cene i stanje uvek dolaze sa servera.
 import type { Metadata } from 'next'
-import { ArrowRight, Phone } from 'lucide-react'
+import { ArrowRight, Phone, Tag } from 'lucide-react'
 import Link from 'next/link'
 import { CategoryChips } from '@/components/shop/storefront/CategoryChips'
 import { CategoryGrid } from '@/components/shop/storefront/CategoryGrid'
@@ -70,15 +70,24 @@ function readParams(searchParams: SearchParamsInput) {
     q: cleanSearch(firstParam(searchParams.q)),
     sort: parseSort(firstParam(searchParams.sort)),
     page: parsePage(firstParam(searchParams.strana)),
+    offers: firstParam(searchParams.akcije) === '1',
   }
 }
 
 export function generateMetadata({ searchParams }: ShopHomeProps): Metadata {
-  const { q, page } = readParams(searchParams)
+  const { q, page, offers } = readParams(searchParams)
   if (q) {
     return {
       title: `Pretraga: ${q}`,
       description: DESCRIPTION,
+      robots: { index: false, follow: true },
+      alternates: { canonical: SHOP_BASE },
+    }
+  }
+  if (offers) {
+    return {
+      title: 'Akcije u prodavnici',
+      description: 'Proizvodi na online akciji u UNA prodavnici.',
       robots: { index: false, follow: true },
       alternates: { canonical: SHOP_BASE },
     }
@@ -94,16 +103,16 @@ export function generateMetadata({ searchParams }: ShopHomeProps): Metadata {
 }
 
 export default async function ShopHomePage({ searchParams }: ShopHomeProps) {
-  const { q, sort, page } = readParams(searchParams)
+  const { q, sort, page, offers } = readParams(searchParams)
   if (!isShopConfigured()) return <UnavailablePage />
 
-  const landing = !q && page === 1
+  const landing = !q && !offers && page === 1
   let data: HomeData
   try {
     const [settings, categories, result, featured] = await Promise.all([
       getPublicSettings(),
       getCategories(),
-      listProducts({ q: q || null, sort, page, pageSize: PAGE_SIZE }),
+      listProducts({ q: q || null, sort, page, pageSize: PAGE_SIZE, offers }),
       landing ? getFeaturedProducts(12) : Promise.resolve<PublicProduct[]>([]),
     ])
     data = { settings, categories, result, featured }
@@ -115,10 +124,10 @@ export default async function ShopHomePage({ searchParams }: ShopHomeProps) {
   const { settings, categories, result, featured } = data
   const beyondLast = result.total > 0 && result.items.length === 0
   const ListHeading = landing ? 'h2' : 'h1'
-  const firstPageHref = listHref(SHOP_BASE, { q, sort })
+  const firstPageHref = listHref(SHOP_BASE, { q, sort, akcije: offers })
 
   return (
-    <div className="container-custom py-8 sm:py-12">
+    <div className="container-custom py-4 sm:py-12">
       <StoreBanner settings={settings} className="mb-6 sm:mb-8" />
 
       {landing ? (
@@ -126,7 +135,12 @@ export default async function ShopHomePage({ searchParams }: ShopHomeProps) {
           <ShopHero settings={settings} />
 
           {categories.length > 0 ? (
-            <section id="kategorije" aria-labelledby="kategorije-naslov" className="mt-14 scroll-mt-36 sm:mt-20">
+            <section id="kategorije" aria-label="Kategorije proizvoda" className="mt-6 scroll-mt-32 sm:mt-16">
+              <div className="sm:hidden">
+                <h2 className="mb-2 font-display text-lg font-semibold text-forest-900">Kategorije</h2>
+                <CategoryChips categories={categories} showAll={false} />
+              </div>
+              <div className="hidden sm:block">
               <p className={EYEBROW_CLASS}>Kategorije</p>
               <h2
                 id="kategorije-naslov"
@@ -135,11 +149,12 @@ export default async function ShopHomePage({ searchParams }: ShopHomeProps) {
                 Pronađite po kategoriji
               </h2>
               <CategoryGrid categories={categories} className="mt-6 sm:mt-8" />
+              </div>
             </section>
           ) : null}
 
           {featured.length > 0 ? (
-            <div className="mt-14 sm:mt-20">
+            <div className="hidden sm:mt-16 sm:block">
               <FeaturedRow products={featured} />
             </div>
           ) : null}
@@ -149,7 +164,7 @@ export default async function ShopHomePage({ searchParams }: ShopHomeProps) {
       <section
         id="svi-proizvodi"
         aria-labelledby="lista-naslov"
-        className={`scroll-mt-36 ${landing ? 'mt-14 sm:mt-20' : ''}`}
+        className={`scroll-mt-36 ${landing ? 'mt-6 sm:mt-16' : ''}`}
       >
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <div className="min-w-0">
@@ -158,16 +173,23 @@ export default async function ShopHomePage({ searchParams }: ShopHomeProps) {
               id="lista-naslov"
               className="mt-1.5 break-words font-display text-3xl font-semibold text-forest-900 sm:text-4xl"
             >
-              {q ? `Rezultati za „${q}”` : 'Svi proizvodi'}
+              {q ? `Rezultati za „${q}”` : offers ? 'Akcije' : 'Svi proizvodi'}
             </ListHeading>
             <p className="mt-2 font-sans text-sm font-semibold text-forest-800/70" data-testid="shop-result-count">
               {productCountLabel(result.total)}
               {result.pageCount > 1 && !beyondLast ? ` · ${pageOfLabel(page, result.pageCount)}` : ''}
             </p>
           </div>
-          {result.total > 1 ? (
-            <SortSelect basePath={SHOP_BASE} value={sort} options={SORT_OPTIONS} q={q} />
-          ) : null}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href={listHref(SHOP_BASE, { q, sort, akcije: !offers })}
+              aria-current={offers ? 'page' : undefined}
+              className={`${buttonBase} ${offers ? 'bg-forest-900 text-cream-50' : 'bg-honey-300 text-forest-950 hover:bg-honey-400'}`}
+            >
+              <Tag size={16} aria-hidden="true" /> {offers ? 'Svi proizvodi' : 'Akcije'}
+            </Link>
+            {result.total > 1 ? <SortSelect basePath={SHOP_BASE} value={sort} options={SORT_OPTIONS} q={q} offers={offers} /> : null}
+          </div>
         </div>
 
         {result.items.length > 0 ? (
@@ -181,7 +203,7 @@ export default async function ShopHomePage({ searchParams }: ShopHomeProps) {
             {result.pageCount > 1 ? (
               <ListPagination
                 basePath={SHOP_BASE}
-                query={{ q, sort }}
+                query={{ q, sort, akcije: offers }}
                 page={page}
                 pageCount={result.pageCount}
                 className="mt-10 sm:mt-12"
@@ -199,6 +221,13 @@ export default async function ShopHomePage({ searchParams }: ShopHomeProps) {
             <Link href={firstPageHref} className={`${buttonBase} bg-leaf-700 text-cream-50 hover:bg-leaf-800`}>
               Na prvu stranu
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </EmptyState>
+        ) : offers ? (
+          <EmptyState icon="leaf" title={q ? 'Nema akcija za ovu pretragu' : 'Trenutno nema aktivnih akcija'}
+            message="Pogledajte aktuelnu ponudu i cene u prodavnici." className="mt-6">
+            <Link href={listHref(SHOP_BASE, { q, sort })} className={`${buttonBase} bg-leaf-700 text-cream-50`}>
+              Pogledajte sve proizvode
             </Link>
           </EmptyState>
         ) : q ? (

@@ -3,6 +3,7 @@
 // Keširane vrednosti idu kroz JSON — zato bez Date objekata.
 import { revalidateTag, unstable_cache } from 'next/cache'
 import { getSql, type ShopDb } from './db'
+import { comparisonPrice, effectivePrice } from './price-sql'
 import { searchTokens, likePattern } from './search'
 import type {
   CategoryTone,
@@ -213,7 +214,7 @@ function productColumns(sql: ShopDb, fullDescription: boolean) {
     p.id, p.slug, p.name, p.brand,
     ${fullDescription ? sql`p.description` : sql`left(p.description, 220)`} as description,
     p.category_id, c.slug as category_slug, c.name as category_name, c.icon as category_icon, c.tone as category_tone,
-    p.price, p.compare_at_price, p.unit, p.qty_step, p.min_qty, p.max_per_order, p.stock_status,
+    ${effectivePrice(sql)} as price, ${comparisonPrice(sql)} as compare_at_price, p.unit, p.qty_step, p.min_qty, p.max_per_order, p.stock_status,
     p.pickup_only, p.featured, p.image_id, p.tags
   `
 }
@@ -224,6 +225,7 @@ export interface ListProductsParams {
   sort?: ProductSort | null
   page?: number | null
   pageSize?: number | null
+  offers?: boolean
 }
 
 async function queryProducts(params: ListProductsParams): Promise<ProductListResult> {
@@ -237,6 +239,7 @@ async function queryProducts(params: ListProductsParams): Promise<ProductListRes
   // Fragmenti se grade iznova za svaki upit (ne deli se isti fragment između dva upita).
   const buildWhere = () => {
     let where = visibleWhere(sql)
+    if (params.offers) where = sql`${where} and p.stock_status <> 'nema' and ${comparisonPrice(sql)} > ${effectivePrice(sql)}`
     if (kategorija) where = sql`${where} and c.slug = ${kategorija}`
     for (let i = 0; i < tokens.length; i++) {
       where = sql`${where} and p.search_text ilike ${likePattern(tokens[i])}`
@@ -249,9 +252,9 @@ async function queryProducts(params: ListProductsParams): Promise<ProductListRes
       case 'novo':
         return sql`(p.stock_status = 'nema') asc, p.created_at desc, p.id desc`
       case 'cena-rastuce':
-        return sql`(p.stock_status = 'nema') asc, p.price asc, p.id`
+        return sql`(p.stock_status = 'nema') asc, ${effectivePrice(sql)} asc, p.id`
       case 'cena-opadajuce':
-        return sql`(p.stock_status = 'nema') asc, p.price desc, p.id`
+        return sql`(p.stock_status = 'nema') asc, ${effectivePrice(sql)} desc, p.id`
       case 'naziv':
         return sql`p.name asc, p.id`
       default:
@@ -290,9 +293,9 @@ async function queryProducts(params: ListProductsParams): Promise<ProductListRes
 }
 
 const listProductsCached = unstable_cache(
-  async (kategorija: string | null, sort: ProductSort, page: number, pageSize: number) =>
-    queryProducts({ kategorija, sort, page, pageSize }),
-  ['shop-products-v1'],
+  async (kategorija: string | null, sort: ProductSort, page: number, pageSize: number, offers: boolean) =>
+    queryProducts({ kategorija, sort, page, pageSize, offers }),
+  ['shop-products-v2'],
   { revalidate: 300, tags: [CATALOG_TAG] },
 )
 
@@ -305,6 +308,7 @@ export async function listProducts(params: ListProductsParams): Promise<ProductL
     params.sort || 'popularno',
     Math.max(1, Math.floor(params.page || 1)),
     Math.max(1, Math.min(60, Math.floor(params.pageSize || 24))),
+    !!params.offers,
   )
 }
 
@@ -323,27 +327,82 @@ export const getProductBySlug = unstable_cache(
   { revalidate: 300, tags: [CATALOG_TAG] },
 )
 
-/** Srodni artikli iz iste kategorije (za stranicu proizvoda). */
-export const getRelatedProducts = unstable_cache(
-  async (productId: number, categoryId: number | null, limit: number = 8): Promise<PublicProduct[]> => {
-    const sql = getSql()
-    const n = Math.max(1, Math.min(24, Math.floor(limit)))
+const COMPLEMENTS = new Map<string, readonly string[]>(Object.entries({
+  'slatkisi-i-grickalice': ['cajevi-i-kafa', 'sokovi-i-napici'],
+  'brasno-zitarice-testenine': ['zacini-i-dodaci', 'med-i-namazi', 'ulja-i-sirce'],
+  'bez-glutena': ['ulja-i-sirce', 'zacini-i-dodaci'],
+  'orasasti-plodovi-semenke': ['med-i-namazi', 'brasno-zitarice-testenine'],
+  'cajevi-i-kafa': ['med-i-namazi', 'slatkisi-i-grickalice'],
+  'sokovi-i-napici': ['slatkisi-i-grickalice', 'orasasti-plodovi-semenke'],
+  'med-i-namazi': ['cajevi-i-kafa', 'brasno-zitarice-testenine'],
+  'ulja-i-sirce': ['zacini-i-dodaci', 'brasno-zitarice-testenine'],
+  'zacini-i-dodaci': ['ulja-i-sirce', 'gotova-hrana-i-konzerve'],
+  'sportska-ishrana': ['sokovi-i-napici', 'orasasti-plodovi-semenke'],
+  'veganski-proizvodi': ['brasno-zitarice-testenine', 'orasasti-plodovi-semenke'],
+  'mlecni-i-rashladjeni': ['med-i-namazi', 'zacini-i-dodaci'],
+  'gotova-hrana-i-konzerve': ['zacini-i-dodaci', 'ulja-i-sirce'],
+  'za-torte-i-proslave': ['brasno-zitarice-testenine', 'zacini-i-dodaci'],
+}))
+
+type PairingSource = { category_slug: string | null; recommendation_category_id: number | null }
+
+/** Explicit selections from the product editor come before the store's default category pairings. */
+export async function getCartAddOns(ids: number[], courier: boolean): Promise<PublicProduct[]> {
+  if (!ids.length) return []
+  const sql = getSql()
+  const seeds = await sql<PairingSource[]>`
+    select c.slug as category_slug, p.recommendation_category_id
+    from shop.products p
+    left join shop.categories c on c.id = p.category_id
+    where p.id in ${sql(ids)} and ${visibleWhere(sql)} and p.stock_status <> 'nema'
+  `
+  const custom = Array.from(new Set(seeds.flatMap(seed => seed.recommendation_category_id === null ? [] : [seed.recommendation_category_id])))
+  const suggested = Array.from(new Set(seeds.flatMap(seed => seed.category_slug === null || seed.recommendation_category_id !== null
+    ? []
+    : COMPLEMENTS.get(seed.category_slug) ?? [])))
+  if (custom.length === 0 && suggested.length === 0) return []
+
+  const isCustom = custom.length ? sql`p.category_id in ${sql(custom)}` : sql`false`
+  const isSuggested = suggested.length ? sql`c.slug in ${sql(suggested)}` : sql`false`
+  const rows = await sql<ProductRow[]>`
+    select ${productColumns(sql, false)}
+    from shop.products p
+    join shop.categories c on c.id = p.category_id
+    where ${visibleWhere(sql)}
+      and (${isCustom} or ${isSuggested})
+      and p.id not in ${sql(ids)}
+      and p.stock_status <> 'nema'
+      and ${effectivePrice(sql)} > 0
+      and (not ${courier} or not p.pickup_only)
+    order by (case when ${isCustom} then 0 else 1 end), p.featured desc, (p.image_id is not null) desc, p.popularity desc, p.id
+    limit 4
+  `
+  return rows.map(rowToPublicProduct)
+}
+
+export async function getPriceAlternatives(product: PublicProduct) {
+  if (product.categoryId === null) return { lower: [], higher: [] }
+  const sql = getSql()
+  async function read(lower: boolean): Promise<PublicProduct[]> {
+    const price = effectivePrice(sql)
+    const comparison = lower ? sql`${price} < ${product.price}` : sql`${price} > ${product.price}`
+    const direction = lower ? sql`desc` : sql`asc`
     const rows = await sql<ProductRow[]>`
       select ${productColumns(sql, false)}
       from shop.products p
-      left join shop.categories c on c.id = p.category_id
-      where ${visibleWhere(sql)}
-        and p.id <> ${productId}
-        and p.stock_status <> 'nema'
-        ${categoryId === null ? sql`` : sql`and p.category_id = ${categoryId}`}
-      order by p.popularity desc, p.id
-      limit ${n}
+      join shop.categories c on c.id = p.category_id
+      where ${visibleWhere(sql)} and p.category_id = ${product.categoryId}
+        and p.id <> ${product.id} and p.unit = ${product.unit}
+        and p.stock_status <> 'nema' and ${price} > 0 and ${comparison}
+        and (${product.pickupOnly} or not p.pickup_only)
+      order by ${price} ${direction}, p.popularity desc, p.id
+      limit 2
     `
     return rows.map(rowToPublicProduct)
-  },
-  ['shop-related-v1'],
-  { revalidate: 300, tags: [CATALOG_TAG] },
-)
+  }
+  const [lower, higher] = await Promise.all([read(true), read(false)])
+  return { lower, higher }
+}
 
 /** Izdvojeni artikli za početnu stranu prodavnice (dopunjeno najpopularnijim). */
 export const getFeaturedProducts = unstable_cache(

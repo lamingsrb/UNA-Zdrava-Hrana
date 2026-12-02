@@ -2,6 +2,7 @@
 // nalog, korpa), sadržaj strane, podnožje i klijentska ostrva korpe (fioka, obaveštenje, donja traka).
 // Kategorije za traku čitamo uz zaštitu — ako baza nije dostupna, traka ostaje samo sa pretragom.
 // Bez šablona naslova: važi korenski '%s | UNA Zdrava Hrana Kragujevac'.
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { UiProvider } from '@/components/admin/ui'
 import { CartAddedNotice } from '@/components/shop/storefront/CartAddedNotice'
@@ -15,6 +16,11 @@ import { isShopConfigured } from '@/lib/shop/db'
 
 // Spisak kategorija u traci osvežava se najkasnije na pet minuta i na stranama koje se inače ne menjaju.
 export const revalidate = 300
+
+export const metadata: Metadata = {
+  manifest: '/prodavnica/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'UNA Prodavnica', statusBarStyle: 'default' },
+}
 
 async function loadToolbarCategories(): Promise<ToolbarCategory[]> {
   if (!isShopConfigured()) return []
@@ -44,8 +50,8 @@ export default async function ShopLayout({ children }: { children: ReactNode }) 
       >
         Preskoči na sadržaj
       </a>
-      <Header solid />
-      <div className="pt-16 sm:pt-[76px]">
+      <div className="hidden sm:block"><Header solid /></div>
+      <div className="sm:pt-[76px]">
         <ShopToolbar categories={categories} />
         <main id="sadrzaj" tabIndex={-1} className="min-h-[60vh] focus:outline-none">
           {children}

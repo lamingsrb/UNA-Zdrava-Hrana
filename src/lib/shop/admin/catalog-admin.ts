@@ -113,6 +113,7 @@ const productFields = {
   slug: slugSchema,
   brand: optionalText(PRODUCT_LIMITS.brandMax, `Brend može imati najviše ${PRODUCT_LIMITS.brandMax} znakova.`),
   categoryId: categoryIdSchema,
+  recommendationCategoryId: categoryIdSchema,
   description: optionalText(
     PRODUCT_LIMITS.descriptionMax,
     `Opis može imati najviše ${PRODUCT_LIMITS.descriptionMax} znakova.`,
@@ -120,6 +121,7 @@ const productFields = {
   tags: tagsSchema,
   price: moneySchema('cenu'),
   compareAtPrice: moneySchema('staru cenu').nullable(),
+  promotionPrice: moneySchema('akcijsku cenu').nullable(),
   unit: z.enum(UNITS, { errorMap: () => ({ message: 'Izaberite jedinicu: komad ili kilogram.' }) }),
   qtyStep: quantitySchema(
     {
@@ -167,10 +169,12 @@ export const productCreateSchema = z
     slug: productFields.slug.optional(),
     brand: productFields.brand.optional(),
     categoryId: productFields.categoryId.optional(),
+    recommendationCategoryId: productFields.recommendationCategoryId.optional(),
     description: productFields.description.optional(),
     tags: productFields.tags.optional(),
     price: productFields.price,
     compareAtPrice: productFields.compareAtPrice.optional(),
+    promotionPrice: productFields.promotionPrice.optional(),
     unit: productFields.unit.optional(),
     qtyStep: productFields.qtyStep.optional(),
     minQty: productFields.minQty.optional(),
@@ -191,10 +195,12 @@ export const productPatchSchema = z
     slug: productFields.slug.optional(),
     brand: productFields.brand.optional(),
     categoryId: productFields.categoryId.optional(),
+    recommendationCategoryId: productFields.recommendationCategoryId.optional(),
     description: productFields.description.optional(),
     tags: productFields.tags.optional(),
     price: productFields.price.optional(),
     compareAtPrice: productFields.compareAtPrice.optional(),
+    promotionPrice: productFields.promotionPrice.optional(),
     unit: productFields.unit.optional(),
     qtyStep: productFields.qtyStep.optional(),
     minQty: productFields.minQty.optional(),
@@ -288,6 +294,7 @@ interface ProductRow {
   category_tone: string | null
   price: number | string
   compare_at_price: number | string | null
+  promotion_price: number | string | null
   unit: string
   active: boolean
   featured: boolean
@@ -298,6 +305,7 @@ interface ProductRow {
 }
 
 interface ProductDetailRow extends ProductRow {
+  recommendation_category_id: number | null
   description: string | null
   qty_step: number | string
   min_qty: number | string
@@ -325,12 +333,12 @@ function productColumns(db: ShopDb): Fragment {
   return db`
     p.id, p.slug, p.sku, p.barcode, p.name, p.pos_name, p.brand, p.category_id,
     c.name as category_name, c.icon as category_icon, c.tone as category_tone,
-    p.price, p.compare_at_price, p.unit, p.active, p.featured, p.stock_status, p.image_id,
+    p.price, p.compare_at_price, p.promotion_price, p.unit, p.active, p.featured, p.stock_status, p.image_id,
     p.popularity, p.updated_at`
 }
 
 function detailColumns(db: ShopDb): Fragment {
-  return db`${productColumns(db)}, p.description, p.qty_step, p.min_qty, p.max_per_order, p.pickup_only, p.tags, p.created_at`
+  return db`${productColumns(db)}, p.description, p.recommendation_category_id, p.qty_step, p.min_qty, p.max_per_order, p.pickup_only, p.tags, p.created_at`
 }
 
 function toListItem(row: ProductRow): AdminProductListItem {
@@ -348,6 +356,7 @@ function toListItem(row: ProductRow): AdminProductListItem {
     categoryTone: isCategoryTone(row.category_tone) ? row.category_tone : null,
     price: Number(row.price),
     compareAtPrice: row.compare_at_price === null ? null : Number(row.compare_at_price),
+    promotionPrice: row.promotion_price === null ? null : Number(row.promotion_price),
     unit: row.unit === 'kg' ? 'kg' : 'kom',
     active: Boolean(row.active),
     featured: Boolean(row.featured),
@@ -362,6 +371,7 @@ function toProduct(row: ProductDetailRow): AdminProduct {
   return {
     ...toListItem(row),
     description: row.description,
+    recommendationCategoryId: row.recommendation_category_id,
     qtyStep: Number(row.qty_step),
     minQty: Number(row.min_qty),
     maxPerOrder: Number(row.max_per_order),
@@ -378,10 +388,12 @@ function payloadFromRow(row: ProductDetailRow): ProductPayload {
     slug: product.slug,
     brand: product.brand,
     categoryId: product.categoryId,
+    recommendationCategoryId: product.recommendationCategoryId,
     description: product.description,
     tags: product.tags,
     price: product.price,
     compareAtPrice: product.compareAtPrice,
+    promotionPrice: product.promotionPrice,
     unit: product.unit,
     qtyStep: product.qtyStep,
     minQty: product.minQty,
@@ -496,10 +508,12 @@ const PRODUCT_KEYS: Array<keyof ProductPayload> = [
   'slug',
   'brand',
   'categoryId',
+  'recommendationCategoryId',
   'description',
   'tags',
   'price',
   'compareAtPrice',
+  'promotionPrice',
   'unit',
   'qtyStep',
   'minQty',
@@ -707,6 +721,10 @@ export async function getCatalogOverview(db: ShopDb = getSql()): Promise<Catalog
 export async function listAdminProducts(query: AdminProductQuery, db: ShopDb = getSql()): Promise<AdminProductListResult> {
   const spec = searchSpec(query.q)
   const pageSize = query.pageSize
+  const offers = () => query.offers
+    ? db`p.active and (c.id is null or c.active) and p.stock_status <> 'nema'
+        and (p.promotion_price < p.price or p.compare_at_price > p.price)`
+    : db`true`
 
   const countsQuery = db<CountRow[]>`
     select
@@ -718,7 +736,8 @@ export async function listAdminProducts(query: AdminProductQuery, db: ShopDb = g
       (count(*) filter (where p.image_id is null and ${statusFilter(db, query.status)} and ${featuredFilter(db, query.featured)}))::int as photo_without,
       (count(*) filter (where p.featured and ${statusFilter(db, query.status)} and ${photoFilter(db, query.photo)}))::int as featured
     from shop.products p
-    where ${baseFilter(db, query, spec)}`
+    left join shop.categories c on c.id = p.category_id
+    where ${offers()} and ${baseFilter(db, query, spec)}`
 
   const [countRows, overview] = await Promise.all([countsQuery, getCatalogOverview(db)])
   const c = countRows[0]
@@ -751,7 +770,7 @@ export async function listAdminProducts(query: AdminProductQuery, db: ShopDb = g
       select ${productColumns(db)}
       from shop.products p
       left join shop.categories c on c.id = p.category_id
-      where ${baseFilter(db, query, spec)}
+      where ${offers()} and ${baseFilter(db, query, spec)}
         and ${statusFilter(db, query.status)}
         and ${photoFilter(db, query.photo)}
         and ${featuredFilter(db, query.featured)}
@@ -774,6 +793,12 @@ export async function getAdminProduct(id: number, db: ShopDb = getSql()): Promis
 
 /* =================================================================== izmene proizvoda */
 
+function assertPromotion(value: number | null, regularPrice: number): void {
+  if (value !== null && value >= regularPrice) {
+    throw invalid('promotionPrice', 'Akcijska cena mora biti niža od redovne.')
+  }
+}
+
 export async function createProduct(actor: AuditActor, input: ProductCreateInput): Promise<AdminProduct> {
   const unit = input.unit ?? 'kom'
   const defaults = defaultQuantities(unit, input.price)
@@ -782,10 +807,12 @@ export async function createProduct(actor: AuditActor, input: ProductCreateInput
     slug: resolveSlug(input.slug, input.name),
     brand: input.brand ?? null,
     categoryId: input.categoryId ?? null,
+    recommendationCategoryId: input.recommendationCategoryId ?? null,
     description: input.description ?? null,
     tags: cleanTags(input.tags ?? []),
     price: input.price,
     compareAtPrice: input.compareAtPrice ?? null,
+    promotionPrice: input.promotionPrice ?? null,
     unit,
     qtyStep: input.qtyStep ?? defaults.qtyStep,
     minQty: input.minQty ?? defaults.minQty,
@@ -799,6 +826,7 @@ export async function createProduct(actor: AuditActor, input: ProductCreateInput
     posName: input.posName ?? null,
   }
   assertProductRules(values)
+  assertPromotion(values.promotionPrice, values.price)
 
   let id: number
   try {
@@ -807,11 +835,11 @@ export async function createProduct(actor: AuditActor, input: ProductCreateInput
       const tags: ProductTag[] = values.tags
       const rows = await tx<{ id: number }[]>`
         insert into shop.products (
-          slug, sku, barcode, name, pos_name, brand, category_id, description, price, compare_at_price,
+          slug, sku, barcode, name, pos_name, brand, category_id, description, price, compare_at_price, promotion_price, recommendation_category_id,
           unit, qty_step, min_qty, max_per_order, active, featured, pickup_only, stock_status, search_text, tags
         ) values (
           ${values.slug}, ${values.sku}, ${values.barcode}, ${values.name}, ${values.posName}, ${values.brand},
-          ${values.categoryId}, ${values.description}, ${values.price}, ${values.compareAtPrice},
+          ${values.categoryId}, ${values.description}, ${values.price}, ${values.compareAtPrice}, ${values.promotionPrice}, ${values.recommendationCategoryId},
           ${values.unit}, ${values.qtyStep}, ${values.minQty}, ${values.maxPerOrder}, ${values.active},
           ${values.featured}, ${values.pickupOnly}, ${values.stockStatus}, ${searchTextFor(values, categoryName)},
           ${tx.array(tags)}::text[]
@@ -867,9 +895,11 @@ export async function updateProduct(actor: AuditActor, id: number, patch: Produc
       assign(next, 'name', changes.name)
       assign(next, 'brand', changes.brand)
       assign(next, 'categoryId', changes.categoryId)
+      assign(next, 'recommendationCategoryId', changes.recommendationCategoryId)
       assign(next, 'description', changes.description)
       assign(next, 'price', changes.price)
       assign(next, 'compareAtPrice', changes.compareAtPrice)
+      assign(next, 'promotionPrice', changes.promotionPrice)
       assign(next, 'unit', changes.unit)
       assign(next, 'qtyStep', changes.qtyStep)
       assign(next, 'minQty', changes.minQty)
@@ -884,6 +914,7 @@ export async function updateProduct(actor: AuditActor, id: number, patch: Produc
       if (changes.tags !== undefined) next.tags = cleanTags(changes.tags)
       if (changes.slug !== undefined) next.slug = resolveSlug(changes.slug, next.name)
       assertProductRules(next)
+      if (changes.promotionPrice !== undefined) assertPromotion(next.promotionPrice, next.price)
 
       const fields = changedFields(current, next)
       if (fields.length === 0) return false
@@ -900,9 +931,11 @@ export async function updateProduct(actor: AuditActor, id: number, patch: Produc
           pos_name = ${next.posName},
           brand = ${next.brand},
           category_id = ${next.categoryId},
+          recommendation_category_id = ${next.recommendationCategoryId},
           description = ${next.description},
           price = ${next.price},
           compare_at_price = ${next.compareAtPrice},
+          promotion_price = ${next.promotionPrice},
           unit = ${next.unit},
           qty_step = ${next.qtyStep},
           min_qty = ${next.minQty},
@@ -917,6 +950,7 @@ export async function updateProduct(actor: AuditActor, id: number, patch: Produc
 
       const details: Record<string, unknown> = { fields, name: next.name }
       if (fields.indexOf('price') !== -1) details.price = { from: current.price, to: next.price }
+      if (fields.includes('promotionPrice')) details.promotionPrice = { from: current.promotionPrice, to: next.promotionPrice }
       if (fields.indexOf('active') !== -1) details.active = next.active
       if (fields.indexOf('stockStatus') !== -1) details.stockStatus = next.stockStatus
       await logAudit(actor, { action: 'product.update', entity: 'product', entityId: id, details }, tx)

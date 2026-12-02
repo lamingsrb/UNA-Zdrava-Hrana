@@ -221,6 +221,7 @@ export interface AdminProductListItem {
   categoryTone: CategoryTone | null
   price: number
   compareAtPrice: number | null
+  promotionPrice: number | null
   unit: Unit
   active: boolean
   featured: boolean
@@ -231,6 +232,7 @@ export interface AdminProductListItem {
 }
 
 export interface AdminProduct extends AdminProductListItem {
+  recommendationCategoryId: number | null
   description: string | null
   qtyStep: number
   minQty: number
@@ -271,6 +273,7 @@ export interface AdminProductListResult {
 
 /** Telo POST /api/admin/proizvodi (sva polja) i PATCH /api/admin/proizvodi/[id] (bilo koji podskup). */
 export interface ProductPayload {
+  recommendationCategoryId: number | null
   name: string
   /** prazno = napravi iz naziva */
   slug: string
@@ -280,6 +283,7 @@ export interface ProductPayload {
   tags: ProductTag[]
   price: number
   compareAtPrice: number | null
+  promotionPrice: number | null
   unit: Unit
   qtyStep: number
   minQty: number
@@ -365,6 +369,7 @@ export interface AdminProductQuery {
   status: AdminStatusFilter
   photo: AdminPhotoFilter
   featured: boolean
+  offers?: boolean
   sort: AdminProductSort
   page: number
   pageSize: number
@@ -426,7 +431,7 @@ export function parseAdminProductQuery(get: QueryGetter): AdminProductQuery {
     ? Math.min(ADMIN_MAX_PAGE_SIZE, Math.max(10, parseInt(rawSize, 10)))
     : ADMIN_PAGE_SIZE
 
-  return { q, category, status, photo, featured, sort, page, pageSize }
+  return { q, category, status, photo, featured, offers: get('akcije') === '1', sort, page, pageSize }
 }
 
 /** Upit -> query string (bez "?"), podrazumevane vrednosti se izostavljaju. */
@@ -438,6 +443,7 @@ export function adminProductQueryString(query: Partial<AdminProductQuery>): stri
   else if (typeof query.category === 'number') params.set('kategorija', String(query.category))
   if (query.status && query.status !== 'sve') params.set('status', query.status)
   if (query.photo && query.photo !== 'sve') params.set('foto', query.photo)
+  if (query.offers) params.set('akcije', '1')
   if (query.featured) params.set('istaknuto', '1')
   if (query.sort && query.sort !== 'popularno') params.set('sort', query.sort)
   if (query.page && query.page > 1) params.set('strana', String(query.page))

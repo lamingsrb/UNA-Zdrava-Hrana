@@ -4,6 +4,7 @@ import { advisoryLock, getSql, iso, isoRequired, withTransaction, type ShopDb, t
 import { ERROR_MESSAGES, ShopError } from './errors'
 import { sha256Hex, trackingToken, verifyTrackingToken } from './crypto'
 import { courierDisplayName, formatQty, parseOrderCode, roundMoney, roundQty } from './format'
+import { effectivePrice } from './price-sql'
 import { ORDER_STATUSES, canTransition, isBackward } from './order-status'
 import { readSettings } from './catalog'
 import { likePattern } from './search'
@@ -295,7 +296,7 @@ export async function createOrder(
     }
 
     const products = await tx<OrderProductRow[]>`
-      select p.id, p.sku, p.barcode, p.name, p.pos_name, p.unit, p.price, p.min_qty, p.max_per_order,
+      select p.id, p.sku, p.barcode, p.name, p.pos_name, p.unit, ${effectivePrice(tx)} as price, p.min_qty, p.max_per_order,
              p.stock_status, p.pickup_only
       from shop.products p
       where p.id in ${tx(ids)}

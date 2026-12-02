@@ -51,7 +51,7 @@ export function CategoryChips({
           return (
             <li key={category.slug} className="shrink-0">
               <Link
-                href={categoryUrl(category.slug)}
+                href={categoryUrl(category.slug)} prefetch={false}
                 aria-current={active ? 'page' : undefined}
                 className={`${base} ${
                   active

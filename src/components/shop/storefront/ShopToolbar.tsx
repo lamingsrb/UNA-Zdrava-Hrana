@@ -96,10 +96,16 @@ export function ShopToolbar({ categories }: { categories: ToolbarCategory[] }) {
   return (
     <div
       data-testid="shop-toolbar"
-      className="sticky top-16 z-30 border-b border-cream-200 bg-cream-50/90 backdrop-blur-md sm:top-[76px]"
+      className="sticky top-0 z-30 border-b border-cream-200 bg-cream-50/90 backdrop-blur-md sm:top-[76px]"
     >
       <div className="container-custom">
-        <div className="relative flex items-center gap-2 py-2.5 sm:gap-3">
+        <div className="flex items-center justify-between gap-2 pt-[max(.5rem,env(safe-area-inset-top))] sm:hidden">
+          <Link href={SHOP_BASE} className="inline-flex min-h-9 items-center gap-2 font-display text-xl font-semibold text-forest-900" aria-label="UNA Prodavnica">
+            <span className="grid h-7 w-7 place-items-center rounded-lg bg-leaf-700 font-sans text-sm font-black text-cream-50" aria-hidden="true">U</span>
+            UNA Prodavnica
+          </Link>
+        </div>
+        <div className="relative flex items-center gap-2 pb-2 pt-1.5 sm:gap-3 sm:py-2.5">
           <CategoryMenu categories={categories} />
           <Suspense fallback={<SearchBox initialQuery="" />}>
             <SearchFromUrl />

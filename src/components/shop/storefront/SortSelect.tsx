@@ -19,10 +19,11 @@ export interface SortSelectProps {
   options: SortOption[]
   /** trenutna pretraga koja ostaje posle promene sortiranja */
   q?: string
+  offers?: boolean
   className?: string
 }
 
-export function SortSelect({ basePath, value, options, q = '', className = '' }: SortSelectProps) {
+export function SortSelect({ basePath, value, options, q = '', offers = false, className = '' }: SortSelectProps) {
   const router = useRouter()
   const [pending, startTransition] = useTransition()
   const selectId = `sort-${basePath.replace(/[^a-z0-9]+/gi, '-')}`
@@ -30,12 +31,13 @@ export function SortSelect({ basePath, value, options, q = '', className = '' }:
   const onChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const next = event.target.value
     startTransition(() => {
-      router.push(listHref(basePath, { q, sort: next, strana: 1 }), { scroll: false })
+      router.push(listHref(basePath, { q, sort: next, strana: 1, akcije: offers }), { scroll: false })
     })
   }
 
   return (
     <form action={basePath} method="get" className={`flex items-center gap-2 ${className}`}>
+      {offers ? <input type="hidden" name="akcije" value="1" /> : null}
       {q ? <input type="hidden" name="q" value={q} /> : null}
       <label htmlFor={selectId} className="shrink-0 font-sans text-sm font-semibold text-forest-800/80">
         Poređaj

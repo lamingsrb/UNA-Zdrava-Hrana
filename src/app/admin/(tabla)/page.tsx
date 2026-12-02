@@ -9,7 +9,7 @@ import { DEFAULT_STATS_PERIOD, getAdminStats, parseStatsPeriod, type AdminStats 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Pregled',
+  title: 'Founder centar',
 }
 
 export default async function AdminOverviewPage({

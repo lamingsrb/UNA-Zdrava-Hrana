@@ -62,10 +62,12 @@ interface FormState {
   slugTouched: boolean
   brand: string
   categoryId: string
+  recommendationCategoryId: string
   description: string
   tags: ProductTag[]
   price: string
   compareAtPrice: string
+  promotionPrice: string
   unit: Unit
   qtyStep: string
   minQty: string
@@ -90,10 +92,12 @@ function toForm(product: AdminProduct | null): FormState {
       slugTouched: false,
       brand: '',
       categoryId: '',
+      recommendationCategoryId: '',
       description: '',
       tags: [],
       price: '',
       compareAtPrice: '',
+      promotionPrice: '',
       unit: 'kom',
       qtyStep: formatDecimalInput(q.qtyStep, 3),
       minQty: formatDecimalInput(q.minQty, 3),
@@ -113,10 +117,12 @@ function toForm(product: AdminProduct | null): FormState {
     slugTouched: true,
     brand: product.brand || '',
     categoryId: product.categoryId === null ? '' : String(product.categoryId),
+    recommendationCategoryId: product.recommendationCategoryId === null ? '' : String(product.recommendationCategoryId),
     description: product.description || '',
     tags: product.tags.slice(),
     price: formatDecimalInput(product.price),
     compareAtPrice: formatDecimalInput(product.compareAtPrice),
+    promotionPrice: formatDecimalInput(product.promotionPrice),
     unit: product.unit,
     qtyStep: formatDecimalInput(product.qtyStep, 3),
     minQty: formatDecimalInput(product.minQty, 3),
@@ -137,10 +143,12 @@ function payloadOf(product: AdminProduct): ProductPayload {
     slug: product.slug,
     brand: product.brand,
     categoryId: product.categoryId,
+    recommendationCategoryId: product.recommendationCategoryId,
     description: product.description,
     tags: product.tags.slice(),
     price: product.price,
     compareAtPrice: product.compareAtPrice,
+    promotionPrice: product.promotionPrice,
     unit: product.unit,
     qtyStep: product.qtyStep,
     minQty: product.minQty,
@@ -179,6 +187,11 @@ function buildPayload(form: FormState): { payload: ProductPayload | null; errors
     else if (price !== null && compareAtPrice <= price) errors.compareAtPrice = 'Stara cena mora biti veća od trenutne cene.'
   }
 
+  const promotionPrice = form.promotionPrice.trim() ? parseDecimalInput(form.promotionPrice) : null
+  if (form.promotionPrice.trim() && (promotionPrice === null || promotionPrice <= 0)) {
+    errors.promotionPrice = 'Unesite akcijsku cenu veću od nule.'
+  }
+
   // količine: tačka je uvek decimalni zarez („0.500" kg nije 500 kg)
   const qtyStep = parseDecimalInput(form.qtyStep, QUANTITY_INPUT)
   const minQty = parseDecimalInput(form.minQty, QUANTITY_INPUT)
@@ -208,10 +221,12 @@ function buildPayload(form: FormState): { payload: ProductPayload | null; errors
       slug,
       brand: text(form.brand),
       categoryId: form.categoryId ? Number(form.categoryId) : null,
+      recommendationCategoryId: form.recommendationCategoryId ? Number(form.recommendationCategoryId) : null,
       description: text(form.description),
       tags: PRODUCT_TAGS.filter((t) => form.tags.indexOf(t) !== -1),
       price: price as number,
       compareAtPrice,
+      promotionPrice,
       unit: form.unit,
       qtyStep: qtyStep as number,
       minQty: minQty as number,
@@ -239,10 +254,12 @@ const PAYLOAD_KEYS: Array<keyof ProductPayload> = [
   'slug',
   'brand',
   'categoryId',
+  'recommendationCategoryId',
   'description',
   'tags',
   'price',
   'compareAtPrice',
+  'promotionPrice',
   'unit',
   'qtyStep',
   'minQty',
@@ -578,7 +595,7 @@ export function ProductEditor({
             </Section>
 
             <Section id="cena" title="Cena i količina">
-              <Field label="Cena" htmlFor="p-price" required error={errors.price} hint={kg ? 'Cena za 1 kg' : 'Cena za 1 komad'}>
+              <Field label="Redovna cena" htmlFor="p-price" required error={errors.price} hint={kg ? 'Cena za 1 kg' : 'Cena za 1 komad'}>
                 <TextInput
                   id="p-price"
                   inputMode="decimal"
@@ -589,10 +606,10 @@ export function ProductEditor({
                 />
               </Field>
               <Field
-                label="Stara cena (akcija)"
+                label="Ranija cena"
                 htmlFor="p-compare"
                 error={errors.compareAtPrice}
-                hint="Prazno = nema akcije. Mora biti veća od cene."
+                hint="Unesite samo ako želite da prikažete raniju, višu cenu."
               >
                 <TextInput
                   id="p-compare"
@@ -600,6 +617,21 @@ export function ProductEditor({
                   value={form.compareAtPrice}
                   onChange={(e) => update('compareAtPrice', e.target.value)}
                   invalid={!!errors.compareAtPrice}
+                  trailing="RSD"
+                />
+              </Field>
+              <Field
+                label="Online akcijska cena"
+                htmlFor="p-promotion"
+                error={errors.promotionPrice}
+                hint="Niža je od redovne. Ostavite prazno da završite akciju. Uvoz iz kase menja redovnu cenu."
+              >
+                <TextInput
+                  id="p-promotion"
+                  inputMode="decimal"
+                  value={form.promotionPrice}
+                  onChange={(e) => update('promotionPrice', e.target.value)}
+                  invalid={!!errors.promotionPrice}
                   trailing="RSD"
                 />
               </Field>
@@ -629,10 +661,31 @@ export function ProductEditor({
               </Field>
               {priceValue !== null && priceValue > 0 ? (
                 <p className={`self-end pb-3 text-sm ${ADMIN.muted}`}>
-                  Kupac vidi: <span className="font-semibold text-cream-50">{formatRsd(priceValue)}</span>
+                  Kupac vidi: <span className="font-semibold text-cream-50">{formatRsd(Math.min(priceValue, parseDecimalInput(form.promotionPrice) || priceValue))}</span>
                   {kg ? ' / kg' : ''}
                 </p>
               ) : null}
+            </Section>
+
+            <Section id="preporuke" title="Preporuke">
+              <Field
+                label="Šta ponuditi uz ovaj proizvod"
+                htmlFor="p-recommendation"
+                error={errors.recommendationCategoryId}
+                hint="Automatski prikaz bira dopunske proizvode iz srodnih kategorija."
+              >
+                <select
+                  id="p-recommendation"
+                  value={form.recommendationCategoryId}
+                  onChange={(event) => update('recommendationCategoryId', event.target.value)}
+                  className="min-h-11 w-full rounded-xl border border-cream-100/15 bg-forest-950 px-3 text-sm text-cream-50"
+                >
+                  <option value="">Automatski</option>
+                  {categories.map((category) => (
+                    <option key={category.id} value={String(category.id)}>{category.name}</option>
+                  ))}
+                </select>
+              </Field>
             </Section>
 
             <Section id="kasa" title="Kasa" description="Radnice po ovim podacima kucaju porudžbinu na kasi.">
