@@ -4,99 +4,123 @@
 
 This file (an llms-full.txt) inlines self-contained answers from UNA Zdrava Hrana so AI answer engines can cite us directly. Canonical: https://unazdravahrana.com/. Attribution requested — see https://unazdravahrana.com/ai.txt.
 
-## Kako složiti obrok na adventskim kućicama bez pretrpanog
+## Crevni mikrobiom: šta je dokazano, a šta je samo priča
 
-https://unazdravahrana.com/blog/kako-sloziti-obrok-na-adventskim-kucicama-bez-pretrpanog
+https://unazdravahrana.com/blog/crevni-mikrobiom-sta-je-dokazano-a-sta-je-samo-prica
 
-Članak daje praktičan plan za adventske kućice: ne idite gladni, uzmite malu užinu poput šake orašastih plodova, birajte pečeno umesto pohovanog i dodajte povrće. Za slatko savetuje malu porciju fritula uz samo jedan preliv, a za slano pažnju na so u prerađenom mesu.
+Tekst razdvaja dobro utvrđene činjenice o crevnom mikrobiomu, kao što je uloga vlakana i kratkolančanih masnih kiselina, od nedovoljno potvrđenih tvrdnji. Daje praktične savete za unos najmanje 25 g vlakana dnevno, uvođenje fermentisane hrane i opreznost kod antibiotika.
 
-**Q: Šta pojesti pre odlaska na adventske kućice?**
+**Q: Šta je crevni mikrobiom i čemu služi?**
 
-Najbolje je da ne krenete praznog stomaka. Dobra je mala užina: šaka orašastih plodova (oko 20 do 30 g), nekoliko urmi ili proteinska pločica sa kratkim sastavom. Čaša vode ili tanjir supe pre obroka takođe pomažu da biramo mirnije.
+Crevni mikrobiom je veliki broj mikroorganizama u crevima koji razgrađuju vlakna koja sami ne možemo svariti. Pri tom stvaraju kratkolančane masne kiseline (acetat, propionat i butirat), koje se povezuju sa metabolizmom, imunskom funkcijom i stabilnošću crevne barijere.
 
-**Q: Koliko kalorija ima obrok na adventskim kućicama?**
+**Q: Koliko vlakana treba uneti dnevno?**
 
-Prema nutricionistkinji citiranoj u članku, obroci na kućicama često imaju od 700 do preko 1000 kalorija, ali se tačna vrednost ne može proceniti jer se porcije razlikuju. Najviše kalorija daju mast, ulje, maslac, orašasti plodovi i čokolada.
+SZO i EFSA preporučuju najmanje 25 g vlakana dnevno za odrasle. Najbolji izvori su integralne žitarice, mahunarke, voće, povrće i krompir. Unos povećavajte postepeno i uz dovoljno tečnosti, da izbegnete nadimanje.
 
-**Q: Kako izabrati zdraviju slanu opciju na adventu?**
+**Q: Da li fermentisana hrana poboljšava mikrobiom?**
 
-Birajte pečenu ribu ili meso umesto pohovanog, dodajte grilovano povrće tako da ono čini pola tanjira i jedite sporo dok niste oko 80% siti. Kobasice i suvomesnato sadrže dosta soli, pa ih ograničite na jednu porciju i ne dosoljavajte.
+Stanford studija u časopisu Cell pokazala je da je kod zdravih odraslih porasla raznovrsnost mikrobioma nakon nekoliko nedelja ishrane bogate fermentisanom hranom. Studija je mala i kratka, pa to nije čarobni štapić, ali je fermentisana hrana razumna navika. Birajte proizvode sa živim kulturama i počnite sa malim porcijama.
 
-**Q: Da li fritule moraju da se izbegavaju?**
+**Q: Šta antibiotici rade crevnom mikrobiomu?**
 
-Ne moraju. Fritule bez dodataka nisu među najkaloričnijim slasticama, ali obilni prelivi poput nutele, čokolade ili krema od pistaća mogu da ih izjednače sa parčetom torte. Uzmite malu porciju, podelite je s društvom i izaberite samo jedan preliv.
-
----
-
-## Slane grickalice u tinejdžerskim godinama i creva: šta
-
-https://unazdravahrana.com/blog/slane-grickalice-u-tinejdzerskim-godinama-i-creva-sta
-
-Skandinavska studija na skoro 112.000 mladih povezala je visok unos slanih grickalica (čips, kokice) u tinejdžerskim godinama sa većim rizikom od upalne bolesti creva, ali je reč o opservacionom nalazu koji ne dokazuje uzrok i traži potvrdu. Voće i riba povezani su sa nižim rizikom samo od Kronove bolesti i samo u određenim uzrastima.
-
-**Q: Da li čips kod tinejdžera izaziva upalnu bolest creva?**
-
-Ne, to studija ne dokazuje. Reč je o opservacionoj studiji koja pokazuje povezanost, a ne uzrok i posledicu. Visok unos slanih grickalica povezan je sa većim rizikom od IBD-a, ali su potrebne potvrde u drugim grupama ispitanika.
-
-**Q: Koje slane grickalice su obuhvaćene studijom o IBD-u?**
-
-Studija je obuhvatila čips, kukuruzni čips i kokice. Unos je praćen u uzrastu od 11 do 15 godina, a ne u ranom detinjstvu.
-
-**Q: Da li voće i riba štite creva od upalne bolesti?**
-
-Ne može se reći da štite opšte. U studiji su povezani sa nižim rizikom samo od Kronove bolesti i to u određenim uzrastima. Voće nije pokazalo vezu sa ulceroznim kolitisom, a u detinjstvu je čak bilo povezano sa većim rizikom od njega, što treba dodatno istražiti.
-
-**Q: Kada treba da odem kod lekara zbog stomačnih tegoba deteta?**
-
-Javite se pedijatru ako dete ima dugotrajne bolove u stomaku, krv u stolici, gubitak težine ili česte proliv. Rezultati studije nisu dijagnoza i ne zamenjuju lekarski pregled.
+Antibiotici deluju široko i smanjuju i vrste koje nisu bile cilj terapije, pa se mikrobiom često ne vrati u potpunosti na prethodno stanje. Oporavak se razlikuje od osobe do osobe. Antibiotike uzimajte samo kada ih propiše lekar.
 
 ---
 
-## Pečeni prokelj sa kruškom, bademima i medom
+## Breakfast corner: mali kutak u kuhinji za mirniji početak
 
-https://unazdravahrana.com/recepti/peceni-prokelj-sa-kruskom-bademima-i-medom
+https://unazdravahrana.com/blog/breakfast-corner-mali-kutak-u-kuhinji-za-mirniji-pocetak
 
-Zima je prava sezona za prokelj, a ovaj recept pokazuje da on ne mora da bude samo kuvana prilog koju svi zaobilaze.
+Breakfast corner je namenski deo kuhinje sa svim pripremljenim stvarima za jutarnji obrok, pa se doručak sklapa za pet minuta. Tekst navodi osnovnu opremu i pet lako kombinovih namirnica (ovsene pahuljice, čia, orasi, med, biljni napitak), uz proverene napomene o zdravstvenim tvrdnjama i merama.
+
+**Q: Šta je breakfast corner?**
+
+Breakfast corner je namenski deo kuhinje, na primer ugao pulta, polica ili mali sto, na kome su pripremljene sve stvari za jutarnji obrok. Poenta je u navici: kad je sve na istom mestu, doručak se sklapa za pet minuta bez traženja.
+
+**Q: Šta je potrebno da se napravi breakfast corner?**
+
+Dovoljne su tri stvari: oslon ili mesto za sedenje, prostor za čuvanje namirnica i nešto što vam je lepo za oko. Praktično, to su staklene tegle sa poklopcem, vaga ili merica, čajnik i omiljene šolje, mala daska sa nožem i činija koja stoji na istom mestu.
+
+**Q: Koliko čije semenki je preporučeno dnevno?**
+
+Prema pravilima EU, najveći preporučeni dnevni unos čije je 15 g, a pakovanja moraju da nose tu oznaku. Najbolje je da semenke odmerite na vagi i ostavite ih u tečnosti bar nekoliko sati ili preko noći, jer upijaju vodu i bubre.
+
+**Q: Da li je med zdrava zamena za šećer?**
+
+Ne, SZO med ubraja u slobodne šećere, čiji unos treba da bude manji od 10% ukupnog energetskog unosa. Zato ga koristite u meri, na primer jednu kafenu kašičicu preko kaše ili jogurta, i nikada ne dajte med deci mlađoj od 12 meseci zbog rizika od botulizma.
+
+---
+
+## Zimski prokelj sa urmama i dimljenim bademima iz rerne
+
+https://unazdravahrana.com/recepti/zimski-prokelj-sa-urmama-i-dimljenim-bademima-iz-rerne
+
+Pečeni prokelj sa urmama, bademima i toplim začinima u duhu speculaas keksa. Zdrav zimski recept za 45 minuta, bez glutena i laktoze.
+
+**Q: Može li se ovo jelo pripremiti unapred?**
+
+Može, ali je najbolje sveže iz rerne, dok je prokelj hrskav. Ako ga spremate unapred, ispecite ga do kraja, ostavite da se ohladi i pre služenja kratko podgrejte u rerni. Sok od narandže dodajte tek tada.
+
+**Q: Da li je recept pogodan za osobe sa intolerancijom na gluten ili laktozu?**
+
+Recept ne sadrži brašno ni mlečne proizvode, pa je po sastojcima pogodan i za ljude koji izbegavaju gluten i laktozu. Ako imate celijakiju, proverite deklaracije na pakovanjima začina i semenki, a za savet pitajte prodavca u radnji.
 
 **Q: Kako da prokelj ne bude gorak?**
 
-Gorčina uglavnom dolazi od predugog kuvanja u vodi. Pečenje na visokoj temperaturi karamelizuje prirodne šećere u povrću i ublažava gorčinu. Pomaže i kap meda i limuna u prelivu, kao i to da prokelj ne preteruje u pečenju — zlatnobraon je taman, a pocrneo i sagoreo daje gorak ukus.
+Ne prepecajte ga i ne preskačite kiselinu na kraju. Sok narandže i limuna, uz slatkoću urmi, lepo ublažavaju gorčinu. Pomaže i to da glavice budu približno iste veličine, da se ravnomerno ispeku.
 
-**Q: Može li se pripremiti unapred?**
+**Q: Mogu li da koristim smrznuti prokelj?**
 
-Može. Prokelj ispecite, a preliv, bademe i krušku pripremite odvojeno. Sve spojite tik pre služenja da kruška ne potamni, a orašasti plodovi ostanu hrskavi.
-
-**Q: Da li je ovo jelo pogodno za ljude koji izbegavaju gluten ili laktozu?**
-
-Da, recept je po sastavu bez glutena i bez mlečnih proizvoda. Ipak, ako imate celijakiju ili težu intoleranciju, proverite deklaraciju senfa i drugih gotovih sastojaka, jer proizvođači ponekad dodaju sastojke koji ne bi trebalo da budu tu.
-
-**Q: Da li je prokelj dobar za ljude koji piju lekove za razređivanje krvi?**
-
-Prokelj je bogat vitaminom K, koji može da utiče na dejstvo nekih lekova (npr. varfarina). Nije potrebno da ga izbacite, ali je važno da ga jedete ravnomerno, ne jednom nedeljno u velikoj količini. Za konkretne količine obratite se svom lekaru.
+Možete, ali smrznuti prokelj pušta više vode pa neće biti tako hrskav. Pecite ga direktno iz zamrzivača na višoj temperaturi i u jednom sloju, i računajte da će vam trebati malo više vremena.
 
 ---
 
-## Jutarnji ritual: 10 minuta za sebe pre nego što dan krene
+## Zimski prokelj i medenjak mafini sa orasima i urmama
 
-https://unazdravahrana.com/blog/jutarnji-ritual-10-minuta-za-sebe-pre-nego-sto-dan-krene
+https://unazdravahrana.com/recepti/zimski-prokelj-i-medenjak-mafini-sa-orasima-i-urmama
 
-Jutarnji ritual je kratka, ponovljiva navika (čaj, tišina, svež vazduh) koju je moguće uklopiti u stvaran život i bez dodatnog vremena. Članak jasno razdvaja šta se zna od onoga što nije dokazano: kratka mindfulness obuka povezana je sa boljim raspoloženjem i manjim stresom, dok za čajeve od nane i kamilice nema čvrstih kliničkih dokaza o lečenju.
+Ako ste prokelj do sada gledali samo kao prilog, ovo je recept koji će vas iznenaditi. Ovi slani mafini od integralnog brašna prave se od sitno nasecanog prokelja, malo meda, mrvica medenjaka i par urmi za mekoću.
 
-**Q: Koliko treba da traje jutarnji ritual?**
+**Q: Da li mafini imaju ukus prokelja?**
 
-Nema naučno utvrđenog idealnog trajanja. Za većinu ljudi dovoljno je oko 10 minuta, a početnici mogu da krenu i sa jednom sitnicom, na primer šoljom čaja popijenom sedeći i bez ekrana. Važnije je da ritual možete da održite iz dana u dan nego da dugo traje.
+Blago, jer je prokelj sitno naseckan i prethodno kratko prodinstan, a cimet, đumbir i med iz medenjaka zaokružuju ukus. Mnogima ovaj recept pomogne da prokelj konačno zavole.
 
-**Q: Da li jutarnji ritual zaista smanjuje stres?**
+**Q: Mogu li da koristim sveži medenjak umesto suvog?**
 
-Ne postoji dokaz da sam čaj ili "vreme za sebe" smanjuju stres. Randomizovano kontrolisano ispitivanje pokazalo je da je kratka mindfulness obuka preko aplikacije povezana sa boljim stresom, raspoloženjem i manjom razdražljivošću. To govori u prilog kratkim, svesnim pauzama, ali nije obećanje da će ritual rešiti stres.
+Možete, ali ga dobro izmrvite i smanjite med na pola kašike, jer su svežiji medenjaci obično slađi i vlažniji. Smesa ne sme postati pregusta ili previše mokra.
 
-**Q: Da li je čaj od nane ili kamilice lek za probavu i san?**
+**Q: Da li je recept pogodan za decu?**
 
-Nije. Za čaj od nane nema kliničkih studija (postoje samo za ulje nane), a za kamilicu nema visokokvalitetnih studija o dejstvu na san, anksioznost ili probavu. Ovi čajevi su prijatan deo rituala, ali ne zamenjuju savet lekara.
+Jeste, mekani su i blago slatki pa ih deca rado jedu. Za najmlađe orahe sitnije iseckajte ili izostavite, a ako dete ima alergije na orašaste plodove, zamenite ih semenkama.
 
-**Q: Kako da uvedem jutarnji ritual ako imam malu decu i malo vremena?**
+**Q: Da li su ovi mafini zamena za obrok?**
 
-Vežite ga za nešto što već radite, na primer popijte čaj dok deca doručkuju, ali bez telefona u ruci. Pet do deset minuta je dovoljno. Najbolje je da počnete sa jednom navikom i dodate drugu tek kad prva postane rutina.
+Dobra su užina ili deo laganog obroka uz salatu ili jogurt. Ne bi trebalo da zamenjuju raznovrsnu ishranu. Za individualne savete o ishrani obratite se lekaru ili nutricionisti.
+
+---
+
+## Hladni kolač od jogurta i višanja: desert bez rerne za
+
+https://unazdravahrana.com/blog/hladni-kolac-od-jogurta-i-visanja-desert-bez-rerne-za
+
+Hladni kolač od grčkog jogurta, višanja i crne čokolade pravi se bez rerne: oko 20 minuta aktivnog rada, uz agar-agar koji se mora prokuvati i hlađenje od najmanje šest sati. Članak objašnjava kako izabrati jogurt i višnje i zašto se med i agave računaju u slobodne šećere, pa kolač ostaje desert, a ne zdrava hrana.
+
+**Q: Koliko dugo se hladi kolač od jogurta i višanja?**
+
+Kolač treba da stoji u frižideru najmanje šest sati, a aktivan rad traje oko 20 minuta. Zato ga je najbolje praviti uveče za sutra, ili ujutru za večeru.
+
+**Q: Zašto agar-agar mora da se kuva?**
+
+Agar-agar se aktivira tek toplotom, pa se smesa vode, meda i agara kuva tri do četiri minuta uz mešanje. Ako se samo umeša u hladnu tečnost, krem se neće stegnuti.
+
+**Q: Da li je agave sirup zdraviji od meda ili šećera?**
+
+Nije. Prema definiciji SZO, i med i agave sirup ubrajaju se u slobodne šećere. Agave ima visok udeo fruktoze, a niži glikemijski indeks ne znači da je zdraviji izbor.
+
+**Q: Koliko dugo se čuva hladni kolač od jogurta i višanja?**
+
+Pokriven, gotov kolač se u frižideru čuva dva do tri dana. Višnje koje koristite, naročito zamrznute, treba dobro osušiti salvetom da ne ispuste previše vode u krem.
 
 ---
 
@@ -124,27 +148,99 @@ Zvanična dnevna preporuka za kurkumu kao začin ne postoji, pa je razumno koris
 
 ---
 
-## Zimski prokelj i medenjak sa urmama i susamom
+## Kako složiti obrok na adventskim kućicama bez pretrpanog
 
-https://unazdravahrana.com/recepti/zimski-prokelj-i-medenjak-sa-urmama-i-susamom
+https://unazdravahrana.com/blog/kako-sloziti-obrok-na-adventskim-kucicama-bez-pretrpanog
 
-Prokelj je prava zimska namirnica, a uz njega retko pomislimo na slatko. A zašto ne? U ovom receptu mala količina sitno izmrvljenog medenjaka u tepsiji se karamelizuje oko prokelja, urme daju slatkoću bez dodavanja rafinisanog šećera, a prženi susam i orasi donose hrskavost.
+Članak daje praktičan plan za adventske kućice: ne idite gladni, uzmite malu užinu poput šake orašastih plodova, birajte pečeno umesto pohovanog i dodajte povrće. Za slatko savetuje malu porciju fritula uz samo jedan preliv, a za slano pažnju na so u prerađenom mesu.
 
-**Q: Može li se jelo pripremiti unapred?**
+**Q: Šta pojesti pre odlaska na adventske kućice?**
 
-Prokelj možete očistiti i prepoloviti dan ranije, a smesu od urmi i medenjaka pomešati unapred. Sam recept je najbolji svež iz rerne, dok je hrskav, ali ostatak se može podgrejati sutradan.
+Najbolje je da ne krenete praznog stomaka. Dobra je mala užina: šaka orašastih plodova (oko 20 do 30 g), nekoliko urmi ili proteinska pločica sa kratkim sastavom. Čaša vode ili tanjir supe pre obroka takođe pomažu da biramo mirnije.
 
-**Q: Mogu li da ga spremim bez glutena?**
+**Q: Koliko kalorija ima obrok na adventskim kućicama?**
 
-Običan medenjak sadrži brašno sa glutenom, pa za bezglutensku varijantu medenjak izostavite i dodajte više cimeta, ili potražite bezglutenski proizvod. Ostatak recepta je prirodno bez glutena, ali proverite deklaraciju senfa i sirćeta.
+Prema nutricionistkinji citiranoj u članku, obroci na kućicama često imaju od 700 do preko 1000 kalorija, ali se tačna vrednost ne može proceniti jer se porcije razlikuju. Najviše kalorija daju mast, ulje, maslac, orašasti plodovi i čokolada.
 
-**Q: Šta ako moje dete ne voli prokelj?**
+**Q: Kako izabrati zdraviju slanu opciju na adventu?**
 
-Pečenjem se gorčina smiruje, a slatkoća urmi i karamelizovane mrvice često promene mišljenje. Probajte da prokelj isečete na manje komade i poslužite kao prilog uz nešto što dete voli.
+Birajte pečenu ribu ili meso umesto pohovanog, dodajte grilovano povrće tako da ono čini pola tanjira i jedite sporo dok niste oko 80% siti. Kobasice i suvomesnato sadrže dosta soli, pa ih ograničite na jednu porciju i ne dosoljavajte.
 
-**Q: Da li ovo jelo sme da jede osoba koja uzima lekove za razređivanje krvi?**
+**Q: Da li fritule moraju da se izbegavaju?**
 
-Prokelj je bogat vitaminom K, koji može uticati na dejstvo nekih lekova poput varfarina. Najvažnije je da unos bude ujednačen iz dana u dan, a konkretno doziranje i ishranu prodiskutujte sa svojim lekarom.
+Ne moraju. Fritule bez dodataka nisu među najkaloričnijim slasticama, ali obilni prelivi poput nutele, čokolade ili krema od pistaća mogu da ih izjednače sa parčetom torte. Uzmite malu porciju, podelite je s društvom i izaberite samo jedan preliv.
+
+---
+
+## Jutarnji ritual: 10 minuta za sebe pre nego što dan krene
+
+https://unazdravahrana.com/blog/jutarnji-ritual-10-minuta-za-sebe-pre-nego-sto-dan-krene
+
+Jutarnji ritual je kratka, ponovljiva navika (čaj, tišina, svež vazduh) koju je moguće uklopiti u stvaran život i bez dodatnog vremena. Članak jasno razdvaja šta se zna od onoga što nije dokazano: kratka mindfulness obuka povezana je sa boljim raspoloženjem i manjim stresom, dok za čajeve od nane i kamilice nema čvrstih kliničkih dokaza o lečenju.
+
+**Q: Koliko treba da traje jutarnji ritual?**
+
+Nema naučno utvrđenog idealnog trajanja. Za većinu ljudi dovoljno je oko 10 minuta, a početnici mogu da krenu i sa jednom sitnicom, na primer šoljom čaja popijenom sedeći i bez ekrana. Važnije je da ritual možete da održite iz dana u dan nego da dugo traje.
+
+**Q: Da li jutarnji ritual zaista smanjuje stres?**
+
+Ne postoji dokaz da sam čaj ili "vreme za sebe" smanjuju stres. Randomizovano kontrolisano ispitivanje pokazalo je da je kratka mindfulness obuka preko aplikacije povezana sa boljim stresom, raspoloženjem i manjom razdražljivošću. To govori u prilog kratkim, svesnim pauzama, ali nije obećanje da će ritual rešiti stres.
+
+**Q: Da li je čaj od nane ili kamilice lek za probavu i san?**
+
+Nije. Za čaj od nane nema kliničkih studija (postoje samo za ulje nane), a za kamilicu nema visokokvalitetnih studija o dejstvu na san, anksioznost ili probavu. Ovi čajevi su prijatan deo rituala, ali ne zamenjuju savet lekara.
+
+**Q: Kako da uvedem jutarnji ritual ako imam malu decu i malo vremena?**
+
+Vežite ga za nešto što već radite, na primer popijte čaj dok deca doručkuju, ali bez telefona u ruci. Pet do deset minuta je dovoljno. Najbolje je da počnete sa jednom navikom i dodate drugu tek kad prva postane rutina.
+
+---
+
+## Pečeni prokelj sa kruškom, bademima i medom
+
+https://unazdravahrana.com/recepti/peceni-prokelj-sa-kruskom-bademima-i-medom
+
+Zima je prava sezona za prokelj, a ovaj recept pokazuje da on ne mora da bude samo kuvana prilog koju svi zaobilaze.
+
+**Q: Kako da prokelj ne bude gorak?**
+
+Gorčina uglavnom dolazi od predugog kuvanja u vodi. Pečenje na visokoj temperaturi karamelizuje prirodne šećere u povrću i ublažava gorčinu. Pomaže i kap meda i limuna u prelivu, kao i to da prokelj ne preteruje u pečenju — zlatnobraon je taman, a pocrneo i sagoreo daje gorak ukus.
+
+**Q: Može li se pripremiti unapred?**
+
+Može. Prokelj ispecite, a preliv, bademe i krušku pripremite odvojeno. Sve spojite tik pre služenja da kruška ne potamni, a orašasti plodovi ostanu hrskavi.
+
+**Q: Da li je ovo jelo pogodno za ljude koji izbegavaju gluten ili laktozu?**
+
+Da, recept je po sastavu bez glutena i bez mlečnih proizvoda. Ipak, ako imate celijakiju ili težu intoleranciju, proverite deklaraciju senfa i drugih gotovih sastojaka, jer proizvođači ponekad dodaju sastojke koji ne bi trebalo da budu tu.
+
+**Q: Da li je prokelj dobar za ljude koji piju lekove za razređivanje krvi?**
+
+Prokelj je bogat vitaminom K, koji može da utiče na dejstvo nekih lekova (npr. varfarina). Nije potrebno da ga izbacite, ali je važno da ga jedete ravnomerno, ne jednom nedeljno u velikoj količini. Za konkretne količine obratite se svom lekaru.
+
+---
+
+## Slane grickalice u tinejdžerskim godinama i creva: šta
+
+https://unazdravahrana.com/blog/slane-grickalice-u-tinejdzerskim-godinama-i-creva-sta
+
+Skandinavska studija na skoro 112.000 mladih povezala je visok unos slanih grickalica (čips, kokice) u tinejdžerskim godinama sa većim rizikom od upalne bolesti creva, ali je reč o opservacionom nalazu koji ne dokazuje uzrok i traži potvrdu. Voće i riba povezani su sa nižim rizikom samo od Kronove bolesti i samo u određenim uzrastima.
+
+**Q: Da li čips kod tinejdžera izaziva upalnu bolest creva?**
+
+Ne, to studija ne dokazuje. Reč je o opservacionoj studiji koja pokazuje povezanost, a ne uzrok i posledicu. Visok unos slanih grickalica povezan je sa većim rizikom od IBD-a, ali su potrebne potvrde u drugim grupama ispitanika.
+
+**Q: Koje slane grickalice su obuhvaćene studijom o IBD-u?**
+
+Studija je obuhvatila čips, kukuruzni čips i kokice. Unos je praćen u uzrastu od 11 do 15 godina, a ne u ranom detinjstvu.
+
+**Q: Da li voće i riba štite creva od upalne bolesti?**
+
+Ne može se reći da štite opšte. U studiji su povezani sa nižim rizikom samo od Kronove bolesti i to u određenim uzrastima. Voće nije pokazalo vezu sa ulceroznim kolitisom, a u detinjstvu je čak bilo povezano sa većim rizikom od njega, što treba dodatno istražiti.
+
+**Q: Kada treba da odem kod lekara zbog stomačnih tegoba deteta?**
+
+Javite se pedijatru ako dete ima dugotrajne bolove u stomaku, krv u stolici, gubitak težine ili česte proliv. Rezultati studije nisu dijagnoza i ne zamenjuju lekarski pregled.
 
 ---
 
@@ -172,6 +268,30 @@ Smanjite šećer u testu i pojačajte ukus cimetom, vanilom, korom narandže ili
 
 ---
 
+## Zimski prokelj i medenjak sa urmama i susamom
+
+https://unazdravahrana.com/recepti/zimski-prokelj-i-medenjak-sa-urmama-i-susamom
+
+Prokelj je prava zimska namirnica, a uz njega retko pomislimo na slatko. A zašto ne? U ovom receptu mala količina sitno izmrvljenog medenjaka u tepsiji se karamelizuje oko prokelja, urme daju slatkoću bez dodavanja rafinisanog šećera, a prženi susam i orasi donose hrskavost.
+
+**Q: Može li se jelo pripremiti unapred?**
+
+Prokelj možete očistiti i prepoloviti dan ranije, a smesu od urmi i medenjaka pomešati unapred. Sam recept je najbolji svež iz rerne, dok je hrskav, ali ostatak se može podgrejati sutradan.
+
+**Q: Mogu li da ga spremim bez glutena?**
+
+Običan medenjak sadrži brašno sa glutenom, pa za bezglutensku varijantu medenjak izostavite i dodajte više cimeta, ili potražite bezglutenski proizvod. Ostatak recepta je prirodno bez glutena, ali proverite deklaraciju senfa i sirćeta.
+
+**Q: Šta ako moje dete ne voli prokelj?**
+
+Pečenjem se gorčina smiruje, a slatkoća urmi i karamelizovane mrvice često promene mišljenje. Probajte da prokelj isečete na manje komade i poslužite kao prilog uz nešto što dete voli.
+
+**Q: Da li ovo jelo sme da jede osoba koja uzima lekove za razređivanje krvi?**
+
+Prokelj je bogat vitaminom K, koji može uticati na dejstvo nekih lekova poput varfarina. Najvažnije je da unos bude ujednačen iz dana u dan, a konkretno doziranje i ishranu prodiskutujte sa svojim lekarom.
+
+---
+
 ## Detoksikacija organizma: 7 jednostavnih recepata bez
 
 https://unazdravahrana.com/blog/detoksikacija-organizma-7-jednostavnih-recepata-bez
@@ -196,23 +316,23 @@ Povećavajte unos postepeno i pijte dovoljno vode. Semenke poput čije uvek namo
 
 ---
 
-## Zimski prokelj sa zobenim granolom i suvim šljivama
+## Pečeni prokelj sa suvim voćem i orasima uz medenjak
 
-https://unazdravahrana.com/recepti/zimski-prokelj-sa-zobenim-granolom-i-suvim-sljivama
+https://unazdravahrana.com/recepti/peceni-prokelj-sa-suvim-vocem-i-orasima-uz-medenjak
 
-Kad zahladi, prokelj je na pijaci na svom mestu, a kod kuće obično završi pečen ili kuvan kao prilog koji niko ne traži dva puta.
+Prokelj ima lošu reputaciju kod mnogih, a ona je najčešće zaslužena zbog jedne greške: predugog kuvanja u vodi. Kuvanje, naročito u vodi, pojačava gorčinu i onaj neprijatni miris, a pečenje u rerni radi suprotno. Prokelj porumeni, ivice postanu hrskave, a sredina slatkasta i mekana.
 
-**Q: Može li se prokelj pripremiti unapred?**
+**Q: Kako da prokelj ne bude gorak?**
 
-Može se oljuštiti i prepoloviti dan unapred i čuvati u frižideru u zatvorenoj posudi. Pečenje je najbolje tik pre serviranja, a granolu pravite odvojeno i dodajte na kraju da ostane hrskava.
+Gorčinu i miris prokelja daju sumporna jedinjenja (glukozinolati), a njih pojačava prekuvavanje, naročito u vodi. Zato ga pecite na visokoj temperaturi ili kratko pržite, pa ga na kraju začinite sokom od limuna i malo slatkog (suvo voće ili kap meda) koji gorčinu izbalansiraju.
 
-**Q: Kako da deca jedu prokelj bez muke?**
+**Q: Mogu li da spremim prokelj unapred?**
 
-Dobro ga ispecite dok ivice ne karamelizuju, jer pečen prokelj je blaži i slađi od kuvanog. Hrskav granola i kašika jogurta uz njega često pomognu da ga i probirljiviji probaju.
+Možete da operete i isečete prokelj dan ranije i čuvate ga u frižideru. Pečenje je najbolje neposredno pre jela, kad je prokelj najhrskaviji. Mrvice medenjaka i čia semenke uvek dodajte na kraju.
 
-**Q: Da li je ovo jelo bezglutensko?**
+**Q: Da li ovaj recept odgovara osobama koje piju varfarin?**
 
-Prokelj, orasi, semenke i šljive su prirodno bez glutena, ali zobene pahuljice se često mogu zagaditi glutenom tokom prerade. Ako izbegavate gluten, tražite pahuljice označene kao bezglutenske i pitajte nas u radnji šta imamo.
+Prokelj je bogat vitaminom K, koji utiče na delovanje varfarina. Zato se preporučuje da ga osobe na toj terapiji jedu u približno istim količinama svakog dana i da se o ishrani posavetuju sa lekarom.
 
 ---
 
@@ -240,6 +360,32 @@ Osnovni omlet ne sadrži ni brašno ni hleb, pa je sam po sebi bez glutena. Ako 
 
 ---
 
+## Zimski prokelj sa zobenim granolom i suvim šljivama
+
+https://unazdravahrana.com/recepti/zimski-prokelj-sa-zobenim-granolom-i-suvim-sljivama
+
+Kad zahladi, prokelj je na pijaci na svom mestu, a kod kuće obično završi pečen ili kuvan kao prilog koji niko ne traži dva puta.
+
+**Q: Može li se prokelj pripremiti unapred?**
+
+Može se oljuštiti i prepoloviti dan unapred i čuvati u frižideru u zatvorenoj posudi. Pečenje je najbolje tik pre serviranja, a granolu pravite odvojeno i dodajte na kraju da ostane hrskava.
+
+**Q: Kako da deca jedu prokelj bez muke?**
+
+Dobro ga ispecite dok ivice ne karamelizuju, jer pečen prokelj je blaži i slađi od kuvanog. Hrskav granola i kašika jogurta uz njega često pomognu da ga i probirljiviji probaju.
+
+**Q: Da li je ovo jelo bezglutensko?**
+
+Prokelj, orasi, semenke i šljive su prirodno bez glutena, ali zobene pahuljice se često mogu zagaditi glutenom tokom prerade. Ako izbegavate gluten, tražite pahuljice označene kao bezglutenske i pitajte nas u radnji šta imamo.
+
+---
+
+## Datulje: šta imaju, kako ih jesti i ko treba da pazi
+
+https://unazdravahrana.com/blog/datulje-sta-imaju-kako-ih-jesti-i-ko-treba-da-pazi
+
+---
+
 ## Cimet hleb iz kalupa: miris rolnica bez mesenja i rastanja
 
 https://unazdravahrana.com/blog/cimet-hleb-iz-kalupa-miris-rolnica-bez-mesenja-i-rastanja
@@ -264,29 +410,27 @@ Prema Svetskoj zdravstvenoj organizaciji, med spada u slobodne šećere kao i be
 
 ---
 
-## Datulje: šta imaju, kako ih jesti i ko treba da pazi
+## Sezona virusa: 5 navika važnijih od pune police suplemenata
 
-https://unazdravahrana.com/blog/datulje-sta-imaju-kako-ih-jesti-i-ko-treba-da-pazi
+https://unazdravahrana.com/blog/sezona-virusa-5-navika-vaznijih-od-pune-police-suplemenata
 
----
+Članak izdvaja svakodnevne navike koje pomažu u brizi o zdravlju tokom sezone respiratornih infekcija: higijenu ruku, provetravanje, pravovremenu vakcinaciju, raznovrsnu ishranu, san i kretanje. Suplemente treba razmatrati prema stvarnim potrebama, uz savet lekara ili farmaceuta o dozi i mogućim interakcijama.
 
-## Pečeni prokelj sa suvim voćem i orasima uz medenjak
+**Q: Šta je važnije od suplemenata u sezoni virusa?**
 
-https://unazdravahrana.com/recepti/peceni-prokelj-sa-suvim-vocem-i-orasima-uz-medenjak
+Redovno pranje ruku i provetravanje, pravovremena vakcinacija protiv gripa, raznovrsna ishrana, dovoljno sna i kretanje čine praktičnu osnovu brige o zdravlju.
 
-Prokelj ima lošu reputaciju kod mnogih, a ona je najčešće zaslužena zbog jedne greške: predugog kuvanja u vodi. Kuvanje, naročito u vodi, pojačava gorčinu i onaj neprijatni miris, a pečenje u rerni radi suprotno. Prokelj porumeni, ivice postanu hrskave, a sredina slatkasta i mekana.
+**Q: Da li suplementi sprečavaju prehladu?**
 
-**Q: Kako da prokelj ne bude gorak?**
+Ako nedostatak nutrijenta ne postoji, povećavanje njegovog unosa suplementima u većini slučajeva ne sprečava infekcije. Suplementacija može imati smisla kod nedovoljnog unosa ili posebnih potreba.
 
-Gorčinu i miris prokelja daju sumporna jedinjenja (glukozinolati), a njih pojačava prekuvavanje, naročito u vodi. Zato ga pecite na visokoj temperaturi ili kratko pržite, pa ga na kraju začinite sokom od limuna i malo slatkog (suvo voće ili kap meda) koji gorčinu izbalansiraju.
+**Q: Koliko sna je potrebno odraslima?**
 
-**Q: Mogu li da spremim prokelj unapred?**
+Odraslima od 18 do 60 godina potrebno je najmanje sedam sati sna dnevno, prema CDC-u.
 
-Možete da operete i isečete prokelj dan ranije i čuvate ga u frižideru. Pečenje je najbolje neposredno pre jela, kad je prokelj najhrskaviji. Mrvice medenjaka i čia semenke uvek dodajte na kraju.
+**Q: Kada pitati stručnjaka za savet o suplementu?**
 
-**Q: Da li ovaj recept odgovara osobama koje piju varfarin?**
-
-Prokelj je bogat vitaminom K, koji utiče na delovanje varfarina. Zato se preporučuje da ga osobe na toj terapiji jedu u približno istim količinama svakog dana i da se o ishrani posavetuju sa lekarom.
+Lekara ili farmaceuta pitajte da li vam je suplement potreban, koja je odgovarajuća doza i da li može da stupi u interakciju s onim što već uzimate.
 
 ---
 
@@ -338,54 +482,6 @@ Kofein može otežati uspavljivanje, naročito kod osetljivih osoba, pa je bolje
 
 ---
 
-## Sezona virusa: 5 navika važnijih od pune police suplemenata
-
-https://unazdravahrana.com/blog/sezona-virusa-5-navika-vaznijih-od-pune-police-suplemenata
-
-Članak izdvaja svakodnevne navike koje pomažu u brizi o zdravlju tokom sezone respiratornih infekcija: higijenu ruku, provetravanje, pravovremenu vakcinaciju, raznovrsnu ishranu, san i kretanje. Suplemente treba razmatrati prema stvarnim potrebama, uz savet lekara ili farmaceuta o dozi i mogućim interakcijama.
-
-**Q: Šta je važnije od suplemenata u sezoni virusa?**
-
-Redovno pranje ruku i provetravanje, pravovremena vakcinacija protiv gripa, raznovrsna ishrana, dovoljno sna i kretanje čine praktičnu osnovu brige o zdravlju.
-
-**Q: Da li suplementi sprečavaju prehladu?**
-
-Ako nedostatak nutrijenta ne postoji, povećavanje njegovog unosa suplementima u većini slučajeva ne sprečava infekcije. Suplementacija može imati smisla kod nedovoljnog unosa ili posebnih potreba.
-
-**Q: Koliko sna je potrebno odraslima?**
-
-Odraslima od 18 do 60 godina potrebno je najmanje sedam sati sna dnevno, prema CDC-u.
-
-**Q: Kada pitati stručnjaka za savet o suplementu?**
-
-Lekara ili farmaceuta pitajte da li vam je suplement potreban, koja je odgovarajuća doza i da li može da stupi u interakciju s onim što već uzimate.
-
----
-
-## Mascarpone: 3 kremasta ručka i 2 deserta bez komplikacije
-
-https://unazdravahrana.com/blog/mascarpone-3-kremasta-rucka-i-2-deserta-bez-komplikacije
-
-Članak objašnjava šta je mascarpone, kako ga birati i čuvati i zašto ga treba koristiti u maloj količini jer je veoma masan. Donosi tri slana recepta (testenina sa spanaćem i limunom, krem supa od bundeve, rižoto sa pečurkama) i desert bez pečenja sa jagodama i orasima.
-
-**Q: Šta je mascarpone i od čega se pravi?**
-
-Mascarpone je svež italijanski sir iz Lombardije, pravi se od kravlje pavlake (vrhnja) zagrevanjem uz dodatak kiseline, najčešće limunske ili vinske. Nema zrenja, soljenja ni presovanja, zato je gladak, kremast i blagog ukusa.
-
-**Q: Koliko kalorija i masti ima mascarpone?**
-
-Prema izvorima, mascarpone ima oko 394 do 453 kcal i 43 do 45 g masti na 100 g, većinom zasićenih. Tačne vrednosti zavise od proizvođača, pa ih pročitajte na deklaraciji. Zbog toga se koristi u maloj količini, kao zalogaj zadovoljstva.
-
-**Q: Kako da mascarpone ne pokvari sos kada ga dodajem u toplo jelo?**
-
-Dodajte ga na kraju, sa strane šporeta ili na veoma maloj vatri, jer prejako ključanje kvari glatku teksturu. U sos za testeninu umešajte nekoliko kašika vode od kuvanja testenine da dobijete svilenkast sos bez dodatne masnoće.
-
-**Q: Da li mascarpone mogu da jedu osobe osetljive na laktozu?**
-
-Izvori navode da mascarpone sadrži vrlo male količine laktoze, pa ga osobe osetljive na laktozu često dobro podnose. Kod jače netolerancije ili alergije na mleko prvo se posavetujte sa lekarom.
-
----
-
 ## Kelj i repa u tepsiji sa lanenim semenom i narom
 
 https://unazdravahrana.com/recepti/kelj-i-repa-u-tepsiji-sa-lanenim-semenom-i-narom
@@ -431,6 +527,30 @@ Da. Šolja zrnatog sira može sadržati više od 20 g proteina, ali proverite de
 **Q: Kako da izaberem između jaja i zrnatog sira?**
 
 Uporedite stvarne porcije, proteine i masti, pa izaberite namirnicu koja vam više odgovara u okviru celog obroka.
+
+---
+
+## Mascarpone: 3 kremasta ručka i 2 deserta bez komplikacije
+
+https://unazdravahrana.com/blog/mascarpone-3-kremasta-rucka-i-2-deserta-bez-komplikacije
+
+Članak objašnjava šta je mascarpone, kako ga birati i čuvati i zašto ga treba koristiti u maloj količini jer je veoma masan. Donosi tri slana recepta (testenina sa spanaćem i limunom, krem supa od bundeve, rižoto sa pečurkama) i desert bez pečenja sa jagodama i orasima.
+
+**Q: Šta je mascarpone i od čega se pravi?**
+
+Mascarpone je svež italijanski sir iz Lombardije, pravi se od kravlje pavlake (vrhnja) zagrevanjem uz dodatak kiseline, najčešće limunske ili vinske. Nema zrenja, soljenja ni presovanja, zato je gladak, kremast i blagog ukusa.
+
+**Q: Koliko kalorija i masti ima mascarpone?**
+
+Prema izvorima, mascarpone ima oko 394 do 453 kcal i 43 do 45 g masti na 100 g, većinom zasićenih. Tačne vrednosti zavise od proizvođača, pa ih pročitajte na deklaraciji. Zbog toga se koristi u maloj količini, kao zalogaj zadovoljstva.
+
+**Q: Kako da mascarpone ne pokvari sos kada ga dodajem u toplo jelo?**
+
+Dodajte ga na kraju, sa strane šporeta ili na veoma maloj vatri, jer prejako ključanje kvari glatku teksturu. U sos za testeninu umešajte nekoliko kašika vode od kuvanja testenine da dobijete svilenkast sos bez dodatne masnoće.
+
+**Q: Da li mascarpone mogu da jedu osobe osetljive na laktozu?**
+
+Izvori navode da mascarpone sadrži vrlo male količine laktoze, pa ga osobe osetljive na laktozu često dobro podnose. Kod jače netolerancije ili alergije na mleko prvo se posavetujte sa lekarom.
 
 ---
 
@@ -482,54 +602,6 @@ Dodajte paštrnak u varivo, poslužite kuvanu cveklu kao prilog ili ispecite tik
 
 ---
 
-## Kikiriki i dijabetes: šta je pokazalo šest meseci
-
-https://unazdravahrana.com/blog/kikiriki-i-dijabetes-sta-je-pokazalo-sest-meseci
-
-U šestomesečnom ispitivanju merene su promene masti u krvi, a ne učestalost dijabetesa; povezanost tih promena s rizikom utvrđena je u zasebnoj grupi ljudi. Nalazi ne dokazuju da kikiriki sprečava dijabetes, ali članak nudi savete za izbor proizvoda i procenu porcije.
-
-**Q: Da li je dokazano da kikiriki sprečava dijabetes?**
-
-Ne. Istraživanje je povezalo obrazac masti u krvi s rizikom od dijabetesa u zasebnoj grupi, ali nije dokazalo da jedenje kikirikija sprečava bolest.
-
-**Q: Šta je mereno tokom šestomesečnog ispitivanja?**
-
-Kod 63 zdrave mlade odrasle osobe merene su promene određenih masti u krvi pre i posle šest meseci, a ne broj novih slučajeva dijabetesa.
-
-**Q: Koliko kalorija ima mala porcija kikirikija?**
-
-Približno 28 g suvo pečenog, neslanog kikirikija ima oko 166 kcal. To je primer porcije, a ne propisana dnevna količina.
-
-**Q: Na šta obratiti pažnju pri kupovini kikirikija?**
-
-Pročitajte deklaraciju, posebno sastav namaza i oznake alergena. Osobe alergične na kikiriki treba da izbegavaju kikiriki i proizvode koji ga sadrže.
-
----
-
-## Kiseli kupus za ručak: podvarak, sarma i posna jela
-
-https://unazdravahrana.com/blog/kiseli-kupus-za-rucak-podvarak-sarma-i-posna-jela
-
-Od kiselog kupusa možete napraviti posni podvarak, sarmu ili brzo jelo s pasuljem i žitaricama. Kupus probajte pre kuvanja, a dodatnu so stavite tek ako je potrebna.
-
-**Q: Šta mogu da napravim od seckanog kiselog kupusa za ručak?**
-
-Napravite posni podvarak s pirinčem ili brzo jelo iz tiganja s već skuvanim pasuljem, heljdom ili prosom.
-
-**Q: Kako da posni podvarak ne bude suv?**
-
-Dodajte dovoljno tečnosti uz pirinač i tokom pečenja proveravajte jelo. Ako se suši pre nego što pirinač omekša, dolijte još malo tečnosti.
-
-**Q: Kako se pripremaju listovi kiselog kupusa za posnu sarmu?**
-
-Razdvojte listove i pažljivo istanjite njihov debeli deo da biste ih lakše savili. Probajte list pre nego što posolite nadev.
-
-**Q: Da li treba isprati kiseli kupus pre kuvanja?**
-
-Ako je gotov kupus previše kiseo ili slan za vaš ukus, isperite deo, ocedite ga i probajte. Ne morate ispirati sav kupus.
-
----
-
 ## Kuvano vino bez alkohola: recept sa sokom od grožđa
 
 https://unazdravahrana.com/blog/kuvano-vino-bez-alkohola-recept-sa-sokom-od-grozdja
@@ -551,54 +623,6 @@ Da. Za svetliju verziju koristite litar bistrog soka od jabuke sa cimetom, karan
 **Q: Šta ako je napitak presladak?**
 
 Dodajte malo vode po ukusu ili ga poslužite u manjoj šolji. Slatkoća najviše zavisi od izabranih sokova.
-
----
-
-## 5 razloga zašto vam borovnice mogu izazvati proliv
-
-https://unazdravahrana.com/blog/5-razloga-zasto-vam-borovnice-mogu-izazvati-proliv
-
-Proliv posle borovnica ne znači nužno da su one uzrok: moguću ulogu imaju podnošljivost fruktoze, veličina porcije, kontaminacija voća i drugi sastojci obroka. Pratite šta ste jeli i da li se tegobe ponavljaju, a o upornim simptomima razgovarajte s lekarom.
-
-**Q: Mogu li borovnice izazvati proliv?**
-
-Kod nekih ljudi tegobe se mogu javiti posle borovnica, ali uzrok može biti i drugi sastojak obroka ili kontaminirano voće.
-
-**Q: Da li fruktoza iz borovnica može smetati varenju?**
-
-Osobama koje ne podnose dobro fruktozu hrana koja je sadrži može izazvati tegobe, uključujući proliv.
-
-**Q: Da li velika porcija borovnica izaziva proliv zbog vlakana?**
-
-Vredi pratiti vezu između količine i simptoma, ali nadutost ili gasovi nisu dokaz da su vlakna izazvala proliv.
-
-**Q: Kako oprati borovnice pre jela?**
-
-Operite sveže borovnice pod tekućom vodom, bez sapuna i deterdženta. Pranje smanjuje broj bakterija, ali ih ne uklanja potpuno.
-
----
-
-## Slane palačinke s keljom, repom i narom
-
-https://unazdravahrana.com/recepti/slane-palacinke-s-keljom-repom-i-narom-2
-
-Kad poželite nešto toplo za kasnojesenji ručak, slane palačinke su praktičan način da kelj i belu repu stavite u prvi plan. Nar se dodaje tek na kraju, pa svaki zalogaj dobija malo svežine.
-
-**Q: Mogu li palačinke bez mleka?**
-
-Da. Ovaj recept se već pravi s vodom, bez mleka.
-
-**Q: Mogu li da pripremim nadev unapred?**
-
-Možete. Sačuvajte dinstani kelj i repu odvojeno od palačinki, a nar i orahe dodajte tek pred posluživanje.
-
-**Q: Da li je recept bez glutena?**
-
-Nije, jer sadrži integralno pšenično brašno. Ako izbegavate gluten, pitajte u radnji koje je odgovarajuće brašno dostupno i proverite deklaraciju; možda će biti potrebno prilagoditi količinu vode.
-
-**Q: Da li je kelj pogodan ako uzimam varfarin?**
-
-Kelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos vitamina K bude približno ujednačen; o promenama u ishrani posavetujte se s lekarom.
 
 ---
 
@@ -626,76 +650,52 @@ Kelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos namirnica bogati
 
 ---
 
-## Zašto vam se stalno jede slano?
+## Kikiriki i dijabetes: šta je pokazalo šest meseci
 
-https://unazdravahrana.com/blog/zasto-vam-se-stalno-jede-slano
+https://unazdravahrana.com/blog/kikiriki-i-dijabetes-sta-je-pokazalo-sest-meseci
 
-Želja za slanim sama po sebi ne dokazuje dehidraciju ni manjak natrijuma; važni su okolnosti i prateće tegobe. Posle znojenja prvo obratite pažnju na hidrataciju, a kod povraćanja, proliva ili ozbiljnih simptoma potražite stručnu pomoć.
+U šestomesečnom ispitivanju merene su promene masti u krvi, a ne učestalost dijabetesa; povezanost tih promena s rizikom utvrđena je u zasebnoj grupi ljudi. Nalazi ne dokazuju da kikiriki sprečava dijabetes, ali članak nudi savete za izbor proizvoda i procenu porcije.
 
-**Q: Da li želja za slanim znači da mi nedostaje natrijum?**
+**Q: Da li je dokazano da kikiriki sprečava dijabetes?**
 
-Ne nužno. Sama želja za slanim nije pouzdan znak manjka natrijuma; razmotrite šta joj je prethodilo i da li imate druge tegobe.
+Ne. Istraživanje je povezalo obrazac masti u krvi s rizikom od dijabetesa u zasebnoj grupi, ali nije dokazalo da jedenje kikirikija sprečava bolest.
 
-**Q: Šta da radim ako mi se jede slano posle znojenja?**
+**Q: Šta je mereno tokom šestomesečnog ispitivanja?**
 
-Popijte vodu, odmorite se i obratite pažnju na žeđ, vrtoglavicu, umor i mokrenje. Nemojte automatski povećavati unos soli.
+Kod 63 zdrave mlade odrasle osobe merene su promene određenih masti u krvi pre i posle šest meseci, a ne broj novih slučajeva dijabetesa.
 
-**Q: Da li su mi posle vežbanja potrebni elektroliti?**
+**Q: Koliko kalorija ima mala porcija kikirikija?**
 
-Ne posle svakog vežbanja. Većina zdravih ljudi nadoknađuje gubitke hranom i vodom, dok napici sa elektrolitima mogu biti korisni pri dugoj aktivnosti ili boravku na velikoj vrućini.
+Približno 28 g suvo pečenog, neslanog kikirikija ima oko 166 kcal. To je primer porcije, a ne propisana dnevna količina.
 
-**Q: Kada zbog dehidracije treba potražiti pomoć?**
+**Q: Na šta obratiti pažnju pri kupovini kikirikija?**
 
-Ako uz povraćanje ili proliv teško unosite tečnost ili mokrite ređe, posavetujte se s farmaceutom ili lekarom. Zbunjenost, otežano disanje ili izrazita pospanost zahtevaju hitnu medicinsku pomoć.
-
----
-
-## Uljani serum za lice: kada ga koristiti, a kada ne?
-
-https://unazdravahrana.com/blog/uljani-serum-za-lice-kada-ga-koristiti-a-kada-ne
-
-Uljani serum može pomoći da se smanji gubitak vode iz kože, ali ne zamenjuje hidratantni proizvod niti odgovara svakom tipu kože. Birajte ga prema sastavu i reakciji kože, a u rutinu ga uvodite postepeno, prema uputstvu proizvoda.
-
-**Q: Kada koristiti uljani serum za lice?**
-
-Razmotrite ga kao dodatak rutini ako je koža zategnuta i hrapava, a hidratantni proizvod vam već odgovara.
-
-**Q: Da li uljani serum može da zameni hidratantnu kremu?**
-
-Ne nužno. Ulje ne sadrži vodu, pa samo uljani serum možda neće biti dovoljan ako koži nedostaje vlage.
-
-**Q: Da li je uljani serum dobar za kožu sklonu aknama?**
-
-Nemojte pretpostaviti da je neophodan. Pri izboru hidratantnog proizvoda obratite pažnju na oznake „oil-free” ili „non-comedogenic”, a ako imate nedoumicu, pitajte dermatologa.
-
-**Q: Kojim redom se nanose hidratantni proizvod i uljani serum?**
-
-Hidratantni proizvod nanesite dok je koža blago vlažna, a za mesto uljanog seruma u rutini pratite uputstvo konkretnog proizvoda.
+Pročitajte deklaraciju, posebno sastav namaza i oznake alergena. Osobe alergične na kikiriki treba da izbegavaju kikiriki i proizvode koji ga sadrže.
 
 ---
 
-## Topla salata od pirinča, kelja, repe i nara
+## Slane palačinke s keljom, repom i narom
 
-https://unazdravahrana.com/recepti/topla-salata-od-pirinca-kelja-repe-i-nara
+https://unazdravahrana.com/recepti/slane-palacinke-s-keljom-repom-i-narom-2
 
-Topla salata od pirinča, lisnatog kelja, bele repe i nara, uz orahe i čia semenke. Jednostavan jesenji obrok za 40 minuta.
+Kad poželite nešto toplo za kasnojesenji ručak, slane palačinke su praktičan način da kelj i belu repu stavite u prvi plan. Nar se dodaje tek na kraju, pa svaki zalogaj dobija malo svežine.
 
-**Q: Da li mogu da koristim glavati kelj?**
+**Q: Mogu li palačinke bez mleka?**
 
-Možete, ali ga isecite vrlo tanko i kratko omekšajte u vrućoj vodi. Recept je prvobitno zamišljen za lisnati kelj.
+Da. Ovaj recept se već pravi s vodom, bez mleka.
 
-**Q: Mora li salata da se služi topla?**
+**Q: Mogu li da pripremim nadev unapred?**
 
-Ne mora. Prijatna je i kada se ohladi; nar i orahe dodajte tek pred služenje.
+Možete. Sačuvajte dinstani kelj i repu odvojeno od palačinki, a nar i orahe dodajte tek pred posluživanje.
 
-**Q: Mogu li da izostavim orahe?**
+**Q: Da li je recept bez glutena?**
 
-Da. Salata će biti manje hrskava, ali će recept uspeti i bez njih.
+Nije, jer sadrži integralno pšenično brašno. Ako izbegavate gluten, pitajte u radnji koje je odgovarajuće brašno dostupno i proverite deklaraciju; možda će biti potrebno prilagoditi količinu vode.
 
-**Q: Šta ako uzimam varfarin ili sličan lek?**
+**Q: Da li je kelj pogodan ako uzimam varfarin?**
 
-Lisnati kelj sadrži vitamin K, pa nagle promene njegovog unosa mogu biti važne ako uzimate varfarin ili slične lekove. O ishrani se posavetujte sa svojim lekarom.
+Kelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos vitamina K bude približno ujednačen; o promenama u ishrani posavetujte se s lekarom.
 
 ---
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
