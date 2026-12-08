@@ -4,27 +4,177 @@
 
 This file (an llms-full.txt) inlines self-contained answers from UNA Zdrava Hrana so AI answer engines can cite us directly. Canonical: https://unazdravahrana.com/. Attribution requested — see https://unazdravahrana.com/ai.txt.
 
-## Kolač nalik panetoneu bez jaja i maslaca
+## Pečene dunje u rerni: recept i šta ti zaista donose
 
-https://unazdravahrana.com/blog/kolac-nalik-panetoneu-bez-jaja-i-maslaca
+https://unazdravahrana.com/blog/pecene-dunje-u-rerni-recept-i-sta-ti-zaista-donose
 
-Ovaj praznični kolač nalik panetoneu pravi se bez jaja i maslaca, od testa sa svežim kvascem, sojinim mlekom i margarinom. Suvo grožđe i kandirano voće dodaju se posle prvog narastanja, a kolač se peče u dve faze.
+Dunje se peku na 180 °C, prepolovljene 30–40 minuta, a cele izdubljene 45–60 minuta, uz malo vode u plehu i med ili javorov sirup umesto belog šećera. Dunja je izvor vlakana, pektina i nešto vitamina C, ali se med i sirup računaju u slobodne šećere.
 
-**Q: Da li se ovaj kolač pravi bez jaja i maslaca?**
+**Q: Na kojoj temperaturi i koliko dugo se peku dunje u rerni?**
 
-Da. U receptu se koriste sojino mleko i margarin, a ako želite kolač bez sastojaka životinjskog porekla, proverite deklaraciju margarina.
+Dunje se peku na 180 °C. Prepolovljene su gotove za 30–40 minuta, a cele izdubljene za 45–60 minuta. Uvek proveri nožem: kada lako popusti, dunja je gotova.
 
-**Q: Kada se dodaju suvo grožđe i kandirano voće?**
+**Q: Kako da pečena dunja ne ostane tvrda ili gorka?**
 
-Dodaju se posle prvog narastanja testa. Suvo grožđe prethodno potopite najmanje oko 20 minuta, pa ga ocedite.
+Sipaj malo vode na dno pleha, peci dovoljno dugo i ne prekidaj pečenje dok se nož ne zabada lako. Izvadi semenke i tvrdu sredinu, a sivu pamučastu prevlaku obriši sa kore.
 
-**Q: Na kojoj temperaturi se peče kolač nalik panetoneu?**
+**Q: Čime se mogu zasladiti pečene dunje bez belog šećera?**
 
-Prema izvornom receptu, peče se 15 minuta na 180 °C, zatim približno 30–45 minuta na 150–160 °C. Pečenost sredine proverite štapićem.
+Najčešće medom ili javorovim sirupom, uz cimet, karanfilić i seckane orahe ili bademe. Dunja je aromatična, pa je dovoljno nekoliko kašika zaslađivača na celu tepsiju.
 
-**Q: Koliko sojinog mleka i margarina treba dodati?**
+**Q: Da li je med zdraviji od šećera u pečenim dunjama?**
 
-U ovoj adaptaciji nisu navedene tačne količine. Dodajte ih postepeno prateći izgled testa ili pogledajte mere u povezanom izvornom receptu.
+Ne nužno. Svetska zdravstvena organizacija u slobodne šećere ubraja i med i sirupe, pa se oni računaju u dnevni limit. Desert je bez rafinisanog šećera, ali ga i dalje treba jesti umereno.
+
+---
+
+## Gluten kod beba: kada se uvodi i šta kupiti
+
+https://unazdravahrana.com/blog/gluten-kod-beba-kada-se-uvodi-i-sta-kupiti
+
+Prema ažuriranim ESPGHAN smernicama iz 2024, gluten se može uvesti bilo kada između 4. i 12. meseca, a vreme uvođenja ne menja ukupan rizik od celijakije. Počnite malim količinama, pratite bebu i sa pedijatrom razmotrite porodičnu istoriju celijakije.
+
+**Q: Kada se gluten uvodi u ishranu bebe?**
+
+Prema ESPGHAN smernicama iz 2024, gluten se može uvesti bilo kada između navršena 4 i 12 meseci. Vreme uvođenja u tom rasponu ne menja ukupnu učestalost celijakije, a većina porodica gluten uvodi uz početak dohrane oko šestog meseca. Tačan uzrast za vašu bebu dogovorite sa pedijatrom.
+
+**Q: Da li dojenje štiti bebu od celijakije ako se gluten uvodi tokom dojenja?**
+
+Ne, dojenje nije štit. Smernice iz 2016. navode da se uvođenje glutena tokom dojenja ne može preporučiti kao način smanjenja rizika od celijakije. Dojenje je i dalje važno, ali ne menja rizik od ove bolesti.
+
+**Q: Kako izgleda prvo uvođenje glutena kod bebe?**
+
+Počnite sa par kašičica kašice sa pšenicom ili ovsenim pahuljicama, bez dodataka, i ne uvodite drugu novu namirnicu istog dana. Dan-dva pratite stolicu, kožu, raspoloženje i apetit, pa ako je sve u redu postepeno povećavajte količinu i dodajte hleb, testeninu ili griz. Ako se pojave uporan proliv, povraćanje, jako nadimanje ili osip, javite se pedijatru.
+
+**Q: Šta znači oznaka „bez glutena“ na proizvodu?**
+
+Prema Uredbi EU br. 828/2014, izjava „bez glutena“ sme da stoji samo na proizvodu koji sadrži najviše 20 mg/kg glutena. Srpski pravilnik postavlja isti prag od 20 mg/kg. Proizvode bez glutena birajte po savetu lekara, a ne „za svaki slučaj“.
+
+---
+
+## Bezglutenska hrana u Kragujevcu: kako da kupite bez lutanja
+
+https://unazdravahrana.com/blog/bezglutenska-hrana-u-kragujevcu-kako-da-kupite-bez-lutanja
+
+Članak objašnjava šta oznaka „bez glutena“ znači na ambalaži, po čemu se razlikuje od „vrlo malog sadržaja glutena“ i zašto je važno pročitati deklaraciju uživo. Daje praktičan plan kupovine u Kragujevcu: prirodno bezglutenske namirnice, brašna, testenine, žitarice i oprez kod ovsa.
+
+**Q: Šta znači oznaka „bez glutena“ na proizvodu?**
+
+To je izjava proizvođača da gotov proizvod sadrži vrlo malo glutena, ispod granice koja se smatra bezbednom za osobe sa celijakijom. Granicu propisuju međunarodni standard Codex Alimentarius i EU uredba 828/2014, a za domaće tržište srpski pravilnik. Oznaka nije „nula glutena“, pa uvek pročitajte i deklaraciju.
+
+**Q: Da li je „vrlo mali sadržaj glutena“ isto što i „bez glutena“?**
+
+Nije. Prema EU uredbi, „vrlo mali sadržaj glutena“ smeju da nose samo proizvodi od pšenice, raži, ječma ili ovsa koji su posebno prerađeni da im se gluten smanji, do 100 mg/kg. Ko kupuje za celijakiju treba da potraži izjavu „bez glutena“.
+
+**Q: Koje namirnice su prirodno bez glutena?**
+
+Prema Udruženju Srbije za Celijakiju, prirodno ne sadrže gluten meso, riba, jaja, mleko, prirodni jogurt i sirevi, sveže voće i povrće, krompir, pirinač i kukuruz. Na tome se gradi najveći deo jelovnika, a pakovane zamene su dopuna.
+
+**Q: Da li je ovas bezbedan za osobe sa celijakijom?**
+
+Običan ovas nije siguran izbor, jer se često unakrsno kontaminira glutenom. Biraju se samo ovsene pahuljice ili mueli koji su posebno označeni kao bez glutena. Za konkretne savete obratite se lekaru ili nutricionisti.
+
+---
+
+## Zimski ječam sa prokeljem, narom i čia semenkama
+
+https://unazdravahrana.com/recepti/zimski-jecam-sa-prokeljem-narom-i-cia-semenkama
+
+Kada napolju zahladi, najviše prija nešto toplo, gusto i sito — a opet lagano. Ovaj zimski ječam sa pečenim prokeljem je upravo to: kremasta, jelo-u-jednom-tanjiru varijanta koja se sprema u jednoj šerpi i jednoj tepsiji, a stiže na sto za oko pola sata.
+
+**Q: Može li se jelo pripremiti unapred?**
+
+Može. Ječam i prokelj skuvajte i ispecite unapred i čuvajte odvojeno u frižideru 2 do 3 dana. Pred služenje ih zagrejte, a nar i čia semenke dodajte tek na kraju da zadrže hrskavost.
+
+**Q: Da li je jelo pogodno za vegetarijance?**
+
+Da, jelo je vegetarijansko, a ako koristite povrtnu supu ili običnu vodu, i veganско. Za dodatne proteine možete dodati kuvani leblebiju ili tofu.
+
+**Q: Je li ovo jelo bezglutensko?**
+
+Ne, ječam sadrži gluten. Osobe sa intolerancijom na gluten mogu ječam zameniti heljdom ili pirinčem, ali neka pri kupovini obavezno provere da je pakovanje označeno kao bezglutensko. U našoj radnji rado ćemo vam pomoći oko izbora.
+
+**Q: Zašto prokelj ponekad bude gorak i kako to izbeći?**
+
+Gorčina je prirodna osobina prokelja, a pojačava se dugim kuvanjem u vodi. Pečenje u rerni daje karamelizovan, blaži ukus, a malo kiseline (sirće ili limun) i soli na kraju uravnotežuje jelo.
+
+---
+
+## Pečeni prokelj sa bademima i urmama u zlatnom šmrcu
+
+https://unazdravahrana.com/recepti/peceni-prokelj-sa-bademima-i-urmama-u-zlatnom-smrcu
+
+Kad se napolju spusti zimski mrak, prija nam nešto toplo, hrskavo i malo slatko. Ovaj recept spaja prokelj pečen u rerni sa mekim urmama, prženim bademima i lagano zasladenim, mirisnim prelivom od susamove paste (tahini), limuna i malo meda.
+
+**Q: Kako da prokelj ne bude gorak?**
+
+Gorčina najčešće potiče od predugog kuvanja u vodi. Pečenje na visokoj temperaturi karamelizuje površinu i daje blažu, orašastu notu. Pomaže i da prokelj bude sveže očišćen i ravnomerno isečen, kao i kiseli i slatki elementi u jelu, poput limuna i urmi.
+
+**Q: Može li se jelo pripremiti unapred?**
+
+Prokelj je najbolji sveže ispečen, dok je hrskav. Možete unapred oprati i iseći povrće, kao i pripremiti preliv, a pečenje ostaviti za poslednji čas. Ostatke čuvajte u frižideru do dva dana.
+
+**Q: Da li je ovo jelo pogodno za osobe koje izbegavaju gluten i laktozu?**
+
+Recept ne sadrži gluten ni mlečne proizvode, pa je to prirodno zadovoljeno. Ako imate intoleranciju, uvek proverite deklaracije na pakovanjima sastojaka koje koristite, posebno tahinija, i pitajte nas u radnji ako vam treba preporuka.
+
+**Q: Koliko meda je zaista potrebno i može li bez njega?**
+
+U receptu je samo jedna kašičica meda za ceo preliv, i može se potpuno izostaviti, jer urme već daju slatkoću. Med se računa u slobodne šećere, pa je dobro da ga merimo i ne preterujemo.
+
+---
+
+## Zbijen biskvit i čudan ukus keksa? Krivac je u smočnici
+
+https://unazdravahrana.com/blog/zbijen-biskvit-i-cudan-ukus-keksa-krivac-je-u-smocnici
+
+Zbijen biskvit i keks starog ukusa često nisu greška recepta ili rerne, već stari sastojci iz smočnice: sredstva za dizanje, začini, brašno i ulje. Članak objašnjava razliku između oznaka kvaliteta i bezbednosti i nudi brze kućne testove, uz nos, kašičicu i sirće.
+
+**Q: Zašto mi je biskvit zbijen i nije se digao?**
+
+Čest uzrok je star prašak za pecivo ili soda bikarbona koji su izgubili moć dizanja. Proverite ih testom: 1/4 kašičice sode u 2 kašičice sirćeta ili limunovog soka, odnosno 1/2 kašičice praška u 1/3 šolje tople vode. Ako nema snažnog penjenja, zamenite ih novim.
+
+**Q: Da li je bezbedno koristiti sastojke posle datuma „najbolje upotrebiti do“?**
+
+Uglavnom jeste, jer ta oznaka govori o kvalitetu, ne o bezbednosti. Namirnica može imati slabiji ukus, boju ili teksturu. Oznaka „upotrebljivo do“ (use by) odnosi se na bezbednost i posle tog datuma hranu ne treba jesti.
+
+**Q: Kako da znam da li je brašno pokvareno?**
+
+Pomirišite ga i pogledajte na svetlu. Zdravo brašno ima neutralan miris, a ne sme biti užegnuto, ustajalo, ni imati buđ, grudvice ili promenu boje. Integralno brašno se kvari brže, pa ga čuvajte u frižideru ili zamrzivaču.
+
+**Q: Kako prepoznati užeglo ulje i zašto kvari kolače?**
+
+Užeglo ulje miriše na metal, vosak ili stare bojice, ima gorak ukus, može biti tamnije ili gušće. Takva mast prenosi neprijatan ukus na ceo kolač. Pre pečenja pomirišite i probajte kap ulja.
+
+---
+
+## Adventske slastice kod kuće: 5 zdravijih verzija
+
+https://unazdravahrana.com/blog/adventske-slastice-kod-kuce-5-zdravijih-verzija
+
+Članak donosi pet zdravijih verzija adventskih slastica koje se prave kod kuće, uz zamene poput polovine integralnog brašna, grčkog jogurta i pečenja umesto prženja. Smernice se oslanjaju na preporuke SZO o šećeru, vlaknima i masnoćama, uz napomenu da recepti nisu izmerene dijetne verzije.
+
+**Q: Koliko slobodnih šećera dnevno preporučuje SZO?**
+
+SZO preporučuje da slobodni šećeri budu manje od 10% ukupnog dnevnog energetskog unosa, a ispod 5% donosi dodatnu korist. Za prosečnu odraslu osobu to je oko 25 grama, odnosno oko 6 kašičica dnevno.
+
+**Q: Kako da cimet rolice budu zdravije?**
+
+Zamenite polovinu belog brašna integralnim, deo masnoće grčkim jogurtom, smanjite šećer u filu i dodajte više cimeta i orasa. Umesto debelog glazura stavite tanak sloj razređenog jogurta sa malo meda.
+
+**Q: Mogu li se fritule ispeći u rerni umesto da se prže?**
+
+Mogu. Oblikujte male kuglice, pecite ih na papiru za pečenje dok ne porumene i poslužite tople sa cimetom i jogurtom. Neće biti hrskave kao prže, već mekše, nalik malim kolačićima, ali upijaju znatno manje masnoće.
+
+**Q: Zašto zameniti belo brašno integralnim?**
+
+Integralno pšenično brašno ima oko 10,7 g vlakana na 100 g, a belo neobogaćeno oko 2,7 g. Preporuka je da počnete sa polovinom integralnog brašna, jer previše odjednom daje zbijeno i suvo testo.
+
+---
+
+## Pokloni do 3000 dinara: 12 ideja iz zdrave police
+
+https://unazdravahrana.com/blog/pokloni-do-3000-dinara-12-ideja-iz-zdrave-police
 
 ---
 
@@ -52,23 +202,27 @@ Ne. Eterično ulje nije isto što i čaj od lista žalfije i ne treba ga piti ka
 
 ---
 
-## Medenjak pogačice s prokeljem i suvim grožđem
+## Zimske pljeskavice od prokelja i suvih šljiva
 
-https://unazdravahrana.com/recepti/medenjak-pogacice-s-prokeljem-i-suvim-grozdjem
+https://unazdravahrana.com/recepti/zimske-pljeskavice-od-prokelja-i-suvih-sljiva
 
-Medenjaci ne moraju uvek da budu slatki keksi. U ovim zimskim pogačicama malo meda i začina daje poznat miris, dok prokelj i suvo grožđe donose zanimljiv spoj slanog i slatkog. Prijaju uz čaj ili kao užina koju možete poneti.
+Ako vam je prokelj najčešće samo prilog, probajte ga u pljeskavicama iz rerne. Suve šljive daju im blagu slast, a malo izmrvljenog medenjaka donosi miris zime bez potrebe za dodatnim zaslađivanjem.
 
-**Q: Da li su ove pogačice slatke kao medenjaci?**
+**Q: Da li prokelj mora prvo da se kuva?**
 
-Ne. Blago su slatkaste od suvog grožđa i malo meda, a cimet i đumbir daju im miris koji podseća na medenjake.
+Kratko kuvanje na pari pomaže da omekša pre pečenja. Važno je da ga zatim dobro ocedite.
 
-**Q: Mogu li da koristim bilo koje organsko brašno?**
+**Q: Mogu li da izostavim medenjak?**
 
-Različita brašna upijaju različite količine tečnosti. Ako menjate vrstu brašna, dodajte ga postepeno i proverite da li testo može da se oblikuje. Za izbor brašna koje vam odgovara pitajte u radnji.
+Možete. Dodajte malo brašna ako smesa bez mrvica bude previše vlažna; ukus će biti manje sladak i začinast.
 
-**Q: Da li su pogačice pogodne za osobe koje izbegavaju gluten?**
+**Q: Da li su pljeskavice pogodne za osobe koje izbegavaju gluten?**
 
-To zavisi od brašna koje odaberete i njegovog deklarisanog sastava. Proverite deklaraciju, a ako je izbegavanje glutena povezano sa zdravstvenim stanjem, posavetujte se s lekarom.
+Ne u ovom obliku: brašno i medenjaci mogu sadržati gluten. Ako ga izbegavate, pažljivo proverite deklaracije sastojaka i pitajte u radnji za odgovarajuće opcije.
+
+**Q: Mogu li da ih pripremim bez orašastih plodova?**
+
+Da. Izostavite ih ako vam ne odgovaraju; pljeskavice će samo biti manje hrskave. Kod alergija proverite i deklaracije ostalih sastojaka.
 
 ---
 
@@ -96,27 +250,23 @@ Ne nužno — medenjak može sadržati gluten. Ako ga izbegavate, proverite dekl
 
 ---
 
-## Zimske pljeskavice od prokelja i suvih šljiva
+## Medenjak pogačice s prokeljem i suvim grožđem
 
-https://unazdravahrana.com/recepti/zimske-pljeskavice-od-prokelja-i-suvih-sljiva
+https://unazdravahrana.com/recepti/medenjak-pogacice-s-prokeljem-i-suvim-grozdjem
 
-Ako vam je prokelj najčešće samo prilog, probajte ga u pljeskavicama iz rerne. Suve šljive daju im blagu slast, a malo izmrvljenog medenjaka donosi miris zime bez potrebe za dodatnim zaslađivanjem.
+Medenjaci ne moraju uvek da budu slatki keksi. U ovim zimskim pogačicama malo meda i začina daje poznat miris, dok prokelj i suvo grožđe donose zanimljiv spoj slanog i slatkog. Prijaju uz čaj ili kao užina koju možete poneti.
 
-**Q: Da li prokelj mora prvo da se kuva?**
+**Q: Da li su ove pogačice slatke kao medenjaci?**
 
-Kratko kuvanje na pari pomaže da omekša pre pečenja. Važno je da ga zatim dobro ocedite.
+Ne. Blago su slatkaste od suvog grožđa i malo meda, a cimet i đumbir daju im miris koji podseća na medenjake.
 
-**Q: Mogu li da izostavim medenjak?**
+**Q: Mogu li da koristim bilo koje organsko brašno?**
 
-Možete. Dodajte malo brašna ako smesa bez mrvica bude previše vlažna; ukus će biti manje sladak i začinast.
+Različita brašna upijaju različite količine tečnosti. Ako menjate vrstu brašna, dodajte ga postepeno i proverite da li testo može da se oblikuje. Za izbor brašna koje vam odgovara pitajte u radnji.
 
-**Q: Da li su pljeskavice pogodne za osobe koje izbegavaju gluten?**
+**Q: Da li su pogačice pogodne za osobe koje izbegavaju gluten?**
 
-Ne u ovom obliku: brašno i medenjaci mogu sadržati gluten. Ako ga izbegavate, pažljivo proverite deklaracije sastojaka i pitajte u radnji za odgovarajuće opcije.
-
-**Q: Mogu li da ih pripremim bez orašastih plodova?**
-
-Da. Izostavite ih ako vam ne odgovaraju; pljeskavice će samo biti manje hrskave. Kod alergija proverite i deklaracije ostalih sastojaka.
+To zavisi od brašna koje odaberete i njegovog deklarisanog sastava. Proverite deklaraciju, a ako je izbegavanje glutena povezano sa zdravstvenim stanjem, posavetujte se s lekarom.
 
 ---
 
@@ -144,6 +294,30 @@ Posmatrajte kako vam stoji ista odeća, promene obima, snagu i svakodnevno funkc
 
 ---
 
+## Kolač nalik panetoneu bez jaja i maslaca
+
+https://unazdravahrana.com/blog/kolac-nalik-panetoneu-bez-jaja-i-maslaca
+
+Ovaj praznični kolač nalik panetoneu pravi se bez jaja i maslaca, od testa sa svežim kvascem, sojinim mlekom i margarinom. Suvo grožđe i kandirano voće dodaju se posle prvog narastanja, a kolač se peče u dve faze.
+
+**Q: Da li se ovaj kolač pravi bez jaja i maslaca?**
+
+Da. U receptu se koriste sojino mleko i margarin, a ako želite kolač bez sastojaka životinjskog porekla, proverite deklaraciju margarina.
+
+**Q: Kada se dodaju suvo grožđe i kandirano voće?**
+
+Dodaju se posle prvog narastanja testa. Suvo grožđe prethodno potopite najmanje oko 20 minuta, pa ga ocedite.
+
+**Q: Na kojoj temperaturi se peče kolač nalik panetoneu?**
+
+Prema izvornom receptu, peče se 15 minuta na 180 °C, zatim približno 30–45 minuta na 150–160 °C. Pečenost sredine proverite štapićem.
+
+**Q: Koliko sojinog mleka i margarina treba dodati?**
+
+U ovoj adaptaciji nisu navedene tačne količine. Dodajte ih postepeno prateći izgled testa ili pogledajte mere u povezanom izvornom receptu.
+
+---
+
 ## Iste kalorije, različit odgovor insulina: šta znamo?
 
 https://unazdravahrana.com/blog/iste-kalorije-razlicit-odgovor-insulina-sta-znamo
@@ -165,102 +339,6 @@ Ne. Mlevenje, zamrzavanje i pasterizacija jesu oblici obrade, ali sami po sebi n
 **Q: Da li organska oznaka znači da proizvod nije ultraprerađen?**
 
 Ne. Organska oznaka odnosi se na pravila proizvodnje, a NOVA klasifikacija na stepen i svrhu prerade.
-
----
-
-## Zdrava ishrana kod kuće: 6 koraka koji menjaju kuhinju
-
-https://unazdravahrana.com/blog/zdrava-ishrana-kod-kuce-6-koraka-koji-menjaju-kuhinju
-
-Članak objašnjava kako se zdrava ishrana kod kuće gradi kroz sitne navike, uz preporuke SZO o 400 g voća i povrća, manje od 5 g soli i ograničenom unosu slobodnih šećera. Pokriva i šta organske oznake zaista znače prema novom srpskom zakonu, kao i zašto je sezonska ishrana najlakši prvi korak.
-
-**Q: Koliko voća i povrća treba jesti dnevno?**
-
-Svetska zdravstvena organizacija preporučuje odraslima najmanje 400 g voća i povrća dnevno, što je otprilike pet porcija. Krompir, batat i druge skrobne korenaste plodove ne računate u tih 400 g.
-
-**Q: Koliko soli i šećera je preporučeno dnevno?**
-
-SZO preporučuje manje od 5 g soli dnevno, što je oko jedne kafene kašičice, uključujući so iz hleba, sireva i suhomesnatog. Slobodni šećeri treba da čine manje od 10% dnevne energije, idealno manje od 5%, a u njih spadaju i med, sirupi i voćni sokovi.
-
-**Q: Da li je organska hrana zdravija od konvencionalne?**
-
-Nije potvrđeno da je organska hrana nutritivno bogatija ili zdravija. Podaci EFSA za 2024. pokazuju da 80,4% organskih uzoraka nije imalo merljive ostatke pesticida, ali tvrdnja „bez pesticida“ nije potpuno tačna, jer se ostaci povremeno javljaju i kod organskih proizvoda.
-
-**Q: Kako da prepoznam organski proizvod u Srbiji?**
-
-Novi Zakon o organskoj proizvodnji, koji se primenjuje od 1. juna 2026, dozvoljava oznake „ekološki“, „organski“, „biološki“, „eko“, „org“ i „bio“, uz nacionalni znak i navedeno mesto uzgoja sirovina. Proizvodi sa znakom organske proizvodnje EU mogu se prodavati i bez nacionalnog znaka.
-
----
-
-## Letnji muffini za piknik: 5 ideja sa integralnim brašnom i
-
-https://unazdravahrana.com/blog/letnji-muffini-za-piknik-5-ideja-sa-integralnim-brasnom-i
-
-Članak predstavlja 5 ideja za letnje muffine za piknik (borovnica i limun, breskva i ovsene pahuljice, jagoda, višnja i mak, banana i kakao) sa delom integralnog brašna i semenkama. Objašnjava kako integralno brašno menja teksturu, kako da se postepeno uvede u recept i kako da se smanji dodati šećer.
-
-**Q: Zašto su muffini dobar izbor za piknik?**
-
-Muffini su porcionirani, ne traže tanjir ni pribor i dobro podnose put u kutiji. Mogu da se naprave dan ranije i ostanu sočni, a za razliku od torte ne klizaju u korpi.
-
-**Q: Koliko integralnog brašna da stavim u muffine ako sam početnik?**
-
-Počnite sa četvrtinom integralnog brašna, na primer 75 g od 300 g ukupno, jer je rezultat skoro isti kao kod klasičnih muffina. Kasnije možete preći na polovinu, a celo integralno brašno ostavite za iskusnije pekare.
-
-**Q: Kako da integralni muffini ne ispadnu suvi?**
-
-Dodajte dve-tri kašike jogurta ili mleka više i ostavite testo da odstoji desetak minuta pre pečenja, da mekinje upiju tečnost. Testo mešajte samo dok ne nestane suvog brašna, jer duže mešanje daje žilavije muffine.
-
-**Q: Da li zamena šećera medom ili javorovim sirupom smanjuje unos šećera?**
-
-Ne, jer se i med i sirupi računaju u slobodne šećere, kao i beli šećer. Svetska zdravstvena organizacija savetuje da slobodni šećeri čine manje od 10% dnevne energije, a slatkoću je bolje dopuniti zrelim voćem poput banane ili breskve.
-
----
-
-## Proteini: kako odabrati pravi prah, hranu ili pločicu
-
-https://unazdravahrana.com/blog/proteini-kako-odabrati-pravi-prah-hranu-ili-plocicu
-
-Članak objašnjava koliko proteina odraslima zaista treba (oko 0,83 g/kg prema EFSA, a 1,4–2,0 g/kg za vežbače prema ISSN) i da mnogima dovoljna ishrana, dok je prah dodatak. Poredi surutku, biljne proteine i konopljin protein i daje praktične savete za izbor prema ishrani, treningu i toleranciji na laktozu.
-
-**Q: Koliko proteina dnevno treba zdravoj odrasloj osobi?**
-
-Evropska agencija za bezbednost hrane (EFSA) preporučuje oko 0,83 g proteina po kilogramu telesne mase dnevno. Za osobu od 70 kg to je oko 58 g dnevno. Mnogi odrasli u Evropi tu vrednost već dostižu običnom ishranom.
-
-**Q: Koliko proteina treba onima koji redovno treniraju snagu?**
-
-Prema Međunarodnom udruženju za sportsku ishranu (ISSN), većini vežbača je dovoljno 1,4 do 2,0 g/kg dnevno, računajući sve obroke zajedno. Za osobu od 70 kg to je otprilike 98 do 140 g dnevno. Preporučuje se unos kroz dan, oko 20 do 40 g po obroku.
-
-**Q: Da li je biljni protein slabiji od surutke?**
-
-Nije nužno. Studije pokazuju da biljni protein (npr. grašak i kanola) sa dodatim leucinom stimuliše sintezu mišićnih proteina slično kao surutka, a uz dovoljan ukupan unos proteina dugoročni dobici u mišićnoj masi i snazi mogu biti slični. Važno je gledati sastav miksa i količinu po porciji.
-
-**Q: Da li konopljin protein može da bude jedini izvor proteina?**
-
-Bolje je da bude deo šire ishrane. Lizin je u njemu ograničavajuća aminokiselina, pa je nutritivno slabiji od sojinog i graškovog proteina. Najbolje ga je kombinovati sa drugim proteinskim izvorima.
-
----
-
-## Prokelj iz rerne sa suvim smokvama i lešnicima
-
-https://unazdravahrana.com/recepti/prokelj-iz-rerne-sa-suvim-smokvama-i-lesnicima
-
-Kad zahladi, na pijaci se pojavi prokelj, a u kuhinji zamiriše rerna. Ovo je jedan od onih recepata koji prokelj pretvaraju iz "ne volim ga" u "daj još jedan tanjir": u rerni se ivice karameliziraju i slatko zahrskaju, a gorčina, koju mnogi pamte iz detinjstva, ostaje u drugom planu.
-
-**Q: Mogu li prokelj da pripremim unapred?**
-
-Možete da ga očistite i isečete dan ranije i čuvate u zatvorenoj posudi u frižideru. Pečenje je najbolje obaviti neposredno pre služenja, jer prokelj najviše pršti i hrska odmah nakon rerne.
-
-**Q: Da li je recept pogodan za ljude bez glutena i laktoze?**
-
-Da, recept po sastavu ne sadrži gluten ni laktozu. Ipak, ako imate intoleranciju, proverite deklaraciju na začinima i suvom voću, jer neki proizvodi mogu sadržati tragove. Rado ćemo u radnji pomoći oko izbora.
-
-**Q: Može li se umesto smokava koristiti drugo suvo voće?**
-
-Naravno. Urme, suve kajsije ili suve šljive odlično se uklapaju. Imajte na umu da se sušenjem šećer koncentriše, pa suvo voće koristite kao dodatak, a ne kao glavni sastojak.
-
-**Q: Zašto mi je prokelj ispao gorak ili mekan?**
-
-Najčešći razlog je prenatrpana tepsija ili preniska temperatura, zbog čega se prokelj dinsta umesto da se peče. Rasporedite ga u jednom sloju, okrenite isečenom stranom nadole i ne plašite se jake rerne (200 °C). Kapljica limuna na kraju takođe pomaže da se gorčina izbalansira.
 
 ---
 
@@ -288,6 +366,102 @@ Za početak jedan do dva klinčića po šolji, prema ukusu. Klinčić je jak za�
 
 ---
 
+## Proteini: kako odabrati pravi prah, hranu ili pločicu
+
+https://unazdravahrana.com/blog/proteini-kako-odabrati-pravi-prah-hranu-ili-plocicu
+
+Članak objašnjava koliko proteina odraslima zaista treba (oko 0,83 g/kg prema EFSA, a 1,4–2,0 g/kg za vežbače prema ISSN) i da mnogima dovoljna ishrana, dok je prah dodatak. Poredi surutku, biljne proteine i konopljin protein i daje praktične savete za izbor prema ishrani, treningu i toleranciji na laktozu.
+
+**Q: Koliko proteina dnevno treba zdravoj odrasloj osobi?**
+
+Evropska agencija za bezbednost hrane (EFSA) preporučuje oko 0,83 g proteina po kilogramu telesne mase dnevno. Za osobu od 70 kg to je oko 58 g dnevno. Mnogi odrasli u Evropi tu vrednost već dostižu običnom ishranom.
+
+**Q: Koliko proteina treba onima koji redovno treniraju snagu?**
+
+Prema Međunarodnom udruženju za sportsku ishranu (ISSN), većini vežbača je dovoljno 1,4 do 2,0 g/kg dnevno, računajući sve obroke zajedno. Za osobu od 70 kg to je otprilike 98 do 140 g dnevno. Preporučuje se unos kroz dan, oko 20 do 40 g po obroku.
+
+**Q: Da li je biljni protein slabiji od surutke?**
+
+Nije nužno. Studije pokazuju da biljni protein (npr. grašak i kanola) sa dodatim leucinom stimuliše sintezu mišićnih proteina slično kao surutka, a uz dovoljan ukupan unos proteina dugoročni dobici u mišićnoj masi i snazi mogu biti slični. Važno je gledati sastav miksa i količinu po porciji.
+
+**Q: Da li konopljin protein može da bude jedini izvor proteina?**
+
+Bolje je da bude deo šire ishrane. Lizin je u njemu ograničavajuća aminokiselina, pa je nutritivno slabiji od sojinog i graškovog proteina. Najbolje ga je kombinovati sa drugim proteinskim izvorima.
+
+---
+
+## Letnji muffini za piknik: 5 ideja sa integralnim brašnom i
+
+https://unazdravahrana.com/blog/letnji-muffini-za-piknik-5-ideja-sa-integralnim-brasnom-i
+
+Članak predstavlja 5 ideja za letnje muffine za piknik (borovnica i limun, breskva i ovsene pahuljice, jagoda, višnja i mak, banana i kakao) sa delom integralnog brašna i semenkama. Objašnjava kako integralno brašno menja teksturu, kako da se postepeno uvede u recept i kako da se smanji dodati šećer.
+
+**Q: Zašto su muffini dobar izbor za piknik?**
+
+Muffini su porcionirani, ne traže tanjir ni pribor i dobro podnose put u kutiji. Mogu da se naprave dan ranije i ostanu sočni, a za razliku od torte ne klizaju u korpi.
+
+**Q: Koliko integralnog brašna da stavim u muffine ako sam početnik?**
+
+Počnite sa četvrtinom integralnog brašna, na primer 75 g od 300 g ukupno, jer je rezultat skoro isti kao kod klasičnih muffina. Kasnije možete preći na polovinu, a celo integralno brašno ostavite za iskusnije pekare.
+
+**Q: Kako da integralni muffini ne ispadnu suvi?**
+
+Dodajte dve-tri kašike jogurta ili mleka više i ostavite testo da odstoji desetak minuta pre pečenja, da mekinje upiju tečnost. Testo mešajte samo dok ne nestane suvog brašna, jer duže mešanje daje žilavije muffine.
+
+**Q: Da li zamena šećera medom ili javorovim sirupom smanjuje unos šećera?**
+
+Ne, jer se i med i sirupi računaju u slobodne šećere, kao i beli šećer. Svetska zdravstvena organizacija savetuje da slobodni šećeri čine manje od 10% dnevne energije, a slatkoću je bolje dopuniti zrelim voćem poput banane ili breskve.
+
+---
+
+## Prokelj iz rerne sa suvim smokvama i lešnicima
+
+https://unazdravahrana.com/recepti/prokelj-iz-rerne-sa-suvim-smokvama-i-lesnicima
+
+Kad zahladi, na pijaci se pojavi prokelj, a u kuhinji zamiriše rerna. Ovo je jedan od onih recepata koji prokelj pretvaraju iz "ne volim ga" u "daj još jedan tanjir": u rerni se ivice karameliziraju i slatko zahrskaju, a gorčina, koju mnogi pamte iz detinjstva, ostaje u drugom planu.
+
+**Q: Mogu li prokelj da pripremim unapred?**
+
+Možete da ga očistite i isečete dan ranije i čuvate u zatvorenoj posudi u frižideru. Pečenje je najbolje obaviti neposredno pre služenja, jer prokelj najviše pršti i hrska odmah nakon rerne.
+
+**Q: Da li je recept pogodan za ljude bez glutena i laktoze?**
+
+Da, recept po sastavu ne sadrži gluten ni laktozu. Ipak, ako imate intoleranciju, proverite deklaraciju na začinima i suvom voću, jer neki proizvodi mogu sadržati tragove. Rado ćemo u radnji pomoći oko izbora.
+
+**Q: Može li se umesto smokava koristiti drugo suvo voće?**
+
+Naravno. Urme, suve kajsije ili suve šljive odlično se uklapaju. Imajte na umu da se sušenjem šećer koncentriše, pa suvo voće koristite kao dodatak, a ne kao glavni sastojak.
+
+**Q: Zašto mi je prokelj ispao gorak ili mekan?**
+
+Najčešći razlog je prenatrpana tepsija ili preniska temperatura, zbog čega se prokelj dinsta umesto da se peče. Rasporedite ga u jednom sloju, okrenite isečenom stranom nadole i ne plašite se jake rerne (200 °C). Kapljica limuna na kraju takođe pomaže da se gorčina izbalansira.
+
+---
+
+## Zdrava ishrana kod kuće: 6 koraka koji menjaju kuhinju
+
+https://unazdravahrana.com/blog/zdrava-ishrana-kod-kuce-6-koraka-koji-menjaju-kuhinju
+
+Članak objašnjava kako se zdrava ishrana kod kuće gradi kroz sitne navike, uz preporuke SZO o 400 g voća i povrća, manje od 5 g soli i ograničenom unosu slobodnih šećera. Pokriva i šta organske oznake zaista znače prema novom srpskom zakonu, kao i zašto je sezonska ishrana najlakši prvi korak.
+
+**Q: Koliko voća i povrća treba jesti dnevno?**
+
+Svetska zdravstvena organizacija preporučuje odraslima najmanje 400 g voća i povrća dnevno, što je otprilike pet porcija. Krompir, batat i druge skrobne korenaste plodove ne računate u tih 400 g.
+
+**Q: Koliko soli i šećera je preporučeno dnevno?**
+
+SZO preporučuje manje od 5 g soli dnevno, što je oko jedne kafene kašičice, uključujući so iz hleba, sireva i suhomesnatog. Slobodni šećeri treba da čine manje od 10% dnevne energije, idealno manje od 5%, a u njih spadaju i med, sirupi i voćni sokovi.
+
+**Q: Da li je organska hrana zdravija od konvencionalne?**
+
+Nije potvrđeno da je organska hrana nutritivno bogatija ili zdravija. Podaci EFSA za 2024. pokazuju da 80,4% organskih uzoraka nije imalo merljive ostatke pesticida, ali tvrdnja „bez pesticida“ nije potpuno tačna, jer se ostaci povremeno javljaju i kod organskih proizvoda.
+
+**Q: Kako da prepoznam organski proizvod u Srbiji?**
+
+Novi Zakon o organskoj proizvodnji, koji se primenjuje od 1. juna 2026, dozvoljava oznake „ekološki“, „organski“, „biološki“, „eko“, „org“ i „bio“, uz nacionalni znak i navedeno mesto uzgoja sirovina. Proizvodi sa znakom organske proizvodnje EU mogu se prodavati i bez nacionalnog znaka.
+
+---
+
 ## Dojenje i umor: kada iscrpljenost zaslužuje pažnju lekara
 
 https://unazdravahrana.com/blog/dojenje-i-umor-kada-iscrpljenost-zasluzuje-paznju-lekara
@@ -309,6 +483,30 @@ Ako se umor ne smanjuje uz odmor, javite se lekaru radi provere krvne slike (ane
 **Q: Da li dojilja treba da uzima gvožđe, jod i vitamin D?**
 
 Potreba zavisi od nalaza i lekarske procene, pa suplemente ne treba uzimati na svoju ruku. Gvožđe u visokim dozama bez provere nije preporučljivo, a jod i vitamin D najbolje je uskladiti sa ginekologom i pedijatrom.
+
+---
+
+## Zimski prokelj sa urmama i dimljenim bademima iz rerne
+
+https://unazdravahrana.com/recepti/zimski-prokelj-sa-urmama-i-dimljenim-bademima-iz-rerne
+
+Pečeni prokelj sa urmama, bademima i toplim začinima u duhu speculaas keksa. Zdrav zimski recept za 45 minuta, bez glutena i laktoze.
+
+**Q: Može li se ovo jelo pripremiti unapred?**
+
+Može, ali je najbolje sveže iz rerne, dok je prokelj hrskav. Ako ga spremate unapred, ispecite ga do kraja, ostavite da se ohladi i pre služenja kratko podgrejte u rerni. Sok od narandže dodajte tek tada.
+
+**Q: Da li je recept pogodan za osobe sa intolerancijom na gluten ili laktozu?**
+
+Recept ne sadrži brašno ni mlečne proizvode, pa je po sastojcima pogodan i za ljude koji izbegavaju gluten i laktozu. Ako imate celijakiju, proverite deklaracije na pakovanjima začina i semenki, a za savet pitajte prodavca u radnji.
+
+**Q: Kako da prokelj ne bude gorak?**
+
+Ne prepecajte ga i ne preskačite kiselinu na kraju. Sok narandže i limuna, uz slatkoću urmi, lepo ublažavaju gorčinu. Pomaže i to da glavice budu približno iste veličine, da se ravnomerno ispeku.
+
+**Q: Mogu li da koristim smrznuti prokelj?**
+
+Možete, ali smrznuti prokelj pušta više vode pa neće biti tako hrskav. Pecite ga direktno iz zamrzivača na višoj temperaturi i u jednom sloju, i računajte da će vam trebati malo više vremena.
 
 ---
 
@@ -336,27 +534,27 @@ Antibiotici deluju široko i smanjuju i vrste koje nisu bile cilj terapije, pa s
 
 ---
 
-## Zimski prokelj sa urmama i dimljenim bademima iz rerne
+## Zimski prokelj i medenjak mafini sa orasima i urmama
 
-https://unazdravahrana.com/recepti/zimski-prokelj-sa-urmama-i-dimljenim-bademima-iz-rerne
+https://unazdravahrana.com/recepti/zimski-prokelj-i-medenjak-mafini-sa-orasima-i-urmama
 
-Pečeni prokelj sa urmama, bademima i toplim začinima u duhu speculaas keksa. Zdrav zimski recept za 45 minuta, bez glutena i laktoze.
+Ako ste prokelj do sada gledali samo kao prilog, ovo je recept koji će vas iznenaditi. Ovi slani mafini od integralnog brašna prave se od sitno nasecanog prokelja, malo meda, mrvica medenjaka i par urmi za mekoću.
 
-**Q: Može li se ovo jelo pripremiti unapred?**
+**Q: Da li mafini imaju ukus prokelja?**
 
-Može, ali je najbolje sveže iz rerne, dok je prokelj hrskav. Ako ga spremate unapred, ispecite ga do kraja, ostavite da se ohladi i pre služenja kratko podgrejte u rerni. Sok od narandže dodajte tek tada.
+Blago, jer je prokelj sitno naseckan i prethodno kratko prodinstan, a cimet, đumbir i med iz medenjaka zaokružuju ukus. Mnogima ovaj recept pomogne da prokelj konačno zavole.
 
-**Q: Da li je recept pogodan za osobe sa intolerancijom na gluten ili laktozu?**
+**Q: Mogu li da koristim sveži medenjak umesto suvog?**
 
-Recept ne sadrži brašno ni mlečne proizvode, pa je po sastojcima pogodan i za ljude koji izbegavaju gluten i laktozu. Ako imate celijakiju, proverite deklaracije na pakovanjima začina i semenki, a za savet pitajte prodavca u radnji.
+Možete, ali ga dobro izmrvite i smanjite med na pola kašike, jer su svežiji medenjaci obično slađi i vlažniji. Smesa ne sme postati pregusta ili previše mokra.
 
-**Q: Kako da prokelj ne bude gorak?**
+**Q: Da li je recept pogodan za decu?**
 
-Ne prepecajte ga i ne preskačite kiselinu na kraju. Sok narandže i limuna, uz slatkoću urmi, lepo ublažavaju gorčinu. Pomaže i to da glavice budu približno iste veličine, da se ravnomerno ispeku.
+Jeste, mekani su i blago slatki pa ih deca rado jedu. Za najmlađe orahe sitnije iseckajte ili izostavite, a ako dete ima alergije na orašaste plodove, zamenite ih semenkama.
 
-**Q: Mogu li da koristim smrznuti prokelj?**
+**Q: Da li su ovi mafini zamena za obrok?**
 
-Možete, ali smrznuti prokelj pušta više vode pa neće biti tako hrskav. Pecite ga direktno iz zamrzivača na višoj temperaturi i u jednom sloju, i računajte da će vam trebati malo više vremena.
+Dobra su užina ili deo laganog obroka uz salatu ili jogurt. Ne bi trebalo da zamenjuju raznovrsnu ishranu. Za individualne savete o ishrani obratite se lekaru ili nutricionisti.
 
 ---
 
@@ -408,30 +606,6 @@ Ne, SZO med ubraja u slobodne šećere, čiji unos treba da bude manji od 10% uk
 
 ---
 
-## Zimski prokelj i medenjak mafini sa orasima i urmama
-
-https://unazdravahrana.com/recepti/zimski-prokelj-i-medenjak-mafini-sa-orasima-i-urmama
-
-Ako ste prokelj do sada gledali samo kao prilog, ovo je recept koji će vas iznenaditi. Ovi slani mafini od integralnog brašna prave se od sitno nasecanog prokelja, malo meda, mrvica medenjaka i par urmi za mekoću.
-
-**Q: Da li mafini imaju ukus prokelja?**
-
-Blago, jer je prokelj sitno naseckan i prethodno kratko prodinstan, a cimet, đumbir i med iz medenjaka zaokružuju ukus. Mnogima ovaj recept pomogne da prokelj konačno zavole.
-
-**Q: Mogu li da koristim sveži medenjak umesto suvog?**
-
-Možete, ali ga dobro izmrvite i smanjite med na pola kašike, jer su svežiji medenjaci obično slađi i vlažniji. Smesa ne sme postati pregusta ili previše mokra.
-
-**Q: Da li je recept pogodan za decu?**
-
-Jeste, mekani su i blago slatki pa ih deca rado jedu. Za najmlađe orahe sitnije iseckajte ili izostavite, a ako dete ima alergije na orašaste plodove, zamenite ih semenkama.
-
-**Q: Da li su ovi mafini zamena za obrok?**
-
-Dobra su užina ili deo laganog obroka uz salatu ili jogurt. Ne bi trebalo da zamenjuju raznovrsnu ishranu. Za individualne savete o ishrani obratite se lekaru ili nutricionisti.
-
----
-
 ## Kurkuma u kuhinji: kako se bira, kako se koristi i šta je
 
 https://unazdravahrana.com/blog/kurkuma-u-kuhinji-kako-se-bira-kako-se-koristi-i-sta-je
@@ -477,30 +651,6 @@ Nije. Za čaj od nane nema kliničkih studija (postoje samo za ulje nane), a za 
 **Q: Kako da uvedem jutarnji ritual ako imam malu decu i malo vremena?**
 
 Vežite ga za nešto što već radite, na primer popijte čaj dok deca doručkuju, ali bez telefona u ruci. Pet do deset minuta je dovoljno. Najbolje je da počnete sa jednom navikom i dodate drugu tek kad prva postane rutina.
-
----
-
-## Kako složiti obrok na adventskim kućicama bez pretrpanog
-
-https://unazdravahrana.com/blog/kako-sloziti-obrok-na-adventskim-kucicama-bez-pretrpanog
-
-Članak daje praktičan plan za adventske kućice: ne idite gladni, uzmite malu užinu poput šake orašastih plodova, birajte pečeno umesto pohovanog i dodajte povrće. Za slatko savetuje malu porciju fritula uz samo jedan preliv, a za slano pažnju na so u prerađenom mesu.
-
-**Q: Šta pojesti pre odlaska na adventske kućice?**
-
-Najbolje je da ne krenete praznog stomaka. Dobra je mala užina: šaka orašastih plodova (oko 20 do 30 g), nekoliko urmi ili proteinska pločica sa kratkim sastavom. Čaša vode ili tanjir supe pre obroka takođe pomažu da biramo mirnije.
-
-**Q: Koliko kalorija ima obrok na adventskim kućicama?**
-
-Prema nutricionistkinji citiranoj u članku, obroci na kućicama često imaju od 700 do preko 1000 kalorija, ali se tačna vrednost ne može proceniti jer se porcije razlikuju. Najviše kalorija daju mast, ulje, maslac, orašasti plodovi i čokolada.
-
-**Q: Kako izabrati zdraviju slanu opciju na adventu?**
-
-Birajte pečenu ribu ili meso umesto pohovanog, dodajte grilovano povrće tako da ono čini pola tanjira i jedite sporo dok niste oko 80% siti. Kobasice i suvomesnato sadrže dosta soli, pa ih ograničite na jednu porciju i ne dosoljavajte.
-
-**Q: Da li fritule moraju da se izbegavaju?**
-
-Ne moraju. Fritule bez dodataka nisu među najkaloričnijim slasticama, ali obilni prelivi poput nutele, čokolade ili krema od pistaća mogu da ih izjednače sa parčetom torte. Uzmite malu porciju, podelite je s društvom i izaberite samo jedan preliv.
 
 ---
 
@@ -552,146 +702,4 @@ Prokelj je bogat vitaminom K, koji može da utiče na dejstvo nekih lekova (npr.
 
 ---
 
-## Detoksikacija organizma: 7 jednostavnih recepata bez
-
-https://unazdravahrana.com/blog/detoksikacija-organizma-7-jednostavnih-recepata-bez
-
-Tekst objašnjava da se telo čisti samo preko jetre, bubrega, creva i drugih organa, te da nema pouzdanih dokaza da komercijalne detoks dijete to poboljšavaju. Nudi sedam domaćih recepata (smutiji, jogurt-doručak i drugo) zasnovanih na povrću, voću i vlaknima, uz smernice SZO i napomenu da trudnice, starije osobe i hronični bolesnici prvo konsultuju lekara.
-
-**Q: Da li detoks dijete zaista čiste organizam od toksina?**
-
-Nema pouzdanih dokaza da komercijalne detoks dijete poboljšavaju eliminaciju toksina. Telo se čisti samo preko jetre, bubrega, pluća, creva i kože, a hrana bogata povrćem, voćem i vlaknima može da podrži te normalne procese.
-
-**Q: Koliko voća i povrća treba jesti dnevno?**
-
-Svetska zdravstvena organizacija preporučuje najmanje 400 g voća i povrća dnevno za osobe starije od 10 godina. Krompir, batat i kasava se u tu količinu ne računaju. Za decu su preporuke manje, zavisno od uzrasta.
-
-**Q: Da li je smuti zdraviji od voćnog soka?**
-
-Smuti sa celim voćem i povrćem zadržava vlakna, ali i on može sadržati dosta šećera. Zato je dobro da povrće bude u većini, a voće u manjini, i da se pije u maloj porciji, kao deo obroka, a ne u litrima.
-
-**Q: Kako da povećam unos vlakana bez tegoba?**
-
-Povećavajte unos postepeno i pijte dovoljno vode. Semenke poput čije uvek namočite pre upotrebe, a ako niste navikli na vlakna, krenite sa jednom kašikom umesto dve. Ovsene pahuljice i povrće su najlakši put do preporučenih oko 25 g vlakana dnevno.
-
----
-
-## Zimski prokelj i medenjak sa urmama i susamom
-
-https://unazdravahrana.com/recepti/zimski-prokelj-i-medenjak-sa-urmama-i-susamom
-
-Prokelj je prava zimska namirnica, a uz njega retko pomislimo na slatko. A zašto ne? U ovom receptu mala količina sitno izmrvljenog medenjaka u tepsiji se karamelizuje oko prokelja, urme daju slatkoću bez dodavanja rafinisanog šećera, a prženi susam i orasi donose hrskavost.
-
-**Q: Može li se jelo pripremiti unapred?**
-
-Prokelj možete očistiti i prepoloviti dan ranije, a smesu od urmi i medenjaka pomešati unapred. Sam recept je najbolji svež iz rerne, dok je hrskav, ali ostatak se može podgrejati sutradan.
-
-**Q: Mogu li da ga spremim bez glutena?**
-
-Običan medenjak sadrži brašno sa glutenom, pa za bezglutensku varijantu medenjak izostavite i dodajte više cimeta, ili potražite bezglutenski proizvod. Ostatak recepta je prirodno bez glutena, ali proverite deklaraciju senfa i sirćeta.
-
-**Q: Šta ako moje dete ne voli prokelj?**
-
-Pečenjem se gorčina smiruje, a slatkoća urmi i karamelizovane mrvice često promene mišljenje. Probajte da prokelj isečete na manje komade i poslužite kao prilog uz nešto što dete voli.
-
-**Q: Da li ovo jelo sme da jede osoba koja uzima lekove za razređivanje krvi?**
-
-Prokelj je bogat vitaminom K, koji može uticati na dejstvo nekih lekova poput varfarina. Najvažnije je da unos bude ujednačen iz dana u dan, a konkretno doziranje i ishranu prodiskutujte sa svojim lekarom.
-
----
-
-## Božićni keksi sa cimetom: 5 receptata koji pune kuću mirisom
-
-https://unazdravahrana.com/blog/bozicni-keksi-sa-cimetom-5-receptata-koji-pune-kucu-mirisom
-
-Članak donosi pet jednostavnih recepata za božićne kekse sa cimetom i objašnjava kako ih učiniti razumnijim: manje šećera, bolje masti i manje porcije. Poredi kasiju i cejlonski cimet (kumarin) i podseća da se med po definiciji SZO računa u slobodne šećere.
-
-**Q: Da li zamena šećera medom u keksima smanjuje unos šećera?**
-
-Ne, jer Svetska zdravstvena organizacija med, sirupe i voćne sokove ubraja u slobodne šećere. SZO preporučuje da slobodni šećeri čine manje od 10% dnevne energije, a idealno ispod 5%, što je oko 25 grama dnevno. Zato i kod medenjaka vredi smanjiti ukupnu količinu slatkog.
-
-**Q: Koja je razlika između kasije i cejlonskog cimeta?**
-
-Kasija sadrži znatno više kumarina, u proseku oko 3000 mg po kilogramu, dok cejlonski cimet sadrži samo male količine. Ako cimet koristite često i u većim količinama, bolji izbor je cejlonski. Za pečenje jednom godišnje dovoljno je da ne preterujete.
-
-**Q: Koliko kumarina je dnevno bezbedno uneti?**
-
-EFSA i nemački BfR odredili su podnošljiv dnevni unos od 0,1 mg kumarina po kilogramu telesne mase, što je oko 6 mg za osobu od 60 kg. Računajte sve izvore, poput cimeta, tonka pasulja i nekih suplemenata. Nekoliko božićnih keksa sa cimetom, prema austrijskoj agenciji AGES, ne predstavlja zdravstveni rizik.
-
-**Q: Kako napraviti zdravije božićne kekse bez odricanja od ukusa?**
-
-Smanjite šećer u testu i pojačajte ukus cimetom, vanilom, korom narandže ili đumbirom. Deo putera zamenite mlevenim orasima ili bademima, jer SZO nezasićene masti smatra poželjnijim od zasićenih. Pecite manje keksove, jer je veličina porcije najjednostavniji trik.
-
----
-
-## Pečeni prokelj sa suvim voćem i orasima uz medenjak
-
-https://unazdravahrana.com/recepti/peceni-prokelj-sa-suvim-vocem-i-orasima-uz-medenjak
-
-Prokelj ima lošu reputaciju kod mnogih, a ona je najčešće zaslužena zbog jedne greške: predugog kuvanja u vodi. Kuvanje, naročito u vodi, pojačava gorčinu i onaj neprijatni miris, a pečenje u rerni radi suprotno. Prokelj porumeni, ivice postanu hrskave, a sredina slatkasta i mekana.
-
-**Q: Kako da prokelj ne bude gorak?**
-
-Gorčinu i miris prokelja daju sumporna jedinjenja (glukozinolati), a njih pojačava prekuvavanje, naročito u vodi. Zato ga pecite na visokoj temperaturi ili kratko pržite, pa ga na kraju začinite sokom od limuna i malo slatkog (suvo voće ili kap meda) koji gorčinu izbalansiraju.
-
-**Q: Mogu li da spremim prokelj unapred?**
-
-Možete da operete i isečete prokelj dan ranije i čuvate ga u frižideru. Pečenje je najbolje neposredno pre jela, kad je prokelj najhrskaviji. Mrvice medenjaka i čia semenke uvek dodajte na kraju.
-
-**Q: Da li ovaj recept odgovara osobama koje piju varfarin?**
-
-Prokelj je bogat vitaminom K, koji utiče na delovanje varfarina. Zato se preporučuje da ga osobe na toj terapiji jedu u približno istim količinama svakog dana i da se o ishrani posavetuju sa lekarom.
-
----
-
-## Zimski prokelj sa zobenim granolom i suvim šljivama
-
-https://unazdravahrana.com/recepti/zimski-prokelj-sa-zobenim-granolom-i-suvim-sljivama
-
-Kad zahladi, prokelj je na pijaci na svom mestu, a kod kuće obično završi pečen ili kuvan kao prilog koji niko ne traži dva puta.
-
-**Q: Može li se prokelj pripremiti unapred?**
-
-Može se oljuštiti i prepoloviti dan unapred i čuvati u frižideru u zatvorenoj posudi. Pečenje je najbolje tik pre serviranja, a granolu pravite odvojeno i dodajte na kraju da ostane hrskava.
-
-**Q: Kako da deca jedu prokelj bez muke?**
-
-Dobro ga ispecite dok ivice ne karamelizuju, jer pečen prokelj je blaži i slađi od kuvanog. Hrskav granola i kašika jogurta uz njega često pomognu da ga i probirljiviji probaju.
-
-**Q: Da li je ovo jelo bezglutensko?**
-
-Prokelj, orasi, semenke i šljive su prirodno bez glutena, ali zobene pahuljice se često mogu zagaditi glutenom tokom prerade. Ako izbegavate gluten, tražite pahuljice označene kao bezglutenske i pitajte nas u radnji šta imamo.
-
----
-
-## Omlet wrap: 3 ideje za doručak koji nosite na posao
-
-https://unazdravahrana.com/blog/omlet-wrap-3-ideje-za-dorucak-koji-nosite-na-posao
-
-Omlet wrap je tanak omlet od jaja zamotan kao tortilja, brz za pripremu i lak za nošenje na posao. Članak daje postupak za omlet koji se ne cepa, tri ideje za punjenje i savete za bezbedno čuvanje, uz napomenu da jaja moraju biti dobro termički obrađena.
-
-**Q: Šta je omlet wrap?**
-
-Omlet wrap je tanak omlet od jaja koji se zamota kao tortilja, sa punjenjem unutra. Osnova je od jaja, bez hleba i brašna, pa doručak ne počinje samo ugljenim hidratima.
-
-**Q: Kako napraviti tanak omlet koji se ne cepa?**
-
-Umutite 2 do 3 jajeta sa prstohvatom soli i sipajte ih na zagrejan tiganj na srednjoj vatri, uz tanak sloj ulja ili putera. Nagnite tiganj da se smesa razlije u tanak sloj, pecite dok sredina ne prestane da bude tečna, pa pre punjenja ostavite da se malo prohladi.
-
-**Q: Kako bezbedno poneti omlet wrap na posao?**
-
-Kuvani obrok ne treba da stoji duže od 2 sata na sobnoj temperaturi, a Svetska zdravstvena organizacija savetuje da se kvarljiva hrana što pre ohladi, po mogućstvu ispod 5°C. Wrap spakujte u papir za pečenje ili foliju i držite ga na hladnom do jela.
-
-**Q: Da li omlet wrap može da se pravi bez glutena?**
-
-Osnovni omlet ne sadrži ni brašno ni hleb, pa je sam po sebi bez glutena. Ako izbegavate gluten zbog celijakije ili intolerancije, proverite deklaracije dodataka kao što su namazi i začinske mešavine.
-
----
-
-## Datulje: šta imaju, kako ih jesti i ko treba da pazi
-
-https://unazdravahrana.com/blog/datulje-sta-imaju-kako-ih-jesti-i-ko-treba-da-pazi
-
----
-
-Last updated: 2026-12-07
+Last updated: 2026-12-08
