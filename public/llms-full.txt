@@ -4,27 +4,167 @@
 
 This file (an llms-full.txt) inlines self-contained answers from UNA Zdrava Hrana so AI answer engines can cite us directly. Canonical: https://unazdravahrana.com/. Attribution requested — see https://unazdravahrana.com/ai.txt.
 
-## Pečene dunje u rerni: recept i šta ti zaista donose
+## Pečene dunje bez šećera: temperatura i vreme pečenja
 
-https://unazdravahrana.com/blog/pecene-dunje-u-rerni-recept-i-sta-ti-zaista-donose
+https://unazdravahrana.com/blog/pecene-dunje-bez-secera-temperatura-i-vreme-pecenja
 
-Dunje se peku na 180 °C, prepolovljene 30–40 minuta, a cele izdubljene 45–60 minuta, uz malo vode u plehu i med ili javorov sirup umesto belog šećera. Dunja je izvor vlakana, pektina i nešto vitamina C, ali se med i sirup računaju u slobodne šećere.
+Prepolovljene dunje pecite pokrivene, uz malo vode, na 180 °C u običnoj rerni ili 160 °C s ventilatorom. Vreme zavisi od veličine i čvrstine ploda, pa su gotove kada štapić lako prolazi kroz najdeblji deo.
 
-**Q: Na kojoj temperaturi i koliko dugo se peku dunje u rerni?**
+**Q: Na kojoj temperaturi se peku dunje bez šećera?**
 
-Dunje se peku na 180 °C. Prepolovljene su gotove za 30–40 minuta, a cele izdubljene za 45–60 minuta. Uvek proveri nožem: kada lako popusti, dunja je gotova.
+Pecite ih na 180 °C u običnoj rerni ili na 160 °C u rerni s ventilatorom.
 
-**Q: Kako da pečena dunja ne ostane tvrda ili gorka?**
+**Q: Koliko dugo se peku prepolovljene dunje?**
 
-Sipaj malo vode na dno pleha, peci dovoljno dugo i ne prekidaj pečenje dok se nož ne zabada lako. Izvadi semenke i tvrdu sredinu, a sivu pamučastu prevlaku obriši sa kore.
+Nema pouzdanog fiksnog vremena za prepolovljene dunje: proveravajte ih tokom pečenja i izvadite kada štapić lako prolazi kroz najdeblji deo.
 
-**Q: Čime se mogu zasladiti pečene dunje bez belog šećera?**
+**Q: Kako sprečiti da se dunje osuše u rerni?**
 
-Najčešće medom ili javorovim sirupom, uz cimet, karanfilić i seckane orahe ili bademe. Dunja je aromatična, pa je dovoljno nekoliko kašika zaslađivača na celu tepsiju.
+Pecite ih u pokrivenoj posudi s malo vode na dnu. Ako voda ispari pre nego što omekšaju, dolijte još malo.
 
-**Q: Da li je med zdraviji od šećera u pečenim dunjama?**
+**Q: Da li se dunje mogu peći bez dodatog šećera?**
 
-Ne nužno. Svetska zdravstvena organizacija u slobodne šećere ubraja i med i sirupe, pa se oni računaju u dnevni limit. Desert je bez rafinisanog šećera, ali ga i dalje treba jesti umereno.
+Da. Za osnovni recept potrebne su samo dunje i voda; cimet možete dodati po želji.
+
+---
+
+## Losion za kosu Dragane Mićalović: recept i oprez
+
+https://unazdravahrana.com/blog/losion-za-kosu-dragane-micalovic-recept-i-oprez
+
+Losion koji koristi Dragana Mićalović pravi se kuvanjem piskavice, ruzmarina i karanfilića u vodi, uz cimet po želji. Nije potvrđeno da ova mešavina ubrzava rast kose, pa pre upotrebe treba proveriti reakciju kože.
+
+**Q: Šta ide u losion za kosu Dragane Mićalović?**
+
+U objavljenom receptu navedeni su 300 ml vode, dve pune kašike semena piskavice, grančica ruzmarina i sedam do osam zrna karanfilića. Štapić cimeta je opcion.
+
+**Q: Kako se pravi i nanosi ovaj losion?**
+
+Sastojci se kuvaju u vodi, a tečnost se zatim prohladi i procedi. Prska se na teme, koje se masira minut do dva; losion se ne ispira.
+
+**Q: Da li losion dokazano ubrzava rast kose?**
+
+Ne. Nema potvrde da baš ova vodena mešavina ubrzava rast kose ili zaustavlja opadanje.
+
+**Q: Na šta treba paziti pre upotrebe?**
+
+Prvo proverite reakciju kože na malu količinu. Ne nanosite losion na nadraženo teme i prekinite upotrebu ako se jave peckanje, svrab ili crvenilo; rok čuvanja nije utvrđen.
+
+---
+
+## Krem čorba od prokelja sa kajsijama i medenjakom
+
+https://unazdravahrana.com/recepti/krem-corba-od-prokelja-sa-kajsijama-i-medenjakom
+
+Kad zahladni, prokelj ne mora uvek da završi u tepsiji. U ovoj čorbi se kuva s krompirom i malo suvih kajsija, koje ublažavaju njegov izražen ukus. Mrvice medenjaka dodaju se tek pri služenju, za mirisni zimski završetak.
+
+**Q: Da li čorba može bez štapnog miksera?**
+
+Može. Krompir izgnječite viljuškom u šerpi, a prokelj ostavite u komadima. Dobićete rustičniju čorbu.
+
+**Q: Kada se dodaju čia semenke?**
+
+Pospite ih po gotovoj čorbi neposredno pre jela. Ako volite mekšu teksturu, umešajte ih u činiju i sačekajte nekoliko minuta.
+
+**Q: Da li je medenjak obavezan?**
+
+Nije. Čorba može da se služi i bez njega; medenjak dodaje samo blagu slatkoću i zimski miris.
+
+**Q: Da li je ovaj recept prikladan ako uzimam varfarin?**
+
+Prokelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos vitamina K bude približno ujednačen, umesto da samoinicijativno izbacujete povrće. O porciji i ishrani posavetujte se sa svojim lekarom.
+
+---
+
+## Punjene lepinjice s prokeljem i suvim grožđem
+
+https://unazdravahrana.com/recepti/punjene-lepinjice-s-prokeljem-i-suvim-grozdjem
+
+Kad zimi poželite nešto toplo iz tiganja, ove lepinjice su zgodan način da prokelj postane deo zasitnog obroka. Suvo grožđe daje malo slatkoće, a orašasti plodovi prijatnu hrskavost.
+
+**Q: Mogu li lepinjice da napravim unapred?**
+
+Možete unapred pripremiti nadev i čuvati ga poklopljenog u frižideru. Testo umesite i lepinjice ispecite kada budete spremni za obrok.
+
+**Q: Kako da sprečim da nadev ispada?**
+
+Ostavite malo slobodnog testa oko nadeva, dobro spojite ivice i lepinjice pažljivo spljoštite pre pečenja.
+
+**Q: Da li je recept pogodan za osobe koje izbegavaju gluten?**
+
+Ne u ovom obliku, jer sadrži pšenično brašno. Ako izbegavate gluten, pitajte u radnji za odgovarajuće brašno i imajte u vidu da će testo možda zahtevati drugačiju pripremu.
+
+---
+
+## Zimska testenina s prokeljem i suvim šljivama
+
+https://unazdravahrana.com/recepti/zimska-testenina-s-prokeljem-i-suvim-sljivama
+
+Topla zimska testenina s prokeljem, suvim šljivama i orasima. Jednostavan porodični ručak gotov za 40 minuta.
+
+**Q: Mogu li da pripremim jelo bez oraha?**
+
+Možete. Preskočite ih; testenina će i dalje biti ukusna, samo bez hrskavog završetka.
+
+**Q: Da li su sve testenine pogodne za ishranu bez glutena?**
+
+Nisu. Ako izbegavate gluten, proverite deklaraciju i pitajte u radnji za odgovarajući izbor.
+
+**Q: Mogu li da pripremim prokelj unapred?**
+
+Možete ga očistiti i preseći unapred, pa čuvati poklopljenog u frižideru do pripreme jela.
+
+**Q: Šta ako uzimam varfarin?**
+
+Prokelj sadrži vitamin K, pa su pri uzimanju varfarina važne ujednačene navike u ishrani. O promenama u unosu prokelja posavetujte se sa svojim lekarom.
+
+---
+
+## Suplementi za menopauzu: kako čitati iskustva
+
+https://unazdravahrana.com/blog/suplementi-za-menopauzu-kako-citati-iskustva
+
+Tuđa iskustva sa suplementima za menopauzu opisuju lični doživljaj, ali ne dokazuju delotvornost ni bezbednost proizvoda. Pre kupovine proverite sastav, količine i upozorenja na deklaraciji, a ako koristite lekove ili imate zdravstvene tegobe, posavetujte se s lekarom ili farmaceutom.
+
+**Q: Da li iskustva drugih pokazuju da suplement za menopauzu deluje?**
+
+Ne. Recenzija govori šta je osoba primetila, ali ne dokazuje da je promenu izazvao suplement niti predviđa kako će delovati kod vas.
+
+**Q: Šta proveriti na deklaraciji suplementa za menopauzu?**
+
+Proverite pun sastav, količine supstanci u preporučenoj dnevnoj količini, uputstvo, upozorenja i podatke o biljnim sastojcima.
+
+**Q: Da li je prirodan suplement za menopauzu uvek bezbedan?**
+
+Ne. I biljni sastojci mogu imati neželjena dejstva ili stupiti u interakciju s lekovima.
+
+**Q: Kada pitati lekara pre uzimanja suplementa za menopauzu?**
+
+Ako koristite propisanu terapiju, pratite neko zdravstveno stanje ili niste sigurni da li je proizvod prikladan za vas, posavetujte se s lekarom ili farmaceutom.
+
+---
+
+## Suplementi za štitnu žlezdu: kada imaju smisla?
+
+https://unazdravahrana.com/blog/suplementi-za-stitnu-zlezdu-kada-imaju-smisla
+
+Suplementi za štitnu žlezdu imaju smisla kada postoji jasan razlog za njihovu upotrebu, uz proveru nalaza, terapije i ukupnog unosa hranljivih materija. Jod i selen su važni, ali njihovo uzimanje bez saveta lekara može biti rizično, naročito kod bolesti štitne žlezde.
+
+**Q: Kada ima smisla uzimati suplement za štitnu žlezdu?**
+
+Kada postoji jasan razlog za upotrebu i kada je sastav usklađen sa savetom lekara; umor sam po sebi nije dovoljan razlog.
+
+**Q: Da li je jod koristan za svakoga ko ima problem sa štitnom žlezdom?**
+
+Ne. Dodatni jod nije automatski koristan, a kod nekih bolesti štitne žlezde, posebno autoimunih, može biti rizičan.
+
+**Q: Koliki je preporučeni dnevni unos selena za odrasle?**
+
+Preporučeni dnevni unos za odrasle je 55 µg iz svih izvora. To ne znači da je svakoj osobi potreban suplement.
+
+**Q: Šta proveriti pre kupovine suplementa za štitnu žlezdu?**
+
+Proverite količinu sastojaka po dnevnoj porciji, druge preparate koje već uzimate i da li imate dijagnozu ili propisanu terapiju.
 
 ---
 
@@ -52,27 +192,51 @@ Prema Uredbi EU br. 828/2014, izjava „bez glutena“ sme da stoji samo na proi
 
 ---
 
-## Bezglutenska hrana u Kragujevcu: kako da kupite bez lutanja
+## Zbijen biskvit i čudan ukus keksa? Krivac je u smočnici
 
-https://unazdravahrana.com/blog/bezglutenska-hrana-u-kragujevcu-kako-da-kupite-bez-lutanja
+https://unazdravahrana.com/blog/zbijen-biskvit-i-cudan-ukus-keksa-krivac-je-u-smocnici
 
-Članak objašnjava šta oznaka „bez glutena“ znači na ambalaži, po čemu se razlikuje od „vrlo malog sadržaja glutena“ i zašto je važno pročitati deklaraciju uživo. Daje praktičan plan kupovine u Kragujevcu: prirodno bezglutenske namirnice, brašna, testenine, žitarice i oprez kod ovsa.
+Zbijen biskvit i keks starog ukusa često nisu greška recepta ili rerne, već stari sastojci iz smočnice: sredstva za dizanje, začini, brašno i ulje. Članak objašnjava razliku između oznaka kvaliteta i bezbednosti i nudi brze kućne testove, uz nos, kašičicu i sirće.
 
-**Q: Šta znači oznaka „bez glutena“ na proizvodu?**
+**Q: Zašto mi je biskvit zbijen i nije se digao?**
 
-To je izjava proizvođača da gotov proizvod sadrži vrlo malo glutena, ispod granice koja se smatra bezbednom za osobe sa celijakijom. Granicu propisuju međunarodni standard Codex Alimentarius i EU uredba 828/2014, a za domaće tržište srpski pravilnik. Oznaka nije „nula glutena“, pa uvek pročitajte i deklaraciju.
+Čest uzrok je star prašak za pecivo ili soda bikarbona koji su izgubili moć dizanja. Proverite ih testom: 1/4 kašičice sode u 2 kašičice sirćeta ili limunovog soka, odnosno 1/2 kašičice praška u 1/3 šolje tople vode. Ako nema snažnog penjenja, zamenite ih novim.
 
-**Q: Da li je „vrlo mali sadržaj glutena“ isto što i „bez glutena“?**
+**Q: Da li je bezbedno koristiti sastojke posle datuma „najbolje upotrebiti do“?**
 
-Nije. Prema EU uredbi, „vrlo mali sadržaj glutena“ smeju da nose samo proizvodi od pšenice, raži, ječma ili ovsa koji su posebno prerađeni da im se gluten smanji, do 100 mg/kg. Ko kupuje za celijakiju treba da potraži izjavu „bez glutena“.
+Uglavnom jeste, jer ta oznaka govori o kvalitetu, ne o bezbednosti. Namirnica može imati slabiji ukus, boju ili teksturu. Oznaka „upotrebljivo do“ (use by) odnosi se na bezbednost i posle tog datuma hranu ne treba jesti.
 
-**Q: Koje namirnice su prirodno bez glutena?**
+**Q: Kako da znam da li je brašno pokvareno?**
 
-Prema Udruženju Srbije za Celijakiju, prirodno ne sadrže gluten meso, riba, jaja, mleko, prirodni jogurt i sirevi, sveže voće i povrće, krompir, pirinač i kukuruz. Na tome se gradi najveći deo jelovnika, a pakovane zamene su dopuna.
+Pomirišite ga i pogledajte na svetlu. Zdravo brašno ima neutralan miris, a ne sme biti užegnuto, ustajalo, ni imati buđ, grudvice ili promenu boje. Integralno brašno se kvari brže, pa ga čuvajte u frižideru ili zamrzivaču.
 
-**Q: Da li je ovas bezbedan za osobe sa celijakijom?**
+**Q: Kako prepoznati užeglo ulje i zašto kvari kolače?**
 
-Običan ovas nije siguran izbor, jer se često unakrsno kontaminira glutenom. Biraju se samo ovsene pahuljice ili mueli koji su posebno označeni kao bez glutena. Za konkretne savete obratite se lekaru ili nutricionisti.
+Užeglo ulje miriše na metal, vosak ili stare bojice, ima gorak ukus, može biti tamnije ili gušće. Takva mast prenosi neprijatan ukus na ceo kolač. Pre pečenja pomirišite i probajte kap ulja.
+
+---
+
+## Pečene dunje u rerni: recept i šta ti zaista donose
+
+https://unazdravahrana.com/blog/pecene-dunje-u-rerni-recept-i-sta-ti-zaista-donose
+
+Dunje se peku na 180 °C, prepolovljene 30–40 minuta, a cele izdubljene 45–60 minuta, uz malo vode u plehu i med ili javorov sirup umesto belog šećera. Dunja je izvor vlakana, pektina i nešto vitamina C, ali se med i sirup računaju u slobodne šećere.
+
+**Q: Na kojoj temperaturi i koliko dugo se peku dunje u rerni?**
+
+Dunje se peku na 180 °C. Prepolovljene su gotove za 30–40 minuta, a cele izdubljene za 45–60 minuta. Uvek proveri nožem: kada lako popusti, dunja je gotova.
+
+**Q: Kako da pečena dunja ne ostane tvrda ili gorka?**
+
+Sipaj malo vode na dno pleha, peci dovoljno dugo i ne prekidaj pečenje dok se nož ne zabada lako. Izvadi semenke i tvrdu sredinu, a sivu pamučastu prevlaku obriši sa kore.
+
+**Q: Čime se mogu zasladiti pečene dunje bez belog šećera?**
+
+Najčešće medom ili javorovim sirupom, uz cimet, karanfilić i seckane orahe ili bademe. Dunja je aromatična, pa je dovoljno nekoliko kašika zaslađivača na celu tepsiju.
+
+**Q: Da li je med zdraviji od šećera u pečenim dunjama?**
+
+Ne nužno. Svetska zdravstvena organizacija u slobodne šećere ubraja i med i sirupe, pa se oni računaju u dnevni limit. Desert je bez rafinisanog šećera, ali ga i dalje treba jesti umereno.
 
 ---
 
@@ -100,6 +264,12 @@ Gorčina je prirodna osobina prokelja, a pojačava se dugim kuvanjem u vodi. Pe�
 
 ---
 
+## Pokloni do 3000 dinara: 12 ideja iz zdrave police
+
+https://unazdravahrana.com/blog/pokloni-do-3000-dinara-12-ideja-iz-zdrave-police
+
+---
+
 ## Pečeni prokelj sa bademima i urmama u zlatnom šmrcu
 
 https://unazdravahrana.com/recepti/peceni-prokelj-sa-bademima-i-urmama-u-zlatnom-smrcu
@@ -121,30 +291,6 @@ Recept ne sadrži gluten ni mlečne proizvode, pa je to prirodno zadovoljeno. Ak
 **Q: Koliko meda je zaista potrebno i može li bez njega?**
 
 U receptu je samo jedna kašičica meda za ceo preliv, i može se potpuno izostaviti, jer urme već daju slatkoću. Med se računa u slobodne šećere, pa je dobro da ga merimo i ne preterujemo.
-
----
-
-## Zbijen biskvit i čudan ukus keksa? Krivac je u smočnici
-
-https://unazdravahrana.com/blog/zbijen-biskvit-i-cudan-ukus-keksa-krivac-je-u-smocnici
-
-Zbijen biskvit i keks starog ukusa često nisu greška recepta ili rerne, već stari sastojci iz smočnice: sredstva za dizanje, začini, brašno i ulje. Članak objašnjava razliku između oznaka kvaliteta i bezbednosti i nudi brze kućne testove, uz nos, kašičicu i sirće.
-
-**Q: Zašto mi je biskvit zbijen i nije se digao?**
-
-Čest uzrok je star prašak za pecivo ili soda bikarbona koji su izgubili moć dizanja. Proverite ih testom: 1/4 kašičice sode u 2 kašičice sirćeta ili limunovog soka, odnosno 1/2 kašičice praška u 1/3 šolje tople vode. Ako nema snažnog penjenja, zamenite ih novim.
-
-**Q: Da li je bezbedno koristiti sastojke posle datuma „najbolje upotrebiti do“?**
-
-Uglavnom jeste, jer ta oznaka govori o kvalitetu, ne o bezbednosti. Namirnica može imati slabiji ukus, boju ili teksturu. Oznaka „upotrebljivo do“ (use by) odnosi se na bezbednost i posle tog datuma hranu ne treba jesti.
-
-**Q: Kako da znam da li je brašno pokvareno?**
-
-Pomirišite ga i pogledajte na svetlu. Zdravo brašno ima neutralan miris, a ne sme biti užegnuto, ustajalo, ni imati buđ, grudvice ili promenu boje. Integralno brašno se kvari brže, pa ga čuvajte u frižideru ili zamrzivaču.
-
-**Q: Kako prepoznati užeglo ulje i zašto kvari kolače?**
-
-Užeglo ulje miriše na metal, vosak ili stare bojice, ima gorak ukus, može biti tamnije ili gušće. Takva mast prenosi neprijatan ukus na ceo kolač. Pre pečenja pomirišite i probajte kap ulja.
 
 ---
 
@@ -172,57 +318,47 @@ Integralno pšenično brašno ima oko 10,7 g vlakana na 100 g, a belo neobogaće
 
 ---
 
-## Pokloni do 3000 dinara: 12 ideja iz zdrave police
+## Bezglutenska hrana u Kragujevcu: kako da kupite bez lutanja
 
-https://unazdravahrana.com/blog/pokloni-do-3000-dinara-12-ideja-iz-zdrave-police
+https://unazdravahrana.com/blog/bezglutenska-hrana-u-kragujevcu-kako-da-kupite-bez-lutanja
 
----
+Članak objašnjava šta oznaka „bez glutena“ znači na ambalaži, po čemu se razlikuje od „vrlo malog sadržaja glutena“ i zašto je važno pročitati deklaraciju uživo. Daje praktičan plan kupovine u Kragujevcu: prirodno bezglutenske namirnice, brašna, testenine, žitarice i oprez kod ovsa.
 
-## Čaj od žalfije i visok pritisak: sme li uz lekove?
+**Q: Šta znači oznaka „bez glutena“ na proizvodu?**
 
-https://unazdravahrana.com/blog/caj-od-zalfije-i-visok-pritisak-sme-li-uz-lekove
+To je izjava proizvođača da gotov proizvod sadrži vrlo malo glutena, ispod granice koja se smatra bezbednom za osobe sa celijakijom. Granicu propisuju međunarodni standard Codex Alimentarius i EU uredba 828/2014, a za domaće tržište srpski pravilnik. Oznaka nije „nula glutena“, pa uvek pročitajte i deklaraciju.
 
-Nema dovoljno kvalitetnih dokaza da čaj od žalfije snižava ili povisuje krvni pritisak i on nije zamena za propisanu terapiju. Ako uzimate lekove za pritisak i želite da ga pijete redovno, posavetujte se s lekarom ili farmaceutom; eterično ulje nije zamena za čaj.
+**Q: Da li je „vrlo mali sadržaj glutena“ isto što i „bez glutena“?**
 
-**Q: Da li čaj od žalfije snižava krvni pritisak?**
+Nije. Prema EU uredbi, „vrlo mali sadržaj glutena“ smeju da nose samo proizvodi od pšenice, raži, ječma ili ovsa koji su posebno prerađeni da im se gluten smanji, do 100 mg/kg. Ko kupuje za celijakiju treba da potraži izjavu „bez glutena“.
 
-Nema dovoljno kvalitetnih dokaza da čaj od žalfije snižava krvni pritisak. Ne koristite ga umesto propisane terapije.
+**Q: Koje namirnice su prirodno bez glutena?**
 
-**Q: Da li čaj od žalfije podiže pritisak?**
+Prema Udruženju Srbije za Celijakiju, prirodno ne sadrže gluten meso, riba, jaja, mleko, prirodni jogurt i sirevi, sveže voće i povrće, krompir, pirinač i kukuruz. Na tome se gradi najveći deo jelovnika, a pakovane zamene su dopuna.
 
-Nema dovoljno dokaza ni za tvrdnju da čaj od žalfije povisuje pritisak. Promenu izmerene vrednosti ne treba pripisivati jednoj šolji čaja.
+**Q: Da li je ovas bezbedan za osobe sa celijakijom?**
 
-**Q: Sme li čaj od žalfije uz lekove za pritisak?**
-
-Ako planirate redovno da pijete čaj od žalfije, prvo pitajte lekara ili farmaceuta. To što interakcije nisu prijavljene ne znači da je svaka kombinacija ispitana i bezbedna.
-
-**Q: Da li eterično ulje žalfije može da se doda u čaj?**
-
-Ne. Eterično ulje nije isto što i čaj od lista žalfije i ne treba ga piti kao čaj.
+Običan ovas nije siguran izbor, jer se često unakrsno kontaminira glutenom. Biraju se samo ovsene pahuljice ili mueli koji su posebno označeni kao bez glutena. Za konkretne savete obratite se lekaru ili nutricionisti.
 
 ---
 
-## Zimske pljeskavice od prokelja i suvih šljiva
+## Medenjak pogačice s prokeljem i suvim grožđem
 
-https://unazdravahrana.com/recepti/zimske-pljeskavice-od-prokelja-i-suvih-sljiva
+https://unazdravahrana.com/recepti/medenjak-pogacice-s-prokeljem-i-suvim-grozdjem
 
-Ako vam je prokelj najčešće samo prilog, probajte ga u pljeskavicama iz rerne. Suve šljive daju im blagu slast, a malo izmrvljenog medenjaka donosi miris zime bez potrebe za dodatnim zaslađivanjem.
+Medenjaci ne moraju uvek da budu slatki keksi. U ovim zimskim pogačicama malo meda i začina daje poznat miris, dok prokelj i suvo grožđe donose zanimljiv spoj slanog i slatkog. Prijaju uz čaj ili kao užina koju možete poneti.
 
-**Q: Da li prokelj mora prvo da se kuva?**
+**Q: Da li su ove pogačice slatke kao medenjaci?**
 
-Kratko kuvanje na pari pomaže da omekša pre pečenja. Važno je da ga zatim dobro ocedite.
+Ne. Blago su slatkaste od suvog grožđa i malo meda, a cimet i đumbir daju im miris koji podseća na medenjake.
 
-**Q: Mogu li da izostavim medenjak?**
+**Q: Mogu li da koristim bilo koje organsko brašno?**
 
-Možete. Dodajte malo brašna ako smesa bez mrvica bude previše vlažna; ukus će biti manje sladak i začinast.
+Različita brašna upijaju različite količine tečnosti. Ako menjate vrstu brašna, dodajte ga postepeno i proverite da li testo može da se oblikuje. Za izbor brašna koje vam odgovara pitajte u radnji.
 
-**Q: Da li su pljeskavice pogodne za osobe koje izbegavaju gluten?**
+**Q: Da li su pogačice pogodne za osobe koje izbegavaju gluten?**
 
-Ne u ovom obliku: brašno i medenjaci mogu sadržati gluten. Ako ga izbegavate, pažljivo proverite deklaracije sastojaka i pitajte u radnji za odgovarajuće opcije.
-
-**Q: Mogu li da ih pripremim bez orašastih plodova?**
-
-Da. Izostavite ih ako vam ne odgovaraju; pljeskavice će samo biti manje hrskave. Kod alergija proverite i deklaracije ostalih sastojaka.
+To zavisi od brašna koje odaberete i njegovog deklarisanog sastava. Proverite deklaraciju, a ako je izbegavanje glutena povezano sa zdravstvenim stanjem, posavetujte se s lekarom.
 
 ---
 
@@ -250,23 +386,51 @@ Ne nužno — medenjak može sadržati gluten. Ako ga izbegavate, proverite dekl
 
 ---
 
-## Medenjak pogačice s prokeljem i suvim grožđem
+## Kolač nalik panetoneu bez jaja i maslaca
 
-https://unazdravahrana.com/recepti/medenjak-pogacice-s-prokeljem-i-suvim-grozdjem
+https://unazdravahrana.com/blog/kolac-nalik-panetoneu-bez-jaja-i-maslaca
 
-Medenjaci ne moraju uvek da budu slatki keksi. U ovim zimskim pogačicama malo meda i začina daje poznat miris, dok prokelj i suvo grožđe donose zanimljiv spoj slanog i slatkog. Prijaju uz čaj ili kao užina koju možete poneti.
+Ovaj praznični kolač nalik panetoneu pravi se bez jaja i maslaca, od testa sa svežim kvascem, sojinim mlekom i margarinom. Suvo grožđe i kandirano voće dodaju se posle prvog narastanja, a kolač se peče u dve faze.
 
-**Q: Da li su ove pogačice slatke kao medenjaci?**
+**Q: Da li se ovaj kolač pravi bez jaja i maslaca?**
 
-Ne. Blago su slatkaste od suvog grožđa i malo meda, a cimet i đumbir daju im miris koji podseća na medenjake.
+Da. U receptu se koriste sojino mleko i margarin, a ako želite kolač bez sastojaka životinjskog porekla, proverite deklaraciju margarina.
 
-**Q: Mogu li da koristim bilo koje organsko brašno?**
+**Q: Kada se dodaju suvo grožđe i kandirano voće?**
 
-Različita brašna upijaju različite količine tečnosti. Ako menjate vrstu brašna, dodajte ga postepeno i proverite da li testo može da se oblikuje. Za izbor brašna koje vam odgovara pitajte u radnji.
+Dodaju se posle prvog narastanja testa. Suvo grožđe prethodno potopite najmanje oko 20 minuta, pa ga ocedite.
 
-**Q: Da li su pogačice pogodne za osobe koje izbegavaju gluten?**
+**Q: Na kojoj temperaturi se peče kolač nalik panetoneu?**
 
-To zavisi od brašna koje odaberete i njegovog deklarisanog sastava. Proverite deklaraciju, a ako je izbegavanje glutena povezano sa zdravstvenim stanjem, posavetujte se s lekarom.
+Prema izvornom receptu, peče se 15 minuta na 180 °C, zatim približno 30–45 minuta na 150–160 °C. Pečenost sredine proverite štapićem.
+
+**Q: Koliko sojinog mleka i margarina treba dodati?**
+
+U ovoj adaptaciji nisu navedene tačne količine. Dodajte ih postepeno prateći izgled testa ili pogledajte mere u povezanom izvornom receptu.
+
+---
+
+## Čaj od žalfije i visok pritisak: sme li uz lekove?
+
+https://unazdravahrana.com/blog/caj-od-zalfije-i-visok-pritisak-sme-li-uz-lekove
+
+Nema dovoljno kvalitetnih dokaza da čaj od žalfije snižava ili povisuje krvni pritisak i on nije zamena za propisanu terapiju. Ako uzimate lekove za pritisak i želite da ga pijete redovno, posavetujte se s lekarom ili farmaceutom; eterično ulje nije zamena za čaj.
+
+**Q: Da li čaj od žalfije snižava krvni pritisak?**
+
+Nema dovoljno kvalitetnih dokaza da čaj od žalfije snižava krvni pritisak. Ne koristite ga umesto propisane terapije.
+
+**Q: Da li čaj od žalfije podiže pritisak?**
+
+Nema dovoljno dokaza ni za tvrdnju da čaj od žalfije povisuje pritisak. Promenu izmerene vrednosti ne treba pripisivati jednoj šolji čaja.
+
+**Q: Sme li čaj od žalfije uz lekove za pritisak?**
+
+Ako planirate redovno da pijete čaj od žalfije, prvo pitajte lekara ili farmaceuta. To što interakcije nisu prijavljene ne znači da je svaka kombinacija ispitana i bezbedna.
+
+**Q: Da li eterično ulje žalfije može da se doda u čaj?**
+
+Ne. Eterično ulje nije isto što i čaj od lista žalfije i ne treba ga piti kao čaj.
 
 ---
 
@@ -294,27 +458,27 @@ Posmatrajte kako vam stoji ista odeća, promene obima, snagu i svakodnevno funkc
 
 ---
 
-## Kolač nalik panetoneu bez jaja i maslaca
+## Zimske pljeskavice od prokelja i suvih šljiva
 
-https://unazdravahrana.com/blog/kolac-nalik-panetoneu-bez-jaja-i-maslaca
+https://unazdravahrana.com/recepti/zimske-pljeskavice-od-prokelja-i-suvih-sljiva
 
-Ovaj praznični kolač nalik panetoneu pravi se bez jaja i maslaca, od testa sa svežim kvascem, sojinim mlekom i margarinom. Suvo grožđe i kandirano voće dodaju se posle prvog narastanja, a kolač se peče u dve faze.
+Ako vam je prokelj najčešće samo prilog, probajte ga u pljeskavicama iz rerne. Suve šljive daju im blagu slast, a malo izmrvljenog medenjaka donosi miris zime bez potrebe za dodatnim zaslađivanjem.
 
-**Q: Da li se ovaj kolač pravi bez jaja i maslaca?**
+**Q: Da li prokelj mora prvo da se kuva?**
 
-Da. U receptu se koriste sojino mleko i margarin, a ako želite kolač bez sastojaka životinjskog porekla, proverite deklaraciju margarina.
+Kratko kuvanje na pari pomaže da omekša pre pečenja. Važno je da ga zatim dobro ocedite.
 
-**Q: Kada se dodaju suvo grožđe i kandirano voće?**
+**Q: Mogu li da izostavim medenjak?**
 
-Dodaju se posle prvog narastanja testa. Suvo grožđe prethodno potopite najmanje oko 20 minuta, pa ga ocedite.
+Možete. Dodajte malo brašna ako smesa bez mrvica bude previše vlažna; ukus će biti manje sladak i začinast.
 
-**Q: Na kojoj temperaturi se peče kolač nalik panetoneu?**
+**Q: Da li su pljeskavice pogodne za osobe koje izbegavaju gluten?**
 
-Prema izvornom receptu, peče se 15 minuta na 180 °C, zatim približno 30–45 minuta na 150–160 °C. Pečenost sredine proverite štapićem.
+Ne u ovom obliku: brašno i medenjaci mogu sadržati gluten. Ako ga izbegavate, pažljivo proverite deklaracije sastojaka i pitajte u radnji za odgovarajuće opcije.
 
-**Q: Koliko sojinog mleka i margarina treba dodati?**
+**Q: Mogu li da ih pripremim bez orašastih plodova?**
 
-U ovoj adaptaciji nisu navedene tačne količine. Dodajte ih postepeno prateći izgled testa ili pogledajte mere u povezanom izvornom receptu.
+Da. Izostavite ih ako vam ne odgovaraju; pljeskavice će samo biti manje hrskave. Kod alergija proverite i deklaracije ostalih sastojaka.
 
 ---
 
@@ -339,6 +503,30 @@ Ne. Mlevenje, zamrzavanje i pasterizacija jesu oblici obrade, ali sami po sebi n
 **Q: Da li organska oznaka znači da proizvod nije ultraprerađen?**
 
 Ne. Organska oznaka odnosi se na pravila proizvodnje, a NOVA klasifikacija na stepen i svrhu prerade.
+
+---
+
+## Zdrava ishrana kod kuće: 6 koraka koji menjaju kuhinju
+
+https://unazdravahrana.com/blog/zdrava-ishrana-kod-kuce-6-koraka-koji-menjaju-kuhinju
+
+Članak objašnjava kako se zdrava ishrana kod kuće gradi kroz sitne navike, uz preporuke SZO o 400 g voća i povrća, manje od 5 g soli i ograničenom unosu slobodnih šećera. Pokriva i šta organske oznake zaista znače prema novom srpskom zakonu, kao i zašto je sezonska ishrana najlakši prvi korak.
+
+**Q: Koliko voća i povrća treba jesti dnevno?**
+
+Svetska zdravstvena organizacija preporučuje odraslima najmanje 400 g voća i povrća dnevno, što je otprilike pet porcija. Krompir, batat i druge skrobne korenaste plodove ne računate u tih 400 g.
+
+**Q: Koliko soli i šećera je preporučeno dnevno?**
+
+SZO preporučuje manje od 5 g soli dnevno, što je oko jedne kafene kašičice, uključujući so iz hleba, sireva i suhomesnatog. Slobodni šećeri treba da čine manje od 10% dnevne energije, idealno manje od 5%, a u njih spadaju i med, sirupi i voćni sokovi.
+
+**Q: Da li je organska hrana zdravija od konvencionalne?**
+
+Nije potvrđeno da je organska hrana nutritivno bogatija ili zdravija. Podaci EFSA za 2024. pokazuju da 80,4% organskih uzoraka nije imalo merljive ostatke pesticida, ali tvrdnja „bez pesticida“ nije potpuno tačna, jer se ostaci povremeno javljaju i kod organskih proizvoda.
+
+**Q: Kako da prepoznam organski proizvod u Srbiji?**
+
+Novi Zakon o organskoj proizvodnji, koji se primenjuje od 1. juna 2026, dozvoljava oznake „ekološki“, „organski“, „biološki“, „eko“, „org“ i „bio“, uz nacionalni znak i navedeno mesto uzgoja sirovina. Proizvodi sa znakom organske proizvodnje EU mogu se prodavati i bez nacionalnog znaka.
 
 ---
 
@@ -390,6 +578,30 @@ Bolje je da bude deo šire ishrane. Lizin je u njemu ograničavajuća aminokisel
 
 ---
 
+## Dojenje i umor: kada iscrpljenost zaslužuje pažnju lekara
+
+https://unazdravahrana.com/blog/dojenje-i-umor-kada-iscrpljenost-zasluzuje-paznju-lekara
+
+Umor tokom dojenja najčešće nastaje zbog prekinutog ssna, hormonalnih promena i većih energetskih potreba, ali može ukazivati i na anemiju, poremećaj štitne žlezde ili mastitis. Ako se iscrpljenost ne popravlja uz odmor i redovnu ishranu, preporučuje se pregled i laboratorijski nalazi, a ne samoinicijativni suplementi.
+
+**Q: Zašto sam toliko umorna dok dojim?**
+
+Umor nastaje zbog zbira više faktora: prekinutog sna, hormonalnih promena, oporavka posle porođaja i većih energetskih potreba tokom proizvodnje mleka. Većinom je to očekivano, ali ako se ne popravlja ni uz odmor i redovne obroke, vredi proveriti nalaze.
+
+**Q: Koliko dodatnih kalorija treba dojilji?**
+
+Izvori se razlikuju: EFSA navodi oko 500 kcal dnevno više, a američki CDC 330 do 400 kcal za dobro uhranjene dojilje. Praktično pravilo je da jedete kada ste gladni i ne preskačite obroke.
+
+**Q: Kada umor kod dojilje zahteva pregled lekara?**
+
+Ako se umor ne smanjuje uz odmor, javite se lekaru radi provere krvne slike (anemija) i TSH (štitna žlezda). Hitno se javite ako uz umor imate jak bol u dojci, otok ili povišenu temperaturu, što može biti mastitis.
+
+**Q: Da li dojilja treba da uzima gvožđe, jod i vitamin D?**
+
+Potreba zavisi od nalaza i lekarske procene, pa suplemente ne treba uzimati na svoju ruku. Gvožđe u visokim dozama bez provere nije preporučljivo, a jod i vitamin D najbolje je uskladiti sa ginekologom i pedijatrom.
+
+---
+
 ## Letnji muffini za piknik: 5 ideja sa integralnim brašnom i
 
 https://unazdravahrana.com/blog/letnji-muffini-za-piknik-5-ideja-sa-integralnim-brasnom-i
@@ -438,75 +650,27 @@ Najčešći razlog je prenatrpana tepsija ili preniska temperatura, zbog čega s
 
 ---
 
-## Zdrava ishrana kod kuće: 6 koraka koji menjaju kuhinju
+## Breakfast corner: mali kutak u kuhinji za mirniji početak
 
-https://unazdravahrana.com/blog/zdrava-ishrana-kod-kuce-6-koraka-koji-menjaju-kuhinju
+https://unazdravahrana.com/blog/breakfast-corner-mali-kutak-u-kuhinji-za-mirniji-pocetak
 
-Članak objašnjava kako se zdrava ishrana kod kuće gradi kroz sitne navike, uz preporuke SZO o 400 g voća i povrća, manje od 5 g soli i ograničenom unosu slobodnih šećera. Pokriva i šta organske oznake zaista znače prema novom srpskom zakonu, kao i zašto je sezonska ishrana najlakši prvi korak.
+Breakfast corner je namenski deo kuhinje sa svim pripremljenim stvarima za jutarnji obrok, pa se doručak sklapa za pet minuta. Tekst navodi osnovnu opremu i pet lako kombinovih namirnica (ovsene pahuljice, čia, orasi, med, biljni napitak), uz proverene napomene o zdravstvenim tvrdnjama i merama.
 
-**Q: Koliko voća i povrća treba jesti dnevno?**
+**Q: Šta je breakfast corner?**
 
-Svetska zdravstvena organizacija preporučuje odraslima najmanje 400 g voća i povrća dnevno, što je otprilike pet porcija. Krompir, batat i druge skrobne korenaste plodove ne računate u tih 400 g.
+Breakfast corner je namenski deo kuhinje, na primer ugao pulta, polica ili mali sto, na kome su pripremljene sve stvari za jutarnji obrok. Poenta je u navici: kad je sve na istom mestu, doručak se sklapa za pet minuta bez traženja.
 
-**Q: Koliko soli i šećera je preporučeno dnevno?**
+**Q: Šta je potrebno da se napravi breakfast corner?**
 
-SZO preporučuje manje od 5 g soli dnevno, što je oko jedne kafene kašičice, uključujući so iz hleba, sireva i suhomesnatog. Slobodni šećeri treba da čine manje od 10% dnevne energije, idealno manje od 5%, a u njih spadaju i med, sirupi i voćni sokovi.
+Dovoljne su tri stvari: oslon ili mesto za sedenje, prostor za čuvanje namirnica i nešto što vam je lepo za oko. Praktično, to su staklene tegle sa poklopcem, vaga ili merica, čajnik i omiljene šolje, mala daska sa nožem i činija koja stoji na istom mestu.
 
-**Q: Da li je organska hrana zdravija od konvencionalne?**
+**Q: Koliko čije semenki je preporučeno dnevno?**
 
-Nije potvrđeno da je organska hrana nutritivno bogatija ili zdravija. Podaci EFSA za 2024. pokazuju da 80,4% organskih uzoraka nije imalo merljive ostatke pesticida, ali tvrdnja „bez pesticida“ nije potpuno tačna, jer se ostaci povremeno javljaju i kod organskih proizvoda.
+Prema pravilima EU, najveći preporučeni dnevni unos čije je 15 g, a pakovanja moraju da nose tu oznaku. Najbolje je da semenke odmerite na vagi i ostavite ih u tečnosti bar nekoliko sati ili preko noći, jer upijaju vodu i bubre.
 
-**Q: Kako da prepoznam organski proizvod u Srbiji?**
+**Q: Da li je med zdrava zamena za šećer?**
 
-Novi Zakon o organskoj proizvodnji, koji se primenjuje od 1. juna 2026, dozvoljava oznake „ekološki“, „organski“, „biološki“, „eko“, „org“ i „bio“, uz nacionalni znak i navedeno mesto uzgoja sirovina. Proizvodi sa znakom organske proizvodnje EU mogu se prodavati i bez nacionalnog znaka.
-
----
-
-## Dojenje i umor: kada iscrpljenost zaslužuje pažnju lekara
-
-https://unazdravahrana.com/blog/dojenje-i-umor-kada-iscrpljenost-zasluzuje-paznju-lekara
-
-Umor tokom dojenja najčešće nastaje zbog prekinutog ssna, hormonalnih promena i većih energetskih potreba, ali može ukazivati i na anemiju, poremećaj štitne žlezde ili mastitis. Ako se iscrpljenost ne popravlja uz odmor i redovnu ishranu, preporučuje se pregled i laboratorijski nalazi, a ne samoinicijativni suplementi.
-
-**Q: Zašto sam toliko umorna dok dojim?**
-
-Umor nastaje zbog zbira više faktora: prekinutog sna, hormonalnih promena, oporavka posle porođaja i većih energetskih potreba tokom proizvodnje mleka. Većinom je to očekivano, ali ako se ne popravlja ni uz odmor i redovne obroke, vredi proveriti nalaze.
-
-**Q: Koliko dodatnih kalorija treba dojilji?**
-
-Izvori se razlikuju: EFSA navodi oko 500 kcal dnevno više, a američki CDC 330 do 400 kcal za dobro uhranjene dojilje. Praktično pravilo je da jedete kada ste gladni i ne preskačite obroke.
-
-**Q: Kada umor kod dojilje zahteva pregled lekara?**
-
-Ako se umor ne smanjuje uz odmor, javite se lekaru radi provere krvne slike (anemija) i TSH (štitna žlezda). Hitno se javite ako uz umor imate jak bol u dojci, otok ili povišenu temperaturu, što može biti mastitis.
-
-**Q: Da li dojilja treba da uzima gvožđe, jod i vitamin D?**
-
-Potreba zavisi od nalaza i lekarske procene, pa suplemente ne treba uzimati na svoju ruku. Gvožđe u visokim dozama bez provere nije preporučljivo, a jod i vitamin D najbolje je uskladiti sa ginekologom i pedijatrom.
-
----
-
-## Zimski prokelj sa urmama i dimljenim bademima iz rerne
-
-https://unazdravahrana.com/recepti/zimski-prokelj-sa-urmama-i-dimljenim-bademima-iz-rerne
-
-Pečeni prokelj sa urmama, bademima i toplim začinima u duhu speculaas keksa. Zdrav zimski recept za 45 minuta, bez glutena i laktoze.
-
-**Q: Može li se ovo jelo pripremiti unapred?**
-
-Može, ali je najbolje sveže iz rerne, dok je prokelj hrskav. Ako ga spremate unapred, ispecite ga do kraja, ostavite da se ohladi i pre služenja kratko podgrejte u rerni. Sok od narandže dodajte tek tada.
-
-**Q: Da li je recept pogodan za osobe sa intolerancijom na gluten ili laktozu?**
-
-Recept ne sadrži brašno ni mlečne proizvode, pa je po sastojcima pogodan i za ljude koji izbegavaju gluten i laktozu. Ako imate celijakiju, proverite deklaracije na pakovanjima začina i semenki, a za savet pitajte prodavca u radnji.
-
-**Q: Kako da prokelj ne bude gorak?**
-
-Ne prepecajte ga i ne preskačite kiselinu na kraju. Sok narandže i limuna, uz slatkoću urmi, lepo ublažavaju gorčinu. Pomaže i to da glavice budu približno iste veličine, da se ravnomerno ispeku.
-
-**Q: Mogu li da koristim smrznuti prokelj?**
-
-Možete, ali smrznuti prokelj pušta više vode pa neće biti tako hrskav. Pecite ga direktno iz zamrzivača na višoj temperaturi i u jednom sloju, i računajte da će vam trebati malo više vremena.
+Ne, SZO med ubraja u slobodne šećere, čiji unos treba da bude manji od 10% ukupnog energetskog unosa. Zato ga koristite u meri, na primer jednu kafenu kašičicu preko kaše ili jogurta, i nikada ne dajte med deci mlađoj od 12 meseci zbog rizika od botulizma.
 
 ---
 
@@ -534,172 +698,4 @@ Antibiotici deluju široko i smanjuju i vrste koje nisu bile cilj terapije, pa s
 
 ---
 
-## Zimski prokelj i medenjak mafini sa orasima i urmama
-
-https://unazdravahrana.com/recepti/zimski-prokelj-i-medenjak-mafini-sa-orasima-i-urmama
-
-Ako ste prokelj do sada gledali samo kao prilog, ovo je recept koji će vas iznenaditi. Ovi slani mafini od integralnog brašna prave se od sitno nasecanog prokelja, malo meda, mrvica medenjaka i par urmi za mekoću.
-
-**Q: Da li mafini imaju ukus prokelja?**
-
-Blago, jer je prokelj sitno naseckan i prethodno kratko prodinstan, a cimet, đumbir i med iz medenjaka zaokružuju ukus. Mnogima ovaj recept pomogne da prokelj konačno zavole.
-
-**Q: Mogu li da koristim sveži medenjak umesto suvog?**
-
-Možete, ali ga dobro izmrvite i smanjite med na pola kašike, jer su svežiji medenjaci obično slađi i vlažniji. Smesa ne sme postati pregusta ili previše mokra.
-
-**Q: Da li je recept pogodan za decu?**
-
-Jeste, mekani su i blago slatki pa ih deca rado jedu. Za najmlađe orahe sitnije iseckajte ili izostavite, a ako dete ima alergije na orašaste plodove, zamenite ih semenkama.
-
-**Q: Da li su ovi mafini zamena za obrok?**
-
-Dobra su užina ili deo laganog obroka uz salatu ili jogurt. Ne bi trebalo da zamenjuju raznovrsnu ishranu. Za individualne savete o ishrani obratite se lekaru ili nutricionisti.
-
----
-
-## Hladni kolač od jogurta i višanja: desert bez rerne za
-
-https://unazdravahrana.com/blog/hladni-kolac-od-jogurta-i-visanja-desert-bez-rerne-za
-
-Hladni kolač od grčkog jogurta, višanja i crne čokolade pravi se bez rerne: oko 20 minuta aktivnog rada, uz agar-agar koji se mora prokuvati i hlađenje od najmanje šest sati. Članak objašnjava kako izabrati jogurt i višnje i zašto se med i agave računaju u slobodne šećere, pa kolač ostaje desert, a ne zdrava hrana.
-
-**Q: Koliko dugo se hladi kolač od jogurta i višanja?**
-
-Kolač treba da stoji u frižideru najmanje šest sati, a aktivan rad traje oko 20 minuta. Zato ga je najbolje praviti uveče za sutra, ili ujutru za večeru.
-
-**Q: Zašto agar-agar mora da se kuva?**
-
-Agar-agar se aktivira tek toplotom, pa se smesa vode, meda i agara kuva tri do četiri minuta uz mešanje. Ako se samo umeša u hladnu tečnost, krem se neće stegnuti.
-
-**Q: Da li je agave sirup zdraviji od meda ili šećera?**
-
-Nije. Prema definiciji SZO, i med i agave sirup ubrajaju se u slobodne šećere. Agave ima visok udeo fruktoze, a niži glikemijski indeks ne znači da je zdraviji izbor.
-
-**Q: Koliko dugo se čuva hladni kolač od jogurta i višanja?**
-
-Pokriven, gotov kolač se u frižideru čuva dva do tri dana. Višnje koje koristite, naročito zamrznute, treba dobro osušiti salvetom da ne ispuste previše vode u krem.
-
----
-
-## Breakfast corner: mali kutak u kuhinji za mirniji početak
-
-https://unazdravahrana.com/blog/breakfast-corner-mali-kutak-u-kuhinji-za-mirniji-pocetak
-
-Breakfast corner je namenski deo kuhinje sa svim pripremljenim stvarima za jutarnji obrok, pa se doručak sklapa za pet minuta. Tekst navodi osnovnu opremu i pet lako kombinovih namirnica (ovsene pahuljice, čia, orasi, med, biljni napitak), uz proverene napomene o zdravstvenim tvrdnjama i merama.
-
-**Q: Šta je breakfast corner?**
-
-Breakfast corner je namenski deo kuhinje, na primer ugao pulta, polica ili mali sto, na kome su pripremljene sve stvari za jutarnji obrok. Poenta je u navici: kad je sve na istom mestu, doručak se sklapa za pet minuta bez traženja.
-
-**Q: Šta je potrebno da se napravi breakfast corner?**
-
-Dovoljne su tri stvari: oslon ili mesto za sedenje, prostor za čuvanje namirnica i nešto što vam je lepo za oko. Praktično, to su staklene tegle sa poklopcem, vaga ili merica, čajnik i omiljene šolje, mala daska sa nožem i činija koja stoji na istom mestu.
-
-**Q: Koliko čije semenki je preporučeno dnevno?**
-
-Prema pravilima EU, najveći preporučeni dnevni unos čije je 15 g, a pakovanja moraju da nose tu oznaku. Najbolje je da semenke odmerite na vagi i ostavite ih u tečnosti bar nekoliko sati ili preko noći, jer upijaju vodu i bubre.
-
-**Q: Da li je med zdrava zamena za šećer?**
-
-Ne, SZO med ubraja u slobodne šećere, čiji unos treba da bude manji od 10% ukupnog energetskog unosa. Zato ga koristite u meri, na primer jednu kafenu kašičicu preko kaše ili jogurta, i nikada ne dajte med deci mlađoj od 12 meseci zbog rizika od botulizma.
-
----
-
-## Kurkuma u kuhinji: kako se bira, kako se koristi i šta je
-
-https://unazdravahrana.com/blog/kurkuma-u-kuhinji-kako-se-bira-kako-se-koristi-i-sta-je
-
-Kurkuma je žuti začin iz korena biljke Curcuma longa, a boju mu daju kurkuminoidi, od kojih je glavni kurkumin. Zvanični izvori (NCCIH, EFSA) ne potvrđuju zdravstvene tvrdnje o zglobovima i imunitetu, pa je kurkuma dobar začin, ali ne zamena za lek ni savet lekara.
-
-**Q: Šta je kurkuma i šta joj daje žutu boju?**
-
-Kurkuma (Curcuma longa) je višegodišnja biljka čiji se koren, odnosno rizom, suši i melje u žuti prah. Boju mu daju kurkuminoidi, među kojima je glavni kurkumin, a oni čine samo oko 2–6% rizoma.
-
-**Q: Zašto se kurkuma koristi zajedno sa crnim biberom?**
-
-Telo teško usvaja kurkumin, pa se u kuhinji kombinuje sa crnim biberom i malo masnoće. Piperin iz bibera usporava razgradnju kurkumina, što je u jednoj studiji višestruko povećalo njegovu koncentraciju u krvi, ali je to rezultat sa velikom dozom, a ne pravilo za prstohvat u supi.
-
-**Q: Da li je kurkuma dokazano dobra za zglobove i imunitet?**
-
-Zvanični izvori su oprezni: NCCIH navodi da nema dovoljno podataka za sigurne zaključke, a EFSA je 2017. odbila tvrdnju o zglobovima zbog nedovoljnih dokaza. Pojedine meta-analize pokazuju smanjenje bola kod osteoartritisa kolena, ali traže dodatna istraživanja, a za imunitet nema potvrde.
-
-**Q: Koliko kurkume je dovoljno u ishrani?**
-
-Zvanična dnevna preporuka za kurkumu kao začin ne postoji, pa je razumno koristiti je po ukusu jela, obično oko pola do jedne kašičice. Veće količine mogu izazvati mučninu, refluks ili probavne tegobe, a koncentrovane kapsule uzimajte tek uz savet lekara ili farmaceuta.
-
----
-
-## Jutarnji ritual: 10 minuta za sebe pre nego što dan krene
-
-https://unazdravahrana.com/blog/jutarnji-ritual-10-minuta-za-sebe-pre-nego-sto-dan-krene
-
-Jutarnji ritual je kratka, ponovljiva navika (čaj, tišina, svež vazduh) koju je moguće uklopiti u stvaran život i bez dodatnog vremena. Članak jasno razdvaja šta se zna od onoga što nije dokazano: kratka mindfulness obuka povezana je sa boljim raspoloženjem i manjim stresom, dok za čajeve od nane i kamilice nema čvrstih kliničkih dokaza o lečenju.
-
-**Q: Koliko treba da traje jutarnji ritual?**
-
-Nema naučno utvrđenog idealnog trajanja. Za većinu ljudi dovoljno je oko 10 minuta, a početnici mogu da krenu i sa jednom sitnicom, na primer šoljom čaja popijenom sedeći i bez ekrana. Važnije je da ritual možete da održite iz dana u dan nego da dugo traje.
-
-**Q: Da li jutarnji ritual zaista smanjuje stres?**
-
-Ne postoji dokaz da sam čaj ili "vreme za sebe" smanjuju stres. Randomizovano kontrolisano ispitivanje pokazalo je da je kratka mindfulness obuka preko aplikacije povezana sa boljim stresom, raspoloženjem i manjom razdražljivošću. To govori u prilog kratkim, svesnim pauzama, ali nije obećanje da će ritual rešiti stres.
-
-**Q: Da li je čaj od nane ili kamilice lek za probavu i san?**
-
-Nije. Za čaj od nane nema kliničkih studija (postoje samo za ulje nane), a za kamilicu nema visokokvalitetnih studija o dejstvu na san, anksioznost ili probavu. Ovi čajevi su prijatan deo rituala, ali ne zamenjuju savet lekara.
-
-**Q: Kako da uvedem jutarnji ritual ako imam malu decu i malo vremena?**
-
-Vežite ga za nešto što već radite, na primer popijte čaj dok deca doručkuju, ali bez telefona u ruci. Pet do deset minuta je dovoljno. Najbolje je da počnete sa jednom navikom i dodate drugu tek kad prva postane rutina.
-
----
-
-## Slane grickalice u tinejdžerskim godinama i creva: šta
-
-https://unazdravahrana.com/blog/slane-grickalice-u-tinejdzerskim-godinama-i-creva-sta
-
-Skandinavska studija na skoro 112.000 mladih povezala je visok unos slanih grickalica (čips, kokice) u tinejdžerskim godinama sa većim rizikom od upalne bolesti creva, ali je reč o opservacionom nalazu koji ne dokazuje uzrok i traži potvrdu. Voće i riba povezani su sa nižim rizikom samo od Kronove bolesti i samo u određenim uzrastima.
-
-**Q: Da li čips kod tinejdžera izaziva upalnu bolest creva?**
-
-Ne, to studija ne dokazuje. Reč je o opservacionoj studiji koja pokazuje povezanost, a ne uzrok i posledicu. Visok unos slanih grickalica povezan je sa većim rizikom od IBD-a, ali su potrebne potvrde u drugim grupama ispitanika.
-
-**Q: Koje slane grickalice su obuhvaćene studijom o IBD-u?**
-
-Studija je obuhvatila čips, kukuruzni čips i kokice. Unos je praćen u uzrastu od 11 do 15 godina, a ne u ranom detinjstvu.
-
-**Q: Da li voće i riba štite creva od upalne bolesti?**
-
-Ne može se reći da štite opšte. U studiji su povezani sa nižim rizikom samo od Kronove bolesti i to u određenim uzrastima. Voće nije pokazalo vezu sa ulceroznim kolitisom, a u detinjstvu je čak bilo povezano sa većim rizikom od njega, što treba dodatno istražiti.
-
-**Q: Kada treba da odem kod lekara zbog stomačnih tegoba deteta?**
-
-Javite se pedijatru ako dete ima dugotrajne bolove u stomaku, krv u stolici, gubitak težine ili česte proliv. Rezultati studije nisu dijagnoza i ne zamenjuju lekarski pregled.
-
----
-
-## Pečeni prokelj sa kruškom, bademima i medom
-
-https://unazdravahrana.com/recepti/peceni-prokelj-sa-kruskom-bademima-i-medom
-
-Zima je prava sezona za prokelj, a ovaj recept pokazuje da on ne mora da bude samo kuvana prilog koju svi zaobilaze.
-
-**Q: Kako da prokelj ne bude gorak?**
-
-Gorčina uglavnom dolazi od predugog kuvanja u vodi. Pečenje na visokoj temperaturi karamelizuje prirodne šećere u povrću i ublažava gorčinu. Pomaže i kap meda i limuna u prelivu, kao i to da prokelj ne preteruje u pečenju — zlatnobraon je taman, a pocrneo i sagoreo daje gorak ukus.
-
-**Q: Može li se pripremiti unapred?**
-
-Može. Prokelj ispecite, a preliv, bademe i krušku pripremite odvojeno. Sve spojite tik pre služenja da kruška ne potamni, a orašasti plodovi ostanu hrskavi.
-
-**Q: Da li je ovo jelo pogodno za ljude koji izbegavaju gluten ili laktozu?**
-
-Da, recept je po sastavu bez glutena i bez mlečnih proizvoda. Ipak, ako imate celijakiju ili težu intoleranciju, proverite deklaraciju senfa i drugih gotovih sastojaka, jer proizvođači ponekad dodaju sastojke koji ne bi trebalo da budu tu.
-
-**Q: Da li je prokelj dobar za ljude koji piju lekove za razređivanje krvi?**
-
-Prokelj je bogat vitaminom K, koji može da utiče na dejstvo nekih lekova (npr. varfarina). Nije potrebno da ga izbacite, ali je važno da ga jedete ravnomerno, ne jednom nedeljno u velikoj količini. Za konkretne količine obratite se svom lekaru.
-
----
-
-Last updated: 2026-12-08
+Last updated: 2026-12-09
