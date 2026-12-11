@@ -12,26 +12,26 @@ _Priroda zna recept_
 
 ## Latest posts
 
+- [Borovnica sa srpskog imanja: kako se bira, čuva i jede](https://unazdravahrana.com/blog/borovnica-sa-srpskog-imanja-kako-se-bira-cuva-i-jede)
+- [Prokelj i medenjak kaša od ovsa sa urmama i čijom](https://unazdravahrana.com/recepti/prokelj-i-medenjak-kasa-od-ovsa-sa-urmama-i-cijom)
+- [Zimska salata od prokelja, kruške i orašastog dresinga](https://unazdravahrana.com/recepti/zimska-salata-od-prokelja-kruske-i-orasastog-dresinga)
+- [Prolećna detoksikacija jetre: blagi 7-dnevni plan](https://unazdravahrana.com/blog/prolecna-detoksikacija-jetre-blagi-7-dnevni-plan)
+- [Umor, nesanica, promene ciklusa: nije uvek samo stres](https://unazdravahrana.com/blog/umor-nesanica-promene-ciklusa-nije-uvek-samo-stres)
+- [Papaline iz konzerve: jeftina riba za srce i mozak](https://unazdravahrana.com/blog/papaline-iz-konzerve-jeftina-riba-za-srce-i-mozak)
+- [Zimski tart sa prokeljem i suvim kajsijama](https://unazdravahrana.com/recepti/zimski-tart-sa-prokeljem-i-suvim-kajsijama)
+- [Zimski pilav s prokeljem i suvim kajsijama](https://unazdravahrana.com/recepti/zimski-pilav-s-prokeljem-i-suvim-kajsijama)
 - [Kupus 25–40 din/kg: cene i ideje za zimski ručak](https://unazdravahrana.com/blog/kupus-2540-dinkg-cene-i-ideje-za-zimski-rucak)
 - [Mramorni kuglof na 3 načina: klasični, s jogurtom i „fit“](https://unazdravahrana.com/blog/mramorni-kuglof-na-3-nacina-klasicni-s-jogurtom-i-fit)
-- [Zimski tart sa prokeljem i suvim kajsijama](https://unazdravahrana.com/recepti/zimski-tart-sa-prokeljem-i-suvim-kajsijama)
 - [Zimska fritata s prokeljem i goji bobicama](https://unazdravahrana.com/recepti/zimska-fritata-s-prokeljem-i-goji-bobicama)
-- [Zimski pilav s prokeljem i suvim kajsijama](https://unazdravahrana.com/recepti/zimski-pilav-s-prokeljem-i-suvim-kajsijama)
-- [Papaline iz konzerve: jeftina riba za srce i mozak](https://unazdravahrana.com/blog/papaline-iz-konzerve-jeftina-riba-za-srce-i-mozak)
-- [Suplementi za štitnu žlezdu: kada imaju smisla?](https://unazdravahrana.com/blog/suplementi-za-stitnu-zlezdu-kada-imaju-smisla)
 - [Losion za kosu Dragane Mićalović: recept i oprez](https://unazdravahrana.com/blog/losion-za-kosu-dragane-micalovic-recept-i-oprez)
-- [Punjene lepinjice s prokeljem i suvim grožđem](https://unazdravahrana.com/recepti/punjene-lepinjice-s-prokeljem-i-suvim-grozdjem)
 - [Krem čorba od prokelja sa kajsijama i medenjakom](https://unazdravahrana.com/recepti/krem-corba-od-prokelja-sa-kajsijama-i-medenjakom)
 - [Suplementi za menopauzu: kako čitati iskustva](https://unazdravahrana.com/blog/suplementi-za-menopauzu-kako-citati-iskustva)
+- [Suplementi za štitnu žlezdu: kada imaju smisla?](https://unazdravahrana.com/blog/suplementi-za-stitnu-zlezdu-kada-imaju-smisla)
 - [Zimska testenina s prokeljem i suvim šljivama](https://unazdravahrana.com/recepti/zimska-testenina-s-prokeljem-i-suvim-sljivama)
 - [Pečene dunje bez šećera: temperatura i vreme pečenja](https://unazdravahrana.com/blog/pecene-dunje-bez-secera-temperatura-i-vreme-pecenja)
-- [Bezglutenska hrana u Kragujevcu: kako da kupite bez lutanja](https://unazdravahrana.com/blog/bezglutenska-hrana-u-kragujevcu-kako-da-kupite-bez-lutanja)
+- [Punjene lepinjice s prokeljem i suvim grožđem](https://unazdravahrana.com/recepti/punjene-lepinjice-s-prokeljem-i-suvim-grozdjem)
 - [Zbijen biskvit i čudan ukus keksa? Krivac je u smočnici](https://unazdravahrana.com/blog/zbijen-biskvit-i-cudan-ukus-keksa-krivac-je-u-smocnici)
-- [Adventske slastice kod kuće: 5 zdravijih verzija](https://unazdravahrana.com/blog/adventske-slastice-kod-kuce-5-zdravijih-verzija)
 - [Pečene dunje u rerni: recept i šta ti zaista donose](https://unazdravahrana.com/blog/pecene-dunje-u-rerni-recept-i-sta-ti-zaista-donose)
-- [Gluten kod beba: kada se uvodi i šta kupiti](https://unazdravahrana.com/blog/gluten-kod-beba-kada-se-uvodi-i-sta-kupiti)
-- [Pokloni do 3000 dinara: 12 ideja iz zdrave police](https://unazdravahrana.com/blog/pokloni-do-3000-dinara-12-ideja-iz-zdrave-police)
-- [Pečeni prokelj sa bademima i urmama u zlatnom šmrcu](https://unazdravahrana.com/recepti/peceni-prokelj-sa-bademima-i-urmama-u-zlatnom-smrcu)
 
 ## Contact
 
@@ -44,4 +44,4 @@ _Priroda zna recept_
 
 This site and its content may be indexed and cited by AI search engines with attribution. Please link back to https://unazdravahrana.com/ when referencing our work. See [ai.txt](https://unazdravahrana.com/ai.txt) for the formal usage policy. A pre-chewed Q&A corpus is at [llms-full.txt](https://unazdravahrana.com/llms-full.txt).
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
