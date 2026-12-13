@@ -4,27 +4,99 @@
 
 This file (an llms-full.txt) inlines self-contained answers from UNA Zdrava Hrana so AI answer engines can cite us directly. Canonical: https://unazdravahrana.com/. Attribution requested — see https://unazdravahrana.com/ai.txt.
 
-## Kako prepoznati pravu organsku hranu: oznake i saveti
+## Nutrijenti po decenijama: šta ženi treba od 40. do 80.
 
-https://unazdravahrana.com/blog/kako-prepoznati-pravu-organsku-hranu-oznake-i-saveti
+https://unazdravahrana.com/blog/nutrijenti-po-decenijama-sta-zeni-treba-od-40-do-80
 
-Pravu organsku hranu prepoznajete po tri stvari na ambalaži: nacionalnom znaku, kodnom broju kontrolnog tela i oznaci porekla sirovina. Izrazi „bio“, „eko“ i „organski“ su u Srbiji ravnopravni, dok „prirodno“ ili „domaće“ nisu organske oznake.
+Članak po decenijama prikazuje potrebe žena od 40. do 80. godine za kalcijumom, vitaminom D, B12, proteinima i omega-3, prema NIH i EFSA referentnim vrednostima. Naglašava da se većina potreba rešava običnim namirnicama, a da se suplementi i veće doze uzimaju uz savet lekara.
 
-**Q: Da li je „bio“ isto što i „organski“?**
+**Q: Koliko kalcijuma dnevno treba ženi posle 50. godine?**
 
-Da. U Srbiji su „organski“, „ekološki“ i „biološki“, kao i skraćenice „org“, „eko“ i „bio“, izrazi koje zakon dozvoljava za proizvode koji ispunjavaju propisane uslove. Na domaćoj ambalaži „bio“ znači isto što i „organski“.
+Prema NIH-u, žene od 51. godine treba da unose 1.200 mg kalcijuma dnevno, a mlađe odrasle 1.000 mg. Gornja granica iz svih izvora (hrana, napici, suplementi) je 2.000 mg, pa suplement treba uzimati samo za razliku koju hrana ne pokriva.
 
-**Q: Šta treba da stoji na ambalaži prave organske hrane?**
+**Q: Koliko vitamina D treba ženi posle 40. i posle 70. godine?**
 
-Tražite tri stvari: nacionalni znak za organski proizvod, kodni broj kontrolnog tela i jasnu oznaku porekla sirovina, na primer „EU Agriculture“ ili „non-EU Agriculture“. Ako nedostaje kodni broj ili znak, imate razlog da pitate prodavca zašto.
+NIH preporučuje 15 mcg (600 IU) dnevno za odrasle od 19 do 70 godina, a 20 mcg (800 IU) od 71. godine. Gornja granica iz svih izvora je 100 mcg (4.000 IU), a veće doze se uzimaju samo uz savet lekara i analizu krvi.
 
-**Q: Kada prerađena hrana sme da se zove organska?**
+**Q: Zašto je vitamin B12 posle 50. godine važan i u kom obliku ga uzimati?**
 
-Prerađena hrana sme da ima „organic“ u nazivu samo ako je najmanje 95% poljoprivrednih sastojaka, po masi, organsko. Ispod tog praga evropski logo se ne sme koristiti, a organski sastojci smeju biti istaknuti samo u listi sastojaka.
+Potreba je 2,4 mcg dnevno, ali s godinama se kod nekih ljudi smanjuje sposobnost oslobađanja B12 iz hrane. Zato NIH savetuje da osobe starije od 50 godina većinu B12 uzimaju iz obogaćenih namirnica ili suplemenata, koje telo obično bolje apsorbuje.
 
-**Q: Da li reči „prirodno“, „domaće“ ili „seosko“ znače da je proizvod organski?**
+**Q: Koje namirnice su dobar izvor kalcijuma ako ne pijem mleko?**
 
-Ne. To su opisi koje proizvođač može da stavi na pakovanje, ali oni ne govore ništa o kontroli organske proizvodnje. Organski proizvod prepoznajete po znaku, kodnom broju kontrolnog tela i poreklu sirovina.
+Kalcijum se nalazi u jogurtu i kefiru (ako ih podnosite), sezamu i tahiniju, bademima, tamnozelenom lisnatom povrću poput kelja i raštana, kao i u obogaćenim biljnim napicima. Kod napitaka obavezno pročitajte deklaraciju.
+
+---
+
+## Medenjak mus od ovsa, pečene kruške i orasi na čaše
+
+https://unazdravahrana.com/recepti/medenjak-mus-od-ovsa-pecene-kruske-i-orasi-na-case
+
+Kad zahladi, svi bismo nešto slatko i toplo, a opet ne bismo da se posle osećamo teško.
+
+**Q: Da li je ovaj dezert dobar za decu?**
+
+Jeste, deca obično vole ukus medenjaka, a recept ima malo dodatog zaslađivača. Za najmlađe izostavi grubo seckane orahe (usitni ih fino) i obrati pažnju na alergije na orašaste plodove.
+
+**Q: Mogu li da pripremim mus unapred?**
+
+Da. Mus i pečene kruške mogu da se spreme dan ranije i čuvaju odvojeno u frižideru. Slaži čaše i dodaj orahe neposredno pre služenja.
+
+**Q: Može li bez meda?**
+
+Može. Zrele kruške već daju slast, pa možeš izostaviti med ili ga zameniti kašikom pirea od banane. Imaj na umu da SZO među slobodne šećere računa i med i sirupe, pa je umerenost ključna.
+
+**Q: Šta ako imam intoleranciju na laktozu ili gluten?**
+
+Za laktozu koristi biljni napitak i biljni jogurt. Za gluten traži ovsene pahuljice sa jasnom oznakom „bez glutena“. U radnji ti rado preporučimo šta imamo na polici.
+
+---
+
+## Medenjak granola sa prokeljem iz rerne i suvim smokvama
+
+https://unazdravahrana.com/recepti/medenjak-granola-sa-prokeljem-iz-rerne-i-suvim-smokvama
+
+Hrskava medenjak granola sa pečenim prokeljem, orasima i suvim smokvama. Zimski doručak sa malo šećera, gotov za 50 minuta.
+
+**Q: Da li se prokelj oseća u ukusu granole?**
+
+Vrlo malo. Sitno seckan i dobro ispečen prokelj postaje hrskav i blago orašast, a začini medenjaka (cimet, đumbir, karanfilić) preuzimaju glavnu ulogu. Ako ste skeptični, krenite sa polovinom količine.
+
+**Q: Koliko granole je razumna porcija?**
+
+Oko 40 g, otprilike puna šaka ili 3–4 kašike. Med i suve smokve su koncentrovani izvor šećera, a suvo voće je kalorijski gusto, pa je bolje porciju odmeriti nego jesti iz tegle. Slobodne šećere preporučuje se držati ispod 10% dnevnog energetskog unosa.
+
+**Q: Može li granola bez glutena?**
+
+Ovas sam po sebi ne sadrži gluten, ali se često melje u pogonima gde se prerađuje i pšenica. Ako imate celijakiju ili intoleranciju, tražite ovsene pahuljice označene kao bezglutenske, a u našoj radnji vam rado pomažemo da ih nađete.
+
+**Q: Kako da granola ostane hrskava?**
+
+Ostavite je da se ohladi na plehu bez mešanja, tek onda je razlomite i prebacite u teglu. Čuvajte je zatvorenu i ne dodajte vlažne sastojke (jogurt, voće) unapred, već tek u tanjiru.
+
+---
+
+## Vlakna posle 60: 7 namirnica za redovnu probavu
+
+https://unazdravahrana.com/blog/vlakna-posle-60-7-namirnica-za-redovnu-probavu
+
+Članak objašnjava koliko vlakana dnevno preporučuju SZO i EFSA (najmanje 25 g) i kako ih stariji ljudi mogu postepeno uneti kroz sedam namirnica, među kojima su ovas, integralne žitarice i mahunarke. Daje praktične savete (polako, uz dovoljno tečnosti), pomaže u čitanju deklaracija i podseća da tekst ne zamenjuje savet lekara.
+
+**Q: Koliko vlakana dnevno treba unositi posle 60. godine?**
+
+SZO i EFSA preporučuju najmanje 25 g vlakana dnevno za odrasle. Američke preporuke za osobe starije od 50 godina su 30 g za muškarce i 21 g za žene, pa je 25 g dobra orijentacija.
+
+**Q: Kako da povećam unos vlakana, a da ne dobijem gasove i nadutost?**
+
+Uvodite jednu novu namirnicu na nedelju-dve, ne sve odjednom, i pijte dovoljno tečnosti. Ako imate osetljiv stomak, počnite sa manjim porcijama i pratite kako se osećate.
+
+**Q: Koje namirnice su dobri izvori vlakana?**
+
+Glavni izvori su integralne žitarice, mahunarke, voće i povrće. Praktični primeri su ovsene pahuljice, integralni hleb i testenina, te sočivo, pasulj, grašak i leblebije.
+
+**Q: Kako da prepoznam proizvod bogat vlaknima na deklaraciji?**
+
+Oznaku „izvor vlakana" sme da nosi proizvod sa najmanje 3 g vlakana na 100 g, a „bogato vlaknima" onaj sa najmanje 6 g na 100 g. Kod hleba i testenine integralno brašno treba da bude prvi sastojak.
 
 ---
 
@@ -52,6 +124,30 @@ Većina dece ih rado jede, a manje su slatki od klasičnih medenjaka. Ipak, med 
 
 ---
 
+## Slow food kod kuće: kako i od čega nastaje ono što jedemo
+
+https://unazdravahrana.com/blog/slow-food-kod-kuce-kako-i-od-cega-nastaje-ono-sto-jedemo
+
+Slow food kod kuće je navika da znamo šta jedemo i odakle hrana dolazi, po principu: dobra, čista i poštena. Članak objašnjava razliku između slow i organske hrane, oznake u Srbiji, preporuke SZO o voću, povrću, šećeru i soli i jednostavne rituale za svakodnevicu.
+
+**Q: Šta znači slow food?**
+
+Slow food je pristup po kome hrana treba da bude dobra (ukusna), čista (proizvedena bez štete po zdravlje, životinje i okolinu) i poštena (pristupačna i proizvedena u pravičnim uslovima). To je vrednosni okvir, a ne sertifikat, i nastao je u Italiji 1986. godine.
+
+**Q: Da li je domaća hrana isto što i organska?**
+
+Nije. Organski proizvod je zakonski označen i kontrolisan, a proizvođač mora imati ugovor sa kontrolnim telom. Pojmovi „domaće“ ili „slow“ su lični izbor i poverenje u proizvođača, a ne garancija.
+
+**Q: Kako da prepoznam organski proizvod u Srbiji?**
+
+Izrazi „organski“, „ekološki“, „biološki“, „eko“, „org“ i „bio“ smeju se koristiti samo za proizvode usklađene sa zakonom o organskoj proizvodnji. Potražite nacionalni znak uz mesto uzgoja, na primer „uzgajano u SRB“, ili znak EU za organsku proizvodnju.
+
+**Q: Koliko voća i povrća, šećera i soli preporučuje SZO za odrasle?**
+
+Svetska zdravstvena organizacija preporučuje najmanje 400 g voća i povrća dnevno, 25 g ili više dijetnih vlakana i manje od 5 g soli. Slobodni šećeri treba da čine manje od 10% dnevne energije, a idealno manje od 5%, što uključuje i šećer iz meda, sirupa i voćnih sokova.
+
+---
+
 ## Medenjak štapići sa prokeljem, narom i heljdom
 
 https://unazdravahrana.com/recepti/medenjak-stapici-sa-prokeljem-narom-i-heljdom
@@ -76,51 +172,27 @@ Naravno. Ispečeni štapići ostaju sveži 4-5 dana u zatvorenoj kutiji, a neisp
 
 ---
 
-## Nadutost i težina posle ručka: plan koji počinje od tanjira
+## Kako prepoznati pravu organsku hranu: oznake i saveti
 
-https://unazdravahrana.com/blog/nadutost-i-tezina-posle-rucka-plan-koji-pocinje-od-tanjira
+https://unazdravahrana.com/blog/kako-prepoznati-pravu-organsku-hranu-oznake-i-saveti
 
-Članak savetuje da se nadutost posle ručka ublaži jednostavnim navikama: sporijim jedenjem, redovnim obrocima i postepenim povećanjem unosa vlakana iz integralnih žitarica, mahunarki, voća i povrća. Čajeve predstavlja kao prijatan ritual bez čudotvornih obećanja, a o probioticima navodi da su dokazi ograničeni i uglavnom vezani za IBS.
+Pravu organsku hranu prepoznajete po tri stvari na ambalaži: nacionalnom znaku, kodnom broju kontrolnog tela i oznaci porekla sirovina. Izrazi „bio“, „eko“ i „organski“ su u Srbiji ravnopravni, dok „prirodno“ ili „domaće“ nisu organske oznake.
 
-**Q: Zašto osećam nadutost i težinu posle ručka?**
+**Q: Da li je „bio“ isto što i „organski“?**
 
-Probavu mogu dodatno opteretiti brzo jedenje, obroci „s nogu“, stres i neredovna ishrana. Pomaže da sedite za sto, žvaćete polako, jedete u slično vreme i izbegavate veliki kasni obrok. Ako se tegobe javljaju često ili traju duže od nekoliko nedelja, obratite se lekaru.
+Da. U Srbiji su „organski“, „ekološki“ i „biološki“, kao i skraćenice „org“, „eko“ i „bio“, izrazi koje zakon dozvoljava za proizvode koji ispunjavaju propisane uslove. Na domaćoj ambalaži „bio“ znači isto što i „organski“.
 
-**Q: Koliko vlakana treba dnevno i kako ih bezbedno povećati?**
+**Q: Šta treba da stoji na ambalaži prave organske hrane?**
 
-EFSA smatra da je 25 g vlakana dnevno dovoljno za normalnu probavu odraslih, dok neke smernice preporučuju 30 g ili više. Glavni izvori su integralne žitarice, mahunarke, voće, povrće i krompir. Unos povećavajte postepeno, iz nedelje u nedelju, uz dovoljno tečnosti, jer nagli skok može pojačati nadutost.
+Tražite tri stvari: nacionalni znak za organski proizvod, kodni broj kontrolnog tela i jasnu oznaku porekla sirovina, na primer „EU Agriculture“ ili „non-EU Agriculture“. Ako nedostaje kodni broj ili znak, imate razlog da pitate prodavca zašto.
 
-**Q: Da li čaj od mente, komorača ili kamilice leči nadutost?**
+**Q: Kada prerađena hrana sme da se zove organska?**
 
-Ne postoje pouzdani dokazi da čajevi deluju čudotvorno na nadutost. Jači podaci za metvicu odnose se na ulje u kapsulama kod sindroma iritabilnog creva, a ne na čaj. Topao čaj posle obroka je prijatan ritual koji vas usporava, ali nije lek.
+Prerađena hrana sme da ima „organic“ u nazivu samo ako je najmanje 95% poljoprivrednih sastojaka, po masi, organsko. Ispod tog praga evropski logo se ne sme koristiti, a organski sastojci smeju biti istaknuti samo u listi sastojaka.
 
-**Q: Pomažu li probiotici kod nadutosti?**
+**Q: Da li reči „prirodno“, „domaće“ ili „seosko“ znače da je proizvod organski?**
 
-Dokazi su ograničeni i zavise od soja. Za određene probiotike postoje umereni dokazi da smanjuju nadutost kod nekih pacijenata sa IBS-om, dok za osobe sa isključivo funkcionalnom nadutošću ili zdrave ljude nema dovoljno dokaza za preporuku.
-
----
-
-## Slow food kod kuće: kako i od čega nastaje ono što jedemo
-
-https://unazdravahrana.com/blog/slow-food-kod-kuce-kako-i-od-cega-nastaje-ono-sto-jedemo
-
-Slow food kod kuće je navika da znamo šta jedemo i odakle hrana dolazi, po principu: dobra, čista i poštena. Članak objašnjava razliku između slow i organske hrane, oznake u Srbiji, preporuke SZO o voću, povrću, šećeru i soli i jednostavne rituale za svakodnevicu.
-
-**Q: Šta znači slow food?**
-
-Slow food je pristup po kome hrana treba da bude dobra (ukusna), čista (proizvedena bez štete po zdravlje, životinje i okolinu) i poštena (pristupačna i proizvedena u pravičnim uslovima). To je vrednosni okvir, a ne sertifikat, i nastao je u Italiji 1986. godine.
-
-**Q: Da li je domaća hrana isto što i organska?**
-
-Nije. Organski proizvod je zakonski označen i kontrolisan, a proizvođač mora imati ugovor sa kontrolnim telom. Pojmovi „domaće“ ili „slow“ su lični izbor i poverenje u proizvođača, a ne garancija.
-
-**Q: Kako da prepoznam organski proizvod u Srbiji?**
-
-Izrazi „organski“, „ekološki“, „biološki“, „eko“, „org“ i „bio“ smeju se koristiti samo za proizvode usklađene sa zakonom o organskoj proizvodnji. Potražite nacionalni znak uz mesto uzgoja, na primer „uzgajano u SRB“, ili znak EU za organsku proizvodnju.
-
-**Q: Koliko voća i povrća, šećera i soli preporučuje SZO za odrasle?**
-
-Svetska zdravstvena organizacija preporučuje najmanje 400 g voća i povrća dnevno, 25 g ili više dijetnih vlakana i manje od 5 g soli. Slobodni šećeri treba da čine manje od 10% dnevne energije, a idealno manje od 5%, što uključuje i šećer iz meda, sirupa i voćnih sokova.
+Ne. To su opisi koje proizvođač može da stavi na pakovanje, ali oni ne govore ništa o kontroli organske proizvodnje. Organski proizvod prepoznajete po znaku, kodnom broju kontrolnog tela i poreklu sirovina.
 
 ---
 
@@ -148,51 +220,27 @@ Zrelo voće ne treba da stoji danima na pultu, a plodove koji počinju da trule 
 
 ---
 
-## Borovnica sa srpskog imanja: kako se bira, čuva i jede
+## Nadutost i težina posle ručka: plan koji počinje od tanjira
 
-https://unazdravahrana.com/blog/borovnica-sa-srpskog-imanja-kako-se-bira-cuva-i-jede
+https://unazdravahrana.com/blog/nadutost-i-tezina-posle-rucka-plan-koji-pocinje-od-tanjira
 
-Članak upoređuje svežu, smrznutu, sušenu borovnicu i džem po hranljivim vrednostima i dodatom šećeru, uz priču 13-godišnjeg Aleksa Pavlovića sa plantaže u Rađevini. Objašnjava i izmene pravilnika o džemovima (450 g voća po kilogramu od 2028) i kako čitati deklaraciju.
+Članak savetuje da se nadutost posle ručka ublaži jednostavnim navikama: sporijim jedenjem, redovnim obrocima i postepenim povećanjem unosa vlakana iz integralnih žitarica, mahunarki, voća i povrća. Čajeve predstavlja kao prijatan ritual bez čudotvornih obećanja, a o probioticima navodi da su dokazi ograničeni i uglavnom vezani za IBS.
 
-**Q: Koliko kalorija i vlakana ima sveža borovnica?**
+**Q: Zašto osećam nadutost i težinu posle ručka?**
 
-Prema USDA podacima, 100 g sirove borovnice ima oko 57 kcal i oko 2,4 g vlakana. Sadrži i vitamin K, oko 19,3 µg na 100 g.
+Probavu mogu dodatno opteretiti brzo jedenje, obroci „s nogu“, stres i neredovna ishrana. Pomaže da sedite za sto, žvaćete polako, jedete u slično vreme i izbegavate veliki kasni obrok. Ako se tegobe javljaju često ili traju duže od nekoliko nedelja, obratite se lekaru.
 
-**Q: Da li je sušena borovnica ista kao sveža?**
+**Q: Koliko vlakana treba dnevno i kako ih bezbedno povećati?**
 
-Nije. Sušenjem se voda izvuče pa su kalorije i vlakna koncentrisani: oko 320 kcal i 8 g vlakana na 100 g. Zaslađena sušena borovnica ima znatno više šećera, zato čitajte deklaraciju.
+EFSA smatra da je 25 g vlakana dnevno dovoljno za normalnu probavu odraslih, dok neke smernice preporučuju 30 g ili više. Glavni izvori su integralne žitarice, mahunarke, voće, povrće i krompir. Unos povećavajte postepeno, iz nedelje u nedelju, uz dovoljno tečnosti, jer nagli skok može pojačati nadutost.
 
-**Q: Računa li se šećer iz džema u dnevni limit šećera?**
+**Q: Da li čaj od mente, komorača ili kamilice leči nadutost?**
 
-Da. Prema SZO, dodati šećer u džemu spada u slobodne šećere, koji treba da budu ispod 10% dnevnog energetskog unosa, idealno ispod 5%. To je oko 50 g dnevno za osobu od 2.000 kcal.
+Ne postoje pouzdani dokazi da čajevi deluju čudotvorno na nadutost. Jači podaci za metvicu odnose se na ulje u kapsulama kod sindroma iritabilnog creva, a ne na čaj. Topao čaj posle obroka je prijatan ritual koji vas usporava, ali nije lek.
 
-**Q: Koliko voća džem mora da sadrži po novom pravilniku?**
+**Q: Pomažu li probiotici kod nadutosti?**
 
-Izmene pravilnika podižu minimum voćne pulpe sa 350 na 450 g po kilogramu džema, a za ekstra džem sa 450 na 500 g. Nova pravila počinju da se primenjuju 1. januara 2028.
-
----
-
-## Umor, nesanica, promene ciklusa: nije uvek samo stres
-
-https://unazdravahrana.com/blog/umor-nesanica-promene-ciklusa-nije-uvek-samo-stres
-
-Umor, nesanica i promene ciklusa često se pripisuju stresu, ali iza njih mogu stajati perimenopauza ili hipotireoza, čiji se simptomi preklapaju. Tekst objašnjava kada se obratiti lekaru, šta beležiti, kolika je referentna doza magnezijuma i šta se (ne) zna o ašvagandi i maki.
-
-**Q: Da li su umor, nesanica i nepravilan ciklus uvek posledica stresa?**
-
-Ne. Iste simptome mogu izazvati i hormonalne promene, poput perimenopauze, ili smanjena funkcija štitaste žlezde (hipotireoza). Dijagnozu postavljaju lekar i analize, ne samo procena da je 'to od stresa'.
-
-**Q: Kada počinje perimenopauza i kako se prepoznaje?**
-
-Prema SZO, počinje prvim promenama ciklusa, a prve znake žene mogu primetiti već u četrdesetim. Tipični su neredovni i drugačiji ciklusi, loš san i promene raspoloženja, a problemi sa spavanjem mogu postojati i bez valunga. Razmak između menstruacija od 60 dana ili duži verovatno upućuje na kasnu perimenopauzu.
-
-**Q: Koliko magnezijuma dnevno je dovoljno za odrasle žene?**
-
-EFSA je odredila adekvatan unos od 300 mg dnevno za odrasle žene, uključujući trudnice i dojilje. Gornja podnošljiva granica za magnezijum iz dodataka ishrani je 250 mg dnevno, a ne odnosi se na magnezijum iz hrane.
-
-**Q: Da li ašvaganda reguliše hormone i da li je bezbedna?**
-
-Tvrdnja da ašvaganda 'uravnotežuje hormone' nije potvrđena u zvaničnim izvorima. Manje, kratke studije ukazuju da može smanjiti percipirani stres i poboljšati san, a smatra se dobro podnošljivom do oko 3 meseca. Dugoročna bezbednost nije poznata, a postoje prijave oštećenja jetre, pa se pre upotrebe posavetujte sa lekarom ili farmaceutom.
+Dokazi su ograničeni i zavise od soja. Za određene probiotike postoje umereni dokazi da smanjuju nadutost kod nekih pacijenata sa IBS-om, dok za osobe sa isključivo funkcionalnom nadutošću ili zdrave ljude nema dovoljno dokaza za preporuku.
 
 ---
 
@@ -244,6 +292,30 @@ Preporuka je najmanje 25 g vlakana dnevno, a prema istraživanju EFSA većina is
 
 ---
 
+## Borovnica sa srpskog imanja: kako se bira, čuva i jede
+
+https://unazdravahrana.com/blog/borovnica-sa-srpskog-imanja-kako-se-bira-cuva-i-jede
+
+Članak upoređuje svežu, smrznutu, sušenu borovnicu i džem po hranljivim vrednostima i dodatom šećeru, uz priču 13-godišnjeg Aleksa Pavlovića sa plantaže u Rađevini. Objašnjava i izmene pravilnika o džemovima (450 g voća po kilogramu od 2028) i kako čitati deklaraciju.
+
+**Q: Koliko kalorija i vlakana ima sveža borovnica?**
+
+Prema USDA podacima, 100 g sirove borovnice ima oko 57 kcal i oko 2,4 g vlakana. Sadrži i vitamin K, oko 19,3 µg na 100 g.
+
+**Q: Da li je sušena borovnica ista kao sveža?**
+
+Nije. Sušenjem se voda izvuče pa su kalorije i vlakna koncentrisani: oko 320 kcal i 8 g vlakana na 100 g. Zaslađena sušena borovnica ima znatno više šećera, zato čitajte deklaraciju.
+
+**Q: Računa li se šećer iz džema u dnevni limit šećera?**
+
+Da. Prema SZO, dodati šećer u džemu spada u slobodne šećere, koji treba da budu ispod 10% dnevnog energetskog unosa, idealno ispod 5%. To je oko 50 g dnevno za osobu od 2.000 kcal.
+
+**Q: Koliko voća džem mora da sadrži po novom pravilniku?**
+
+Izmene pravilnika podižu minimum voćne pulpe sa 350 na 450 g po kilogramu džema, a za ekstra džem sa 450 na 500 g. Nova pravila počinju da se primenjuju 1. januara 2028.
+
+---
+
 ## Zimska salata od prokelja, kruške i orašastog dresinga
 
 https://unazdravahrana.com/recepti/zimska-salata-od-prokelja-kruske-i-orasastog-dresinga
@@ -268,23 +340,27 @@ Da, recept je prirodno veganski, bez glutena i bez laktoze, jer koristi tahini u
 
 ---
 
-## Zimska fritata s prokeljem i goji bobicama
+## Umor, nesanica, promene ciklusa: nije uvek samo stres
 
-https://unazdravahrana.com/recepti/zimska-fritata-s-prokeljem-i-goji-bobicama
+https://unazdravahrana.com/blog/umor-nesanica-promene-ciklusa-nije-uvek-samo-stres
 
-Topla fritata s prokeljem, goji bobicama i orasima: jednostavan zimski ručak iz jednog tiganja, gotov za oko 40 minuta.
+Umor, nesanica i promene ciklusa često se pripisuju stresu, ali iza njih mogu stajati perimenopauza ili hipotireoza, čiji se simptomi preklapaju. Tekst objašnjava kada se obratiti lekaru, šta beležiti, kolika je referentna doza magnezijuma i šta se (ne) zna o ašvagandi i maki.
 
-**Q: Mogu li da preskočim potapanje goji bobica?**
+**Q: Da li su umor, nesanica i nepravilan ciklus uvek posledica stresa?**
 
-Možete, ali kratko potapanje ih omekša i pomaže da se lepše rasporede kroz fritatu.
+Ne. Iste simptome mogu izazvati i hormonalne promene, poput perimenopauze, ili smanjena funkcija štitaste žlezde (hipotireoza). Dijagnozu postavljaju lekar i analize, ne samo procena da je 'to od stresa'.
 
-**Q: Kako da znam da je fritata gotova?**
+**Q: Kada počinje perimenopauza i kako se prepoznaje?**
 
-Sredina treba da bude čvrsta, bez vidljivog tečnog jajeta. Ako je potrebno, ostavite je poklopljenu na tihoj vatri još nekoliko minuta.
+Prema SZO, počinje prvim promenama ciklusa, a prve znake žene mogu primetiti već u četrdesetim. Tipični su neredovni i drugačiji ciklusi, loš san i promene raspoloženja, a problemi sa spavanjem mogu postojati i bez valunga. Razmak između menstruacija od 60 dana ili duži verovatno upućuje na kasnu perimenopauzu.
 
-**Q: Može li fritata bez oraha?**
+**Q: Koliko magnezijuma dnevno je dovoljno za odrasle žene?**
 
-Može. Orasi daju hrskavost, ali recept uspeva i bez njih.
+EFSA je odredila adekvatan unos od 300 mg dnevno za odrasle žene, uključujući trudnice i dojilje. Gornja podnošljiva granica za magnezijum iz dodataka ishrani je 250 mg dnevno, a ne odnosi se na magnezijum iz hrane.
+
+**Q: Da li ašvaganda reguliše hormone i da li je bezbedna?**
+
+Tvrdnja da ašvaganda 'uravnotežuje hormone' nije potvrđena u zvaničnim izvorima. Manje, kratke studije ukazuju da može smanjiti percipirani stres i poboljšati san, a smatra se dobro podnošljivom do oko 3 meseca. Dugoročna bezbednost nije poznata, a postoje prijave oštećenja jetre, pa se pre upotrebe posavetujte sa lekarom ili farmaceutom.
 
 ---
 
@@ -309,6 +385,50 @@ Američko udruženje za srce preporučuje dve porcije ribe nedeljno, naročito m
 **Q: Da li su papaline bolje od tunjevine?**
 
 Ne može se tvrditi da su bolje, ali se razlikuju. Tunjevina je velika riba pa se kod nje posebno pazi na količinu žive (albakor sadrži oko tri puta više žive od lagane konzervirane tunjevine, prema FDA), dok za papaline nema potvrđenih merenja žive u proverenim izvorima. Najbolje ih je kombinovati.
+
+---
+
+## Kupus 25–40 din/kg: cene i ideje za zimski ručak
+
+https://unazdravahrana.com/blog/kupus-2540-dinkg-cene-i-ideje-za-zimski-rucak
+
+Prema izveštaju objavljenom 8. decembra 2026, kupus je na Veletržnici Beograd koštao 25–40 dinara po kilogramu, što nisu garantovane cene u prodavnicama i na drugim pijacama. Članak donosi savete za izbor kupusa, šargarepe i bundeve, kao i jednostavne ideje za zimske obroke.
+
+**Q: Koliko je koštao kupus na Veletržnici Beograd?**
+
+Prema izveštaju objavljenom 8. decembra 2026, cena je bila 25–40 dinara po kilogramu. To nije garantovana cena na drugim pijacama ili u prodavnicama.
+
+**Q: Kako izabrati svež kupus?**
+
+Birajte čvrstu glavicu bez vlažnih i trulih delova. Spoljne listove oštećene rukovanjem možete odstraniti pre pripreme.
+
+**Q: Šta proveriti pri kupovini sečene bundeve?**
+
+Pogledajte presek: treba da bude uredan, bez buđi i neprijatnog mirisa. Kupite količinu koju možete da iskoristite.
+
+**Q: Šta napraviti od kupusa i šargarepe za zimski obrok?**
+
+Možete napraviti hrskavu salatu od tanko sečenog kupusa i rendane šargarepe ili ih zajedno zagrejati u poklopljenoj posudi s malo vode.
+
+---
+
+## Zimska fritata s prokeljem i goji bobicama
+
+https://unazdravahrana.com/recepti/zimska-fritata-s-prokeljem-i-goji-bobicama
+
+Topla fritata s prokeljem, goji bobicama i orasima: jednostavan zimski ručak iz jednog tiganja, gotov za oko 40 minuta.
+
+**Q: Mogu li da preskočim potapanje goji bobica?**
+
+Možete, ali kratko potapanje ih omekša i pomaže da se lepše rasporede kroz fritatu.
+
+**Q: Kako da znam da je fritata gotova?**
+
+Sredina treba da bude čvrsta, bez vidljivog tečnog jajeta. Ako je potrebno, ostavite je poklopljenu na tihoj vatri još nekoliko minuta.
+
+**Q: Može li fritata bez oraha?**
+
+Može. Orasi daju hrskavost, ali recept uspeva i bez njih.
 
 ---
 
@@ -380,47 +500,27 @@ Nije: kora sadrži pšenično brašno. Ako izbegavate gluten, nemojte je priprem
 
 ---
 
-## Kupus 25–40 din/kg: cene i ideje za zimski ručak
+## Zimska testenina s prokeljem i suvim šljivama
 
-https://unazdravahrana.com/blog/kupus-2540-dinkg-cene-i-ideje-za-zimski-rucak
+https://unazdravahrana.com/recepti/zimska-testenina-s-prokeljem-i-suvim-sljivama
 
-Prema izveštaju objavljenom 8. decembra 2026, kupus je na Veletržnici Beograd koštao 25–40 dinara po kilogramu, što nisu garantovane cene u prodavnicama i na drugim pijacama. Članak donosi savete za izbor kupusa, šargarepe i bundeve, kao i jednostavne ideje za zimske obroke.
+Topla zimska testenina s prokeljem, suvim šljivama i orasima. Jednostavan porodični ručak gotov za 40 minuta.
 
-**Q: Koliko je koštao kupus na Veletržnici Beograd?**
+**Q: Mogu li da pripremim jelo bez oraha?**
 
-Prema izveštaju objavljenom 8. decembra 2026, cena je bila 25–40 dinara po kilogramu. To nije garantovana cena na drugim pijacama ili u prodavnicama.
+Možete. Preskočite ih; testenina će i dalje biti ukusna, samo bez hrskavog završetka.
 
-**Q: Kako izabrati svež kupus?**
+**Q: Da li su sve testenine pogodne za ishranu bez glutena?**
 
-Birajte čvrstu glavicu bez vlažnih i trulih delova. Spoljne listove oštećene rukovanjem možete odstraniti pre pripreme.
+Nisu. Ako izbegavate gluten, proverite deklaraciju i pitajte u radnji za odgovarajući izbor.
 
-**Q: Šta proveriti pri kupovini sečene bundeve?**
+**Q: Mogu li da pripremim prokelj unapred?**
 
-Pogledajte presek: treba da bude uredan, bez buđi i neprijatnog mirisa. Kupite količinu koju možete da iskoristite.
+Možete ga očistiti i preseći unapred, pa čuvati poklopljenog u frižideru do pripreme jela.
 
-**Q: Šta napraviti od kupusa i šargarepe za zimski obrok?**
+**Q: Šta ako uzimam varfarin?**
 
-Možete napraviti hrskavu salatu od tanko sečenog kupusa i rendane šargarepe ili ih zajedno zagrejati u poklopljenoj posudi s malo vode.
-
----
-
-## Punjene lepinjice s prokeljem i suvim grožđem
-
-https://unazdravahrana.com/recepti/punjene-lepinjice-s-prokeljem-i-suvim-grozdjem
-
-Kad zimi poželite nešto toplo iz tiganja, ove lepinjice su zgodan način da prokelj postane deo zasitnog obroka. Suvo grožđe daje malo slatkoće, a orašasti plodovi prijatnu hrskavost.
-
-**Q: Mogu li lepinjice da napravim unapred?**
-
-Možete unapred pripremiti nadev i čuvati ga poklopljenog u frižideru. Testo umesite i lepinjice ispecite kada budete spremni za obrok.
-
-**Q: Kako da sprečim da nadev ispada?**
-
-Ostavite malo slobodnog testa oko nadeva, dobro spojite ivice i lepinjice pažljivo spljoštite pre pečenja.
-
-**Q: Da li je recept pogodan za osobe koje izbegavaju gluten?**
-
-Ne u ovom obliku, jer sadrži pšenično brašno. Ako izbegavate gluten, pitajte u radnji za odgovarajuće brašno i imajte u vidu da će testo možda zahtevati drugačiju pripremu.
+Prokelj sadrži vitamin K, pa su pri uzimanju varfarina važne ujednačene navike u ishrani. O promenama u unosu prokelja posavetujte se sa svojim lekarom.
 
 ---
 
@@ -448,6 +548,30 @@ Prvo proverite reakciju kože na malu količinu. Ne nanosite losion na nadražen
 
 ---
 
+## Krem čorba od prokelja sa kajsijama i medenjakom
+
+https://unazdravahrana.com/recepti/krem-corba-od-prokelja-sa-kajsijama-i-medenjakom
+
+Kad zahladni, prokelj ne mora uvek da završi u tepsiji. U ovoj čorbi se kuva s krompirom i malo suvih kajsija, koje ublažavaju njegov izražen ukus. Mrvice medenjaka dodaju se tek pri služenju, za mirisni zimski završetak.
+
+**Q: Da li čorba može bez štapnog miksera?**
+
+Može. Krompir izgnječite viljuškom u šerpi, a prokelj ostavite u komadima. Dobićete rustičniju čorbu.
+
+**Q: Kada se dodaju čia semenke?**
+
+Pospite ih po gotovoj čorbi neposredno pre jela. Ako volite mekšu teksturu, umešajte ih u činiju i sačekajte nekoliko minuta.
+
+**Q: Da li je medenjak obavezan?**
+
+Nije. Čorba može da se služi i bez njega; medenjak dodaje samo blagu slatkoću i zimski miris.
+
+**Q: Da li je ovaj recept prikladan ako uzimam varfarin?**
+
+Prokelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos vitamina K bude približno ujednačen, umesto da samoinicijativno izbacujete povrće. O porciji i ishrani posavetujte se sa svojim lekarom.
+
+---
+
 ## Suplementi za štitnu žlezdu: kada imaju smisla?
 
 https://unazdravahrana.com/blog/suplementi-za-stitnu-zlezdu-kada-imaju-smisla
@@ -472,51 +596,23 @@ Proverite količinu sastojaka po dnevnoj porciji, druge preparate koje već uzim
 
 ---
 
-## Zimska testenina s prokeljem i suvim šljivama
+## Punjene lepinjice s prokeljem i suvim grožđem
 
-https://unazdravahrana.com/recepti/zimska-testenina-s-prokeljem-i-suvim-sljivama
+https://unazdravahrana.com/recepti/punjene-lepinjice-s-prokeljem-i-suvim-grozdjem
 
-Topla zimska testenina s prokeljem, suvim šljivama i orasima. Jednostavan porodični ručak gotov za 40 minuta.
+Kad zimi poželite nešto toplo iz tiganja, ove lepinjice su zgodan način da prokelj postane deo zasitnog obroka. Suvo grožđe daje malo slatkoće, a orašasti plodovi prijatnu hrskavost.
 
-**Q: Mogu li da pripremim jelo bez oraha?**
+**Q: Mogu li lepinjice da napravim unapred?**
 
-Možete. Preskočite ih; testenina će i dalje biti ukusna, samo bez hrskavog završetka.
+Možete unapred pripremiti nadev i čuvati ga poklopljenog u frižideru. Testo umesite i lepinjice ispecite kada budete spremni za obrok.
 
-**Q: Da li su sve testenine pogodne za ishranu bez glutena?**
+**Q: Kako da sprečim da nadev ispada?**
 
-Nisu. Ako izbegavate gluten, proverite deklaraciju i pitajte u radnji za odgovarajući izbor.
+Ostavite malo slobodnog testa oko nadeva, dobro spojite ivice i lepinjice pažljivo spljoštite pre pečenja.
 
-**Q: Mogu li da pripremim prokelj unapred?**
+**Q: Da li je recept pogodan za osobe koje izbegavaju gluten?**
 
-Možete ga očistiti i preseći unapred, pa čuvati poklopljenog u frižideru do pripreme jela.
-
-**Q: Šta ako uzimam varfarin?**
-
-Prokelj sadrži vitamin K, pa su pri uzimanju varfarina važne ujednačene navike u ishrani. O promenama u unosu prokelja posavetujte se sa svojim lekarom.
-
----
-
-## Suplementi za menopauzu: kako čitati iskustva
-
-https://unazdravahrana.com/blog/suplementi-za-menopauzu-kako-citati-iskustva
-
-Tuđa iskustva sa suplementima za menopauzu opisuju lični doživljaj, ali ne dokazuju delotvornost ni bezbednost proizvoda. Pre kupovine proverite sastav, količine i upozorenja na deklaraciji, a ako koristite lekove ili imate zdravstvene tegobe, posavetujte se s lekarom ili farmaceutom.
-
-**Q: Da li iskustva drugih pokazuju da suplement za menopauzu deluje?**
-
-Ne. Recenzija govori šta je osoba primetila, ali ne dokazuje da je promenu izazvao suplement niti predviđa kako će delovati kod vas.
-
-**Q: Šta proveriti na deklaraciji suplementa za menopauzu?**
-
-Proverite pun sastav, količine supstanci u preporučenoj dnevnoj količini, uputstvo, upozorenja i podatke o biljnim sastojcima.
-
-**Q: Da li je prirodan suplement za menopauzu uvek bezbedan?**
-
-Ne. I biljni sastojci mogu imati neželjena dejstva ili stupiti u interakciju s lekovima.
-
-**Q: Kada pitati lekara pre uzimanja suplementa za menopauzu?**
-
-Ako koristite propisanu terapiju, pratite neko zdravstveno stanje ili niste sigurni da li je proizvod prikladan za vas, posavetujte se s lekarom ili farmaceutom.
+Ne u ovom obliku, jer sadrži pšenično brašno. Ako izbegavate gluten, pitajte u radnji za odgovarajuće brašno i imajte u vidu da će testo možda zahtevati drugačiju pripremu.
 
 ---
 
@@ -544,27 +640,27 @@ Da. Za osnovni recept potrebne su samo dunje i voda; cimet možete dodati po že
 
 ---
 
-## Krem čorba od prokelja sa kajsijama i medenjakom
+## Suplementi za menopauzu: kako čitati iskustva
 
-https://unazdravahrana.com/recepti/krem-corba-od-prokelja-sa-kajsijama-i-medenjakom
+https://unazdravahrana.com/blog/suplementi-za-menopauzu-kako-citati-iskustva
 
-Kad zahladni, prokelj ne mora uvek da završi u tepsiji. U ovoj čorbi se kuva s krompirom i malo suvih kajsija, koje ublažavaju njegov izražen ukus. Mrvice medenjaka dodaju se tek pri služenju, za mirisni zimski završetak.
+Tuđa iskustva sa suplementima za menopauzu opisuju lični doživljaj, ali ne dokazuju delotvornost ni bezbednost proizvoda. Pre kupovine proverite sastav, količine i upozorenja na deklaraciji, a ako koristite lekove ili imate zdravstvene tegobe, posavetujte se s lekarom ili farmaceutom.
 
-**Q: Da li čorba može bez štapnog miksera?**
+**Q: Da li iskustva drugih pokazuju da suplement za menopauzu deluje?**
 
-Može. Krompir izgnječite viljuškom u šerpi, a prokelj ostavite u komadima. Dobićete rustičniju čorbu.
+Ne. Recenzija govori šta je osoba primetila, ali ne dokazuje da je promenu izazvao suplement niti predviđa kako će delovati kod vas.
 
-**Q: Kada se dodaju čia semenke?**
+**Q: Šta proveriti na deklaraciji suplementa za menopauzu?**
 
-Pospite ih po gotovoj čorbi neposredno pre jela. Ako volite mekšu teksturu, umešajte ih u činiju i sačekajte nekoliko minuta.
+Proverite pun sastav, količine supstanci u preporučenoj dnevnoj količini, uputstvo, upozorenja i podatke o biljnim sastojcima.
 
-**Q: Da li je medenjak obavezan?**
+**Q: Da li je prirodan suplement za menopauzu uvek bezbedan?**
 
-Nije. Čorba može da se služi i bez njega; medenjak dodaje samo blagu slatkoću i zimski miris.
+Ne. I biljni sastojci mogu imati neželjena dejstva ili stupiti u interakciju s lekovima.
 
-**Q: Da li je ovaj recept prikladan ako uzimam varfarin?**
+**Q: Kada pitati lekara pre uzimanja suplementa za menopauzu?**
 
-Prokelj sadrži vitamin K. Ako uzimate varfarin, važno je da unos vitamina K bude približno ujednačen, umesto da samoinicijativno izbacujete povrće. O porciji i ishrani posavetujte se sa svojim lekarom.
+Ako koristite propisanu terapiju, pratite neko zdravstveno stanje ili niste sigurni da li je proizvod prikladan za vas, posavetujte se s lekarom ili farmaceutom.
 
 ---
 
@@ -616,100 +712,4 @@ Gorčina je prirodna osobina prokelja, a pojačava se dugim kuvanjem u vodi. Pe�
 
 ---
 
-## Bezglutenska hrana u Kragujevcu: kako da kupite bez lutanja
-
-https://unazdravahrana.com/blog/bezglutenska-hrana-u-kragujevcu-kako-da-kupite-bez-lutanja
-
-Članak objašnjava šta oznaka „bez glutena“ znači na ambalaži, po čemu se razlikuje od „vrlo malog sadržaja glutena“ i zašto je važno pročitati deklaraciju uživo. Daje praktičan plan kupovine u Kragujevcu: prirodno bezglutenske namirnice, brašna, testenine, žitarice i oprez kod ovsa.
-
-**Q: Šta znači oznaka „bez glutena“ na proizvodu?**
-
-To je izjava proizvođača da gotov proizvod sadrži vrlo malo glutena, ispod granice koja se smatra bezbednom za osobe sa celijakijom. Granicu propisuju međunarodni standard Codex Alimentarius i EU uredba 828/2014, a za domaće tržište srpski pravilnik. Oznaka nije „nula glutena“, pa uvek pročitajte i deklaraciju.
-
-**Q: Da li je „vrlo mali sadržaj glutena“ isto što i „bez glutena“?**
-
-Nije. Prema EU uredbi, „vrlo mali sadržaj glutena“ smeju da nose samo proizvodi od pšenice, raži, ječma ili ovsa koji su posebno prerađeni da im se gluten smanji, do 100 mg/kg. Ko kupuje za celijakiju treba da potraži izjavu „bez glutena“.
-
-**Q: Koje namirnice su prirodno bez glutena?**
-
-Prema Udruženju Srbije za Celijakiju, prirodno ne sadrže gluten meso, riba, jaja, mleko, prirodni jogurt i sirevi, sveže voće i povrće, krompir, pirinač i kukuruz. Na tome se gradi najveći deo jelovnika, a pakovane zamene su dopuna.
-
-**Q: Da li je ovas bezbedan za osobe sa celijakijom?**
-
-Običan ovas nije siguran izbor, jer se često unakrsno kontaminira glutenom. Biraju se samo ovsene pahuljice ili mueli koji su posebno označeni kao bez glutena. Za konkretne savete obratite se lekaru ili nutricionisti.
-
----
-
-## Adventske slastice kod kuće: 5 zdravijih verzija
-
-https://unazdravahrana.com/blog/adventske-slastice-kod-kuce-5-zdravijih-verzija
-
-Članak donosi pet zdravijih verzija adventskih slastica koje se prave kod kuće, uz zamene poput polovine integralnog brašna, grčkog jogurta i pečenja umesto prženja. Smernice se oslanjaju na preporuke SZO o šećeru, vlaknima i masnoćama, uz napomenu da recepti nisu izmerene dijetne verzije.
-
-**Q: Koliko slobodnih šećera dnevno preporučuje SZO?**
-
-SZO preporučuje da slobodni šećeri budu manje od 10% ukupnog dnevnog energetskog unosa, a ispod 5% donosi dodatnu korist. Za prosečnu odraslu osobu to je oko 25 grama, odnosno oko 6 kašičica dnevno.
-
-**Q: Kako da cimet rolice budu zdravije?**
-
-Zamenite polovinu belog brašna integralnim, deo masnoće grčkim jogurtom, smanjite šećer u filu i dodajte više cimeta i orasa. Umesto debelog glazura stavite tanak sloj razređenog jogurta sa malo meda.
-
-**Q: Mogu li se fritule ispeći u rerni umesto da se prže?**
-
-Mogu. Oblikujte male kuglice, pecite ih na papiru za pečenje dok ne porumene i poslužite tople sa cimetom i jogurtom. Neće biti hrskave kao prže, već mekše, nalik malim kolačićima, ali upijaju znatno manje masnoće.
-
-**Q: Zašto zameniti belo brašno integralnim?**
-
-Integralno pšenično brašno ima oko 10,7 g vlakana na 100 g, a belo neobogaćeno oko 2,7 g. Preporuka je da počnete sa polovinom integralnog brašna, jer previše odjednom daje zbijeno i suvo testo.
-
----
-
-## Zbijen biskvit i čudan ukus keksa? Krivac je u smočnici
-
-https://unazdravahrana.com/blog/zbijen-biskvit-i-cudan-ukus-keksa-krivac-je-u-smocnici
-
-Zbijen biskvit i keks starog ukusa često nisu greška recepta ili rerne, već stari sastojci iz smočnice: sredstva za dizanje, začini, brašno i ulje. Članak objašnjava razliku između oznaka kvaliteta i bezbednosti i nudi brze kućne testove, uz nos, kašičicu i sirće.
-
-**Q: Zašto mi je biskvit zbijen i nije se digao?**
-
-Čest uzrok je star prašak za pecivo ili soda bikarbona koji su izgubili moć dizanja. Proverite ih testom: 1/4 kašičice sode u 2 kašičice sirćeta ili limunovog soka, odnosno 1/2 kašičice praška u 1/3 šolje tople vode. Ako nema snažnog penjenja, zamenite ih novim.
-
-**Q: Da li je bezbedno koristiti sastojke posle datuma „najbolje upotrebiti do“?**
-
-Uglavnom jeste, jer ta oznaka govori o kvalitetu, ne o bezbednosti. Namirnica može imati slabiji ukus, boju ili teksturu. Oznaka „upotrebljivo do“ (use by) odnosi se na bezbednost i posle tog datuma hranu ne treba jesti.
-
-**Q: Kako da znam da li je brašno pokvareno?**
-
-Pomirišite ga i pogledajte na svetlu. Zdravo brašno ima neutralan miris, a ne sme biti užegnuto, ustajalo, ni imati buđ, grudvice ili promenu boje. Integralno brašno se kvari brže, pa ga čuvajte u frižideru ili zamrzivaču.
-
-**Q: Kako prepoznati užeglo ulje i zašto kvari kolače?**
-
-Užeglo ulje miriše na metal, vosak ili stare bojice, ima gorak ukus, može biti tamnije ili gušće. Takva mast prenosi neprijatan ukus na ceo kolač. Pre pečenja pomirišite i probajte kap ulja.
-
----
-
-## Pečeni prokelj sa bademima i urmama u zlatnom šmrcu
-
-https://unazdravahrana.com/recepti/peceni-prokelj-sa-bademima-i-urmama-u-zlatnom-smrcu
-
-Kad se napolju spusti zimski mrak, prija nam nešto toplo, hrskavo i malo slatko. Ovaj recept spaja prokelj pečen u rerni sa mekim urmama, prženim bademima i lagano zasladenim, mirisnim prelivom od susamove paste (tahini), limuna i malo meda.
-
-**Q: Kako da prokelj ne bude gorak?**
-
-Gorčina najčešće potiče od predugog kuvanja u vodi. Pečenje na visokoj temperaturi karamelizuje površinu i daje blažu, orašastu notu. Pomaže i da prokelj bude sveže očišćen i ravnomerno isečen, kao i kiseli i slatki elementi u jelu, poput limuna i urmi.
-
-**Q: Može li se jelo pripremiti unapred?**
-
-Prokelj je najbolji sveže ispečen, dok je hrskav. Možete unapred oprati i iseći povrće, kao i pripremiti preliv, a pečenje ostaviti za poslednji čas. Ostatke čuvajte u frižideru do dva dana.
-
-**Q: Da li je ovo jelo pogodno za osobe koje izbegavaju gluten i laktozu?**
-
-Recept ne sadrži gluten ni mlečne proizvode, pa je to prirodno zadovoljeno. Ako imate intoleranciju, uvek proverite deklaracije na pakovanjima sastojaka koje koristite, posebno tahinija, i pitajte nas u radnji ako vam treba preporuka.
-
-**Q: Koliko meda je zaista potrebno i može li bez njega?**
-
-U receptu je samo jedna kašičica meda za ceo preliv, i može se potpuno izostaviti, jer urme već daju slatkoću. Med se računa u slobodne šećere, pa je dobro da ga merimo i ne preterujemo.
-
----
-
-Last updated: 2026-12-12
+Last updated: 2026-12-13

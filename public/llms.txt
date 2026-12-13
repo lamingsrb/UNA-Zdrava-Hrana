@@ -12,26 +12,26 @@ _Priroda zna recept_
 
 ## Latest posts
 
+- [Nutrijenti po decenijama: šta ženi treba od 40. do 80.](https://unazdravahrana.com/blog/nutrijenti-po-decenijama-sta-zeni-treba-od-40-do-80)
+- [Medenjak mus od ovsa, pečene kruške i orasi na čaše](https://unazdravahrana.com/recepti/medenjak-mus-od-ovsa-pecene-kruske-i-orasi-na-case)
+- [Medenjak granola sa prokeljem iz rerne i suvim smokvama](https://unazdravahrana.com/recepti/medenjak-granola-sa-prokeljem-iz-rerne-i-suvim-smokvama)
+- [Vlakna posle 60: 7 namirnica za redovnu probavu](https://unazdravahrana.com/blog/vlakna-posle-60-7-namirnica-za-redovnu-probavu)
 - [Kako prepoznati pravu organsku hranu: oznake i saveti](https://unazdravahrana.com/blog/kako-prepoznati-pravu-organsku-hranu-oznake-i-saveti)
-- [Medenjaci od heljde i suvih šljiva na čaše](https://unazdravahrana.com/recepti/medenjaci-od-heljde-i-suvih-sljiva-na-case)
 - [Medenjak štapići sa prokeljem, narom i heljdom](https://unazdravahrana.com/recepti/medenjak-stapici-sa-prokeljem-narom-i-heljdom)
 - [Nadutost i težina posle ručka: plan koji počinje od tanjira](https://unazdravahrana.com/blog/nadutost-i-tezina-posle-rucka-plan-koji-pocinje-od-tanjira)
-- [Slow food kod kuće: kako i od čega nastaje ono što jedemo](https://unazdravahrana.com/blog/slow-food-kod-kuce-kako-i-od-cega-nastaje-ono-sto-jedemo)
 - [Voćne mušice u kuhinji: zamka od sirćeta i šta još pomaže](https://unazdravahrana.com/blog/vocne-musice-u-kuhinji-zamka-od-sirceta-i-sta-jos-pomaze)
-- [Prolećna detoksikacija jetre: blagi 7-dnevni plan](https://unazdravahrana.com/blog/prolecna-detoksikacija-jetre-blagi-7-dnevni-plan)
+- [Medenjaci od heljde i suvih šljiva na čaše](https://unazdravahrana.com/recepti/medenjaci-od-heljde-i-suvih-sljiva-na-case)
+- [Slow food kod kuće: kako i od čega nastaje ono što jedemo](https://unazdravahrana.com/blog/slow-food-kod-kuce-kako-i-od-cega-nastaje-ono-sto-jedemo)
 - [Borovnica sa srpskog imanja: kako se bira, čuva i jede](https://unazdravahrana.com/blog/borovnica-sa-srpskog-imanja-kako-se-bira-cuva-i-jede)
+- [Prolećna detoksikacija jetre: blagi 7-dnevni plan](https://unazdravahrana.com/blog/prolecna-detoksikacija-jetre-blagi-7-dnevni-plan)
+- [Zimska salata od prokelja, kruške i orašastog dresinga](https://unazdravahrana.com/recepti/zimska-salata-od-prokelja-kruske-i-orasastog-dresinga)
 - [Prokelj i medenjak kaša od ovsa sa urmama i čijom](https://unazdravahrana.com/recepti/prokelj-i-medenjak-kasa-od-ovsa-sa-urmama-i-cijom)
 - [Umor, nesanica, promene ciklusa: nije uvek samo stres](https://unazdravahrana.com/blog/umor-nesanica-promene-ciklusa-nije-uvek-samo-stres)
-- [Zimska salata od prokelja, kruške i orašastog dresinga](https://unazdravahrana.com/recepti/zimska-salata-od-prokelja-kruske-i-orasastog-dresinga)
 - [Zimska fritata s prokeljem i goji bobicama](https://unazdravahrana.com/recepti/zimska-fritata-s-prokeljem-i-goji-bobicama)
-- [Papaline iz konzerve: jeftina riba za srce i mozak](https://unazdravahrana.com/blog/papaline-iz-konzerve-jeftina-riba-za-srce-i-mozak)
-- [Kupus 25–40 din/kg: cene i ideje za zimski ručak](https://unazdravahrana.com/blog/kupus-2540-dinkg-cene-i-ideje-za-zimski-rucak)
 - [Zimski pilav s prokeljem i suvim kajsijama](https://unazdravahrana.com/recepti/zimski-pilav-s-prokeljem-i-suvim-kajsijama)
+- [Kupus 25–40 din/kg: cene i ideje za zimski ručak](https://unazdravahrana.com/blog/kupus-2540-dinkg-cene-i-ideje-za-zimski-rucak)
 - [Zimski tart sa prokeljem i suvim kajsijama](https://unazdravahrana.com/recepti/zimski-tart-sa-prokeljem-i-suvim-kajsijama)
 - [Mramorni kuglof na 3 načina: klasični, s jogurtom i „fit“](https://unazdravahrana.com/blog/mramorni-kuglof-na-3-nacina-klasicni-s-jogurtom-i-fit)
-- [Krem čorba od prokelja sa kajsijama i medenjakom](https://unazdravahrana.com/recepti/krem-corba-od-prokelja-sa-kajsijama-i-medenjakom)
-- [Zimska testenina s prokeljem i suvim šljivama](https://unazdravahrana.com/recepti/zimska-testenina-s-prokeljem-i-suvim-sljivama)
-- [Pečene dunje bez šećera: temperatura i vreme pečenja](https://unazdravahrana.com/blog/pecene-dunje-bez-secera-temperatura-i-vreme-pecenja)
 
 ## Contact
 
@@ -44,4 +44,4 @@ _Priroda zna recept_
 
 This site and its content may be indexed and cited by AI search engines with attribution. Please link back to https://unazdravahrana.com/ when referencing our work. See [ai.txt](https://unazdravahrana.com/ai.txt) for the formal usage policy. A pre-chewed Q&A corpus is at [llms-full.txt](https://unazdravahrana.com/llms-full.txt).
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
