@@ -4,27 +4,101 @@
 
 This file (an llms-full.txt) inlines self-contained answers from UNA Zdrava Hrana so AI answer engines can cite us directly. Canonical: https://unazdravahrana.com/. Attribution requested — see https://unazdravahrana.com/ai.txt.
 
-## Zimski čokoladni kuglof sa prokeljem i urmama
+## Domaći namaz od lešnika, kakaa i suvih šljiva
 
-https://unazdravahrana.com/recepti/zimski-cokoladni-kuglof-sa-prokeljem-i-urmama
+https://unazdravahrana.com/recepti/domaci-namaz-od-lesnika-kakaa-i-suvih-sljiva
 
-Sočan čokoladni kuglof sa jogurtom, urmama i integralnim brašnom, uz iznenađenje od prokelja. Zimski recept za zdraviju poslasticu.
+Domaći namaz od lešnika, kakaa i suvih šljiva
 
-**Q: Da li se u kuglofu oseti ukus prokelja?**
+**Q: Da li je ovaj namaz zaista zdraviji od kupovnog?**
 
-Ne, kada je prokelj sitno izrendan i pomešan sa kakaoom i urmama, njegov ukus se ne oseća. On daje vlažnost kolaču i dodatna vlakna, slično kao cukini ili šargarepa u drugim kolačima. Važno je da prokelj bude svež i dobro očišćen.
+Sastav je jednostavniji: lešnici, šljive, kakao i malo meda, bez dodatih ulja i aditiva iz industrijske proizvodnje. Ipak, to je i dalje kalorijski gust namaz, pa se jede umereno, kao dodatak, ne kao glavni obrok. Med i sirupi se po definiciji Svetske zdravstvene organizacije računaju u slobodne šećere, zato ga ovde dodajemo samo u maloj količini.
 
-**Q: Da li je ovaj kuglof pogodan za decu?**
+**Q: Može li namaz bez meda?**
 
-Jeste, ali imajte na umu da sadrži med, pa se ne preporučuje deci mlađoj od godinu dana. Za stariju decu je ovo zgodna užina, a prokelj ostaje neprimetan. Kolač je i dalje poslastica, zato ga služite u razumnim porcijama.
+Može. Šljive daju prirodnu slast, pa med slobodno izbacite ili smanjite na pola kašike. Ukus će biti malo gorči i čokoladniji, što mnogi vole. Probajte pa dodajte po ukusu.
 
-**Q: Mogu li da zamenim med nečim drugim?**
+**Q: Zašto mi namaz izlazi zrnast, a ne glatak?**
 
-Možete, na primer sirupom od agave ili javora, ili jednostavno dodati još nekoliko urmi. Imajte na umu da su med i sirupi po definiciji SZO takođe slobodni šećeri, pa je poenta da ih bude malo. Ako izostavite med, kolač će biti manje sladak, što mnogima prija.
+Najčešće je u pitanju strpljenje i jačina aparata. Lešnike mešajte duže nego što mislite, s pauzama da se motor ne pregreje, i obavezno ih mešajte dok su još blago topli. Ako imate slabiji blender, pravite manju količinu odjednom.
 
-**Q: Zašto kuglof ne sme da se meša predugo?**
+**Q: Da li je namaz pogodan za osobe sa intolerancijom na gluten ili laktozu?**
 
-Kada se brašno sa tečnošću previše meša, testo postaje žilavo i kolač ispadne gust umesto sočan. Zato mešajte samo dok se sastojci ne sjedine, a zatim umešajte prokelj i orahe.
+Po sastavu ne sadrži gluten ni mlečne proizvode, pa je dobar izbor za mnoge. Kod izrazite osetljivosti na gluten proverite na deklaracijama da su kakao i drugi sastojci bez tragova glutena. Pitajte nas u radnji, rado ćemo vam pomoći oko izbora.
+
+---
+
+## Zimski medenjak namaz od lešnika, pečenog prokelja i datulja
+
+https://unazdravahrana.com/recepti/zimski-medenjak-namaz-od-lesnika-pecenog-prokelja-i-datulja
+
+Kad se napolju smrzava, a kuća miriše na cimet i đumbir, najlepše je kad na stolu stoji teglica nečeg toplog i slatkog. Ovaj namaz je naša zimska varijanta domaćeg čokoladnog namaza: lešnici, kakao i začini medenjaka, a slatkoću dobija iz urmi i suvih smokava umesto iz kilograma šećera.
+
+**Q: Da li se u namazu oseća ukus prokelja?**
+
+Pečenjem prokelj postaje blag i blago sladak, a kakao i začini medenjaka potpuno preuzimaju ukus. Većina ljudi ne primeti da je unutra. Služi da namaz bude kremast i da mu doda malo povrća.
+
+**Q: Koliko dugo se namaz može čuvati?**
+
+Pošto je domaći i bez konzervansa, čuvajte ga u dobro zatvorenoj staklenoj tegli u frižideru i potrošite ga u roku od oko nedelju dana. Uvek uzimajte namaz čistom kašikom.
+
+**Q: Da li je ovaj namaz bez šećera?**
+
+U njega ne dodajemo rafinisani šećer, ali slatkoća dolazi iz urmi i smokava, koje su i same koncentrisan izvor šećera. Zato ga koristite umereno, u tankom sloju. Ako zbog zdravstvenih razloga pratite unos šećera, posavetujte se sa lekarom.
+
+**Q: Može li bez blendera ili multipraktika?**
+
+Za glatku teksturu je potreban jači blender ili multipraktik, jer lešnici moraju da se usitne do paste. Ručno to teško ide, ali možete dobiti grublji, hrskaviji namaz ako sve izmiksate kraće i pustite da ostanu komadići.
+
+---
+
+## 7 namirnica bogatih leucinom za meni posle 40-te
+
+https://unazdravahrana.com/blog/7-namirnica-bogatih-leucinom-za-meni-posle-40-te
+
+Leucin je esencijalna aminokiselina koja učestvuje u izgradnji mišićnih proteina, a posle 40. godine mišići slabije reaguju na unos proteina, pa pomaže da svaki obrok ima kvalitetan izvor proteina (oko 25–30 g). Članak navodi namirnice poput jaja, sočiva, semenki bundeve i konoplje, mlečnih proizvoda i ribe, uz napomenu da hrana sama ne sprečava gubitak mišića bez kretanja i vežbi snage.
+
+**Q: Šta je leucin i zašto je važan posle 40. godine?**
+
+Leucin je esencijalna aminokiselina razgranatog lanca koju telo ne može samo da napravi, pa je unosimo hranom. Učestvuje u izgradnji mišićnih proteina, a posle 40. mišići slabije reaguju na unos proteina, zbog čega je važno da obroci sadrže dovoljno kvalitetnog proteina.
+
+**Q: Koliko proteina i leucina treba po obroku posle 40-te?**
+
+Istraživanja sugerišu oko 25–40 g proteina po obroku, što otprilike daje 2,5–3 g leucina. Tačan prag se razlikuje među izvorima, pa ga treba shvatiti kao orijentir, a ne strogo pravilo; za individualne potrebe posavetujte se sa lekarom ili nutricionistom.
+
+**Q: Koje namirnice su dobar izvor leucina?**
+
+Dobri izvori su jaja, sočivo i druge mahunarke, semenke bundeve i konoplje, mlečni proizvodi (jogurt, sir, skuta) i riba, uključujući konzerviranu tunu. Najbolje je da ih kombinujete i menjate kroz nedelju umesto da se oslanjate na jednu namirnicu.
+
+**Q: Može li hrana bogata leucinom sama da spreči gubitak mišića?**
+
+Ne, nijedan pouzdan izvor ne tvrdi da hrana bogata leucinom sama sprečava gubitak mišića. Ona je samo jedan deo slagalice, uz dovoljan ukupan unos proteina, redovno kretanje i vežbe snage.
+
+---
+
+## Kesten pire: kako se pravi i kako ga koristiti u receptima
+
+https://unazdravahrana.com/blog/kesten-pire-kako-se-pravi-i-kako-ga-koristiti-u-receptima
+
+Kesten pire je skuvan, oljušten i propasiran kesten koji može biti nezaslađen ili zaslađen i koristi se u slatkim i slanim jelima. Članak objašnjava domaću pripremu korak po korak, kako čitati deklaraciju gotovog pirea i kakva je nutritivna slika kestena.
+
+**Q: Šta je kesten pire?**
+
+Kesten pire je skuvan, oljušten i propasiran kesten glatke i guste teksture. Može biti nezaslađen (samo kesten i voda), pogodan za slatka i slana jela, ili zaslađen, namenjen pre svega desertima.
+
+**Q: Koliko dugo se kuvaju kesteni za pire?**
+
+Zaseceni kesteni se kuvaju oko 30–40 minuta, dok viljuška ne uđe bez otpora. Ljušti se dok su još topli, jer se hladnima opna lepi za plod i ljuštenje je mnogo teže.
+
+**Q: Kako izbeći najčešće greške pri pravljenju kesten pirea?**
+
+Zasecite kestene pre kuvanja, ljuštite ih dok su topli, tečnost dodajte postepeno i miksirajte kratko, u pulsevima. Predugo miksiranje daje gumastu masu, a previše tečnosti odjednom pire previše razredi.
+
+---
+
+## Jaja za doručak: 5 priloga koji obrok čine srcu prijatnijim
+
+https://unazdravahrana.com/blog/jaja-za-dorucak-5-priloga-koji-obrok-cine-srcu-prijatnijim
 
 ---
 
@@ -45,30 +119,6 @@ Da, većini dece se dopadaju zbog slatkih začina i mekane teksture. Orahe i či
 **Q: Kako da znam da su mafini gotovi?**
 
 Zabodite čačkalicu u sredinu jednog mafina. Ako izađe suva ili sa par suvih mrvica, mafini su gotovi. Ako je vlažna, ostavite još 3 do 5 minuta u rerni.
-
----
-
-## Slane palačinke od leblebijinog brašna: doručak za 15 minuta
-
-https://unazdravahrana.com/blog/slane-palacinke-od-leblebijinog-brasna-dorucak-za-15-minuta
-
-Slane palačinke od leblebijinog brašna prave se od brašna, vode, soli i ulja, bez jaja i pšeničnog brašna, a mogu se puniti na mnogo načina. Članak daje osnovni recept, rešenja za najčešće greške (lepljenje, raspadanje) i kombinacije nadeva za porodicu, rekreativce i početnike.
-
-**Q: Kako se prave slane palačinke od leblebijinog brašna?**
-
-Umutite jednu šolju leblebijinog brašna sa oko šolju vode, pola kašičice soli i kašikom-dve maslinovog ulja do gustine tečnijeg jogurta. Ostavite smesu da odstoji dvadesetak minuta, pa je sipajte u zagrejan, podmazan tiganj i pecite sa obe strane dok ne dobije zlatnu boju.
-
-**Q: Zašto se palačinke od leblebijinog brašna raspadaju?**
-
-Najčešći uzroci su tiganj koji nije dovoljno vruć, pregusta ili previše tečna smesa i prerano okretanje. Pošto nema glutena ni jaja koji bi vezivali, palačinka je nežnija, pa sačekajte da se ivice same odvoje, ili napravite manje palačinke veličine tanjirića.
-
-**Q: Da li je leblebijino brašno bez glutena?**
-
-Leblebijino brašno je prirodno bez glutena kada je napravljeno od 100% leblebija. Pošto se vrednosti i sastav mogu razlikovati od proizvođača, uvek proverite deklaraciju na pakovanju koje kupujete.
-
-**Q: Čime se mogu puniti slane palačinke od leblebijinog brašna?**
-
-Palačinke su neutralno platno, pa ih možete puniti pavlakom ili kajmakom sa sirom i paradajzom, humusom sa pečenom paprikom i semenkama, fetom sa spanaćem ili prženim povrćem. Za varijantu bez mlečnih proizvoda dobro idu humus, tahini ili namaz od pečenog patlidžana sa svežim povrćem.
 
 ---
 
@@ -96,6 +146,30 @@ Da, prema NIH ODS vitamin C pospešuje apsorpciju nehem gvožđa, odnosno gvož�
 
 ---
 
+## Zimski čokoladni kuglof sa prokeljem i urmama
+
+https://unazdravahrana.com/recepti/zimski-cokoladni-kuglof-sa-prokeljem-i-urmama
+
+Sočan čokoladni kuglof sa jogurtom, urmama i integralnim brašnom, uz iznenađenje od prokelja. Zimski recept za zdraviju poslasticu.
+
+**Q: Da li se u kuglofu oseti ukus prokelja?**
+
+Ne, kada je prokelj sitno izrendan i pomešan sa kakaoom i urmama, njegov ukus se ne oseća. On daje vlažnost kolaču i dodatna vlakna, slično kao cukini ili šargarepa u drugim kolačima. Važno je da prokelj bude svež i dobro očišćen.
+
+**Q: Da li je ovaj kuglof pogodan za decu?**
+
+Jeste, ali imajte na umu da sadrži med, pa se ne preporučuje deci mlađoj od godinu dana. Za stariju decu je ovo zgodna užina, a prokelj ostaje neprimetan. Kolač je i dalje poslastica, zato ga služite u razumnim porcijama.
+
+**Q: Mogu li da zamenim med nečim drugim?**
+
+Možete, na primer sirupom od agave ili javora, ili jednostavno dodati još nekoliko urmi. Imajte na umu da su med i sirupi po definiciji SZO takođe slobodni šećeri, pa je poenta da ih bude malo. Ako izostavite med, kolač će biti manje sladak, što mnogima prija.
+
+**Q: Zašto kuglof ne sme da se meša predugo?**
+
+Kada se brašno sa tečnošću previše meša, testo postaje žilavo i kolač ispadne gust umesto sočan. Zato mešajte samo dok se sastojci ne sjedine, a zatim umešajte prokelj i orahe.
+
+---
+
 ## "Bez barkoda": šta glumica zapravo kaže i šta iz toga
 
 https://unazdravahrana.com/blog/bez-barkoda-sta-glumica-zapravo-kaze-i-sta-iz-toga
@@ -120,51 +194,27 @@ Najmanje 400 g voća i povrća dnevno, najmanje 25 g vlakana, slobodne šećere 
 
 ---
 
-## Koža posle mora: zašto je umorna i kako joj pomoći
+## Slane palačinke od leblebijinog brašna: doručak za 15 minuta
 
-https://unazdravahrana.com/blog/koza-posle-mora-zasto-je-umorna-i-kako-joj-pomoci
+https://unazdravahrana.com/blog/slane-palacinke-od-leblebijinog-brasna-dorucak-za-15-minuta
 
-Dugotrajna izloženost UVA i UVB zracima oštećuje kožu i vremenom dovodi do fotostarenja, a svetlija koža ima slabiju prirodnu zaštitu. Posle odmora kožu treba tretirati nežno i nastaviti sa zaštitom od sunca (SPF 30 ili više, širokog spektra, ponovno nanošenje na svaka dva sata), dok veza između mora, soli i suve kože nije potvrđena recenziranim izvorom.
+Slane palačinke od leblebijinog brašna prave se od brašna, vode, soli i ulja, bez jaja i pšeničnog brašna, a mogu se puniti na mnogo načina. Članak daje osnovni recept, rešenja za najčešće greške (lepljenje, raspadanje) i kombinacije nadeva za porodicu, rekreativce i početnike.
 
-**Q: Zašto je koža suva i umorna posle mora?**
+**Q: Kako se prave slane palačinke od leblebijinog brašna?**
 
-Dugotrajno izlaganje UVA i UVB zracima oštećuje kožu, a preplanulost je zapravo njen odgovor na povredu od sunca. Tome doprinose i vetar, slana voda i češće tuširanje. Za tvrdnju da su baš more ili so uzrok suvoće nismo našli recenziran izvor, pa je razumno kožu posle povratka tretirati nežno.
+Umutite jednu šolju leblebijinog brašna sa oko šolju vode, pola kašičice soli i kašikom-dve maslinovog ulja do gustine tečnijeg jogurta. Ostavite smesu da odstoji dvadesetak minuta, pa je sipajte u zagrejan, podmazan tiganj i pecite sa obe strane dok ne dobije zlatnu boju.
 
-**Q: Šta je fotostarenje kože?**
+**Q: Zašto se palačinke od leblebijinog brašna raspadaju?**
 
-Fotostarenje je prerano starenje kože izazvano suncem, a odlikuju ga bore, opuštenost, hrapavost i neujednačen ten. UVA zraci prodiru dublje i doprinose boranju i gubitku elastičnosti. Ono se ne dešava preko noći, već se sabira iz leta u leto.
+Najčešći uzroci su tiganj koji nije dovoljno vruć, pregusta ili previše tečna smesa i prerano okretanje. Pošto nema glutena ni jaja koji bi vezivali, palačinka je nežnija, pa sačekajte da se ivice same odvoje, ili napravite manje palačinke veličine tanjirića.
 
-**Q: Koji SPF je dovoljan i koliko često ga treba nanositi?**
+**Q: Da li je leblebijino brašno bez glutena?**
 
-Preporučuje se krema sa zaštitom najmanje SPF 30, širokog spektra i otporna na vodu. Nanosi se ponovo na svaka dva sata, a ranije pri kupanju ili znojenju. SPF 30 blokira oko 97% UVB zraka, a SPF 50 oko 98%, ali samo ako se nanese dovoljna količina.
+Leblebijino brašno je prirodno bez glutena kada je napravljeno od 100% leblebija. Pošto se vrednosti i sastav mogu razlikovati od proizvođača, uvek proverite deklaraciju na pakovanju koje kupujete.
 
-**Q: Zašto se neki ljudi na suncu opeku, a drugi ujednačeno preplanu?**
+**Q: Čime se mogu puniti slane palačinke od leblebijinog brašna?**
 
-Razlika je u prirodnoj zaštiti kože. Prema jednom preglednom radu, svetla koža (tipovi I–III po Fitzpatricku) ima prirodni SPF od oko 3,3, a tamna oko 13,4. Što je koža svetlija, to joj je potrebna pažljivija zaštita.
-
----
-
-## Zdravi božićni keksi: 5 recepata sa manje šećera
-
-https://unazdravahrana.com/blog/zdravi-bozicni-keksi-5-recepata-sa-manje-secera
-
-Članak donosi pet recepata za božićne kekse sa manje dodatog šećera, uz objašnjenje šta znači "zdraviji" keks i kako zamena brašna i zaslađivača utiče na testo. Naglašava da med, javorov sirup i kokosov šećer i dalje spadaju u slobodne šećere, pa je prava ušteda u manjoj ukupnoj količini zaslađivača.
-
-**Q: Šta znači da je božićni keks zdraviji?**
-
-Zdraviji keks nije keks bez šećera ni bez kalorija. To je keks sa manje dodatog šećera, sa celovitijim brašnom, orašastim plodovima i semenkama, gde svaki sastojak ima svoju ulogu u testu.
-
-**Q: Da li su med, javorov sirup i kokosov šećer zdrava zamena za beli šećer?**
-
-Nisu bez šećera. Svetska zdravstvena organizacija med i sirupe ubraja u slobodne šećere, pa za njih važi isto ograničenje od manje od 10% dnevne energije. Ušteda dolazi od manje ukupne količine zaslađivača i dodavanja slatkoće iz celog voća, poput urmi i suvih šljiva.
-
-**Q: Koliko šećera dnevno preporučuje Svetska zdravstvena organizacija?**
-
-SZO preporučuje da slobodni šećeri čine manje od 10% dnevnog energetskog unosa, a dodatna korist se postiže ispod 5%. Za prosečnu odraslu osobu 5% je oko 25 g, odnosno oko 6 kašičica dnevno.
-
-**Q: Koje brašno je najbolje za zdravije kekse?**
-
-Dobar izbor su integralno pšenično ili špeltino, ovseno i bademovo brašno. Celovitija brašna upijaju više tečnosti, pa testo ostavite 15-20 minuta da odstoji pre oblikovanja. Bademovo brašno je prirodno bez glutena, ali proverite i ostale sastojke.
+Palačinke su neutralno platno, pa ih možete puniti pavlakom ili kajmakom sa sirom i paradajzom, humusom sa pečenom paprikom i semenkama, fetom sa spanaćem ili prženim povrćem. Za varijantu bez mlečnih proizvoda dobro idu humus, tahini ili namaz od pečenog patlidžana sa svežim povrćem.
 
 ---
 
@@ -192,30 +242,6 @@ Peku se oko 20 do 25 minuta u rerni zagrejanoj na 180 stepeni. Ne treba ih peći
 
 ---
 
-## Cabbage crush: kupus koji ne završava samo u sarmi
-
-https://unazdravahrana.com/blog/cabbage-crush-kupus-koji-ne-zavrsava-samo-u-sarmi
-
-Cabbage crush je trend iz Pinterestove prognoze za 2026. koji vraća pažnju na kupus, a tekst ga stavlja u lokalni kontekst bez preuveličavanja. Nudi savete za izbor kupusa, pet načina pripreme (stejk iz rerne, karamelizovan, omot, supa kao sarma, salata) i trezven pogled na zdravstvene tvrdnje.
-
-**Q: Šta je cabbage crush?**
-
-Cabbage crush je trend koji je Pinterest uvrstio u svoju prognozu za 2026. godinu, na osnovu pretraga na platformi. To je prognoza, a ne nezavisno merenje potrošnje, pa ne znači da će se kupus zaista jesti više.
-
-**Q: Kako izabrati dobar kupus?**
-
-Dobar kupus je težak za svoju veličinu, čvrst, sa zatvorenim i svežim listovima i bez mrkih fleka. Kratka stabljika i sjajni spoljni listovi dobar su znak. Za pečenje i sarmu najčešće se bira beli, a za brzu salatu kineski kupus.
-
-**Q: Kako se pravi stejk od kupusa u rerni?**
-
-Glavicu isecite na deblje kriške tako da svaka ostane na okupu zbog jezgra, premažite maslinovim uljem, posolite i pecite u zagrejanoj rerni, okrenuvši ih na pola vremena. Vreme zavisi od rerne i veličine glavice, a gotovo je kad su ivice zlatne i hrskave, a sredina mekana.
-
-**Q: Da li je zdravije jesti sirov ili kuvan kupus?**
-
-Obe varijante imaju smisla. Kuvanje u vodi smanjuje količinu glukozinolata, pa sirov kupus daje znatno više tih jedinjenja, dok pečenje i dinstanje čuvaju više nego dugo kuvanje. Razumno je kombinovati sirovu salatu sa pečenim ili dinstanim kupusom.
-
----
-
 ## Zimski kimči-stil kiseli prokelj sa semenkama i čijom
 
 https://unazdravahrana.com/recepti/zimski-kimci-stil-kiseli-prokelj-sa-semenkama-i-cijom
@@ -240,81 +266,75 @@ Prokelj sadrži vitamin K, koji može uticati na dejstvo varfarina. Ako uzimate 
 
 ---
 
-## Doručak posle 40-te: šta se menja i šta staviti na tanjir
+## Zdravi božićni keksi: 5 recepata sa manje šećera
 
-https://unazdravahrana.com/blog/dorucak-posle-40-te-sta-se-menja-i-sta-staviti-na-tanjir
+https://unazdravahrana.com/blog/zdravi-bozicni-keksi-5-recepata-sa-manje-secera
 
-Članak objašnjava kako se posle 40. godine postepeno menjaju mišićna masa i telesni sastav, pa doručak vredi osmisliti sa jasnim izvorom proteina (25–30 g po obroku kao istraživački predlog) i vlaknima, npr. iz ovsa. Takođe upozorava na skrivene dodate šećere u uobičajenim jutarnjim namirnicama i nudi male, praktične izmene bez revolucije u ishrani.
+Članak donosi pet recepata za božićne kekse sa manje dodatog šećera, uz objašnjenje šta znači "zdraviji" keks i kako zamena brašna i zaslađivača utiče na testo. Naglašava da med, javorov sirup i kokosov šećer i dalje spadaju u slobodne šećere, pa je prava ušteda u manjoj ukupnoj količini zaslađivača.
 
-**Q: Koliko proteina treba da ima doručak posle 40-te?**
+**Q: Šta znači da je božićni keks zdraviji?**
 
-Zvanična EFSA referentna vrednost je 0,83 g proteina po kilogramu telesne mase dnevno. Istraživači za podsticanje izgradnje mišića predlažu oko 25–30 g po obroku, ali je to smernica zasnovana uglavnom na studijama kod starijih osoba, a ne propis. Dovoljno je da doručak ne bude samo ugljeni hidrat i da sadrži jasan izvor proteina, poput jaja, jogurta ili sira.
+Zdraviji keks nije keks bez šećera ni bez kalorija. To je keks sa manje dodatog šećera, sa celovitijim brašnom, orašastim plodovima i semenkama, gde svaki sastojak ima svoju ulogu u testu.
 
-**Q: Zašto se posle 40. godine menja telo i potrebe u ishrani?**
+**Q: Da li su med, javorov sirup i kokosov šećer zdrava zamena za beli šećer?**
 
-Mišićna masa se postepeno smanjuje, u proseku oko 8% po deceniji, uz velike razlike među ljudima. Kod žena u menopauzi, koja nastupa uglavnom između 45. i 55. godine, češće se menja telesni sastav i raspored masti. Nema magične granice od 40 godina, a fizička aktivnost može znatno ublažiti ove promene.
+Nisu bez šećera. Svetska zdravstvena organizacija med i sirupe ubraja u slobodne šećere, pa za njih važi isto ograničenje od manje od 10% dnevne energije. Ušteda dolazi od manje ukupne količine zaslađivača i dodavanja slatkoće iz celog voća, poput urmi i suvih šljiva.
 
-**Q: Koliko vlakana dnevno treba uneti i da li ovsene pahuljice pomažu?**
+**Q: Koliko šećera dnevno preporučuje Svetska zdravstvena organizacija?**
 
-EFSA i SZO kao cilj za odrasle navode oko 25 g vlakana dnevno. Ovsene pahuljice su jednostavan izvor, a EFSA priznaje vezu između beta-glukana iz ovsa (najmanje 3 g dnevno) i snižavanja LDL holesterola. Ako imate povišen holesterol, o tome razgovarajte sa lekarom, a vlakna uvodite postepeno i uz dovoljno tečnosti.
+SZO preporučuje da slobodni šećeri čine manje od 10% dnevnog energetskog unosa, a dodatna korist se postiže ispod 5%. Za prosečnu odraslu osobu 5% je oko 25 g, odnosno oko 6 kašičica dnevno.
 
-**Q: Koliko šećera je previše za doručak i gde se krije?**
+**Q: Koje brašno je najbolje za zdravije kekse?**
 
-SZO snažno preporučuje da slobodni šećeri budu ispod 10% ukupnog energetskog unosa, a uslovno ispod 5%. Slobodni šećeri su dodati šećeri, med, sirupi i voćni sokovi, dok se šećer iz celog voća ne računa. Najčešće se kriju u slatkim žitaricama, voćnim jogurtima, sokovima, džemu i gotovoj granoli.
-
----
-
-## Medenjak čaše sa prokeljem, urmama i heljdinim pahuljicama
-
-https://unazdravahrana.com/recepti/medenjak-case-sa-prokeljem-urmama-i-heljdinim-pahuljicama
-
-Zima u Kragujevcu traži nešto toplo, mirisno i hranljivo, a prokelj je baš tada na pijaci u punom jeku. Ovaj recept spaja ono što većina ljudi ne bi probala zajedno: blago slatke, začinjene medenjak čaše sa kremom od urmi i orašastih plodova, uz hrskavi sloj pečenih prokelja i heljdinih pahuljica.
-
-**Q: Da li se prokelj u slatkom receptu oseća?**
-
-Pečenjem na visokoj temperaturi prokelj postaje blaži i blago slatkast, a medenjak začini i urme dominiraju ukusom. Ako ga prvi put kombinujete u slatkom jelu, počnite sa manje komada i dodajte po ukusu.
-
-**Q: Mogu li da napravim čaše unapred?**
-
-Kremu možete napraviti dan ranije i čuvati u frižideru. Prokelj i hrskavi sloj slažite tek pred posluživanje, da prokelj ostane topao, a pahuljice hrskave.
-
-**Q: Da li je recept pogodan za decu?**
-
-Većina dece voli medenjak ukuse, a slatkoća dolazi uglavnom iz urmi. Orašaste plodove seckajte sitnije ili izostavite ako su deca mala ili imaju alergije, a za sva zdravstvena pitanja posavetujte se sa pedijatrom.
-
-**Q: Čime mogu da zamenim med?**
-
-Med možete izostaviti u pečenju prokelja i dodati samo malo ulja i soli, jer urme daju dovoljno slatkoće. Ako želite drugi prirodni zaslađivač, pitajte u radnji šta trenutno imamo.
+Dobar izbor su integralno pšenično ili špeltino, ovseno i bademovo brašno. Celovitija brašna upijaju više tečnosti, pa testo ostavite 15-20 minuta da odstoji pre oblikovanja. Bademovo brašno je prirodno bez glutena, ali proverite i ostale sastojke.
 
 ---
 
-## Menopauza: 7 modnih navika koje je bolje preskočiti
+## Cabbage crush: kupus koji ne završava samo u sarmi
 
-https://unazdravahrana.com/blog/menopauza-7-modnih-navika-koje-je-bolje-preskociti
+https://unazdravahrana.com/blog/cabbage-crush-kupus-koji-ne-zavrsava-samo-u-sarmi
+
+Cabbage crush je trend iz Pinterestove prognoze za 2026. koji vraća pažnju na kupus, a tekst ga stavlja u lokalni kontekst bez preuveličavanja. Nudi savete za izbor kupusa, pet načina pripreme (stejk iz rerne, karamelizovan, omot, supa kao sarma, salata) i trezven pogled na zdravstvene tvrdnje.
+
+**Q: Šta je cabbage crush?**
+
+Cabbage crush je trend koji je Pinterest uvrstio u svoju prognozu za 2026. godinu, na osnovu pretraga na platformi. To je prognoza, a ne nezavisno merenje potrošnje, pa ne znači da će se kupus zaista jesti više.
+
+**Q: Kako izabrati dobar kupus?**
+
+Dobar kupus je težak za svoju veličinu, čvrst, sa zatvorenim i svežim listovima i bez mrkih fleka. Kratka stabljika i sjajni spoljni listovi dobar su znak. Za pečenje i sarmu najčešće se bira beli, a za brzu salatu kineski kupus.
+
+**Q: Kako se pravi stejk od kupusa u rerni?**
+
+Glavicu isecite na deblje kriške tako da svaka ostane na okupu zbog jezgra, premažite maslinovim uljem, posolite i pecite u zagrejanoj rerni, okrenuvši ih na pola vremena. Vreme zavisi od rerne i veličine glavice, a gotovo je kad su ivice zlatne i hrskave, a sredina mekana.
+
+**Q: Da li je zdravije jesti sirov ili kuvan kupus?**
+
+Obe varijante imaju smisla. Kuvanje u vodi smanjuje količinu glukozinolata, pa sirov kupus daje znatno više tih jedinjenja, dok pečenje i dinstanje čuvaju više nego dugo kuvanje. Razumno je kombinovati sirovu salatu sa pečenim ili dinstanim kupusom.
 
 ---
 
-## Zimski pečeni prokelj sa suvim brusnicama i susamom
+## Koža posle mora: zašto je umorna i kako joj pomoći
 
-https://unazdravahrana.com/recepti/zimski-peceni-prokelj-sa-suvim-brusnicama-i-susamom
+https://unazdravahrana.com/blog/koza-posle-mora-zasto-je-umorna-i-kako-joj-pomoci
 
-Prokelj je u januaru na svom terenu: čvrst, sladunjav posle mraza i taman za tepsiju. Ovaj recept je zamišljen kao topao prilog ili lagan glavni obrok kad se napolju smrkne već u pet popodne.
+Dugotrajna izloženost UVA i UVB zracima oštećuje kožu i vremenom dovodi do fotostarenja, a svetlija koža ima slabiju prirodnu zaštitu. Posle odmora kožu treba tretirati nežno i nastaviti sa zaštitom od sunca (SPF 30 ili više, širokog spektra, ponovno nanošenje na svaka dva sata), dok veza između mora, soli i suve kože nije potvrđena recenziranim izvorom.
 
-**Q: Kako da prokelj ne bude gorak?**
+**Q: Zašto je koža suva i umorna posle mora?**
 
-Gorčina najčešće potiče od prekuvavanja ili presuvog pečenja. Pecite na visokoj temperaturi dok ivice ne porumene, a sredina ostane čvrsta, i uvek dodajte nešto slatko i kiselo, kao što su med, limun ili suve brusnice. Mladi, manji prokelji su obično blaži.
+Dugotrajno izlaganje UVA i UVB zracima oštećuje kožu, a preplanulost je zapravo njen odgovor na povredu od sunca. Tome doprinose i vetar, slana voda i češće tuširanje. Za tvrdnju da su baš more ili so uzrok suvoće nismo našli recenziran izvor, pa je razumno kožu posle povratka tretirati nežno.
 
-**Q: Može li se prokelj ispeći unapred?**
+**Q: Šta je fotostarenje kože?**
 
-Može. Ispecite ga, ohladite i čuvajte u frižideru do dva dana. Pre posluživanja ga ponovo kratko zagrejte u rerni na visokoj temperaturi da povrati hrskavost, pa tek onda dodajte preliv.
+Fotostarenje je prerano starenje kože izazvano suncem, a odlikuju ga bore, opuštenost, hrapavost i neujednačen ten. UVA zraci prodiru dublje i doprinose boranju i gubitku elastičnosti. Ono se ne dešava preko noći, već se sabira iz leta u leto.
 
-**Q: Da li je recept pogodan za osobe sa intolerancijom na gluten ili laktozu?**
+**Q: Koji SPF je dovoljan i koliko često ga treba nanositi?**
 
-Recept ne sadrži sastojke sa glutenom niti mlečne proizvode. Ipak, senf i neki gotovi sastojci mogu sadržati tragove, pa uvek proverite deklaraciju, naročito ako je intolerancija izražena.
+Preporučuje se krema sa zaštitom najmanje SPF 30, širokog spektra i otporna na vodu. Nanosi se ponovo na svaka dva sata, a ranije pri kupanju ili znojenju. SPF 30 blokira oko 97% UVB zraka, a SPF 50 oko 98%, ali samo ako se nanese dovoljna količina.
 
-**Q: Čime da ga poslužim da bude kompletan obrok?**
+**Q: Zašto se neki ljudi na suncu opeku, a drugi ujednačeno preplanu?**
 
-Odlično ide uz kuvanu heljdu, smeđi pirinač ili kinou, uz dodatak leblebija ili pečenih jaja za više proteina. Kao prilog prija uz pečenu piletinu, ribu ili pečurke.
+Razlika je u prirodnoj zaštiti kože. Prema jednom preglednom radu, svetla koža (tipovi I–III po Fitzpatricku) ima prirodni SPF od oko 3,3, a tamna oko 13,4. Što je koža svetlija, to joj je potrebna pažljivija zaštita.
 
 ---
 
@@ -342,27 +362,57 @@ Osobe koje uzimaju lekove protiv zgrušavanja krvi (npr. varfarin) treba da drž
 
 ---
 
-## Voda iz flaše koja stoji u autu: da li je bezbedna za piće?
+## Zimski pečeni prokelj sa suvim brusnicama i susamom
 
-https://unazdravahrana.com/blog/voda-iz-flase-koja-stoji-u-autu-da-li-je-bezbedna-za-pice
+https://unazdravahrana.com/recepti/zimski-peceni-prokelj-sa-suvim-brusnicama-i-susamom
 
-Zatvorena flaša vode koja je kratko stajala u vrelom autu obično nije akutna opasnost, ali toplota ubrzava otpuštanje materija iz PET plastike, pa to ne treba da bude navika. Veći rizik predstavlja otvorena flaša u kojoj se na toplom brzo razmnožavaju bakterije, dok je priča o dioksinima opovrgnuta kao mit.
+Prokelj je u januaru na svom terenu: čvrst, sladunjav posle mraza i taman za tepsiju. Ovaj recept je zamišljen kao topao prilog ili lagan glavni obrok kad se napolju smrkne već u pet popodne.
 
-**Q: Da li je bezbedno piti vodu iz zatvorene flaše koja je stajala u vrelom autu?**
+**Q: Kako da prokelj ne bude gorak?**
 
-Jednokratno pijenje iz zatvorene flaše koja je kratko stajala na vrućini obično nije akutna opasnost po zdravlje. Toplota ipak ubrzava otpuštanje materija poput antimona iz PET plastike, zato ne treba da vam bude navika.
+Gorčina najčešće potiče od prekuvavanja ili presuvog pečenja. Pecite na visokoj temperaturi dok ivice ne porumene, a sredina ostane čvrsta, i uvek dodajte nešto slatko i kiselo, kao što su med, limun ili suve brusnice. Mladi, manji prokelji su obično blaži.
 
-**Q: Da li zagrejana plastična flaša oslobađa dioksine koji izazivaju rak?**
+**Q: Može li se prokelj ispeći unapred?**
 
-Ne, ta tvrdnja se smatra mitom i opovrgnuta je od strane stručnjaka. Pitanje BPA i ftalata je složenije i izvori se ne slažu, pa se ne može tvrditi ni da ih PET flaše sigurno oslobađaju, ni da ih sigurno ne oslobađaju.
+Može. Ispecite ga, ohladite i čuvajte u frižideru do dva dana. Pre posluživanja ga ponovo kratko zagrejte u rerni na visokoj temperaturi da povrati hrskavost, pa tek onda dodajte preliv.
 
-**Q: Zašto je otvorena flaša vode u autu rizičnija od zatvorene?**
+**Q: Da li je recept pogodan za osobe sa intolerancijom na gluten ili laktozu?**
 
-Kada pijete direktno iz flaše, pljuvačka unosi bakterije i hranljive materije koje im omogućavaju razmnožavanje. Na toplom se to dešava još brže, pa studije beleže rast bakterija već u roku od 48 sati na sobnoj temperaturi.
+Recept ne sadrži sastojke sa glutenom niti mlečne proizvode. Ipak, senf i neki gotovi sastojci mogu sadržati tragove, pa uvek proverite deklaraciju, naročito ako je intolerancija izražena.
 
-**Q: Šta uraditi sa otvorenom flašom vode koja je stajala u vrelom vozilu?**
+**Q: Čime da ga poslužim da bude kompletan obrok?**
 
-Najbolje je da je ne pijete, jer ne postoje zvanična pravila o tačnom broju sati nakon kojih treba baciti otvorenu flašu. Zatvorena flaša je u pogledu bakterija znatno bezbednija, a otvorenu iz vrelog auta nije pametno rizikovati.
+Odlično ide uz kuvanu heljdu, smeđi pirinač ili kinou, uz dodatak leblebija ili pečenih jaja za više proteina. Kao prilog prija uz pečenu piletinu, ribu ili pečurke.
+
+---
+
+## Menopauza: 7 modnih navika koje je bolje preskočiti
+
+https://unazdravahrana.com/blog/menopauza-7-modnih-navika-koje-je-bolje-preskociti
+
+---
+
+## Doručak posle 40-te: šta se menja i šta staviti na tanjir
+
+https://unazdravahrana.com/blog/dorucak-posle-40-te-sta-se-menja-i-sta-staviti-na-tanjir
+
+Članak objašnjava kako se posle 40. godine postepeno menjaju mišićna masa i telesni sastav, pa doručak vredi osmisliti sa jasnim izvorom proteina (25–30 g po obroku kao istraživački predlog) i vlaknima, npr. iz ovsa. Takođe upozorava na skrivene dodate šećere u uobičajenim jutarnjim namirnicama i nudi male, praktične izmene bez revolucije u ishrani.
+
+**Q: Koliko proteina treba da ima doručak posle 40-te?**
+
+Zvanična EFSA referentna vrednost je 0,83 g proteina po kilogramu telesne mase dnevno. Istraživači za podsticanje izgradnje mišića predlažu oko 25–30 g po obroku, ali je to smernica zasnovana uglavnom na studijama kod starijih osoba, a ne propis. Dovoljno je da doručak ne bude samo ugljeni hidrat i da sadrži jasan izvor proteina, poput jaja, jogurta ili sira.
+
+**Q: Zašto se posle 40. godine menja telo i potrebe u ishrani?**
+
+Mišićna masa se postepeno smanjuje, u proseku oko 8% po deceniji, uz velike razlike među ljudima. Kod žena u menopauzi, koja nastupa uglavnom između 45. i 55. godine, češće se menja telesni sastav i raspored masti. Nema magične granice od 40 godina, a fizička aktivnost može znatno ublažiti ove promene.
+
+**Q: Koliko vlakana dnevno treba uneti i da li ovsene pahuljice pomažu?**
+
+EFSA i SZO kao cilj za odrasle navode oko 25 g vlakana dnevno. Ovsene pahuljice su jednostavan izvor, a EFSA priznaje vezu između beta-glukana iz ovsa (najmanje 3 g dnevno) i snižavanja LDL holesterola. Ako imate povišen holesterol, o tome razgovarajte sa lekarom, a vlakna uvodite postepeno i uz dovoljno tečnosti.
+
+**Q: Koliko šećera je previše za doručak i gde se krije?**
+
+SZO snažno preporučuje da slobodni šećeri budu ispod 10% ukupnog energetskog unosa, a uslovno ispod 5%. Slobodni šećeri su dodati šećeri, med, sirupi i voćni sokovi, dok se šećer iz celog voća ne računa. Najčešće se kriju u slatkim žitaricama, voćnim jogurtima, sokovima, džemu i gotovoj granoli.
 
 ---
 
@@ -390,6 +440,30 @@ Držite ih hladno, tamno i u hermetički zatvorenoj tegli ili kutiji, daleko od 
 
 ---
 
+## Voda iz flaše koja stoji u autu: da li je bezbedna za piće?
+
+https://unazdravahrana.com/blog/voda-iz-flase-koja-stoji-u-autu-da-li-je-bezbedna-za-pice
+
+Zatvorena flaša vode koja je kratko stajala u vrelom autu obično nije akutna opasnost, ali toplota ubrzava otpuštanje materija iz PET plastike, pa to ne treba da bude navika. Veći rizik predstavlja otvorena flaša u kojoj se na toplom brzo razmnožavaju bakterije, dok je priča o dioksinima opovrgnuta kao mit.
+
+**Q: Da li je bezbedno piti vodu iz zatvorene flaše koja je stajala u vrelom autu?**
+
+Jednokratno pijenje iz zatvorene flaše koja je kratko stajala na vrućini obično nije akutna opasnost po zdravlje. Toplota ipak ubrzava otpuštanje materija poput antimona iz PET plastike, zato ne treba da vam bude navika.
+
+**Q: Da li zagrejana plastična flaša oslobađa dioksine koji izazivaju rak?**
+
+Ne, ta tvrdnja se smatra mitom i opovrgnuta je od strane stručnjaka. Pitanje BPA i ftalata je složenije i izvori se ne slažu, pa se ne može tvrditi ni da ih PET flaše sigurno oslobađaju, ni da ih sigurno ne oslobađaju.
+
+**Q: Zašto je otvorena flaša vode u autu rizičnija od zatvorene?**
+
+Kada pijete direktno iz flaše, pljuvačka unosi bakterije i hranljive materije koje im omogućavaju razmnožavanje. Na toplom se to dešava još brže, pa studije beleže rast bakterija već u roku od 48 sati na sobnoj temperaturi.
+
+**Q: Šta uraditi sa otvorenom flašom vode koja je stajala u vrelom vozilu?**
+
+Najbolje je da je ne pijete, jer ne postoje zvanična pravila o tačnom broju sati nakon kojih treba baciti otvorenu flašu. Zatvorena flaša je u pogledu bakterija znatno bezbednija, a otvorenu iz vrelog auta nije pametno rizikovati.
+
+---
+
 ## 6 namirnica koje ne idu u foliju (i šta umesto nje)
 
 https://unazdravahrana.com/blog/6-namirnica-koje-ne-idu-u-foliju-i-sta-umesto-nje
@@ -414,27 +488,51 @@ Prema USDA, ostaci mogu u frižider 3 do 4 dana, a u zamrzivač 3 do 4 meseca. K
 
 ---
 
-## Medenjak mus od ovsa, pečene kruške i orasi na čaše
+## Medenjak čaše sa prokeljem, urmama i heljdinim pahuljicama
 
-https://unazdravahrana.com/recepti/medenjak-mus-od-ovsa-pecene-kruske-i-orasi-na-case
+https://unazdravahrana.com/recepti/medenjak-case-sa-prokeljem-urmama-i-heljdinim-pahuljicama
 
-Kad zahladi, svi bismo nešto slatko i toplo, a opet ne bismo da se posle osećamo teško.
+Zima u Kragujevcu traži nešto toplo, mirisno i hranljivo, a prokelj je baš tada na pijaci u punom jeku. Ovaj recept spaja ono što većina ljudi ne bi probala zajedno: blago slatke, začinjene medenjak čaše sa kremom od urmi i orašastih plodova, uz hrskavi sloj pečenih prokelja i heljdinih pahuljica.
 
-**Q: Da li je ovaj dezert dobar za decu?**
+**Q: Da li se prokelj u slatkom receptu oseća?**
 
-Jeste, deca obično vole ukus medenjaka, a recept ima malo dodatog zaslađivača. Za najmlađe izostavi grubo seckane orahe (usitni ih fino) i obrati pažnju na alergije na orašaste plodove.
+Pečenjem na visokoj temperaturi prokelj postaje blaži i blago slatkast, a medenjak začini i urme dominiraju ukusom. Ako ga prvi put kombinujete u slatkom jelu, počnite sa manje komada i dodajte po ukusu.
 
-**Q: Mogu li da pripremim mus unapred?**
+**Q: Mogu li da napravim čaše unapred?**
 
-Da. Mus i pečene kruške mogu da se spreme dan ranije i čuvaju odvojeno u frižideru. Slaži čaše i dodaj orahe neposredno pre služenja.
+Kremu možete napraviti dan ranije i čuvati u frižideru. Prokelj i hrskavi sloj slažite tek pred posluživanje, da prokelj ostane topao, a pahuljice hrskave.
 
-**Q: Može li bez meda?**
+**Q: Da li je recept pogodan za decu?**
 
-Može. Zrele kruške već daju slast, pa možeš izostaviti med ili ga zameniti kašikom pirea od banane. Imaj na umu da SZO među slobodne šećere računa i med i sirupe, pa je umerenost ključna.
+Većina dece voli medenjak ukuse, a slatkoća dolazi uglavnom iz urmi. Orašaste plodove seckajte sitnije ili izostavite ako su deca mala ili imaju alergije, a za sva zdravstvena pitanja posavetujte se sa pedijatrom.
 
-**Q: Šta ako imam intoleranciju na laktozu ili gluten?**
+**Q: Čime mogu da zamenim med?**
 
-Za laktozu koristi biljni napitak i biljni jogurt. Za gluten traži ovsene pahuljice sa jasnom oznakom „bez glutena“. U radnji ti rado preporučimo šta imamo na polici.
+Med možete izostaviti u pečenju prokelja i dodati samo malo ulja i soli, jer urme daju dovoljno slatkoće. Ako želite drugi prirodni zaslađivač, pitajte u radnji šta trenutno imamo.
+
+---
+
+## Medenjak granola sa prokeljem iz rerne i suvim smokvama
+
+https://unazdravahrana.com/recepti/medenjak-granola-sa-prokeljem-iz-rerne-i-suvim-smokvama
+
+Hrskava medenjak granola sa pečenim prokeljem, orasima i suvim smokvama. Zimski doručak sa malo šećera, gotov za 50 minuta.
+
+**Q: Da li se prokelj oseća u ukusu granole?**
+
+Vrlo malo. Sitno seckan i dobro ispečen prokelj postaje hrskav i blago orašast, a začini medenjaka (cimet, đumbir, karanfilić) preuzimaju glavnu ulogu. Ako ste skeptični, krenite sa polovinom količine.
+
+**Q: Koliko granole je razumna porcija?**
+
+Oko 40 g, otprilike puna šaka ili 3–4 kašike. Med i suve smokve su koncentrovani izvor šećera, a suvo voće je kalorijski gusto, pa je bolje porciju odmeriti nego jesti iz tegle. Slobodne šećere preporučuje se držati ispod 10% dnevnog energetskog unosa.
+
+**Q: Može li granola bez glutena?**
+
+Ovas sam po sebi ne sadrži gluten, ali se često melje u pogonima gde se prerađuje i pšenica. Ako imate celijakiju ili intoleranciju, tražite ovsene pahuljice označene kao bezglutenske, a u našoj radnji vam rado pomažemo da ih nađete.
+
+**Q: Kako da granola ostane hrskava?**
+
+Ostavite je da se ohladi na plehu bez mešanja, tek onda je razlomite i prebacite u teglu. Čuvajte je zatvorenu i ne dodajte vlažne sastojke (jogurt, voće) unapred, već tek u tanjiru.
 
 ---
 
@@ -462,6 +560,30 @@ Kalcijum se nalazi u jogurtu i kefiru (ako ih podnosite), sezamu i tahiniju, bad
 
 ---
 
+## Medenjak mus od ovsa, pečene kruške i orasi na čaše
+
+https://unazdravahrana.com/recepti/medenjak-mus-od-ovsa-pecene-kruske-i-orasi-na-case
+
+Kad zahladi, svi bismo nešto slatko i toplo, a opet ne bismo da se posle osećamo teško.
+
+**Q: Da li je ovaj dezert dobar za decu?**
+
+Jeste, deca obično vole ukus medenjaka, a recept ima malo dodatog zaslađivača. Za najmlađe izostavi grubo seckane orahe (usitni ih fino) i obrati pažnju na alergije na orašaste plodove.
+
+**Q: Mogu li da pripremim mus unapred?**
+
+Da. Mus i pečene kruške mogu da se spreme dan ranije i čuvaju odvojeno u frižideru. Slaži čaše i dodaj orahe neposredno pre služenja.
+
+**Q: Može li bez meda?**
+
+Može. Zrele kruške već daju slast, pa možeš izostaviti med ili ga zameniti kašikom pirea od banane. Imaj na umu da SZO među slobodne šećere računa i med i sirupe, pa je umerenost ključna.
+
+**Q: Šta ako imam intoleranciju na laktozu ili gluten?**
+
+Za laktozu koristi biljni napitak i biljni jogurt. Za gluten traži ovsene pahuljice sa jasnom oznakom „bez glutena“. U radnji ti rado preporučimo šta imamo na polici.
+
+---
+
 ## Vlakna posle 60: 7 namirnica za redovnu probavu
 
 https://unazdravahrana.com/blog/vlakna-posle-60-7-namirnica-za-redovnu-probavu
@@ -486,27 +608,27 @@ Oznaku „izvor vlakana" sme da nosi proizvod sa najmanje 3 g vlakana na 100 g, 
 
 ---
 
-## Medenjak granola sa prokeljem iz rerne i suvim smokvama
+## Medenjak štapići sa prokeljem, narom i heljdom
 
-https://unazdravahrana.com/recepti/medenjak-granola-sa-prokeljem-iz-rerne-i-suvim-smokvama
+https://unazdravahrana.com/recepti/medenjak-stapici-sa-prokeljem-narom-i-heljdom
 
-Hrskava medenjak granola sa pečenim prokeljem, orasima i suvim smokvama. Zimski doručak sa malo šećera, gotov za 50 minuta.
+Zdravi medenjak štapići sa prokeljem, heljdom i suvim šljivama: hrskava zimska užina sa manje šećera. Recept i saveti iz UNA Zdrave Hrane.
 
-**Q: Da li se prokelj oseća u ukusu granole?**
+**Q: Da li se u štapićima oseća ukus prokelja?**
 
-Vrlo malo. Sitno seckan i dobro ispečen prokelj postaje hrskav i blago orašast, a začini medenjaka (cimet, đumbir, karanfilić) preuzimaju glavnu ulogu. Ako ste skeptični, krenite sa polovinom količine.
+Vrlo malo. Sitno naribani prokelj se u testu gotovo izgubi, a začini poput cimeta, đumbira i karanfilića daju izražen medenjački miris. Prokelj najviše doprinosi vlažnosti i vlaknima.
 
-**Q: Koliko granole je razumna porcija?**
+**Q: Mogu li da izostavim med?**
 
-Oko 40 g, otprilike puna šaka ili 3–4 kašike. Med i suve smokve su koncentrovani izvor šećera, a suvo voće je kalorijski gusto, pa je bolje porciju odmeriti nego jesti iz tegle. Slobodne šećere preporučuje se držati ispod 10% dnevnog energetskog unosa.
+Možete da ga smanjite ili zamenite sa još nekoliko iseckanih suvih šljiva ili urmi. Štapići će biti manje slatki, ali i dalje ukusni. Med se po SZO računa u slobodne šećere, pa je dobro držati ga u maloj količini.
 
-**Q: Može li granola bez glutena?**
+**Q: Za koga su ovi štapići pogodni?**
 
-Ovas sam po sebi ne sadrži gluten, ali se često melje u pogonima gde se prerađuje i pšenica. Ako imate celijakiju ili intoleranciju, tražite ovsene pahuljice označene kao bezglutenske, a u našoj radnji vam rado pomažemo da ih nađete.
+Za sve koji vole domaće grickalice sa manje šećera, uključujući porodice sa decom i rekreativce. Ako imate intolerancije (gluten, laktozu), prilagodite sastojke: biljni napitak umesto mleka i bezglutensko brašno. Za zdravstvena pitanja uvek se posavetujte sa lekarom.
 
-**Q: Kako da granola ostane hrskava?**
+**Q: Mogu li da ih napravim unapred?**
 
-Ostavite je da se ohladi na plehu bez mešanja, tek onda je razlomite i prebacite u teglu. Čuvajte je zatvorenu i ne dodajte vlažne sastojke (jogurt, voće) unapred, već tek u tanjiru.
+Naravno. Ispečeni štapići ostaju sveži 4-5 dana u zatvorenoj kutiji, a neispečeno testo, isečeno na štapiće, može da se zamrzne i peče direktno iz zamrzivača uz nekoliko minuta duže pečenja.
 
 ---
 
@@ -558,148 +680,4 @@ Većina dece ih rado jede, a manje su slatki od klasičnih medenjaka. Ipak, med 
 
 ---
 
-## Medenjak štapići sa prokeljem, narom i heljdom
-
-https://unazdravahrana.com/recepti/medenjak-stapici-sa-prokeljem-narom-i-heljdom
-
-Zdravi medenjak štapići sa prokeljem, heljdom i suvim šljivama: hrskava zimska užina sa manje šećera. Recept i saveti iz UNA Zdrave Hrane.
-
-**Q: Da li se u štapićima oseća ukus prokelja?**
-
-Vrlo malo. Sitno naribani prokelj se u testu gotovo izgubi, a začini poput cimeta, đumbira i karanfilića daju izražen medenjački miris. Prokelj najviše doprinosi vlažnosti i vlaknima.
-
-**Q: Mogu li da izostavim med?**
-
-Možete da ga smanjite ili zamenite sa još nekoliko iseckanih suvih šljiva ili urmi. Štapići će biti manje slatki, ali i dalje ukusni. Med se po SZO računa u slobodne šećere, pa je dobro držati ga u maloj količini.
-
-**Q: Za koga su ovi štapići pogodni?**
-
-Za sve koji vole domaće grickalice sa manje šećera, uključujući porodice sa decom i rekreativce. Ako imate intolerancije (gluten, laktozu), prilagodite sastojke: biljni napitak umesto mleka i bezglutensko brašno. Za zdravstvena pitanja uvek se posavetujte sa lekarom.
-
-**Q: Mogu li da ih napravim unapred?**
-
-Naravno. Ispečeni štapići ostaju sveži 4-5 dana u zatvorenoj kutiji, a neispečeno testo, isečeno na štapiće, može da se zamrzne i peče direktno iz zamrzivača uz nekoliko minuta duže pečenja.
-
----
-
-## Slow food kod kuće: kako i od čega nastaje ono što jedemo
-
-https://unazdravahrana.com/blog/slow-food-kod-kuce-kako-i-od-cega-nastaje-ono-sto-jedemo
-
-Slow food kod kuće je navika da znamo šta jedemo i odakle hrana dolazi, po principu: dobra, čista i poštena. Članak objašnjava razliku između slow i organske hrane, oznake u Srbiji, preporuke SZO o voću, povrću, šećeru i soli i jednostavne rituale za svakodnevicu.
-
-**Q: Šta znači slow food?**
-
-Slow food je pristup po kome hrana treba da bude dobra (ukusna), čista (proizvedena bez štete po zdravlje, životinje i okolinu) i poštena (pristupačna i proizvedena u pravičnim uslovima). To je vrednosni okvir, a ne sertifikat, i nastao je u Italiji 1986. godine.
-
-**Q: Da li je domaća hrana isto što i organska?**
-
-Nije. Organski proizvod je zakonski označen i kontrolisan, a proizvođač mora imati ugovor sa kontrolnim telom. Pojmovi „domaće“ ili „slow“ su lični izbor i poverenje u proizvođača, a ne garancija.
-
-**Q: Kako da prepoznam organski proizvod u Srbiji?**
-
-Izrazi „organski“, „ekološki“, „biološki“, „eko“, „org“ i „bio“ smeju se koristiti samo za proizvode usklađene sa zakonom o organskoj proizvodnji. Potražite nacionalni znak uz mesto uzgoja, na primer „uzgajano u SRB“, ili znak EU za organsku proizvodnju.
-
-**Q: Koliko voća i povrća, šećera i soli preporučuje SZO za odrasle?**
-
-Svetska zdravstvena organizacija preporučuje najmanje 400 g voća i povrća dnevno, 25 g ili više dijetnih vlakana i manje od 5 g soli. Slobodni šećeri treba da čine manje od 10% dnevne energije, a idealno manje od 5%, što uključuje i šećer iz meda, sirupa i voćnih sokova.
-
----
-
-## Voćne mušice u kuhinji: zamka od sirćeta i šta još pomaže
-
-https://unazdravahrana.com/blog/vocne-musice-u-kuhinji-zamka-od-sirceta-i-sta-jos-pomaze
-
-Zamka od jabukovog sirćeta pokrivena folijom sa rupicama brzo hvata odrasle voćne mušice, ali ne uklanja izvor problema. Za trajno rešenje potrebno je ukloniti prezrelo voće, redovno čistiti kantu, odvod i vlažne krpe, a zrelo voće pravilno čuvati.
-
-**Q: Kako napraviti zamku za voćne mušice od sirćeta?**
-
-U manju činiju ili teglu sipajte jabukovo sirće, pokrijte je providnom folijom, pričvrstite gumicom i probodite sitne rupice viljuškom ili čačkalicom. Postavite zamku blizu mesta gde se mušice najviše zadržavaju, na primer pored činije sa voćem.
-
-**Q: Da li treba dodati deterdžent u zamku za mušice?**
-
-Neki recepti dodaju kap-dve tečnosti za sudove jer smanjuje površinski napon, pa mušice potonu čim slete, dok drugi koriste samo sirće. Tačne mere nisu potvrđene, pa je praktično da krenete bez deterdženta, a ako mušice slete i odlete, dodajte kap-dve i blago promešajte.
-
-**Q: Zašto se voćne mušice stalno vraćaju u kuhinju?**
-
-Zamka hvata odrasle mušice, ali ne uklanja ono što ih privlači: prezrelo voće, ostatke u kanti za smeće, vlažne krpe, organske naslage u odvodu i prazne flaše sa ostacima pića. Životni ciklus traje oko nedelju do deset dana, pa nova generacija stiže brzo ako izvor ostane.
-
-**Q: Kako čuvati voće da ne privlači voćne mušice?**
-
-Zrelo voće ne treba da stoji danima na pultu, a plodove koji počinju da trule treba odmah ukloniti. Banane je najbolje držati na sobnoj temperaturi, dalje od sunca i toplote, a jabuke za duže čuvanje premestiti u frižider.
-
----
-
-## Nadutost i težina posle ručka: plan koji počinje od tanjira
-
-https://unazdravahrana.com/blog/nadutost-i-tezina-posle-rucka-plan-koji-pocinje-od-tanjira
-
-Članak savetuje da se nadutost posle ručka ublaži jednostavnim navikama: sporijim jedenjem, redovnim obrocima i postepenim povećanjem unosa vlakana iz integralnih žitarica, mahunarki, voća i povrća. Čajeve predstavlja kao prijatan ritual bez čudotvornih obećanja, a o probioticima navodi da su dokazi ograničeni i uglavnom vezani za IBS.
-
-**Q: Zašto osećam nadutost i težinu posle ručka?**
-
-Probavu mogu dodatno opteretiti brzo jedenje, obroci „s nogu“, stres i neredovna ishrana. Pomaže da sedite za sto, žvaćete polako, jedete u slično vreme i izbegavate veliki kasni obrok. Ako se tegobe javljaju često ili traju duže od nekoliko nedelja, obratite se lekaru.
-
-**Q: Koliko vlakana treba dnevno i kako ih bezbedno povećati?**
-
-EFSA smatra da je 25 g vlakana dnevno dovoljno za normalnu probavu odraslih, dok neke smernice preporučuju 30 g ili više. Glavni izvori su integralne žitarice, mahunarke, voće, povrće i krompir. Unos povećavajte postepeno, iz nedelje u nedelju, uz dovoljno tečnosti, jer nagli skok može pojačati nadutost.
-
-**Q: Da li čaj od mente, komorača ili kamilice leči nadutost?**
-
-Ne postoje pouzdani dokazi da čajevi deluju čudotvorno na nadutost. Jači podaci za metvicu odnose se na ulje u kapsulama kod sindroma iritabilnog creva, a ne na čaj. Topao čaj posle obroka je prijatan ritual koji vas usporava, ali nije lek.
-
-**Q: Pomažu li probiotici kod nadutosti?**
-
-Dokazi su ograničeni i zavise od soja. Za određene probiotike postoje umereni dokazi da smanjuju nadutost kod nekih pacijenata sa IBS-om, dok za osobe sa isključivo funkcionalnom nadutošću ili zdrave ljude nema dovoljno dokaza za preporuku.
-
----
-
-## Prolećna detoksikacija jetre: blagi 7-dnevni plan
-
-https://unazdravahrana.com/blog/prolecna-detoksikacija-jetre-blagi-7-dnevni-plan
-
-Članak predstavlja blag sedmodnevni plan urednije ishrane zasnovan na povrću, vlaknima i umerenim čajevima, uz jasnu napomenu da jetri ne treba poseban program i da korist komercijalnih detoks dijeta nije dokazana. Navodi kome plan nije preporučljiv (trudnice, osobe sa bolestima jetre ili žučne kese, korisnici lekova) i šta se zaista zna o čičku, maslačku i psilijumu.
-
-**Q: Da li je detoksikacija jetre zaista potrebna?**
-
-Ne. Jetra neprekidno obrađuje i izlučuje otpadne materije bez ikakvog posebnog programa. Pregled iz 2015. nije našao klinička ispitivanja koja potvrđuju da komercijalne detoks dijete uklanjaju toksine ili daju trajnu korist. Urednija ishrana ipak može pomoći da se osećate lakše.
-
-**Q: Šta se jede tokom blagog 7-dnevnog plana?**
-
-Više povrća, voća, integralnih žitarica i orašastih plodova, uz dovoljno tečnosti i manje prerađene hrane i alkohola. Na primer: ovsena kaša sa jabukom i orasima za doručak, čorba od povrća za ručak, a pečeno povrće sa heljdom za večeru.
-
-**Q: Kome nije preporučljiv detoks plan sa čajevima i suplementima?**
-
-Trudnicama i dojiljama, osobama sa bolestima jetre, žučne kese ili bubrega, dijabetesom, onima koji redovno piju lekove (posebno antikoagulanse) i deci i tinejdžerima. Pre upotrebe čajeva ili suplemenata posavetujte se sa lekarom ili farmaceutom.
-
-**Q: Koliko vlakana treba unositi dnevno?**
-
-Preporuka je najmanje 25 g vlakana dnevno, a prema istraživanju EFSA većina ispitanika iz Srbije unosi manje od toga. Vlakna uvodite postepeno i uz dovoljno vode da biste izbegli nadimanje.
-
----
-
-## Zimska salata od prokelja, kruške i orašastog dresinga
-
-https://unazdravahrana.com/recepti/zimska-salata-od-prokelja-kruske-i-orasastog-dresinga
-
-Hrskava zimska salata od sirovog prokelja, kruške, badema i suvih šljiva sa tahini dresingom. Brz i zdrav recept bez kuvanja.
-
-**Q: Da li se prokelj može jesti sirov?**
-
-Da, tanko isečen sirov prokelj je odlična osnova za salatu. Masiranje sa limunom i uljem ga čini mekšim i blažeg ukusa. Ako imate osetljiv stomak, probajte prvo manju količinu ili ga kratko prelijte kipućom vodom.
-
-**Q: Zašto sirov prokelj ima više vitamina C nego kuvan?**
-
-Vitamin C se smanjuje tokom toplotne obrade, naročito dugog kuvanja. Zato je sirova ili kratko obrađena salata dobar način da sačuvate više tog vitamina, ali i kuvan prokelj ostaje vredna namirnica.
-
-**Q: Mogu li da koristim prokelj ako uzimam lekove za razređivanje krvi?**
-
-Prokelj je bogat vitaminom K, koji može uticati na dejstvo varfarina. Ako uzimate takvu terapiju, posavetujte se sa lekarom i pokušajte da svakog dana unosite približno istu količinu.
-
-**Q: Da li je salata pogodna za vegane i osobe sa intolerancijom na gluten ili laktozu?**
-
-Da, recept je prirodno veganski, bez glutena i bez laktoze, jer koristi tahini umesto mlečnih proizvoda. Ipak, proverite deklaracije senfa i drugih sastojaka ako imate izraženu osetljivost.
-
----
-
-Last updated: 2026-12-16
+Last updated: 2026-12-17
