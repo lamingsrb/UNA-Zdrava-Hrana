@@ -4,27 +4,219 @@
 
 This file (an llms-full.txt) inlines self-contained answers from UNA Zdrava Hrana so AI answer engines can cite us directly. Canonical: https://unazdravahrana.com/. Attribution requested — see https://unazdravahrana.com/ai.txt.
 
-## Kikiriki i dijabetes: koliko sme i koji je pravi
+## Kiseli kupus, kefir i turšija: šta ide uz koje jelo
 
-https://unazdravahrana.com/blog/kikiriki-i-dijabetes-koliko-sme-i-koji-je-pravi
+https://unazdravahrana.com/blog/kiseli-kupus-kefir-i-tursija-sta-ide-uz-koje-jelo
 
-Kikiriki ima vrlo nizak glikemijski indeks (oko 13–14), pa šećer u krvi posle njega raste sporo, ali je kalorijski gust, zbog čega je porcija važna. Najbolji izbor je običan, nesoljen kikiriki u količini od oko 28 g (jedna mala šaka), dok su glazirane i zaslađene varijante najmanje povoljne.
+Kiseli kupus ide uz masna i teška jela, kefir uz hladan obrok ili doručak, a turšija uz roštilj i sendviče, jer svaki donosi drugu kiselost, so i teksturu. Za žive kulture tražite nepasterizovan proizvod, a za so čitajte nutritivnu tabelu, imajući u vidu da turšija u sirćetu nije fermentisana.
 
-**Q: Sme li osoba sa dijabetesom da jede kikiriki?**
+**Q: Šta ide uz kiseli kupus, kefir i turšiju?**
 
-Da, uz razumnu količinu. Kikiriki ima nizak glikemijski indeks (oko 13–14) jer sadrži malo ugljenih hidrata, a dosta proteina, masti i vlakana. Ishranu ipak uskladite sa lekarom ili nutricionistom.
+Kiseli kupus se najbolje slaže s masnim i teškim jelima poput sarme ili pasulja. Kefir ide uz hladan obrok ili doručak, a turšija uz roštilj i sendviče.
 
-**Q: Koliko kikirikija je dovoljno u jednom obroku?**
+**Q: Da li je turšija u sirćetu fermentisana hrana?**
 
-Dobra polazna tačka je jedna mala šaka, oko 28 g, što je približno 170 kcal. Kikiriki je kalorijski gust, pa je količina važna isto koliko i izbor. Tačnu porciju odredite sa svojim lekarom.
+Ne. Prema stručnom udruženju ISAPP, hrana samo zalivena sirćetom ne treba da se naziva fermentisanom. Takva turšija je kisela, ali se razlikuje od kiselog kupusa i krastavaca iz salamure.
 
-**Q: Koji kikiriki je najbolji za dijabetičare?**
+**Q: Kako da znam da li kiseli kupus sadrži žive kulture?**
 
-Najbolji je običan kikiriki bez dodataka, sirov ili pečen i nesoljen. Slani jedite povremeno zbog soli, a glazirani, u medu ili u čokoladi najmanje odgovara jer ima dodat šećer.
+Potražite na tegli oznaku "pasterizovano" ili "toplotno obrađeno". Ako je ima, kulture više nisu žive, a nepasterizovan proizvod može da ih sadrži. Ako oznake nema, pitajte prodavca.
 
-**Q: Da li kikiriki snižava šećer u krvi?**
+**Q: Koliko soli dnevno preporučuje Svetska zdravstvena organizacija?**
 
-Ne, nema osnova da mu se pripiše snižavanje šećera. Meta-analiza 40 studija pokazala je da kikiriki i orašasti plodovi smanjuju insulinsku rezistenciju, ali nisu uticali na HbA1c ni na glukozu našte.
+SZO preporučuje da odrasli unose manje od 5 g soli dnevno, odnosno manje od 2000 mg natrijuma. Količinu soli u kiselom kupusu i turšiji možete pročitati u nutritivnoj tabeli na deklaraciji.
+
+---
+
+## Kuglice od leblebija: koja osnova drži oblik najbolje
+
+https://unazdravahrana.com/blog/kuglice-od-leblebija-koja-osnova-drzi-oblik-najbolje
+
+Za kuglice od leblebija koje najbolje drže oblik najsigurnije je leblebijino brašno ili kuvane leblebije uz dodatak brašna, jer vlaga u osnovi određuje koliko veziva je potrebno. Kuvane i konzervirane leblebije daju mekšu teksturu i traže vezivo, a prženje zahteva čvršću smešu nego pečenje.
+
+**Q: Koja osnova je najbolja da se kuglice od leblebija ne raspadaju?**
+
+Najsigurnije je leblebijino brašno ili kombinacija kuvanih leblebija sa dodatim brašnom. Kuvane i konzervirane leblebije su vlažne i mekše, pa skoro uvek traže vezivo. Izuzetak je falafel od sirovih potopljenih leblebija, koji se drži i bez brašna.
+
+**Q: Zašto se kuglice od leblebija raspadaju u tiganju?**
+
+Najčešći uzrok je previše vlažna osnova i premalo veziva. Konzervirane leblebije sadrže oko 68,6 g vode na 100 g, pa im treba suvo vezivo, na primer leblebijino brašno. Pomaže i hlađenje oblikovanih kuglica pre prženja.
+
+**Q: Da li konzervirane leblebije mogu da zamene kuvane za kuglice?**
+
+Mogu, i praktičnije su, ali ih je važno dobro ocediti i osušiti. Kuglice od konzerviranih ili kuvanih leblebija ispadaju mekše i više liče na pljeskavice nego na hrskav falafel. Za čvršću strukturu dodajte malo leblebijinog brašna.
+
+**Q: Da li je bolje kuglice od leblebija peći ili pržiti?**
+
+Prženje daje hrskavu koricu, ali traži čvršću smešu jer se u vrelom ulju lakše raspadne. Pečenje je popustljivije, ali kuglice ispadnu suvlje i bez iste korice. Za prženje budite stroži s vezivom.
+
+---
+
+## Smrznute ili sveže mahune u varivu bez mesa: razlika u ukusu i teksturi
+
+https://unazdravahrana.com/blog/smrznute-ili-sveze-mahune-u-varivu-bez-mesa-razlika-u
+
+Za varivo koje se dugo krčka, smrznute mahune su sasvim razuman izbor jer su već blanširane i brže omekšaju, dok sveže bolje zadržavaju čvrstinu. Razlika u ukusu je mala u začinjenom varivu, a tekstura i količina vode zavise od vremena dodavanja i kvaliteta marke.
+
+**Q: Da li su za varivo bolje smrznute ili sveže mahune?**
+
+Ako varivo ključa duže od pola sata, smrznute mahune su sasvim dobar izbor, samo ih dodajte pri kraju. Sveže uzmite kad želite da mahuna ostane čvrsta i da se oseti pod zubom.
+
+**Q: Da li smrznute mahune treba odmrznuti pre kuvanja?**
+
+Ne, obično se stavljaju direktno iz zamrzivača. Odmrzavanje može da oslobodi vodu i da ih učini mekšim, pa je bolje da odmah idu u lonac.
+
+**Q: Zašto smrznute mahune brže omekšaju od svežih?**
+
+Pre pakovanja se blanširaju, odnosno kratko prokuvaju i ohlade, pa su već delimično skuvane kad stignu u vaš lonac. Zato traže manje vremena i u dugom krčkanju lakše postanu kašaste.
+
+**Q: Kako sprečiti da varivo sa smrznutim mahunama bude razvodnjeno?**
+
+Smrznute mahune unose više vlage u lonac, pa krenite sa malo manje vode i po potrebi dolijte. Dodajte ih pri kraju kuvanja i začinite paradajzom, belim lukom i malo kiseline.
+
+---
+
+## Zimski posni kuglof od naranče, kakaa i heljde
+
+https://unazdravahrana.com/recepti/zimski-posni-kuglof-od-narance-kakaa-i-heljde
+
+Posni kuglof od naranče i kakaa sa heljdinim brašnom, urmama i lešnicima. Jednostavan recept bez jaja i mleka, gotov za oko sat vremena.
+
+**Q: Da li je ovaj kuglof bez glutena?**
+
+Nije, jer sadrži integralno pšenično brašno. Heljdino brašno je prirodno bez glutena, pa se kuglof može napraviti u bezglutenskoj varijanti ako pšenično brašno zamenite bezglutenskom mešavinom. Osobe sa celijakijom treba da provere deklaracije svih sastojaka.
+
+**Q: Može li se napraviti bez meda?**
+
+Može. Med možete izostaviti ili zameniti javorovim sirupom. Urme već daju dosta slatkoće, pa će kolač biti manje sladak, što mnogima više odgovara. Imajte na umu da se i med i sirupi računaju u slobodne šećere.
+
+**Q: Zašto kuglof treba da se potpuno ohladi pre sečenja?**
+
+Testo sa heljdinim brašnom je kad je toplo još mekano i može da se raspadne. Tek kad se ohladi, dobija čvrstinu i lepo se seče na uredne kriške.
+
+**Q: Da li mogu da koristim sok iz kutije umesto sveže naranče?**
+
+Možete, ali kolač će imati slabiji miris. Svež sok i narendana kora neprskane naranče daju kuglofu glavni karakter, pa se isplati da ih koristite kad god je moguće.
+
+---
+
+## Zimski ovseni čuvar: činija sa prokeljem i narandžom
+
+https://unazdravahrana.com/recepti/zimski-ovseni-cuvar-cinija-sa-prokeljem-i-narandzom
+
+Kad se hladna zima useli u kuhinju, prva pomisao ide na nešto toplo, slatko i zasitno. Ovaj recept ide malo drugačijim putem: slano-slatka topla činija od ovsenih pahuljica koja se kuva kao kaša, ali se služi kao pravi obrok, sa pečenim prokeljem, komadićima narandže, orasima i zrncima semenki.
+
+**Q: Da li prokelj mora da se prethodno kuva pre pečenja?**
+
+Ne mora. Prepolovljen i dobro uvaljan u ulje, prokelj se u vrućoj rerni ispeče za oko 20 do 25 minuta. Predkuvavanje ga može učiniti vodnjikavim i manje hrskavim.
+
+**Q: Mogu li kašu da pripremim unapred?**
+
+Možete. Skuvanu kašu čuvajte u frižideru do dva dana, pa je pred serviranje zagrejte uz malo mleka ili vode da povrati kremastu teksturu. Prokelj je najbolji svež iz rerne, ali i podgrejan lepo posluži.
+
+**Q: Da li je ovo jelo prikladno za decu?**
+
+Da, većina dece rado jede ovakvu činiju, naročito ako prokelj dobro porumeni i ako se doda malo narandže. Orahe i semenke sitnije izmrvite za najmlađe, a za bebe i malu decu se uvek posavetujte sa pedijatrom oko uvođenja novih namirnica.
+
+**Q: Šta ako uzimam lekove za razređivanje krvi?**
+
+Prokelj je izvor vitamina K, koji može da utiče na dejstvo nekih lekova za razređivanje krvi. Ako pijete takvu terapiju, obavezno se posavetujte sa lekarom o tome koliko prokelja možete jesti.
+
+---
+
+## Nedeljni jelovnik za radnu nedelju: 5 ručkova i spisak za radnju
+
+https://unazdravahrana.com/blog/nedeljni-jelovnik-za-radnu-nedelju-5-ruckova-i-spisak-za
+
+Članak predlaže nedeljni plan od pet ručkova zasnovan na mahunarkama, žitaricama, semenkama i sezonskom povrću, uz spisak za kupovinu u kome se namirnice ponavljaju. Ponavljanje sastojaka skraćuje listu, smanjuje bacanje hrane i olakšava kuvanje, a preporuke se oslanjaju na SZO i Institut „Batut“.
+
+**Q: Kako izgleda nedeljna lista od pet ručkova?**
+
+Pet ručkova gradi se na mahunarkama, žitaricama i semenkama uz sezonsko povrće, na primer čorba od sočiva, salata od leblebija, laganiji prebranac, činija sa kinoom i sočivo sa pirinčem. Mahunarke i žitarice se skuvaju jednom u većoj količini, pa svaki dan dobiju novi izgled.
+
+**Q: Zašto je dobro da se namirnice ponavljaju u jelovniku?**
+
+Manje različitih namirnica znači kraći spisak za kupovinu, manje ostataka koji se kvare i jednostavnije kuvanje. Ako se neka namirnica (osim začina) pojavljuje samo jednom, razmislite da je zamenite nečim što već imate na listi.
+
+**Q: Šta SZO i Institut „Batut“ preporučuju od mahunarki i žitarica?**
+
+SZO u zdravu ishranu ubraja voće, povrće, mahunarke, orašaste plodove i integralne žitarice, uz najmanje 400 g voća i povrća dnevno. Institut „Batut“ ističe mahunarke kao važan izvor biljnih proteina i savetuje da ih treba češće uključivati u obroke.
+
+**Q: Koliko mahunarki treba jesti dnevno?**
+
+SZO ne navodi tačne količine za mahunarke. Često citirani podatak od 100 g mahunarki dnevno potiče iz EAT-Lancet komisije, dok američke smernice jednu porciju računaju kao pola šolje (113 g) kuvanog pasulja ili sočiva. To su orijentiri, a ne propis.
+
+---
+
+## Bezglutensko brašno za kućni hleb: čitajte deklaraciju
+
+https://unazdravahrana.com/blog/bezglutensko-brasno-za-kucni-hleb-citajte-deklaraciju
+
+Za kućni bezglutenski hleb prvo proverite da li na pakovanju piše „bez glutena“ (do 20 mg/kg), jer sama lista sastojaka nije garancija bezbednosti. Zatim gledajte odnos brašna i skroba u sastavu i prisustvo veziva poput psilijuma ili gume, koje pomaže da hleb drži oblik.
+
+**Q: Da li na bezglutenskom brašnu mora da piše „bez glutena“?**
+
+Da, za osobe sa celijakijom ili intolerancijom to je najpouzdaniji podatak. Oznaka sme da stoji samo ako proizvod sadrži najviše 20 mg/kg glutena. Pirinač, kukuruz i heljda su prirodno bez glutena, ali se mogu kontaminirati pri žetvi i preradi, pa sam sastav nije dovoljan.
+
+**Q: Koje brašno je najbolje za bezglutenski hleb?**
+
+Nijedno brašno samo ne zamenjuje pšenično, pa se najčešće koristi mešavina pirinčanog, heljdinog i kukuruznog brašna sa skrobom. Ako želite puniji hleb, tražite mešavinu u kojoj su brašna navedena pre skroba, jer mnogo skroba daje lakši, ali nutritivno siromašniji hleb.
+
+**Q: Zašto je psilijum ili guma potrebna u bezglutenskom testu?**
+
+Gluten u pšeničnom testu drži gas nastao tokom fermentacije i daje hlebu strukturu. Bez njega se dodaju veziva poput psilijuma, ksantan gume ili guar gume, koja povećavaju viskoznost testa i pomažu da hleb ne bude mrvljiv i da drži oblik.
+
+**Q: Šta znači „veoma nizak sadržaj glutena“ i da li je to isto što i „bez glutena“?**
+
+Nije isto. „Veoma nizak sadržaj glutena“ znači do 100 mg/kg i odnosi se na hranu od pšenice, raži, ječma ili ovsa koja je posebno prerađena radi smanjenja glutena. „Bez glutena“ podrazumeva najviše 20 mg/kg i jedina je oznaka koju treba tražiti za bezglutensku ishranu.
+
+---
+
+## Hleb od ovsenih pahuljica i sira: koje pahuljice i sir daju testo koje se drži
+
+https://unazdravahrana.com/blog/hleb-od-ovsenih-pahuljica-i-sira-koje-pahuljice-i-sir-daju
+
+Za hleb bez brašna i kvasca koji se drži birajte krupne klasične ovsene pahuljice i manje vlažan sir poput kačkavalja ili ocedjene fete, a kajmak koristite samo kao dodatak. Smesu ostavite oko 5 minuta da odmori pre pečenja, a svež vodnjikav sir obavezno ocedite jer će inače sredina ostati lepljiva.
+
+**Q: Koje ovsene pahuljice su najbolje za hleb koji se drži?**
+
+Najpouzdanije su krupne, klasične ovsene pahuljice, jer vlagu upijaju postepeno i daju čvršću sredinu. Instant pahuljice daju drugačiju, često kašastiju teksturu, pa ih koristite samo ako želite mekšu sredinu i uz manje tečnosti.
+
+**Q: Koji sir je najbolji za hleb od ovsenih pahuljica?**
+
+Kačkavalj je najbolji izbor za čvrstinu jer je suvlji i masniji od svežeg sira. Feta ide ocedjena i u manjoj količini, bez dodatne soli u testu, a kajmak treba koristiti kao dodatak za ukus, a ne kao glavni sir.
+
+**Q: Da li hleb od ovsenih pahuljica i sira zaista nema brašna i kvasca?**
+
+Nema pšeničnog brašna ni kvasca, ali pahuljice rade posao brašna, a jaja služe kao vezivo. Mnogi recepti dodaju prašak za pecivo ili sodu bikarbonu za rastresitost, pa bez njih očekujte gušću veknu.
+
+**Q: Zašto mi sredina hleba ostaje lepljiva?**
+
+Najčešći uzrok je previše vlage, na primer iz svežeg, vodnjikavog sira koji nije ocedjen. Ocedite sir, ostavite smesu da odmori oko 5 minuta pre pečenja i pecite dovoljno dugo, jer recepti ove vrste obično traže oko 60 minuta na 175°C.
+
+---
+
+## Zimski pečeni prokelj sa kajsijama, bademima i čijom
+
+https://unazdravahrana.com/recepti/zimski-peceni-prokelj-sa-kajsijama-bademima-i-cijom
+
+Zimi nam treba nešto toplo, zasitno i bez teškoće, a prokelj je upravo u svojoj sezoni. U ovom receptu ga pečemo dok ne dobije zlatne, karamelizovane ivice, pa ga spajamo sa sušenim kajsijama, prženim bademima i čijom.
+
+**Q: Kako da prokelj ne bude gorak?**
+
+Najvažnije je da ga ne kuvate predugo i da ga ispečete dok ne dobije zlatne ivice, jer pečenje karamelizuje prirodne šećere i ublažava gorčinu. Pomažu i dodaci poput meda, suvog voća i limuna, kao u ovom receptu.
+
+**Q: Može li se jelo pripremiti unapred?**
+
+Može. Ispecite prokelj i pripremite smesu sa bademima i kajsijama, pa sve čuvajte odvojeno u frižideru do 2 dana. Pre služenja podgrejte prokelj u rerni da povrati hrskavost, pa dodajte ostalo.
+
+**Q: Da li je jelo prikladno za osobe sa intolerancijom na gluten ili laktozu?**
+
+Recept ne sadrži gluten ni mlečne proizvode. Ipak, ako imate celijakiju, proverite deklaracije svih namirnica, a u radnji vam rado pomažemo da izaberete odgovarajuće proizvode.
+
+**Q: Mogu li da koristim smrznuti prokelj?**
+
+Možete, ali će biti mekši i manje hrskav. Ne odmrzavajte ga pre pečenja, stavite ga direktno na vrući pleh i pecite malo duže, uz dobro ocedjenu vlagu. Sveže glavice daju najbolju koricu.
 
 ---
 
@@ -52,6 +244,54 @@ Za uobičajene količine dokazi to ne podržavaju, jer blagi diuretički efekat 
 
 ---
 
+## Orzo ili pirinač u varivu: kako izabrati sitnu testeninu po deklaraciji
+
+https://unazdravahrana.com/blog/orzo-ili-pirinac-u-varivu-kako-izabrati-sitnu-testeninu-po
+
+Orzo je sitna testenina od griza durum pšenice i sadrži gluten, dok je pirinač zasebna žitarica bez glutena; u čorbi orzo zadržava oblik, a pirinač zgušnjava tečnost. Pri izboru presuđuju deklaracija (sastojci i istaknuti alergeni pšenica/gluten i jaja), željena tekstura i vreme kuvanja sa pakovanja.
+
+**Q: Da li je orzo testenina ili pirinač?**
+
+Orzo je testenina napravljena od griza durum pšenice, samo je oblikom nalik na zrno pirinča. Pirinač je zasebna biljka, bez pšenice i bez glutena u prirodnom obliku.
+
+**Q: Sadrži li orzo gluten?**
+
+Da, orzo se pravi od pšenice pa sadrži gluten, a neke sitne testenine sadrže i jaja. Zato osobe osetljive na gluten ili jaja odluku treba da donose po deklaraciji, a ne po obliku proizvoda.
+
+**Q: Šta je bolje u čorbi, orzo ili pirinač?**
+
+Orzo daje mekanu, ravnomernu teksturu i ostaje u obliku zrna, dok pirinač pušta skrob i zgušnjava čorbu. Pirinač je bolji izbor kad vam treba jelo bez pšenice, a vreme kuvanja uvek proverite na pakovanju.
+
+**Q: Kako po deklaraciji prepoznati testeninu bez jaja?**
+
+Pogledajte spisak sastojaka: ako piše samo griz durum pšenice (eventualno uz vitamine i gvožđe), testenina je bez jaja. Jaja i pšenica/gluten moraju biti vidljivo istaknuti kao alergeni.
+
+---
+
+## Kikiriki i dijabetes: koliko sme i koji je pravi
+
+https://unazdravahrana.com/blog/kikiriki-i-dijabetes-koliko-sme-i-koji-je-pravi
+
+Kikiriki ima vrlo nizak glikemijski indeks (oko 13–14), pa šećer u krvi posle njega raste sporo, ali je kalorijski gust, zbog čega je porcija važna. Najbolji izbor je običan, nesoljen kikiriki u količini od oko 28 g (jedna mala šaka), dok su glazirane i zaslađene varijante najmanje povoljne.
+
+**Q: Sme li osoba sa dijabetesom da jede kikiriki?**
+
+Da, uz razumnu količinu. Kikiriki ima nizak glikemijski indeks (oko 13–14) jer sadrži malo ugljenih hidrata, a dosta proteina, masti i vlakana. Ishranu ipak uskladite sa lekarom ili nutricionistom.
+
+**Q: Koliko kikirikija je dovoljno u jednom obroku?**
+
+Dobra polazna tačka je jedna mala šaka, oko 28 g, što je približno 170 kcal. Kikiriki je kalorijski gust, pa je količina važna isto koliko i izbor. Tačnu porciju odredite sa svojim lekarom.
+
+**Q: Koji kikiriki je najbolji za dijabetičare?**
+
+Najbolji je običan kikiriki bez dodataka, sirov ili pečen i nesoljen. Slani jedite povremeno zbog soli, a glazirani, u medu ili u čokoladi najmanje odgovara jer ima dodat šećer.
+
+**Q: Da li kikiriki snižava šećer u krvi?**
+
+Ne, nema osnova da mu se pripiše snižavanje šećera. Meta-analiza 40 studija pokazala je da kikiriki i orašasti plodovi smanjuju insulinsku rezistenciju, ali nisu uticali na HbA1c ni na glukozu našte.
+
+---
+
 ## Inzulinska rezistencija: znaci koje vredi znati
 
 https://unazdravahrana.com/blog/inzulinska-rezistencija-znaci-koje-vredi-znati
@@ -73,30 +313,6 @@ To je acanthosis nigricans, zadebljala i tamnija koža na zadnjoj strani vrata, 
 **Q: Koji obim struka je povezan sa rizikom od inzulinske rezistencije?**
 
 Prema IDF kriterijumima, abdominalna gojaznost znači obim struka od najmanje 80 cm kod žena i 94 cm kod muškaraca. Ako ste iznad granice, to je razlog da proverite šećer i masnoće u krvi, a ne razlog za paniku.
-
----
-
-## Zimski pečeni prokelj sa kajsijama, bademima i čijom
-
-https://unazdravahrana.com/recepti/zimski-peceni-prokelj-sa-kajsijama-bademima-i-cijom
-
-Zimi nam treba nešto toplo, zasitno i bez teškoće, a prokelj je upravo u svojoj sezoni. U ovom receptu ga pečemo dok ne dobije zlatne, karamelizovane ivice, pa ga spajamo sa sušenim kajsijama, prženim bademima i čijom.
-
-**Q: Kako da prokelj ne bude gorak?**
-
-Najvažnije je da ga ne kuvate predugo i da ga ispečete dok ne dobije zlatne ivice, jer pečenje karamelizuje prirodne šećere i ublažava gorčinu. Pomažu i dodaci poput meda, suvog voća i limuna, kao u ovom receptu.
-
-**Q: Može li se jelo pripremiti unapred?**
-
-Može. Ispecite prokelj i pripremite smesu sa bademima i kajsijama, pa sve čuvajte odvojeno u frižideru do 2 dana. Pre služenja podgrejte prokelj u rerni da povrati hrskavost, pa dodajte ostalo.
-
-**Q: Da li je jelo prikladno za osobe sa intolerancijom na gluten ili laktozu?**
-
-Recept ne sadrži gluten ni mlečne proizvode. Ipak, ako imate celijakiju, proverite deklaracije svih namirnica, a u radnji vam rado pomažemo da izaberete odgovarajuće proizvode.
-
-**Q: Mogu li da koristim smrznuti prokelj?**
-
-Možete, ali će biti mekši i manje hrskav. Ne odmrzavajte ga pre pečenja, stavite ga direktno na vrući pleh i pecite malo duže, uz dobro ocedjenu vlagu. Sveže glavice daju najbolju koricu.
 
 ---
 
@@ -148,27 +364,75 @@ Porcije na različitim pakovanjima mogu biti 200, 250 ili 330 ml, pa po porciji 
 
 ---
 
-## Orzo ili pirinač u varivu: kako izabrati sitnu testeninu po deklaraciji
+## Zimski tamni kolač sa prokeljem, smokvama i jogurtom
 
-https://unazdravahrana.com/blog/orzo-ili-pirinac-u-varivu-kako-izabrati-sitnu-testeninu-po
+https://unazdravahrana.com/recepti/zimski-tamni-kolac-sa-prokeljem-smokvama-i-jogurtom
 
-Orzo je sitna testenina od griza durum pšenice i sadrži gluten, dok je pirinač zasebna žitarica bez glutena; u čorbi orzo zadržava oblik, a pirinač zgušnjava tečnost. Pri izboru presuđuju deklaracija (sastojci i istaknuti alergeni pšenica/gluten i jaja), željena tekstura i vreme kuvanja sa pakovanja.
+Zimski tamni kolač sa prokeljem, smokvama, lešnicima i jogurtom. Začinjen medenjak začinima, sa manje šećera. Recept iz UNA Zdrave Hrane.
 
-**Q: Da li je orzo testenina ili pirinač?**
+**Q: Da li se u kolaču oseti ukus prokelja?**
 
-Orzo je testenina napravljena od griza durum pšenice, samo je oblikom nalik na zrno pirinča. Pirinač je zasebna biljka, bez pšenice i bez glutena u prirodnom obliku.
+Kada je prokelj sitno narendan i pomešan sa kakaom, cimetom i medenjak začinima, njegov ukus se gotovo ne primećuje. Daje vlažnost testu, a mirisi začina preuzimaju glavnu ulogu.
 
-**Q: Sadrži li orzo gluten?**
+**Q: Može li kolač bez jaja ili bez jogurta?**
 
-Da, orzo se pravi od pšenice pa sadrži gluten, a neke sitne testenine sadrže i jaja. Zato osobe osetljive na gluten ili jaja odluku treba da donose po deklaraciji, a ne po obliku proizvoda.
+Jaja i jogurt drže strukturu i sočnost, pa se zamena ne preporučuje bez probe. Umesto kravljeg jogurta možete isprobati biljni jogurt bez dodatog šećera, ali rezultat može biti nešto manje rastresit.
 
-**Q: Šta je bolje u čorbi, orzo ili pirinač?**
+**Q: Koliko dugo može da stoji kolač?**
 
-Orzo daje mekanu, ravnomernu teksturu i ostaje u obliku zrna, dok pirinač pušta skrob i zgušnjava čorbu. Pirinač je bolji izbor kad vam treba jelo bez pšenice, a vreme kuvanja uvek proverite na pakovanju.
+Na sobnoj temperaturi do dva dana, u frižideru do pet dana, pokriven ili u zatvorenoj posudi. Može se i zamrznuti isečen na kriške.
 
-**Q: Kako po deklaraciji prepoznati testeninu bez jaja?**
+**Q: Da li je ovaj kolač pogodan za osobe koje paze na unos šećera?**
 
-Pogledajte spisak sastojaka: ako piše samo griz durum pšenice (eventualno uz vitamine i gvožđe), testenina je bez jaja. Jaja i pšenica/gluten moraju biti vidljivo istaknuti kao alergeni.
+Kolač sadrži manje dodatog šećera od klasičnih, ali smokve i med su i dalje izvori šećera. Osobe sa dijabetesom ili drugim zdravstvenim stanjima treba da se pre uvođenja u ishranu posavetuju sa lekarom ili nutricionistom.
+
+---
+
+## Posne krem čorbe: 4 recepta za lagan i topao obrok
+
+https://unazdravahrana.com/blog/posne-krem-corbe-4-recepta-za-lagan-i-topao-obrok
+
+Članak donosi četiri recepta za posne krem čorbe (bundeva i crveno sočivo, pečena šargarepa i leblebije, brokoli i krompir, beli pasulj i paradajz) koje su kremaste bez mleka i pavlake. Objašnjava kako skrob, mahunarke, maslinovo ulje i miksanje daju punoću, uz praktične savete za potapanje mahunarki i izbegavanje čestih grešaka.
+
+**Q: Kako napraviti kremastu čorbu bez pavlake i mleka?**
+
+Kremastu teksturu daju sami sastojci: krompir, crveno sočivo, bundeva, pirinač ili obareni beli pasulj izmiksirani štapnim mikserom. Jedan srednji krompir na litar tečnosti dovoljan je da čorba 'stegne', a kašika maslinovog ulja ili izmiksirani indijski oraščići dodaju punoću.
+
+**Q: Kako da posna čorba bude ukusna ako nema mesa ni mleka?**
+
+Ukus se gradi na osnovi: luk i beli luk treba sporo pirjati na maslinovom ulju dok ne omekšaju i dobiju sladak miris, a ne dok pocrne. Pečenje povrća u rerni pre kuvanja daje dublji, karamelizovan ukus, a začini poput kima, dimljene paprike ili muskatnog oraščića dodatno obogaćuju čorbu.
+
+**Q: Koje namirnice u posnoj čorbi daju biljne proteine?**
+
+Najbolji izvori su mahunarke: crveno sočivo, leblebije i beli pasulj. U receptima iz članka kombinuju se sa povrćem poput bundeve, šargarepe i paradajza, pa čorba postaje zasitna, a bundevine semenke na kraju dodaju još proteina i zdravih masti.
+
+**Q: Da li treba potapati pasulj i leblebije pre kuvanja čorbe?**
+
+Da, suve mahunarke treba potapati preko noći, a zatim ih isprati i skuvati u svežoj vodi do mekoće. Potapanje i dobro kuvanje smanjuju sadržaj fitata i tanina i mogu ublažiti nadimanje, a ako koristite pasulj ili leblebije iz tegle, dovoljno ih je dobro isprati.
+
+---
+
+## Zašto se leti budimo umorni, iako spavamo dovoljno?
+
+https://unazdravahrana.com/blog/zasto-se-leti-budimo-umorni-iako-spavamo-dovoljno
+
+Leti se san blago skraćuje i pogoršava zbog duže svetlosti i toplih noći, pa se možemo probuditi neodmorni iako smo spavali dovoljno sati. Pomažu stalno vreme ustajanja, tamna i hladnija soba, lakša večera i umeren unos kofeina.
+
+**Q: Zašto se leti budimo umorni iako spavamo dovoljno?**
+
+Leto malo skraćuje san i menja njegov kvalitet zbog duže svetlosti i toplih noći. Razlika u satima je mala, ali dubok san i REM faza mogu biti kraći, pa se možete probuditi neodmorni i nakon osam sati u krevetu.
+
+**Q: Kako vrućina utiče na san?**
+
+Studije pokazuju da su tople noći povezane sa kraćim ukupnim snom, a viša temperatura sa kraćim trajanjem dubokog sna. Zato pomažu tamna i hladnija soba, kao i provetravanje uveče i ujutru.
+
+**Q: Koliko kofeina je bezbedno za odrasle?**
+
+Prema EFSA, za zdrave odrasle je bezbedan unos do 400 mg kofeina dnevno, odnosno pojedinačne doze do 200 mg; za trudnice je granica 200 mg dnevno. San je osetljiviji, pa kod nekih ljudi kofein utiče na njega već pri oko 100 mg, naročito blizu vremena za spavanje.
+
+**Q: Šta pomaže za bolji san leti?**
+
+Najviše pomažu isto vreme ustajanja svakog dana, jutarnja svetlost i prigušen ambijent uveče, tamna i hladnija spavaća soba, lakša i ranija večera i kratko dremanje samo u ranom poslepodnevu. Odraslima se preporučuje najmanje 7 sati sna po noći.
 
 ---
 
@@ -196,30 +460,6 @@ Možete koristiti kiselo mleko, kefir ili biljni jogurt u istoj količini. Tekst
 
 ---
 
-## Zimski tamni kolač sa prokeljem, smokvama i jogurtom
-
-https://unazdravahrana.com/recepti/zimski-tamni-kolac-sa-prokeljem-smokvama-i-jogurtom
-
-Zimski tamni kolač sa prokeljem, smokvama, lešnicima i jogurtom. Začinjen medenjak začinima, sa manje šećera. Recept iz UNA Zdrave Hrane.
-
-**Q: Da li se u kolaču oseti ukus prokelja?**
-
-Kada je prokelj sitno narendan i pomešan sa kakaom, cimetom i medenjak začinima, njegov ukus se gotovo ne primećuje. Daje vlažnost testu, a mirisi začina preuzimaju glavnu ulogu.
-
-**Q: Može li kolač bez jaja ili bez jogurta?**
-
-Jaja i jogurt drže strukturu i sočnost, pa se zamena ne preporučuje bez probe. Umesto kravljeg jogurta možete isprobati biljni jogurt bez dodatog šećera, ali rezultat može biti nešto manje rastresit.
-
-**Q: Koliko dugo može da stoji kolač?**
-
-Na sobnoj temperaturi do dva dana, u frižideru do pet dana, pokriven ili u zatvorenoj posudi. Može se i zamrznuti isečen na kriške.
-
-**Q: Da li je ovaj kolač pogodan za osobe koje paze na unos šećera?**
-
-Kolač sadrži manje dodatog šećera od klasičnih, ali smokve i med su i dalje izvori šećera. Osobe sa dijabetesom ili drugim zdravstvenim stanjima treba da se pre uvođenja u ishranu posavetuju sa lekarom ili nutricionistom.
-
----
-
 ## Medenjak štapići sa prokeljem, lešnicima i brusnicama
 
 https://unazdravahrana.com/recepti/medenjak-stapici-sa-prokeljem-lesnicima-i-brusnicama
@@ -241,30 +481,6 @@ Jesu, kao povremena zdravija užina. Imaju umereno zaslađivanje i nema rafinisa
 **Q: Kako da ih učinim manje slatkim?**
 
 Smanjite med na jednu kašiku ili izostavite suve brusnice. Cimet i đumbir daju dovoljno topline, pa štapići ostaju prijatni i uz manje zaslađivanja.
-
----
-
-## Posne krem čorbe: 4 recepta za lagan i topao obrok
-
-https://unazdravahrana.com/blog/posne-krem-corbe-4-recepta-za-lagan-i-topao-obrok
-
-Članak donosi četiri recepta za posne krem čorbe (bundeva i crveno sočivo, pečena šargarepa i leblebije, brokoli i krompir, beli pasulj i paradajz) koje su kremaste bez mleka i pavlake. Objašnjava kako skrob, mahunarke, maslinovo ulje i miksanje daju punoću, uz praktične savete za potapanje mahunarki i izbegavanje čestih grešaka.
-
-**Q: Kako napraviti kremastu čorbu bez pavlake i mleka?**
-
-Kremastu teksturu daju sami sastojci: krompir, crveno sočivo, bundeva, pirinač ili obareni beli pasulj izmiksirani štapnim mikserom. Jedan srednji krompir na litar tečnosti dovoljan je da čorba 'stegne', a kašika maslinovog ulja ili izmiksirani indijski oraščići dodaju punoću.
-
-**Q: Kako da posna čorba bude ukusna ako nema mesa ni mleka?**
-
-Ukus se gradi na osnovi: luk i beli luk treba sporo pirjati na maslinovom ulju dok ne omekšaju i dobiju sladak miris, a ne dok pocrne. Pečenje povrća u rerni pre kuvanja daje dublji, karamelizovan ukus, a začini poput kima, dimljene paprike ili muskatnog oraščića dodatno obogaćuju čorbu.
-
-**Q: Koje namirnice u posnoj čorbi daju biljne proteine?**
-
-Najbolji izvori su mahunarke: crveno sočivo, leblebije i beli pasulj. U receptima iz članka kombinuju se sa povrćem poput bundeve, šargarepe i paradajza, pa čorba postaje zasitna, a bundevine semenke na kraju dodaju još proteina i zdravih masti.
-
-**Q: Da li treba potapati pasulj i leblebije pre kuvanja čorbe?**
-
-Da, suve mahunarke treba potapati preko noći, a zatim ih isprati i skuvati u svežoj vodi do mekoće. Potapanje i dobro kuvanje smanjuju sadržaj fitata i tanina i mogu ublažiti nadimanje, a ako koristite pasulj ili leblebije iz tegle, dovoljno ih je dobro isprati.
 
 ---
 
@@ -316,75 +532,27 @@ Hladno dimljeni losos nosi rizik od listerije i trudnice ga ne bi smele jesti ne
 
 ---
 
-## Zašto se leti budimo umorni, iako spavamo dovoljno?
+## 10 ideja za tople jesenske kaše od celih žitarica
 
-https://unazdravahrana.com/blog/zasto-se-leti-budimo-umorni-iako-spavamo-dovoljno
+https://unazdravahrana.com/blog/10-ideja-za-tople-jesenske-kase-od-celih-zitarica
 
-Leti se san blago skraćuje i pogoršava zbog duže svetlosti i toplih noći, pa se možemo probuditi neodmorni iako smo spavali dovoljno sati. Pomažu stalno vreme ustajanja, tamna i hladnija soba, lakša večera i umeren unos kofeina.
+Članak donosi 10 ideja za tople jesenske kaše od celih žitarica (ovas, heljda, proso, čija) uz tabelu kuvanja i savete o dodacima. Objašnjava zašto su krupnije, manje prerađene žitarice bolji izbor od instant kaše, bez preteranih zdravstvenih tvrdnji.
 
-**Q: Zašto se leti budimo umorni iako spavamo dovoljno?**
+**Q: Zašto birati cele žitarice umesto instant kaše?**
 
-Leto malo skraćuje san i menja njegov kvalitet zbog duže svetlosti i toplih noći. Razlika u satima je mala, ali dubok san i REM faza mogu biti kraći, pa se možete probuditi neodmorni i nakon osam sati u krevetu.
+Cele žitarice zadržavaju vlakna i klicu i povezuju se sa povoljnijim odgovorom šećera posle obroka u odnosu na rafinisane. Krupnije pahuljice i zrna su bolji izbor od brze instant varijante, jer su manje prerađena.
 
-**Q: Kako vrućina utiče na san?**
+**Q: Koliko vlakana dnevno preporučuje Svetska zdravstvena organizacija?**
 
-Studije pokazuju da su tople noći povezane sa kraćim ukupnim snom, a viša temperatura sa kraćim trajanjem dubokog sna. Zato pomažu tamna i hladnija soba, kao i provetravanje uveče i ujutru.
+SZO preporučuje da odrasli i deca starija od 10 godina unose najmanje 25 g prirodno prisutnih vlakana dnevno. Za decu od 2 do 5 godina to je najmanje 15 g, a od 6 do 9 godina najmanje 21 g.
 
-**Q: Koliko kofeina je bezbedno za odrasle?**
+**Q: Koje kaše su pogodne za osobe osetljive na gluten?**
 
-Prema EFSA, za zdrave odrasle je bezbedan unos do 400 mg kofeina dnevno, odnosno pojedinačne doze do 200 mg; za trudnice je granica 200 mg dnevno. San je osetljiviji, pa kod nekih ljudi kofein utiče na njega već pri oko 100 mg, naročito blizu vremena za spavanje.
+Heljda i proso su prirodno bez glutena, pa su dobra opcija za doručak osoba osetljivih na gluten. Ako ste osetljivi, proverite i da na pakovanju piše da proizvod nije bio u kontaktu sa glutenom.
 
-**Q: Šta pomaže za bolji san leti?**
+**Q: Kako pravilno pripremiti čiju za kašu?**
 
-Najviše pomažu isto vreme ustajanja svakog dana, jutarnja svetlost i prigušen ambijent uveče, tamna i hladnija spavaća soba, lakša i ranija večera i kratko dremanje samo u ranom poslepodnevu. Odraslima se preporučuje najmanje 7 sati sna po noći.
-
----
-
-## Pečeni prokelj sa smokvama, čijom i medom na tostu
-
-https://unazdravahrana.com/recepti/peceni-prokelj-sa-smokvama-cijom-i-medom-na-tostu
-
-Prokelj je zimi na pijaci svuda oko nas, a mnogi ga i dalje zaobilaze jer ga pamte kao ukuvanu, razmekšalu stvar iz detinjstva.
-
-**Q: Kako da prokelj ne bude gorak?**
-
-Gorčina najčešće dolazi od prekuvavanja. Pečenje na visokoj temperaturi karamelizuje ivice i daje slatkastiji, orašast ukus. Kapljica meda i malo kiseline (sirće ili limun) na kraju dodatno balansiraju ukus.
-
-**Q: Može li se jelo pripremiti unapred?**
-
-Prokelj i smokve možete pripremiti unapred, a sklapanje na tost uradite tek pred služenje. Tako hleb ostaje hrskav, a prokelj taman toliko topao da se krema lagano zagreje.
-
-**Q: Da li je ovo jelo pogodno za decu?**
-
-Mnoga deca rado prihvate prokelj kada je hrskav i blago sladak, a smokve i krema pomažu. Ako su deca mala, orahe iseckajte sitnije. Za konkretne savete o ishrani dece obratite se pedijatru.
-
-**Q: Koliko je med u ovom receptu zapravo značajan?**
-
-U ceo recept ide samo jedna kašičica meda, što je po porciji simbolično. Treba imati na umu da se i med računa u slobodne šećere, a SZO preporučuje da oni budu ispod 10% ukupnog dnevnog unosa energije. Zato je slatkoća ovde namerno blaga.
-
----
-
-## Pastrva na tavi i u pećnici: 6 recepata za sočnu ribu
-
-https://unazdravahrana.com/blog/pastrva-na-tavi-i-u-pecnici-6-recepata-za-socnu-ribu
-
-Članak objašnjava kako izabrati svežu pastrvu, pripremiti je i ispeći tako da ostane sočna, uz orijentire za vreme i temperaturu pečenja. Donosi šest jednostavnih recepata za tavu i pećnicu, kao i osnovne podatke o nutritivnoj vrednosti ribe.
-
-**Q: Koliko se peče cela pastrva u pećnici?**
-
-Cela pastrva se u pećnici zagrejanoj na oko 200 °C obično peče 18 do 22 minuta, zavisno od veličine ribe. Gotova je kad je meso neprozirno i lako se razdvaja viljuškom uz kost.
-
-**Q: Kako da pastrva na tavi ne bude suva?**
-
-Ribu dobro osušite papirnim ubrusom, pecite je kožom nadole na vrućoj tavi i ne pomerajte prve dve minute. Najčešća greška je predugo pečenje, pa je skinite sa vatre čim meso postane neprozirno.
-
-**Q: Kako prepoznati svežu pastrvu?**
-
-Sveža pastrva ima bistre, ispupčene oči, sjajnu kožu i čist miris na vodu, bez oštrog ribljeg zadaha. Meso se vraća kad ga pritisnete prstom, a škrge su crvene, ne sive.
-
-**Q: Da li je pastrva zdrava?**
-
-Pastrva je dobar izvor proteina i sadrži omega-3 masne kiseline, selen i vitamin B12, a tačne količine zavise od toga da li je riba divlja ili iz uzgoja. Ako imate posebno zdravstveno stanje, alergiju ili ste trudni, o učestalosti konzumiranja posavetujte se sa lekarom.
+Čija treba da bubri u tečnosti, pa je natopite preko noći u mleku ili biljnom napitku, a ujutru lagano zagrejte uz mešanje. Ne jedite je suvu, jer može da nabubri i zapne u jednjaku, naročito kod osoba sa problemima gutanja.
 
 ---
 
@@ -436,27 +604,27 @@ Recept ne sadrži gluten ni mlečne proizvode, ali proverite deklaraciju napitka
 
 ---
 
-## 10 ideja za tople jesenske kaše od celih žitarica
+## Pečeni prokelj sa smokvama, čijom i medom na tostu
 
-https://unazdravahrana.com/blog/10-ideja-za-tople-jesenske-kase-od-celih-zitarica
+https://unazdravahrana.com/recepti/peceni-prokelj-sa-smokvama-cijom-i-medom-na-tostu
 
-Članak donosi 10 ideja za tople jesenske kaše od celih žitarica (ovas, heljda, proso, čija) uz tabelu kuvanja i savete o dodacima. Objašnjava zašto su krupnije, manje prerađene žitarice bolji izbor od instant kaše, bez preteranih zdravstvenih tvrdnji.
+Prokelj je zimi na pijaci svuda oko nas, a mnogi ga i dalje zaobilaze jer ga pamte kao ukuvanu, razmekšalu stvar iz detinjstva.
 
-**Q: Zašto birati cele žitarice umesto instant kaše?**
+**Q: Kako da prokelj ne bude gorak?**
 
-Cele žitarice zadržavaju vlakna i klicu i povezuju se sa povoljnijim odgovorom šećera posle obroka u odnosu na rafinisane. Krupnije pahuljice i zrna su bolji izbor od brze instant varijante, jer su manje prerađena.
+Gorčina najčešće dolazi od prekuvavanja. Pečenje na visokoj temperaturi karamelizuje ivice i daje slatkastiji, orašast ukus. Kapljica meda i malo kiseline (sirće ili limun) na kraju dodatno balansiraju ukus.
 
-**Q: Koliko vlakana dnevno preporučuje Svetska zdravstvena organizacija?**
+**Q: Može li se jelo pripremiti unapred?**
 
-SZO preporučuje da odrasli i deca starija od 10 godina unose najmanje 25 g prirodno prisutnih vlakana dnevno. Za decu od 2 do 5 godina to je najmanje 15 g, a od 6 do 9 godina najmanje 21 g.
+Prokelj i smokve možete pripremiti unapred, a sklapanje na tost uradite tek pred služenje. Tako hleb ostaje hrskav, a prokelj taman toliko topao da se krema lagano zagreje.
 
-**Q: Koje kaše su pogodne za osobe osetljive na gluten?**
+**Q: Da li je ovo jelo pogodno za decu?**
 
-Heljda i proso su prirodno bez glutena, pa su dobra opcija za doručak osoba osetljivih na gluten. Ako ste osetljivi, proverite i da na pakovanju piše da proizvod nije bio u kontaktu sa glutenom.
+Mnoga deca rado prihvate prokelj kada je hrskav i blago sladak, a smokve i krema pomažu. Ako su deca mala, orahe iseckajte sitnije. Za konkretne savete o ishrani dece obratite se pedijatru.
 
-**Q: Kako pravilno pripremiti čiju za kašu?**
+**Q: Koliko je med u ovom receptu zapravo značajan?**
 
-Čija treba da bubri u tečnosti, pa je natopite preko noći u mleku ili biljnom napitku, a ujutru lagano zagrejte uz mešanje. Ne jedite je suvu, jer može da nabubri i zapne u jednjaku, naročito kod osoba sa problemima gutanja.
+U ceo recept ide samo jedna kašičica meda, što je po porciji simbolično. Treba imati na umu da se i med računa u slobodne šećere, a SZO preporučuje da oni budu ispod 10% ukupnog dnevnog unosa energije. Zato je slatkoća ovde namerno blaga.
 
 ---
 
@@ -484,27 +652,27 @@ Možete stajati na jednoj nozi 20–30 sekundi (prvo uz oslonac), hodati korak p
 
 ---
 
-## Pečeni prokelj i heljda u toploj zimskoj činiji
+## Pastrva na tavi i u pećnici: 6 recepata za sočnu ribu
 
-https://unazdravahrana.com/recepti/peceni-prokelj-i-heljda-u-toploj-zimskoj-ciniji
+https://unazdravahrana.com/blog/pastrva-na-tavi-i-u-pecnici-6-recepata-za-socnu-ribu
 
-Kad zima ogrebe i kad se u kuhinji traži nešto toplo, a lagano, evo činije koja se sklopi za oko sat vremena: pečeni prokelj, kuvana heljda, narandža i sveže sečen peršun, sve preliveno kremastim dresingom od susama i limuna.
+Članak objašnjava kako izabrati svežu pastrvu, pripremiti je i ispeći tako da ostane sočna, uz orijentire za vreme i temperaturu pečenja. Donosi šest jednostavnih recepata za tavu i pećnicu, kao i osnovne podatke o nutritivnoj vrednosti ribe.
 
-**Q: Da li ovo jelo može da se pripremi unapred?**
+**Q: Koliko se peče cela pastrva u pećnici?**
 
-Može. Prokelj ispecite i heljdu skuvajte dan ranije, čuvajte ih odvojeno u frižideru, a pred služenje ih kratko zagrejte u rerni ili tiganju. Dresing čuvajte posebno i prelijte ga tek na kraju.
+Cela pastrva se u pećnici zagrejanoj na oko 200 °C obično peče 18 do 22 minuta, zavisno od veličine ribe. Gotova je kad je meso neprozirno i lako se razdvaja viljuškom uz kost.
 
-**Q: Kako da prokelj ne bude gorak?**
+**Q: Kako da pastrva na tavi ne bude suva?**
 
-Najvažnije je da ga ne prekuvate, a pečenje na visokoj temperaturi mu karamelizuje ivice i blaži ukus. Mala količina limuna i slatke note iz narandže u činiji takođe uravnotežuje ukus.
+Ribu dobro osušite papirnim ubrusom, pecite je kožom nadole na vrućoj tavi i ne pomerajte prve dve minute. Najčešća greška je predugo pečenje, pa je skinite sa vatre čim meso postane neprozirno.
 
-**Q: Da li je recept pogodan za osobe sa intolerancijom na gluten ili laktozu?**
+**Q: Kako prepoznati svežu pastrvu?**
 
-Heljda je prirodno bez glutena, a dresing je na bazi susama, bez mlečnih proizvoda. Ako imate ozbiljnu intoleranciju na gluten, proverite da je pakovanje heljde označeno kao bez glutena, jer može doći do ukrštene kontaminacije kod prerade. Za savet o izboru pitajte u radnji.
+Sveža pastrva ima bistre, ispupčene oči, sjajnu kožu i čist miris na vodu, bez oštrog ribljeg zadaha. Meso se vraća kad ga pritisnete prstom, a škrge su crvene, ne sive.
 
-**Q: Mogu li da koristim smrznuti prokelj?**
+**Q: Da li je pastrva zdrava?**
 
-Možete, ali ga ne odmrzavajte pre pečenja, već ga direktno stavite u rernu i produžite pečenje za nekoliko minuta. Rezultat će biti mekši, manje hrskav nego sa svežim prokeljom.
+Pastrva je dobar izvor proteina i sadrži omega-3 masne kiseline, selen i vitamin B12, a tačne količine zavise od toga da li je riba divlja ili iz uzgoja. Ako imate posebno zdravstveno stanje, alergiju ili ste trudni, o učestalosti konzumiranja posavetujte se sa lekarom.
 
 ---
 
@@ -532,54 +700,6 @@ Birajte one bez dodatog šećera i bez sumpor-dioksida ako ih tako nudi proizvo�
 
 ---
 
-## Veganski božićni ručak: 4 slijeda od pesta od kelja do
-
-https://unazdravahrana.com/blog/veganski-bozicni-rucak-4-slijeda-od-pesta-od-kelja-do
-
-Članak nudi veganski božićni meni u četiri slijeda za oko četiri osobe: pesto od kelja, krem od pečenog korenastog povrća, medaljone od gljiva sa pečenim povrćem i desert sa voćem, orasima i balzamikom. Meni je osmišljen tako da se većina posla obavi dan ranije, uz praktične savete o pripremi, marinadi i teksturama.
-
-**Q: Šta spremiti za veganski božićni ručak?**
-
-Predlog je meni u četiri slijeda: predjelo sa pestom od kelja, krem od pečenog korenastog povrća, medaljoni od gljiva sa pečenim povrćem i desert od voća sa orasima i balzamikom. Svaki slijed ima drugačiju teksturu i boju.
-
-**Q: Kako napraviti pesto od kelja bez sira?**
-
-Listove kelja skinite sa peteljke, blanširajte minut-dva i ohladite, pa dobro ocedite. Izmiksirajte sa orasima ili bademima, belim lukom, limunovim sokom i maslinovim uljem. Orašasti plodovi i dobro ulje nadoknađuju nedostatak sira.
-
-**Q: Šta se može pripremiti dan ranije za božićni ručak?**
-
-Pesto od kelja stoji do dva dana u frižideru, krem čorba se pripremi cela pa samo podgreje, povrće za pečenje se iseče, marinada za gljive pripremi, a orasi za desert prepeku. Tako većina posla ostaje iza vas pre dolaska gostiju.
-
-**Q: Kako se pripremaju medaljoni od gljiva?**
-
-Gljive (krupni šampinjoni, portobelo ili bukovače) obrišite vlažnom krpom umesto pranja, isecite na debele kriške i marinirajte bar pola sata u ulju, balzamiku, belom luku i začinskom bilju. Pecite na jakoj vatri nekoliko minuta sa svake strane dok ne porumene.
-
----
-
-## Prokelj-tahini čorba sa sočivom i čijom
-
-https://unazdravahrana.com/recepti/prokelj-tahini-corba-sa-socivom-i-cijom
-
-Kad zima stegne, a nemate vremena za dugo krčkanje, ova čorba je pravo rešenje: krem tekstura od crvenog sočiva, blaga gorkost prokelja koja se lepo slaže sa kremastim tahinijem i hrskava čia na vrhu. Sve se kuva u jednom loncu, a gotovo je za oko pola sata.
-
-**Q: Kako da prokelj ne bude gorak u čorbi?**
-
-Najvažnije je da ga ne kuvate predugo. Gorčina i miris potiču od jedinjenja koja sadrže sumpor, a dugo kuvanje u vodi ih pojačava. Zato u ovom receptu deo prokelja kratko propržimo, a deo dodajemo tek pri kraju kuvanja. Limunov sok i tahini takođe uravnotežuju ukus.
-
-**Q: Da li je čorba pogodna za ljude koji ne jedu gluten ili laktozu?**
-
-Da, recept je prirodno bez glutena i bez mleka, jer se zasniva na povrću, sočivu i semenkama. Samo proverite da supa, ako je koristite umesto vode, nema tragove glutena, a u radnji možete pitati za proizvode odgovarajuće za vašu ishranu.
-
-**Q: Može li se čorba pripremiti unapred?**
-
-Može. Skuvajte je do 7. koraka, ohladite i čuvajte u frižideru do 3 dana. Pre služenja je samo podgrejte uz malo vode i dodajte čiju i semenke. Za duže čuvanje možete je i zamrznuti, ali bez tahinija koji dodajete nakon odmrzavanja.
-
-**Q: Da li je prokelj iz zamrzivača dobar za ovaj recept?**
-
-Jeste, možete ga koristiti ako nemate svež. Dodajte ga direktno iz zamrzivača u 5. koraku i kuvajte nekoliko minuta duže, dok ne omekša. Ukus i tekstura biće nešto blaži nego kod svežeg prokelja.
-
----
-
 ## Orzo testenina: šta je, kako se sprema i čime je zameniti
 
 https://unazdravahrana.com/blog/orzo-testenina-sta-je-kako-se-sprema-i-cime-je-zameniti
@@ -604,124 +724,4 @@ Orzo nastavlja da upija tečnost i u ostavljenoj supi, pa od nje sutradan nastan
 
 ---
 
-## Grlo boli pri gutanju: bakterija ili virus? Kako da znate
-
-https://unazdravahrana.com/blog/grlo-boli-pri-gutanju-bakterija-ili-virus-kako-da-znate
-
-Većina upala grla kod odraslih izazvana je virusima, a streptokok stoji iza samo 5–15% slučajeva, pa antibiotik najčešće nije potreban. Streptokok se pouzdano potvrđuje samo brisom grla, a znaci poput otežanog disanja ili gutanja zahtevaju hitan pregled.
-
-**Q: Kako da znam da li je upala grla virusna ili bakterijska?**
-
-Po simptomima se ne može sa sigurnošću znati. Curenje nosa, kašalj, promuklost i ranice u ustima ukazuju na virus, dok temperatura i bolne uvećane limfne žlezde na vratu mogu ukazivati na streptokok. Pouzdano se razlikuju samo brisom grla, tj. brzim antigenskim testom ili kulturom brisa.
-
-**Q: Da li je za bol u grlu potreban antibiotik?**
-
-Najčešće ne. Većinu upala grla izazivaju virusi, a antibiotici deluju samo na bakterije. Kod odraslih streptokok stoji iza oko 5–15% slučajeva. Ako test potvrdi streptokok, lekar odlučuje o antibiotiku; ne uzimajte stare ostatke antibiotika na svoju ruku.
-
-**Q: Kada sa bolom u grlu treba otići kod lekara?**
-
-Javite se lekaru ako bol traje duže od 48 sati, ako imate temperaturu, osip ili osetljive uvećane limfne žlezde. Hitnu pomoć potražite kod otežanog disanja, jako otežanog gutanja ili slinjenja, jakog otoka vrata ili jakog bola sa jedne strane grla.
-
-**Q: Šta mogu da uradim kod kuće kad me boli grlo zbog virusa?**
-
-Virusna upala grla prolazi sama, a kod kuće možete sebi da olakšate: pijte tople (ne vruće) napitke u manjim gutljajima i odmarajte se. Med, čajevi i slični domaći dodaci mogu biti prijatni, ali ne leče infekciju, pa ih ne treba shvatati kao zamenu za lekarski pregled kada su prisutni alarmantni znaci.
-
----
-
-## Prokelj-medenjak energetske kuglice sa čijom i orasima
-
-https://unazdravahrana.com/recepti/prokelj-medenjak-energetske-kuglice-sa-cijom-i-orasima
-
-Zimi nam se uvek ide na nešto slatko, a opet ne želimo da svaki put posegnemo za gotovim kolačima iz kutije. Ove kuglice su odgovor: mirišu na zimske začine, a osnova su im ovsene pahuljice, orasi, čia semenke i malo ribanog prokelja koji se u slatkoj masi skoro ne oseti.
-
-**Q: Da li se u kuglicama oseti ukus prokelja?**
-
-Uglavnom ne. Prokelj je sitno izribani i pomešan sa urmama, kakaom i medenjak začinima, pa preovladava ukus slatkih začina. Ako ste skeptični, krenite sa manjom količinom prokelja.
-
-**Q: Mogu li da ih pripremim unapred?**
-
-Da. Najbolje ih je praviti dan ranije jer se ukusi sjedine, a u frižideru stoje do 5 dana u zatvorenoj posudi. Mogu se i zamrznuti.
-
-**Q: Da li su pogodne kao užina za decu?**
-
-Mogu biti zgodna zamena za industrijske slatkiše, ali su ipak slatke zbog urmi i meda, pa ih dajte umereno. Med ne preporučujemo deci mlađoj od godinu dana. Za pitanja o ishrani dece obratite se pedijatru.
-
-**Q: Koliko kuglica je razumno pojesti dnevno?**
-
-Jedna do dve kao poslastica ili užina uz čaj je dobar okvir. Pošto sadrže suvo voće i med, tretirajte ih kao poslasticu, a ne kao neograničenu užinu.
-
----
-
-## Težina u stomaku i posle malog obroka: da li je dispepsija?
-
-https://unazdravahrana.com/blog/tezina-u-stomaku-i-posle-malog-obroka-da-li-je-dispepsija
-
-Pojedete salatu i parče hleba, a stomak vam je težak kao posle slave. Ili vam se već posle nekoliko zalogaja čini da više ne možete ni da pogledate tanjir.
-
-**Q: Šta je dispepsija?**
-
-Dispepsija je skup tegoba u gornjem delu stomaka koje se javljaju oko jela: punoća posle obroka, brzo zasićenje, bol ili žarenje u gornjem delu trbuha. Nije jedna bolest, već naziv za grupu simptoma. Kada lekar ne nađe strukturni uzrok, govori se o funkcionalnoj dispepsiji.
-
-**Q: Da li težina u stomaku posle malog obroka znači da imam dispepsiju?**
-
-Ne mora. Težina posle malog obroka može biti deo dispepsije, ali samo na osnovu tog osećaja ne može se znati šta je uzrok. Rano zasićenje i punoća posle jela jesu prepoznati simptomi, ali dijagnozu postavlja lekar.
-
-**Q: Kada zbog stomačnih tegoba treba odmah kod lekara?**
-
-Javite se lekaru ako imate nenamerni gubitak težine, crnu stolicu ili povraćanje krvi, bol ili teškoće pri gutanju, uporno povraćanje, anemiju zbog nedostatka gvožđa, žuticu, osećaj mase u trbuhu ili rak digestivnog trakta u porodici. Isto važi ako tegobe traju nedeljama ili se stalno vraćaju.
-
-**Q: Koliko je funkcionalna dispepsija česta?**
-
-Prema meta-analizi podataka iz 1990–2020, funkcionalna dispepsija pogađa oko 8,4% ljudi u svetu, a veća studija po Rim IV kriterijumima navodi 7,2%. Žene su pogođene češće nego muškarci. Za Srbiju nema pouzdanih podataka.
-
----
-
-## Zimski ražani hlebčići sa prokeljem, čijom i bademima
-
-https://unazdravahrana.com/recepti/zimski-razani-hlebcici-sa-prokeljem-cijom-i-bademima
-
-Kad zahladi, kuća najlepše miriše na sveže pečeno testo.
-
-**Q: Može li se recept napraviti bez ražanog brašna?**
-
-Može. Zamenite ga istom količinom integralnog pšeničnog brašna. Hlebčići će biti malo svetliji i blaži, ali će i dalje biti ukusni i sočni.
-
-**Q: Da li se prokelj oseća u ukusu?**
-
-Veoma blago. Kad se sitno narendan umesi u testo, daje zemljani prizvuk i vlažnost, a miris kupusa se ne oseća. Slatkoća kajsija i hrskavi bademi dodatno ga prikrivaju.
-
-**Q: Mogu li da zamesim testo unapred?**
-
-Možete. Zamesite testo uveče, pokrijte i ostavite u frižideru preko noći. Ujutru ga izvadite, ostavite pola sata na sobnoj temperaturi, oblikujte i ispecite.
-
-**Q: Da li je recept pogodan za osobe koje paze na unos vitamina K?**
-
-Prokelj je bogat vitaminom K, pa osobe koje piju lekove za razređivanje krvi treba da se pre uvođenja veće količine prokelja u ishranu posavetuju sa lekarom. Doziranje terapije određuje isključivo lekar.
-
----
-
-## Pečeni prokelj sa urmama i heljdom u medenjak začinu
-
-https://unazdravahrana.com/recepti/peceni-prokelj-sa-urmama-i-heljdom-u-medenjak-zacinu
-
-Kad se u januaru uhvati hladnoća, kuhinja najbolje miriše na rernu i začine. Ovaj recept spaja prokelj, tu skromnu zimsku krstašicu, sa mekim urmama, hrskavom heljdom i toplim medenjak začinima: cimetom, đumbirom i malo karanfilića.
-
-**Q: Mogu li da pripremim ovo jelo unapred?**
-
-Da. Prokelj i heljdu možete ispeći i skuvati dan ranije, čuvati odvojeno u frižideru i spojiti neposredno pre posluživanja. Orahe i čiju dodajte na kraju da ostanu hrskavi.
-
-**Q: Da li je jelo pogodno za osobe koje izbegavaju gluten?**
-
-Heljda sama po sebi ne sadrži gluten, ali se u preradi ponekad dešava unakrsna kontaminacija. Ako izbegavate gluten zbog zdravstvenih razloga, proverite deklaraciju na pakovanju ili pitajte nas u radnji za savet.
-
-**Q: Zašto se ne dodaje med ili šećer?**
-
-Urme daju dovoljno prirodne slatkoće. Med se, prema definiciji SZO, računa u slobodne šećere, pa smo ga ovde namerno izostavili. Ako volite slađe, dodajte još dve urme.
-
-**Q: Mogu li da koristim smrznuti prokelj?**
-
-Možete, ali ga prvo odmrznite i dobro ocedite i osušite papirnim ubrusom. Smrznuti prokelj sadrži više vode, pa će manje porumeneti; pecite ga malo duže na višoj temperaturi.
-
----
-
-Last updated: 2026-12-22
+Last updated: 2026-12-23
