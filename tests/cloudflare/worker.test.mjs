@@ -54,6 +54,7 @@ test('statistika dobija adresu posetioca, bez kolačića i lažnih zaglavlja', a
 })
 test('podešavanja izvoza i zaglavlja', () => {
   assert.match(exportConfigSource(), /output: 'export'/)
+  assert.match(headersFile(), /\/:name\.txt\n {2}! Content-Type\n {2}Content-Type: text\/plain; charset=utf-8/)
   assert.match(headersFile(), /workers\.dev\/\*\n {2}X-Robots-Tag: noindex, nofollow/)
   assert.match(headersFile(), /\/_next\/static\/\*\n {2}! Cache-Control\n {2}Cache-Control: public, max-age=31536000, immutable/)
   assert.match(redirectsFile(), /^\/:p1\/ \/:p1 308$/m)

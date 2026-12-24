@@ -54,6 +54,8 @@ export function headersFile(media = []) {
     ['/recepti/:slug/:file', '! Cache-Control', 'Cache-Control: public, max-age=86400'],
     ['/opengraph-image', '! Content-Type', 'Content-Type: image/png'],
     ['/twitter-image', '! Content-Type', 'Content-Type: image/png'],
+    // bez oznake slova pregledač pogrešno prikazuje č, ć, š, ž u llms.txt i ai.txt
+    ['/:name.txt', '! Content-Type', 'Content-Type: text/plain; charset=utf-8'],
     ['/rss.xml', '! Content-Type', 'Content-Type: application/rss+xml; charset=utf-8'],
     // podaci za prelaz između strana (Next Link); u pretrazi treba da bude samo HTML strana
     ...['/index.txt', '/blog.txt', '/recepti.txt', '/blog/:slug.txt', '/recepti/:slug.txt'].map((source) => [source, 'X-Robots-Tag: noindex']),
