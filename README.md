@@ -15,7 +15,7 @@ Sinematik, storytelling website za prodavnicu zdrave hrane u Kragujevcu.
 - **3D:** three.js — sinematik hero scena (organske forme + polje čestica), lazy-loaded
 - **Fontovi:** Fraunces (display serif) + Manrope (sans), latin-ext subset
 - **SEO:** Metadata API, JSON-LD (GroceryStore + WebSite + FAQPage), sitemap, robots, manifest, dinamička OG slika
-- **Deployment:** Vercel (auto-deploy sa GitHub `master` grane)
+- **Deployment:** glavni sajt je na Cloudflare Workers (push na `main`), vidi `cloudflare/README.md`
 
 ## 🚀 Struktura sajta
 1. **Hero** — 3D sinematik scena, statistike, marquee kategorija
@@ -41,9 +41,8 @@ npm run build   # produkcioni build
 
 ## 🌐 Domen
 **Produkcija:** https://unazdravahrana.com (Vercel-registrovan, auto-renew jun 2027)
-Canonical URL: env varijabla `NEXT_PUBLIC_SITE_URL` u Vercel projektu
-(fallback u kodu: `https://unazdravahrana.com`). GitHub repo je povezan sa
-Vercel projektom — svaki push na `master` automatski deployuje produkciju.
+Domen je registrovan preko Vercela, DNS i hosting su na Cloudflare-u. Svaki push na `main` automatski
+objavljuje glavni sajt; adresu sajta postavlja `cloudflare/build.mjs`. Vercel projekat ostaje samo za povratak.
 
 ---
 

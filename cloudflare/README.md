@@ -1,6 +1,6 @@
 # unazdravahrana.com na Cloudflare Workers Free
 
-**Stanje (24.12.2026): pripremljeno i provereno, domen je još na Vercelu.**
+**Stanje: unazdravahrana.com i www rade na Cloudflare-u od 24.12.2026. u 10:48. Vercel Git objava je isključena.**
 
 Ovde je samo glavni sajt (početna, blog, recepti). Prodavnica, Pult i Kontrolna tabla ostaju na serveru iza
 `prodavnica.unazdravahrana.com` i ovaj folder ih ne menja.
