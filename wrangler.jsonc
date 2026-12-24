@@ -1,0 +1,18 @@
+{
+  // unazdravahrana.com na Cloudflare Workers Free. Uputstvo: cloudflare/README.md
+  "name": "una-zdrava-hrana",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  // Samo za probe (noindex); produkcija ide preko ruta na domenu.
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./cloudflare/dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none",
+    // Safari pušta video samo uz delimične odgovore, a statički fajlovi ih ne podržavaju (cloudflare/media.js)
+    "run_worker_first": ["/*.mp4"]
+  },
+  "observability": { "enabled": true }
+}

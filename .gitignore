@@ -48,3 +48,9 @@ suppliers_contacts.json
 # sirovi medij (4K fotke + video) — obrađene web verzije idu u public/images/store/
 /Media/
 /_imgprev/
+
+# cloudflare (cloudflare/build.mjs, wrangler dev)
+/cloudflare/dist/
+/.cloudflare-build/
+.wrangler/
+.dev.vars
