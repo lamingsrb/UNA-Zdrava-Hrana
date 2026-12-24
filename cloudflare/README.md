@@ -29,7 +29,7 @@ preusmeri na prodavnicu, ili je napravi kao običnu stranu. Test: `node --test t
 
 Rute `unazdravahrana.com/*` -> `una-zdrava-hrana` i `www.unazdravahrana.com/*` -> `www-redirect`. DNS zapisi i dalje
 pokazuju na Vercel, ali su uključeni kroz Cloudflare (narandžasti oblak), pa rute odgovaraju pre Vercela.
-Podešavanja zone: Always Use HTTPS uključeno; Email Obfuscation i Rocket Loader isključeni (menjali bi strane).
+Podešavanja zone: Always Use HTTPS uključeno; blokada AI botova i Rocket Loader isključeni (menjali bi strane).
 
 ## Povratak na Vercel
 

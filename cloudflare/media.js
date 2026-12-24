@@ -35,6 +35,41 @@ async function copyPart(body, writable, start, length) {
   }
 }
 
+// The edge cache cuts a part without JavaScript. Skipping megabytes in copyPart took up to 22 ms of CPU,
+// over the 10 ms that Workers Free allows. The first bytes are cheap, so they never wait for the cache.
+async function fromCache(url, assets, headers, size, { start, end }, context) {
+  const cache = globalThis.caches?.default;
+  if (!cache) return null;
+  const key = new URL(url);
+  key.search = '?media=' + encodeURIComponent(headers.get('etag') || size); // a new file never meets an old copy
+  const find = async () => {
+    const part = await cache.match(new Request(key, { headers: { Range: `bytes=${start}-${end}` } }));
+    if (part?.status === 206 && part.headers.get('content-range') === `bytes ${start}-${end}/${size}`) return part;
+    await part?.body?.cancel();
+    return null;
+  };
+  const fill = async () => {
+    const whole = await assets.fetch(new Request(url));
+    if (whole.status !== 200) return whole.body?.cancel();
+    const { readable, writable } = new FixedLengthStream(size); // gives the stored copy its Content-Length
+    await Promise.all([whole.body.pipeTo(writable), cache.put(new Request(key), new Response(readable, {
+      headers: { 'Content-Type': 'video/mp4', 'Cache-Control': 'public, max-age=604800' },
+    }))]);
+  };
+  try {
+    const part = await find();
+    if (part) return part;
+    if (start < BLOCK) {
+      context.waitUntil(fill().catch(() => {}));
+      return null;
+    }
+    await fill();
+    return await find();
+  } catch {
+    return null; // copyPart still gives the right bytes
+  }
+}
+
 export async function serveMedia(request, assets, context) {
   const wanted = request.method === 'GET' && request.headers.get('range');
   const asset = await assets.fetch(wanted ? new Request(request.url) : request);
@@ -56,6 +91,11 @@ export async function serveMedia(request, assets, context) {
   headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
   headers.set('Content-Length', String(length));
   if (length === size) return new Response(asset.body, { status: 206, headers });
+  const stored = await fromCache(request.url, assets, headers, size, range, context);
+  if (stored) {
+    await asset.body?.cancel();
+    return new Response(stored.body, { status: 206, headers });
+  }
   const { readable, writable } = new FixedLengthStream(length);
   context.waitUntil(copyPart(asset.body, writable, start, length));
   return new Response(readable, { status: 206, headers });
