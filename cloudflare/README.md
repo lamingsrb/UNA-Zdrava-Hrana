@@ -33,8 +33,8 @@ Podešavanja zone: Always Use HTTPS uključeno; Email Obfuscation i Rocket Loade
 
 ## Povratak na Vercel
 
-1. Ako su posle prelaska objavljeni novi blogovi, prvo u Vercelu uključi Git objavu (projekat `una-zdrava-hrana`
-   -> Settings -> Git) i objavi `main`, da stari sajt ima iste članke.
+1. Ako su posle prelaska objavljeni novi blogovi, prvo iz `vercel.json` ukloni `"git": { "deploymentEnabled": false }`
+   i pošalji `main`; Vercel tada sam objavi sajt, pa stari sajt ima iste članke.
 2. Cloudflare -> DNS -> `unazdravahrana.com` i `www`: oba zapisa prebaci na **DNS only** (sivi oblak).
    Zapis `prodavnica` i mejl zapise ne diraj. Posetioci prelaze za oko pet minuta.
 3. U ContentStudio `config/sites.json` ukloni `hosting` za ovaj sajt i vrati `"require_vercel_deploy": true`.
