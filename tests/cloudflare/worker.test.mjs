@@ -36,6 +36,13 @@ test('slična imena nisu prodavnica; nepoznata strana je pravi 404', async () =>
   }
   assert.equal((await send('/', { method: 'POST' })).status, 405)
 })
+test('višestruke kose crte se spajaju i ne vode na drugi sajt', async () => {
+  for (const [from, to] of [['//blog?x=1', '/blog?x=1'], ['//evil.test/a', '/evil.test/a'], ['//prodavnica//korpa', '/prodavnica/korpa']]) {
+    const response = await send(from)
+    assert.equal(response.status, 308, from)
+    assert.equal(response.headers.get('location'), to)
+  }
+})
 test('probna adresa ne ide u pretragu', async () => {
   assert.equal((await send('/nema', {}, 'https://una-zdrava-hrana.x.workers.dev')).headers.get('x-robots-tag'), 'noindex, nofollow')
 })

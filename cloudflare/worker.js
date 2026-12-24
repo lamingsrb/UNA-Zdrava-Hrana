@@ -20,6 +20,8 @@ function finish(response, url) {
 export default {
   async fetch(request, env, context) {
     const url = new URL(request.url)
+    // kao na Vercelu: //blog -> /blog; jedna kosa crta na početku čuva i da odredište ostane na ovom sajtu
+    if (url.pathname.includes('//')) return finish(new Response(null, { status: 308, headers: { Location: url.pathname.replace(/\/{2,}/g, '/') + url.search } }), url)
     if (isShopPath(url.pathname)) {
       // 307 čuva metod i telo zahteva, isto kao shopHostingRedirects (permanent: false)
       return finish(new Response(null, { status: 307, headers: { Location: SHOP_ORIGIN + url.pathname + url.search } }), url)
