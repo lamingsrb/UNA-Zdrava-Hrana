@@ -6,10 +6,11 @@ export async function proxyStats(request, origin = ORIGIN) {
   const url = new URL(request.url);
   const target = origin + url.pathname.slice('/_stats'.length) + url.search;
   const headers = new Headers(request.headers);
-  for (const name of [...headers.keys()]) if (/^(cf-|x-vercel-|x-real-ip$|x-forwarded-|host$|cookie$)/.test(name)) headers.delete(name);
+  for (const name of [...headers.keys()]) if (/^(cf-|x-vercel-|x-real-ip$|true-client-ip$|x-forwarded-|host$|cookie$)/.test(name)) headers.delete(name);
   // Umami derives the anonymous session and country from these, exactly as it did behind Vercel.
   const ip = request.headers.get('cf-connecting-ip');
-  if (ip) { headers.set('x-forwarded-for', ip); headers.set('x-real-ip', ip); }
+  // x-real-ip ne izlazi iz Workera, a bez cf-connecting-ip bi svi posetioci imali istu adresu platforme.
+  if (ip) for (const name of ['true-client-ip', 'cf-connecting-ip', 'x-forwarded-for']) headers.set(name, ip);
   headers.set('x-forwarded-host', url.host);
   headers.set('x-forwarded-proto', 'https');
   const place = request.cf || {};

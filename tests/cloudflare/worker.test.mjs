@@ -47,9 +47,9 @@ test('probna adresa ne ide u pretragu', async () => {
   assert.equal((await send('/nema', {}, 'https://una-zdrava-hrana.x.workers.dev')).headers.get('x-robots-tag'), 'noindex, nofollow')
 })
 test('statistika dobija adresu posetioca, bez kolačića i lažnih zaglavlja', async () => {
-  await send('/_stats/api/send', { method: 'POST', body: '{}', headers: { 'cf-connecting-ip': '203.0.113.9', 'x-forwarded-for': '6.6.6.6', cookie: 'a=b' } })
+  await send('/_stats/api/send', { method: 'POST', body: '{}', headers: { 'cf-connecting-ip': '203.0.113.9', 'x-forwarded-for': '6.6.6.6', 'true-client-ip': '6.6.6.6', cookie: 'a=b' } })
   assert.equal(calls[0].url, 'https://pc-pc-1.tail18db6d.ts.net:8443/api/send')
-  assert.equal(calls[0].init.headers.get('x-forwarded-for'), '203.0.113.9')
+  for (const name of ['true-client-ip', 'cf-connecting-ip', 'x-forwarded-for']) assert.equal(calls[0].init.headers.get(name), '203.0.113.9', name)
   assert.equal(calls[0].init.headers.get('cookie'), null)
 })
 test('podešavanja izvoza i zaglavlja', () => {
