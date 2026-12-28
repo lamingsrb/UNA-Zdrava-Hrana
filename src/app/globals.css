@@ -96,6 +96,7 @@
      plugina, pa prozu stilizujemo ručno preko descendant selektora). */
   .prose-una {
     @apply text-base leading-relaxed text-ink/80 sm:text-lg;
+    overflow-wrap: anywhere;
   }
 
   .prose-una h2 {
@@ -156,6 +157,24 @@
 
   .prose-una td {
     @apply border-t border-ink/10 bg-paper px-4 py-3 align-top;
+  }
+
+  /* Na telefonu se tabela pomera prstom unutar sebe, inače cela strana postane šira od ekrana. */
+  @media (max-width: 767px) {
+    .prose-una table {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+    }
+
+    .prose-una th,
+    .prose-una td {
+      @apply px-3 py-2.5;
+      overflow-wrap: break-word;
+      min-width: 6.5rem;
+    }
   }
 
   .prose-una code {
