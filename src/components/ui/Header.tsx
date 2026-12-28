@@ -207,7 +207,7 @@ export default function Header({ solid = false }: HeaderProps) {
                 >
                   <span className="flex items-center gap-2.5">
                     <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-                    Prodavnica — poručite online
+                    Online prodavnica
                   </span>
                   {cartCount > 0 ? (
                     <span className="rounded-full bg-honey-500 px-2 py-0.5 text-xs font-bold text-cream-50">

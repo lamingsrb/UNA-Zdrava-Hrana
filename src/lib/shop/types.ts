@@ -14,6 +14,8 @@ export type OrderStatus =
   | 'otkazana'
 export type ItemStatus = 'ok' | 'nedostaje'
 export type StaffRole = 'admin' | 'worker'
+/** zašto prodavnica ne prima porudžbine: još nije zvanično puštena u rad ili je na kratko zatvorena */
+export type ClosedReason = 'uskoro' | 'pauza'
 /** Šta radimo kad poručenog artikla nema (bira kupac u kasi). */
 export type Substitution = 'pozovi' | 'zameni' | 'izostavi'
 export type OrderSource = 'sajt' | 'telefon'
@@ -102,6 +104,8 @@ export interface ProductListResult {
 
 export interface PublicSettings {
   storeOpen: boolean
+  /** važi samo dok je zatvorena */
+  closedReason: ClosedReason
   closedMessage: string | null
   announcement: string | null
   minOrder: number

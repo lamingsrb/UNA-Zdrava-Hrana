@@ -6,7 +6,7 @@ import { deliveryFeeSentence } from '@/lib/shop/format'
 import type { PublicSettings } from '@/lib/shop/types'
 import { site } from '@/lib/site'
 
-export function TrustStrip({ settings, className = '' }: { settings: PublicSettings; className?: string }) {
+export function TrustStrip({ settings, title, className = '' }: { settings: PublicSettings; title?: string; className?: string }) {
   const { weekdays, sunday } = site.hours
   const items: { icon: LucideIcon; title: string; body: ReactNode }[] = []
   if (settings.courierEnabled) {
@@ -26,8 +26,8 @@ export function TrustStrip({ settings, className = '' }: { settings: PublicSetti
     ),
   })
 
-  return (
-    <ul className={`grid gap-x-4 gap-y-4 rounded-[26px] bg-white p-4 ring-1 ring-forest-900/[0.06] min-[480px]:grid-cols-2 lg:grid-cols-4 lg:p-7 ${className}`}>
+  const list = (
+    <ul className="grid gap-x-4 gap-y-4 rounded-[26px] bg-white p-4 ring-1 ring-forest-900/[0.06] min-[480px]:grid-cols-2 lg:grid-cols-4 lg:p-7">
       {items.map((item) => {
         const Icon = item.icon
         return (
@@ -43,5 +43,14 @@ export function TrustStrip({ settings, className = '' }: { settings: PublicSetti
         )
       })}
     </ul>
+  )
+  if (!title) return <div className={className}>{list}</div>
+  return (
+    <section aria-labelledby="kupovina-naslov" className={className}>
+      <h2 id="kupovina-naslov" className="mb-3 font-display text-xl font-semibold text-forest-900 lg:mb-4 lg:text-[26px]">
+        {title}
+      </h2>
+      {list}
+    </section>
   )
 }

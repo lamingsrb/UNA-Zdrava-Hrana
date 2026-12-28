@@ -10,6 +10,9 @@ const AVAILABILITY: Record<StockStatus, string> = {
   nema: 'https://schema.org/OutOfStock',
 }
 
+/** Dok se online ne prodaje, artikal koji je na stanju može da se kupi samo u radnji. */
+const IN_STORE_ONLY = 'https://schema.org/InStoreOnly'
+
 /** Apsolutna adresa na sajtu (bez duple kose crte). */
 export function absoluteUrl(path: string): string {
   return `${SITE_URL.replace(/\/+$/, '')}${path}`
@@ -32,7 +35,7 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[], ownUrl: string): Recor
   }
 }
 
-export function productJsonLd(product: PublicProduct, sku: string | null, barcode: string | null = null): Record<string, unknown> {
+export function productJsonLd(product: PublicProduct, sku: string | null, barcode: string | null = null, storeOpen = true): Record<string, unknown> {
   const url = absoluteUrl(productUrl(product.slug))
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -52,7 +55,7 @@ export function productJsonLd(product: PublicProduct, sku: string | null, barcod
     '@type': 'Offer',
     price: product.price,
     priceCurrency: 'RSD',
-    availability: AVAILABILITY[product.stockStatus],
+    availability: storeOpen || product.stockStatus === 'nema' ? AVAILABILITY[product.stockStatus] : IN_STORE_ONLY,
     itemCondition: 'https://schema.org/NewCondition',
     url,
     seller: { '@type': 'Organization', name: site.name },

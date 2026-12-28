@@ -10,6 +10,7 @@ import { likePattern, normalizeSearch, searchTokens } from './search'
 import { TAG_EVIDENCE, isProductTag, provenTags, type ProductTag } from './tags'
 import type {
   CategoryTone,
+  ClosedReason,
   NetUnit,
   ProductDetail,
   ProductListResult,
@@ -50,6 +51,7 @@ export function revalidateSettings(): void {
 
 export interface SettingsRow {
   store_open: boolean
+  closed_reason: ClosedReason
   closed_message: string | null
   announcement: string | null
   min_order: number
@@ -71,6 +73,7 @@ export interface SettingsRow {
 export function rowToPublicSettings(row: SettingsRow): PublicSettings {
   return {
     storeOpen: row.store_open,
+    closedReason: row.closed_reason,
     closedMessage: row.closed_message,
     announcement: row.announcement,
     minOrder: Number(row.min_order),
@@ -94,7 +97,7 @@ export function rowToPublicSettings(row: SettingsRow): PublicSettings {
 /** Sveže čitanje (bez keša) — za porudžbine i Kontrolnu tablu. Radi i unutar transakcije. */
 export async function readSettings(db: ShopDb = getSql()): Promise<PublicSettings> {
   const rows = await db<SettingsRow[]>`
-    select store_open, closed_message, announcement, min_order, courier_enabled, pickup_enabled,
+    select store_open, closed_reason, closed_message, announcement, min_order, courier_enabled, pickup_enabled,
            delivery_fee, free_delivery_over, courier_name, delivery_time_text, order_cutoff_text,
            seller_name, seller_pib, seller_mb, seller_address, seller_email, seller_phone
     from shop.settings where id = true
@@ -104,7 +107,7 @@ export async function readSettings(db: ShopDb = getSql()): Promise<PublicSetting
 }
 
 /** Podešavanja za izlog (keš 60 s). */
-export const getPublicSettings = unstable_cache(async (): Promise<PublicSettings> => readSettings(), ['shop-settings-v1'], {
+export const getPublicSettings = unstable_cache(async (): Promise<PublicSettings> => readSettings(), ['shop-settings-v2'], {
   revalidate: 60,
   tags: [SETTINGS_TAG],
 })

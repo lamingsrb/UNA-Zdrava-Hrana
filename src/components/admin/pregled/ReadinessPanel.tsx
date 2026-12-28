@@ -21,8 +21,8 @@ function copyFor(key: ReadinessKey, data: AdminStats): ItemCopy {
   switch (key) {
     case 'store_open':
       return {
-        title: settings.storeOpen ? 'Prodavnica prima porudžbine' : 'Prodavnica je zatvorena',
-        detail: settings.storeOpen ? 'Kupci mogu da poruče.' : 'Kupci vide proizvode, ali ne mogu da poruče.',
+        title: settings.storeOpen ? 'Prodavnica prima porudžbine' : settings.closedReason === 'uskoro' ? 'Prodavnica još nije puštena u rad' : 'Prodavnica je zatvorena',
+        detail: settings.storeOpen ? 'Kupci mogu da poruče.' : 'Kupci razgledaju, ali ne mogu da poruče. Otvara se u Podešavanjima.',
         href: '/admin/podesavanja',
       }
     case 'seller_ids':

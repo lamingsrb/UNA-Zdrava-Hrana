@@ -6,7 +6,7 @@
 // jednim dodirom, a dugme za poručivanje je aktivno samo dok poslednji obračun sa servera kaže da
 // porudžbina može i osvežavanje nije palo (kasa ionako šalje tek po svežem obračunu).
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { AlertTriangle, ArrowRight, Loader2, MapPin, RefreshCw, ShieldCheck, Trash2, Truck } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Clock, Loader2, MapPin, RefreshCw, ShieldCheck, Trash2, Truck } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useMounted } from '@/components/admin/ui'
@@ -14,10 +14,12 @@ import { ProductImage } from '@/components/shop/ui/ProductImage'
 import type { CartQuote, CartQuoteLine } from '@/lib/shop/cart-quote'
 import { clearCart, removeFromCart, removeManyFromCart, setCartQuantity, useCart } from '@/lib/shop/cart-store'
 import { courierDisplayName, deliveryFeeSentence, formatQty, formatRsd, itemsLabel, keepUnits } from '@/lib/shop/format'
+import { orderRefusal, storeNotice } from '@/lib/shop/store-status'
 import type { CartLine, DeliveryMethod } from '@/lib/shop/types'
 import { CHECKOUT_URL, productUrl, SHOP_BASE } from '@/lib/shop/urls'
 import { setDeliveryChoice, useDeliveryChoice } from './delivery-choice'
 import { EmptyState } from './EmptyState'
+import { Bow } from './OpeningRibbon'
 import { getRememberedProduct } from './product-registry'
 import { qtyRules } from './qty'
 import { QuantityStepper } from './QuantityStepper'
@@ -28,8 +30,6 @@ export type CartViewVariant = 'drawer' | 'page'
 
 export interface CartViewProps {
   variant: CartViewVariant
-  /** obaveštenje "ne primamo porudžbine" unutar korpe (strana korpe ga prikazuje sama, iznad naslova) */
-  showClosedNotice?: boolean
   /** zove se pre prelaska na drugu stranu (fioka se tada zatvara, a link zamenjuje njen unos u istoriji) */
   onNavigate?: () => void
   /** samo zatvara fioku */
@@ -37,7 +37,6 @@ export interface CartViewProps {
 }
 
 const EMPTY_CART_BLOCKER = 'Korpa je prazna.'
-const DEFAULT_CLOSED_BLOCKER = 'Prodavnica trenutno ne prima porudžbine.'
 
 const primaryBase =
   'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 font-sans text-[15px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-600 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas'
@@ -88,7 +87,7 @@ function LineSkeleton() {
   )
 }
 
-export function CartView({ variant, showClosedNotice = true, onNavigate, onClose }: CartViewProps) {
+export function CartView({ variant, onNavigate, onClose }: CartViewProps) {
   const mounted = useMounted()
   const reduce = useReducedMotion()
   const lines = useCart()
@@ -195,11 +194,13 @@ export function CartView({ variant, showClosedNotice = true, onNavigate, onClose
 
   const settings = quote ? quote.settings : null
   const method: DeliveryMethod | null = choice || (quote ? quote.deliveryMethod : null)
-  const closedText = settings ? settings.closedMessage || DEFAULT_CLOSED_BLOCKER : ''
-  const blockers = quote
-    ? quote.blockers.filter((b) => b !== EMPTY_CART_BLOCKER && !(settings && !settings.storeOpen && b === closedText))
-    : []
+  const notice = settings ? storeNotice(settings) : null
+  const soon = notice !== null && notice.reason === 'uskoro'
+  // zatvorena prodavnica ima svoje obaveštenje, pa se ista rečenica ne ponavlja u spisku prepreka
+  const refusal = settings && notice ? orderRefusal(settings) : null
+  const blockers = quote ? quote.blockers.filter((b) => b !== EMPTY_CART_BLOCKER && b !== refusal) : []
   const blockersId = `${uid}-prepreke`
+  const closedId = `${uid}-zatvoreno`
   const pickupOnlyIds = quote ? quote.pickupOnlyProductIds.filter((id) => lines.some((l) => l.productId === id)) : []
   const showPickupNotice = !!quote && method === 'kurir' && pickupOnlyIds.length > 0
   // po poslednjem poznatom obračunu (i dok se osvežava), uz blokadu kada osvežavanje ne uspe
@@ -208,24 +209,18 @@ export function CartView({ variant, showClosedNotice = true, onNavigate, onClose
   const showFreeProgress = !!quote && method === 'kurir' && quote.freeDeliveryRemaining !== null && freeOver !== null
   const freePct = quote && freeOver ? Math.min(100, Math.round((quote.subtotal / freeOver) * 100)) : 0
   const dim = stale || loading ? 'opacity-60' : ''
+  const goOn = notice ? 'Nastavi razgledanje' : 'Nastavi kupovinu'
 
   // ---- delovi ----
-  const closedNotice =
-    showClosedNotice && settings && !settings.storeOpen ? (
-      <div
-        role="status"
-        data-testid="cart-store-closed"
-        className="flex gap-3 rounded-2xl bg-honey-50 p-3.5 ring-1 ring-honey-200"
-      >
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-honey-700" aria-hidden="true" />
-        <div className="min-w-0 font-sans text-sm text-forest-900">
-          <p className="font-bold">Porudžbine trenutno ne primamo</p>
-          <p className="mt-0.5 text-forest-800/80">
-            {settings.closedMessage || 'Korpa vas čeka na ovom uređaju, pa možete da poručite kasnije.'}
-          </p>
-        </div>
+  const closedNotice = notice ? (
+    <div id={closedId} role="status" data-testid="cart-store-closed" className="flex items-center gap-3.5 rounded-[22px] bg-honey-50 p-3.5 ring-1 ring-honey-200">
+      {soon ? <Bow className="h-11 w-14 shrink-0" /> : <Clock className="h-6 w-6 shrink-0 text-honey-700" aria-hidden="true" />}
+      <div className="min-w-0 font-sans text-sm leading-snug text-forest-900">
+        <p className="font-extrabold">{soon ? 'Korpa vas čeka do otvaranja' : 'Porudžbine trenutno ne primamo'}</p>
+        <p className="mt-0.5 text-forest-800/80">{notice.text}</p>
       </div>
-    ) : null
+    </div>
+  ) : null
 
   const pickupNotice = showPickupNotice ? (
     <div className="rounded-2xl bg-honey-50 p-3.5 ring-1 ring-honey-200" data-testid="cart-pickup-only">
@@ -553,11 +548,11 @@ export function CartView({ variant, showClosedNotice = true, onNavigate, onClose
       <button
         type="button"
         disabled
-        aria-describedby={blockers.length ? blockersId : undefined}
+        aria-describedby={blockers.length ? blockersId : notice ? closedId : undefined}
         data-testid="cart-checkout-link"
         className={primaryDisabled}
       >
-        Nastavi na poručivanje
+        {soon ? 'Poručivanje uskoro' : 'Nastavi na poručivanje'}
       </button>
     ) : (
       <Link href={checkoutHref} {...linkProps} data-testid="cart-checkout-link" className={primaryButton}>
@@ -600,7 +595,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate, onClose
           {methodFieldset}
           {onClose ? (
             <button type="button" onClick={onClose} className={`${secondaryButton} w-full`}>
-              Nastavi kupovinu
+              {goOn}
             </button>
           ) : null}
         </div>
@@ -690,7 +685,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate, onClose
             href={SHOP_BASE}
             className="mt-3 flex min-h-[44px] items-center justify-center gap-2 font-sans text-sm font-bold text-leaf-700 hover:text-leaf-800"
           >
-            Nastavi kupovinu
+            {goOn}
           </Link>
         </aside>
       </div>

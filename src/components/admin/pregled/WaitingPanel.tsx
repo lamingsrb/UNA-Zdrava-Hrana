@@ -40,7 +40,10 @@ export function waitingRows(data: AdminStats, now: number): WaitingRow[] {
   const add = (urgent: boolean, key: string, icon: LucideIcon, title: string, detail: string, href: string) =>
     rows.push({ key, urgent, icon, title, detail, href })
 
-  if (alert('store_closed')) add(true, 'zatvorena', Store, 'Prodavnica je zatvorena', 'Kupci vide artikle, ali ne mogu da poruče.', '/admin/podesavanja')
+  if (alert('store_closed')) {
+    const soon = data.settings.closedReason === 'uskoro'
+    add(!soon, 'zatvorena', Store, soon ? 'Prodavnica još nije puštena u rad' : 'Prodavnica je zatvorena', 'Kupci vide artikle, ali ne mogu da poruče.', '/admin/podesavanja')
+  }
   if (alert('no_delivery_method')) add(true, 'isporuka', Truck, 'Nijedan način isporuke nije uključen', 'Uključite kurira ili preuzimanje u radnji.', '/admin/podesavanja')
   if (today.nova > 0) {
     const late = alert('nova_waiting')

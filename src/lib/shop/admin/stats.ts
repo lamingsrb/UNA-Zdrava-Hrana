@@ -4,7 +4,7 @@
 // vuče bazu. Konstante za klijent (periodi, nazivi) žive u src/components/admin/pregled/format.ts.
 import { readSettings } from '@/lib/shop/catalog'
 import { getSql, type ShopDb } from '@/lib/shop/db'
-import type { CategoryTone, DeliveryMethod, OrderStatus, Unit } from '@/lib/shop/types'
+import type { CategoryTone, ClosedReason, DeliveryMethod, OrderStatus, Unit } from '@/lib/shop/types'
 
 // ---------------------------------------------------------------- periodi
 
@@ -195,6 +195,7 @@ export interface TeamStats {
 
 export interface StatsSettings {
   storeOpen: boolean
+  closedReason: ClosedReason
   closedMessage: string | null
   announcement: string | null
   courierEnabled: boolean
@@ -891,6 +892,7 @@ export async function getAdminStats(period: StatsPeriod, db: ShopDb = getSql()):
 
   const settings: StatsSettings = {
     storeOpen: publicSettings.storeOpen,
+    closedReason: publicSettings.closedReason,
     closedMessage: textOrNull(publicSettings.closedMessage),
     announcement: textOrNull(publicSettings.announcement),
     courierEnabled: publicSettings.courierEnabled,

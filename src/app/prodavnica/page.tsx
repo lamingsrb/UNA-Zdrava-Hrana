@@ -16,6 +16,7 @@ import { UnavailablePage } from '@/components/shop/storefront/UnavailablePage'
 import { getCategories, getFacets, getPublicSettings, getShelves, listProducts, parseSort } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
 import { formatNumber } from '@/lib/shop/format'
+import { storeNotice } from '@/lib/shop/store-status'
 import { tagLabel } from '@/lib/shop/tags'
 import type { PublicCategory } from '@/lib/shop/types'
 import { CATEGORIES_URL, categoryUrl, SHOP_BASE } from '@/lib/shop/urls'
@@ -23,9 +24,9 @@ import { site } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
-const DESCRIPTION =
-  'Poručite online iz prodavnice zdrave hrane UNA u Kragujevcu: orašasti plodovi i čajevi na meru, med, ' +
-  'žitarice, suplementi i sve za kolače. Šaljemo širom Srbije, plaćanje pouzećem.'
+const RANGE = 'orašasti plodovi i čajevi na meru, med, žitarice, suplementi i sve za kolače.'
+const DESCRIPTION = `Poručite online iz prodavnice zdrave hrane UNA u Kragujevcu: ${RANGE} Šaljemo širom Srbije, plaćanje pouzećem.`
+const DESCRIPTION_SOON = `Razgledajte ponudu prodavnice zdrave hrane UNA iz Kragujevca: ${RANGE} Online poručivanje uskoro.`
 
 const pill = 'inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-sans text-sm font-bold transition-colors'
 
@@ -44,12 +45,14 @@ function listTitle(state: ListState): string {
 export async function generateMetadata({ searchParams }: ShopHomeProps): Promise<Metadata> {
   const state = readListState(searchParams)
   // strana „na kratkoj pauzi“ ne sme da zameni prodavnicu u pretraživaču
-  const running = isShopConfigured() && (await getPublicSettings().then(() => true, () => false))
-  if (!running) return { title: 'Online prodavnica', description: DESCRIPTION, robots: { index: false, follow: true } }
+  const settings = isShopConfigured() ? await getPublicSettings().catch(() => null) : null
+  if (!settings) return { title: 'Online prodavnica', description: DESCRIPTION, robots: { index: false, follow: true } }
+  const notice = storeNotice(settings)
+  const description = notice && notice.reason === 'uskoro' ? DESCRIPTION_SOON : DESCRIPTION
   if (state.q || state.akcije || state.oznaka || state.sort) {
     return {
       title: state.q ? `Pretraga: ${state.q}` : listTitle(state),
-      description: DESCRIPTION,
+      description,
       robots: { index: false, follow: true },
       alternates: { canonical: SHOP_BASE },
     }
@@ -58,9 +61,9 @@ export async function generateMetadata({ searchParams }: ShopHomeProps): Promise
   const title = !state.list ? 'Online prodavnica' : state.page > 1 ? `${listTitle(state)}, strana ${state.page}` : listTitle(state)
   return {
     title,
-    description: state.naMeru ? 'Orašasti plodovi, semenke, čajevi, začini i slatkiši na meru, od 100 grama.' : DESCRIPTION,
+    description: state.naMeru ? 'Orašasti plodovi, semenke, čajevi, začini i slatkiši na meru, od 100 grama.' : description,
     alternates: { canonical: url },
-    ...shopSocialMetadata({ title: `${title} | ${site.name}`, description: DESCRIPTION, url }),
+    ...shopSocialMetadata({ title: `${title} | ${site.name}`, description, url }),
   }
 }
 
@@ -107,6 +110,8 @@ async function Landing() {
     return <UnavailablePage />
   }
   const [settings, categories, shelves, facets] = data
+  const notice = storeNotice(settings)
+  const opening = notice !== null && notice.reason === 'uskoro'
   const total = categories.reduce((sum, c) => sum + c.productCount, 0)
   // vlasnikove akcije idu prve; ostalo redom kojim su police složene
   const ordered = shelves.filter((s) => s.key === 'akcije').concat(shelves.filter((s) => s.key !== 'akcije'))
@@ -117,7 +122,7 @@ async function Landing() {
       <StoreBanner settings={settings} className="mb-3" />
       {categories.length ? (
         <>
-          <ShopHero categories={categories} looseCount={facets.loose} />
+          <ShopHero categories={categories} looseCount={facets.loose} opening={opening} />
           <section aria-labelledby="kategorije-naslov" className="mt-5 lg:mt-10">
             <div className="flex items-center justify-between">
               <h2 id="kategorije-naslov" className="font-display text-xl font-semibold text-forest-900 lg:text-[26px]">
@@ -157,7 +162,7 @@ async function Landing() {
           testId="shop-catalog-empty"
         />
       )}
-      <TrustStrip settings={settings} className="mt-8 lg:mt-14" />
+      <TrustStrip settings={settings} title={opening ? 'Kad otvorimo' : undefined} className="mt-8 lg:mt-14" />
     </div>
   )
 }

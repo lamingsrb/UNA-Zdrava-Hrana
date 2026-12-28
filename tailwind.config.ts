@@ -94,6 +94,20 @@ const config: Config = {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(8px)' },
         },
+        // zlatna mašna dok prodavnica čeka otvaranje (OpeningRibbon)
+        'bow-in': {
+          '0%': { opacity: '0', transform: 'scale(0.4) rotate(-14deg)' },
+          '60%': { opacity: '1', transform: 'scale(1.08) rotate(4deg)' },
+          '100%': { opacity: '1', transform: 'none' },
+        },
+        'ribbon-sway': {
+          '0%, 100%': { transform: 'rotate(-3deg)' },
+          '50%': { transform: 'rotate(4deg)' },
+        },
+        'ribbon-shine': {
+          '0%, 72%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(500%)' },
+        },
       },
       animation: {
         marquee: 'marquee 36s linear infinite',
@@ -101,9 +115,14 @@ const config: Config = {
         'pulse-soft': 'pulse-soft 2.6s ease-in-out infinite',
         'hero-in': 'hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both',
         bob: 'bob 2.2s ease-in-out infinite',
+        'bow-in': 'bow-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both',
+        'ribbon-sway': 'ribbon-sway 5.2s ease-in-out infinite',
+        'ribbon-shine': 'ribbon-shine 7s ease-in-out infinite',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        ribbon: 'linear-gradient(180deg, #A87122 0%, #D9A53C 9%, #EDD493 30%, #F6E8C5 46%, #EDD493 62%, #D9A53C 90%, #A87122 100%)',
+        'ribbon-stitch': 'repeating-linear-gradient(90deg, rgb(134 87 30 / 0.6) 0 6px, transparent 6px 10px)',
       },
     },
   },

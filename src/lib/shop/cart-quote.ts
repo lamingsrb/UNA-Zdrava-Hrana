@@ -6,6 +6,7 @@ import { getProductsByIds, getPublicSettings } from './catalog'
 import { formatQty, formatRsd, roundQty, roundRsd } from './format'
 import type { DeliveryMethod, PublicProduct, PublicSettings } from './types'
 import { fitPieces, isPieceQuantity, pieceRules } from './piece-rules'
+import { orderRefusal } from './store-status'
 
 export const cartQuoteInputSchema = z
   .object({
@@ -200,7 +201,7 @@ export async function quoteCart(input: CartQuoteInput): Promise<CartQuote> {
 
   const blockers: string[] = []
   if (!settings.storeOpen) {
-    blockers.push(settings.closedMessage || 'Prodavnica trenutno ne prima porudžbine.')
+    blockers.push(orderRefusal(settings))
   }
   if (method === 'kurir' && !settings.courierEnabled) blockers.push('Dostava kurirom trenutno nije dostupna.')
   if (method === 'preuzimanje' && !settings.pickupEnabled) blockers.push('Lično preuzimanje trenutno nije dostupno.')

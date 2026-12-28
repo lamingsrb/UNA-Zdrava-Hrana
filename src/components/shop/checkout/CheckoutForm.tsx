@@ -14,6 +14,7 @@ import { setDeliveryChoice } from '@/components/shop/storefront/delivery-choice'
 import { apiGet, apiPost, errorMessage, fieldErrors, isAbortError, isShopApiError } from '@/lib/shop/api-client'
 import { clearCart, removeManyFromCart, setCartQuantity, useCart } from '@/lib/shop/cart-store'
 import { formatPhoneDisplay, formatRsd } from '@/lib/shop/format'
+import { storeNotice } from '@/lib/shop/store-status'
 import type { CustomerUser, DeliveryMethod, PublicSettings, Substitution } from '@/lib/shop/types'
 import { CART_URL, CHECKOUT_URL, orderTrackingPath, orderTrackingUrl } from '@/lib/shop/urls'
 import { site } from '@/lib/site'
@@ -426,15 +427,17 @@ export function CheckoutForm({ settings, initialMethod }: { settings: PublicSett
   // dok se obračun računa dugme čeka; posle greške ostaje aktivno i pokreće novi obračun
   const waitingForQuote = !quoteReady && !quoteError
   const showSecondPhone = secondPhone || Boolean(values.phone2)
+  // strana se ne otvara dok je zatvoreno; ovo je za kupca koga je zatvaranje zateklo na obrascu
+  const closed = storeNotice(live)
 
   return (
     <form ref={formRef} data-testid="checkout-form" noValidate onSubmit={onSubmit} aria-busy={submitting} className="relative">
-      {!live.storeOpen ? (
+      {closed ? (
         <div data-testid="checkout-store-closed" role="status" className="mb-4 flex items-start gap-3 rounded-[20px] bg-honey-100 p-4 font-sans text-[15px] leading-relaxed text-forest-900">
           <Clock className="mt-0.5 h-5 w-5 flex-none text-honey-700" aria-hidden="true" />
           <div>
-            <p className="font-bold">Online prodavnica trenutno ne prima porudžbine.</p>
-            {live.closedMessage ? <p>{live.closedMessage}</p> : null}
+            <p className="font-bold">{closed.title}</p>
+            <p>{closed.text}</p>
             <p>
               Možete nas pozvati na{' '}
               <a href={`tel:${phone.e164}`} className={LEGAL_LINK}>

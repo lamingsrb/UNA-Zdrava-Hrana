@@ -33,7 +33,7 @@ export default async function CartPage() {
       <StoreBanner settings={settings} className="mb-4" />
       <h1 className="font-display text-2xl font-semibold text-forest-900 lg:text-4xl">Korpa</h1>
       <div className="mt-4 lg:mt-6">
-        <CartView variant="page" showClosedNotice={false} />
+        <CartView variant="page" />
       </div>
     </div>
   )

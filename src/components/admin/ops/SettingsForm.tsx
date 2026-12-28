@@ -24,12 +24,15 @@ import {
 import { apiGet, apiPut, errorMessage, fieldErrors, isShopApiError } from '@/lib/shop/api-client'
 import type { AdminSettings } from '@/lib/shop/admin/ops-admin'
 import { deliveryFeeSentence, formatDateTime, formatRsd, plural, timeAgo } from '@/lib/shop/format'
+import { storeNotice } from '@/lib/shop/store-status'
+import type { ClosedReason } from '@/lib/shop/types'
 import { EASE_OUT } from './motion'
 
 type FeeMode = 'tariff' | 'fixed'
 
 interface FormState {
   storeOpen: boolean
+  closedReason: ClosedReason
   closedMessage: string
   announcement: string
   courierEnabled: boolean
@@ -52,6 +55,7 @@ interface FormState {
 
 interface SettingsPayload {
   storeOpen: boolean
+  closedReason: ClosedReason
   closedMessage: string | null
   announcement: string | null
   courierEnabled: boolean
@@ -96,7 +100,7 @@ const TERMS = ['courierName', 'deliveryTimeText', 'minOrder', 'orderCutoffText']
 
 function partOf(key: string): Part {
   if (key.indexOf('seller') === 0) return 'prodavac'
-  if (key === 'storeOpen' || key === 'closedMessage' || key === 'announcement') return 'prodavnica'
+  if (key === 'storeOpen' || key === 'closedReason' || key === 'closedMessage' || key === 'announcement') return 'prodavnica'
   return TERMS.indexOf(key) >= 0 ? 'rokovi' : 'dostava'
 }
 
@@ -170,6 +174,7 @@ function parseAmount(raw: string): number | null {
 function toForm(settings: AdminSettings): FormState {
   return {
     storeOpen: settings.storeOpen,
+    closedReason: settings.closedReason,
     closedMessage: settings.closedMessage || '',
     announcement: settings.announcement || '',
     courierEnabled: settings.courierEnabled,
@@ -211,6 +216,7 @@ function toPayload(form: FormState): SettingsPayload {
   const minOrder = parseAmount(form.minOrder)
   return {
     storeOpen: form.storeOpen,
+    closedReason: form.closedReason,
     closedMessage: textOrNull(form.closedMessage, true),
     announcement: textOrNull(form.announcement),
     courierEnabled: form.courierEnabled,
@@ -237,7 +243,8 @@ function snapshot(form: FormState): Record<string, string> {
     return value === null ? `?${raw.trim()}` : String(value)
   }
   return {
-    storeOpen: form.storeOpen ? '1' : '0',
+    // otvorena, uskoro ili pauza: jedna odluka vlasnika, pa se broji kao jedna izmena
+    storeOpen: form.storeOpen ? 'otvorena' : form.closedReason,
     closedMessage: collapseMultiline(form.closedMessage),
     announcement: collapse(form.announcement),
     courierEnabled: form.courierEnabled ? '1' : '0',
@@ -503,6 +510,10 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
     setAttempted(false)
   }
 
+  // ono što kupac čita kada vlasnik ne napiše svoju poruku
+  const usual = storeNotice({ storeOpen: false, closedReason: form.closedReason, closedMessage: null })
+  const usualMessage = usual ? usual.text : ''
+
   const reveal = {
     initial: reduce ? false : { height: 0, opacity: 0 },
     animate: { height: 'auto', opacity: 1 },
@@ -538,11 +549,36 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
             reduce={Boolean(reduce)}
             onToggle={() => update('storeOpen', !form.storeOpen)}
           />
+          <AnimatePresence initial={false}>
+            {form.storeOpen ? null : (
+              <motion.div key="reason" {...reveal} className="-mx-1 overflow-hidden px-1">
+                <fieldset className="mt-5 pb-1">
+                  <legend className={ADMIN.label}>Šta kupci vide</legend>
+                  <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                    <ChoiceCard
+                      name="settings-closed-reason"
+                      checked={form.closedReason === 'uskoro'}
+                      onSelect={() => update('closedReason', 'uskoro')}
+                      title="Uskoro otvaramo"
+                      description="Prodavnica još nije puštena u rad."
+                    />
+                    <ChoiceCard
+                      name="settings-closed-reason"
+                      checked={form.closedReason === 'pauza'}
+                      onSelect={() => update('closedReason', 'pauza')}
+                      title="Kratka pauza"
+                      description="Praznik, popis ili godišnji odmor."
+                    />
+                  </div>
+                </fieldset>
+              </motion.div>
+            )}
+          </AnimatePresence>
           <div className="mt-5 space-y-4">
             <Field
               label="Poruka kada je prodavnica zatvorena"
               htmlFor="settings-closed-message"
-              hint="Ako ostane prazno, kupci vide uobičajenu poruku."
+              hint={`Ako ostane prazno, piše: „${usualMessage}”`}
               error={errors.closedMessage || null}
               aside={<CharCount value={form.closedMessage} max={MAX_LEN.closedMessage} />}
             >

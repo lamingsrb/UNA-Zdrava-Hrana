@@ -147,6 +147,7 @@ export function auditActionLabel(action: string, entity?: string | null): string
 
 const FIELD_LABELS: Record<string, string> = {
   storeOpen: 'Prodavnica otvorena',
+  closedReason: 'Šta kupci vide dok je zatvoreno',
   closedMessage: 'Poruka kada je zatvoreno',
   announcement: 'Obaveštenje',
   courierEnabled: 'Dostava kurirom',

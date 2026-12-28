@@ -32,6 +32,7 @@ import type {
   Unit,
 } from './types'
 import { isPieceQuantity, pieceRules } from './piece-rules'
+import { orderRefusal } from './store-status'
 
 /** Posle ovoliko dana od završetka link za praćenje više ne pokazuje adresu, telefon i e-mail. */
 const REDACT_AFTER_DAYS = 30
@@ -443,7 +444,7 @@ export async function createOrder(
 
     const settings = await readSettings(tx)
     if (!settings.storeOpen && !byPhone) {
-      throw new ShopError('STORE_CLOSED', 409, settings.closedMessage || ERROR_MESSAGES.STORE_CLOSED)
+      throw new ShopError('STORE_CLOSED', 409, orderRefusal(settings))
     }
     const method = input.deliveryMethod
     const pickup = method === 'preuzimanje'

@@ -1,10 +1,13 @@
-// Porudžbina: serverska strana čita aktuelna podešavanja (bez keša), a sav rad radi CheckoutForm.
+// Porudžbina: serverska strana čita aktuelna podešavanja (bez keša), a sav rad radi CheckoutForm. Dok
+// prodavnica ne prima porudžbine, umesto obrasca stoji StoreClosed.
 import type { Metadata } from 'next'
 import { CheckoutForm } from '@/components/shop/checkout/CheckoutForm'
 import { parseDeliveryMethod, pickInitialMethod } from '@/components/shop/checkout/checkout-helpers'
+import { StoreClosed } from '@/components/shop/checkout/StoreClosed'
 import { ShopUnavailable } from '@/components/shop/ui/ShopUnavailable'
 import { readSettings } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
+import { storeNotice } from '@/lib/shop/store-status'
 import type { PublicSettings } from '@/lib/shop/types'
 import { CHECKOUT_URL } from '@/lib/shop/urls'
 
@@ -33,6 +36,14 @@ export default async function CheckoutPage({
   searchParams: { [key: string]: string | string[] | undefined }
 }) {
   const settings = await loadSettings()
+  const notice = settings ? storeNotice(settings) : null
+  if (notice) {
+    return (
+      <div className="container-shop pb-10 pt-5 lg:pb-16 lg:pt-12">
+        <StoreClosed notice={notice} />
+      </div>
+    )
+  }
 
   return (
     <div className="container-shop pb-8 pt-4 lg:pb-16 lg:pt-8">

@@ -118,7 +118,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div className="container-shop pb-16 lg:pb-0 lg:pt-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString([productJsonLd(product, sku, product.barcode), breadcrumbJsonLd(crumbs, productUrl(product.slug))]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString([productJsonLd(product, sku, product.barcode, settings.storeOpen), breadcrumbJsonLd(crumbs, productUrl(product.slug))]) }} />
       <Breadcrumbs items={crumbs} className="hidden lg:block" />
 
       <div

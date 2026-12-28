@@ -702,6 +702,7 @@ interface AdminSettingsRow extends SettingsRow {
 /** Polja koja vlasnik menja (redosled = redosled u dnevniku izmena). */
 export const EDITABLE_SETTINGS_KEYS = [
   'storeOpen',
+  'closedReason',
   'closedMessage',
   'announcement',
   'courierEnabled',
@@ -725,6 +726,7 @@ export type EditableSettingsKey = (typeof EDITABLE_SETTINGS_KEYS)[number]
 /** Za ove ključeve dnevnik pamti i staru i novu vrednost (ostalo samo naziv polja). */
 const TRACKED_VALUE_KEYS: EditableSettingsKey[] = [
   'storeOpen',
+  'closedReason',
   'courierEnabled',
   'pickupEnabled',
   'deliveryFee',
@@ -789,6 +791,8 @@ const sellerEmailField = z
 export const settingsUpdateSchema = z
   .object({
     storeOpen: z.boolean({ required_error: 'Izaberite da li je prodavnica otvorena.' }),
+    /** izostavljeno = ostaje kako je */
+    closedReason: z.enum(['uskoro', 'pauza'], { invalid_type_error: 'Izaberite šta kupci vide.' }).optional(),
     closedMessage: optionalSettingText(300, 'Poruka kada je prodavnica zatvorena', true),
     announcement: optionalSettingText(300, 'Obaveštenje'),
     courierEnabled: z.boolean({ required_error: 'Izaberite da li je dostava kurirom uključena.' }),
@@ -834,7 +838,7 @@ function mapAdminSettings(row: AdminSettingsRow): AdminSettings {
 
 export async function getAdminSettings(db: ShopDb = getSql()): Promise<AdminSettings> {
   const rows = await db<AdminSettingsRow[]>`
-    select s.store_open, s.closed_message, s.announcement, s.min_order, s.courier_enabled, s.pickup_enabled,
+    select s.store_open, s.closed_reason, s.closed_message, s.announcement, s.min_order, s.courier_enabled, s.pickup_enabled,
            s.delivery_fee, s.free_delivery_over, s.courier_name, s.delivery_time_text, s.order_cutoff_text,
            s.seller_name, s.seller_pib, s.seller_mb, s.seller_address, s.seller_email, s.seller_phone,
            s.updated_at, u.display_name as updated_by_name
@@ -853,7 +857,7 @@ export async function getAdminSettings(db: ShopDb = getSql()): Promise<AdminSett
 export async function updateAdminSettings(actor: StaffUser, input: SettingsUpdateInput): Promise<AdminSettings> {
   const changedAny = await withTransaction(async (tx) => {
     const rows = await tx<AdminSettingsRow[]>`
-      select store_open, closed_message, announcement, min_order, courier_enabled, pickup_enabled,
+      select store_open, closed_reason, closed_message, announcement, min_order, courier_enabled, pickup_enabled,
              delivery_fee, free_delivery_over, courier_name, delivery_time_text, order_cutoff_text,
              seller_name, seller_pib, seller_mb, seller_address, seller_email, seller_phone,
              updated_at, null::text as updated_by_name
@@ -877,6 +881,8 @@ export async function updateAdminSettings(actor: StaffUser, input: SettingsUpdat
 
     const next: Pick<PublicSettings, EditableSettingsKey> = {
       storeOpen: input.storeOpen,
+      // otvorena prodavnica je puštena u rad, pa je svako sledeće zatvaranje pauza
+      closedReason: input.storeOpen ? 'pauza' : input.closedReason || current.closedReason,
       closedMessage: input.closedMessage,
       announcement: input.announcement,
       courierEnabled: input.courierEnabled,
@@ -908,6 +914,7 @@ export async function updateAdminSettings(actor: StaffUser, input: SettingsUpdat
     await tx`
       update shop.settings set
         store_open = ${next.storeOpen},
+        closed_reason = ${next.closedReason},
         closed_message = ${next.closedMessage},
         announcement = ${next.announcement},
         min_order = ${next.minOrder},

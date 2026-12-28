@@ -31,7 +31,8 @@ function noticeText(notice: Notice): string {
   return `Dodato u korpu: ${notice.product.name}, ${formatQty(notice.quantity, notice.product.unit)}.`
 }
 
-export function CartAddedNotice() {
+/** waiting = porudžbine se trenutno ne primaju, pa korpa samo čuva izbor */
+export function CartAddedNotice({ waiting = false }: { waiting?: boolean }) {
   const [notice, setNotice] = useState<Notice | null>(null)
   const [paused, setPaused] = useState(false)
   const [spoken, setSpoken] = useState('')
@@ -109,7 +110,7 @@ export function CartAddedNotice() {
               <div className="min-w-0 flex-1">
                 <p className="flex items-center gap-1.5 font-sans text-xs font-bold text-leaf-200">
                   <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-                  U korpi
+                  {waiting ? 'Sačuvano u korpi' : 'U korpi'}
                 </p>
                 {notice.product ? (
                   <p className="mt-0.5 truncate font-sans text-sm font-bold">
