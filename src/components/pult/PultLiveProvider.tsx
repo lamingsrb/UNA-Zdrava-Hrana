@@ -55,6 +55,10 @@ const HIDDEN_MS = 30000
 const FRESH_MS = 30000
 /** tabla je skoro poslala ceo spisak novih — tada sopstveni krug preskačemo */
 const BOARD_FEED_MS = 8000
+/** dok porudžbinu niko ne preuzme, zvono se ponavlja (samo u radno vreme, da tablet ne zvoni noću) */
+const REMIND_MS = 45000
+const REMIND_FROM_HOUR = 7
+const REMIND_TO_HOUR = 22
 const TITLE_PREFIX = /^\(\d+\)\s/
 const GESTURE_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']
 
@@ -90,6 +94,19 @@ export function useServerNow(intervalMs = 30000): number | null {
   return now
 }
 
+function belgradeHour(): number {
+  try {
+    const text = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Belgrade', hour: '2-digit', hour12: false }).format(new Date())
+    return Number(text)
+  } catch {
+    return new Date().getHours()
+  }
+}
+
+interface ScreenLock {
+  release: () => Promise<void>
+}
+
 function readPermission(): NotifyPermission {
   if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported'
   try {
@@ -108,7 +125,8 @@ function sameCounts(a: StaffOrderCounts, b: StaffOrderCounts): boolean {
     a.isporucena === b.isporucena &&
     a.vracena === b.vracena &&
     a.otkazana === b.otkazana &&
-    a.aktivne === b.aktivne
+    a.aktivne === b.aktivne &&
+    a.zaKurira === b.zaKurira
   )
 }
 
@@ -345,6 +363,41 @@ export function PultLiveProvider({ children }: { children: ReactNode }) {
       if (document.title !== base) document.title = base
     }
   }, [novaCount])
+
+  // ---------- ponavljanje zvona i budan ekran ----------
+  useEffect(() => {
+    if (!soundEnabled || !novaCount) return
+    const timer = window.setInterval(() => {
+      const hour = belgradeHour()
+      if (hour < REMIND_FROM_HOUR || hour >= REMIND_TO_HOUR) return
+      if (chimeRef.current) chimeRef.current.play()
+    }, REMIND_MS)
+    return () => window.clearInterval(timer)
+  }, [soundEnabled, novaCount])
+
+  // tablet na pultu ne sme da zaspi: uspavan ekran ne osvežava porudžbine i ne zvoni
+  useEffect(() => {
+    if (!soundEnabled) return
+    const nav = navigator as unknown as { wakeLock?: { request: (type: 'screen') => Promise<ScreenLock> } }
+    if (!nav.wakeLock) return
+    const api = nav.wakeLock
+    let stopped = false
+    let lock: ScreenLock | null = null
+    const hold = () => {
+      if (document.visibilityState !== 'visible') return
+      api.request('screen').then((next) => {
+        if (stopped) next.release().catch(noop)
+        else lock = next
+      }, noop)
+    }
+    hold()
+    document.addEventListener('visibilitychange', hold)
+    return () => {
+      stopped = true
+      document.removeEventListener('visibilitychange', hold)
+      if (lock) lock.release().catch(noop)
+    }
+  }, [soundEnabled])
 
   // ---------- zvuk ----------
   useEffect(() => {

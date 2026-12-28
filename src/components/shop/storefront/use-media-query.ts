@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react'
 
 export const WIDE_QUERY = '(min-width: 640px)'
+/** od ove širine prodavnica ima zaglavlje sa menijem umesto donje trake */
+export const DESKTOP_QUERY = '(min-width: 1024px)'
 
 export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(false)

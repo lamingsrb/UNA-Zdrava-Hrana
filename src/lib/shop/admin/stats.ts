@@ -88,6 +88,22 @@ export interface TodayStats {
   uPripremi: number
   spakovanaKurir: number
   spakovanaPreuzimanje: number
+  /** predato kuriru, kupac još nije preuzeo */
+  naPutu: number
+}
+
+/** Novac i poslovi koji čekaju vlasnika. */
+export interface OwnerStats {
+  /** isporučeno pouzećem, a novac još nije legao na račun */
+  codOpen: number
+  codOverdue: number
+  codOverdueCount: number
+  /** paketi koje Pošta nije primila ili se vraćaju */
+  shipmentProblems: number
+  claimsOpen: number
+  claimsLate: number
+  priceReviews: number
+  productRequests: number
 }
 
 export interface TopProduct {
@@ -219,6 +235,7 @@ export interface AdminStats {
   series: StatsSeriesPoint[]
   pipeline: PipelineCounts
   today: TodayStats
+  owner: OwnerStats
   /** [dan u nedelji 0 = ponedeljak … 6 = nedelja][sat 0–23] = broj porudžbina u periodu */
   heatmap: number[][]
   topProducts: { byRevenue: TopProduct[]; byQuantity: TopProduct[] }
@@ -622,6 +639,14 @@ interface OperationsRow {
   poslata: number
   today_orders: number
   today_revenue: number
+  cod_open: number
+  cod_overdue: number
+  cod_overdue_count: number
+  shipment_problems: number
+  claims_open: number
+  claims_late: number
+  price_reviews: number
+  product_requests: number
   nova_stale: number
   nova_stale_since: Date | null
   packed_stale: number
@@ -634,7 +659,8 @@ interface OperationsRow {
 async function queryOperations(sql: ShopDb): Promise<OperationsRow | undefined> {
   const rows = await sql<OperationsRow[]>`
     with t as (
-      select ((now() at time zone 'Europe/Belgrade')::date)::timestamp at time zone 'Europe/Belgrade' as today_start
+      select ((now() at time zone 'Europe/Belgrade')::date)::timestamp at time zone 'Europe/Belgrade' as today_start,
+             now() - make_interval(days => (select cod_due_days from shop.shipping_settings where id)) as cod_limit
     )
     select
       (count(*) filter (where o.status = 'nova'))::int as nova,
@@ -645,6 +671,22 @@ async function queryOperations(sql: ShopDb): Promise<OperationsRow | undefined> 
       (count(*) filter (where o.status = 'poslata'))::int as poslata,
       (count(*) filter (where o.created_at >= t.today_start and o.status not in ('otkazana', 'vracena')))::int as today_orders,
       coalesce(sum(o.subtotal) filter (where o.created_at >= t.today_start and o.status not in ('otkazana', 'vracena')), 0)::float8 as today_revenue,
+      coalesce(sum(o.total) filter (where o.status = 'isporucena' and o.payment_method = 'pouzece' and o.cod_paid_at is null), 0)::float8 as cod_open,
+      coalesce(sum(o.total) filter (
+        where o.status = 'isporucena' and o.payment_method = 'pouzece' and o.cod_paid_at is null and o.delivered_at < t.cod_limit
+      ), 0)::float8 as cod_overdue,
+      (count(*) filter (
+        where o.status = 'isporucena' and o.payment_method = 'pouzece' and o.cod_paid_at is null and o.delivered_at < t.cod_limit
+      ))::int as cod_overdue_count,
+      (select count(*) from shop.shipments s join shop.orders so on so.id = s.order_id
+        where so.status in ('spakovana', 'poslata') and (s.state in ('failed', 'review') or (s.returned and so.status = 'poslata')))::int as shipment_problems,
+      (select count(*) from shop.claims where status in ('otvorena', 'odgovoreno'))::int as claims_open,
+      (select count(*) from shop.claims
+        where (status = 'otvorena' and received_at < now() - interval '8 days')
+           or (status = 'odgovoreno' and received_at < now() - interval '15 days'))::int as claims_late,
+      (select count(*) from shop.price_reviews r join shop.products p on p.id = r.product_id
+        where r.dismissed_at is null and r.pos_price <> p.price)::int as price_reviews,
+      (select count(distinct product_id) from shop.product_requests where handled_at is null)::int as product_requests,
       (count(*) filter (where o.status = 'nova' and o.created_at < now() - interval '30 minutes'))::int as nova_stale,
       min(o.created_at) filter (where o.status = 'nova' and o.created_at < now() - interval '30 minutes') as nova_stale_since,
       (count(*) filter (
@@ -937,6 +979,17 @@ export async function getAdminStats(period: StatsPeriod, db: ShopDb = getSql()):
       uPripremi: ops ? num(ops.u_pripremi) : 0,
       spakovanaKurir: ops ? num(ops.spakovana_kurir) : 0,
       spakovanaPreuzimanje: ops ? num(ops.spakovana_preuzimanje) : 0,
+      naPutu: ops ? num(ops.poslata) : 0,
+    },
+    owner: {
+      codOpen: ops ? Math.round(num(ops.cod_open)) : 0,
+      codOverdue: ops ? Math.round(num(ops.cod_overdue)) : 0,
+      codOverdueCount: ops ? num(ops.cod_overdue_count) : 0,
+      shipmentProblems: ops ? num(ops.shipment_problems) : 0,
+      claimsOpen: ops ? num(ops.claims_open) : 0,
+      claimsLate: ops ? num(ops.claims_late) : 0,
+      priceReviews: ops ? num(ops.price_reviews) : 0,
+      productRequests: ops ? num(ops.product_requests) : 0,
     },
     heatmap: buildHeatmap(breakdowns ? breakdowns.heatmap : null),
     topProducts: { byRevenue, byQuantity },

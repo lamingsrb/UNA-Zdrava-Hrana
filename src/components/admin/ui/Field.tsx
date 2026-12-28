@@ -32,12 +32,12 @@ export function Field({ label, htmlFor, hint, error, required, aside, className 
         <label htmlFor={htmlFor} className={ADMIN.label}>
           {label}
           {required ? (
-            <span className="ml-0.5 text-honey-300" aria-hidden="true">
+            <span className="ml-0.5 text-honey-800" aria-hidden="true">
               *
             </span>
           ) : null}
         </label>
-        {aside ? <span className="text-xs text-cream-200/45">{aside}</span> : null}
+        {aside ? <span className="text-xs text-forest-900/60">{aside}</span> : null}
       </div>
       {children}
       {error ? (
@@ -75,13 +75,13 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
   return (
     <div className="relative">
       {leading ? (
-        <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-cream-200/45">
+        <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-forest-900/60">
           {leading}
         </span>
       ) : null}
       {input}
       {trailing ? (
-        <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-xs font-semibold text-cream-200/50">
+        <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-xs font-semibold text-forest-900/60">
           {trailing}
         </span>
       ) : null}
@@ -122,13 +122,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
       <select
         ref={ref}
         aria-invalid={invalid || undefined}
-        className={`${ADMIN.input} cursor-pointer appearance-none pr-10 [&>option]:bg-forest-900 [&>option]:text-cream-50 ${invalid ? ADMIN.inputInvalid : ''} ${className}`}
+        className={`${ADMIN.input} cursor-pointer appearance-none pr-10 [&>option]:bg-white [&>option]:text-forest-900 ${invalid ? ADMIN.inputInvalid : ''} ${className}`}
         {...rest}
       >
         {children}
       </select>
       <ChevronDown
-        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cream-200/50"
+        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-forest-900/60"
         aria-hidden="true"
       />
     </div>
@@ -163,12 +163,12 @@ export function Toggle({ checked, onChange, label, description, ariaLabel, disab
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${ADMIN.focus} ${
-        checked ? 'bg-leaf-400' : 'bg-cream-100/15'
+        checked ? 'bg-leaf-600' : 'bg-forest-900/[0.12]'
       }`}
     >
       <span
         aria-hidden="true"
-        className={`inline-block h-5 w-5 rounded-full bg-cream-50 shadow-[0_2px_6px_rgb(0_0_0/0.35)] transition-transform duration-200 ease-out ${
+        className={`inline-block h-5 w-5 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.35)] transition-transform duration-200 ease-out ${
           checked ? 'translate-x-[22px]' : 'translate-x-0.5'
         }`}
       />
@@ -178,11 +178,11 @@ export function Toggle({ checked, onChange, label, description, ariaLabel, disab
   return (
     <div className={`flex items-start justify-between gap-4 ${className}`}>
       <div className="min-w-0">
-        <label htmlFor={switchId} className="block cursor-pointer text-sm font-semibold text-cream-50">
+        <label htmlFor={switchId} className="block cursor-pointer text-sm font-semibold text-forest-900">
           {label}
         </label>
         {description ? (
-          <p id={descId} className="mt-0.5 text-xs leading-relaxed text-cream-200/55">
+          <p id={descId} className="mt-0.5 text-xs leading-relaxed text-forest-900/60">
             {description}
           </p>
         ) : null}
@@ -209,12 +209,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         ref={ref}
         id={inputId}
         type="checkbox"
-        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-leaf-400"
+        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-leaf-700"
         {...rest}
       />
       <span className="min-w-0">
-        <span className="block text-sm font-semibold text-cream-50">{label}</span>
-        {description ? <span className="mt-0.5 block text-xs text-cream-200/55">{description}</span> : null}
+        <span className="block text-sm font-semibold text-forest-900">{label}</span>
+        {description ? <span className="mt-0.5 block text-xs text-forest-900/60">{description}</span> : null}
       </span>
     </label>
   )

@@ -1,46 +1,37 @@
 'use client'
 
-// Kontrolna tabla — lista svih porudžbina: statusi sa brojevima, pretraga, način isporuke, period,
-// najnovije prve, "Učitaj još". Podaci: GET /api/pult/porudzbine (isti API kao Pult).
+// Kontrolna tabla: sve porudžbine. Koraci sa brojevima, pretraga, način isporuke i period; najnovije prve.
+// Podaci: GET /api/pult/porudzbine (isti API kao Pult), izvoz za knjigovođu: GET /api/admin/izvoz.
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AlertCircle, ChevronRight, Download, MessageCircle, Phone, RefreshCw, Scale, ShoppingBag, Store, Truck } from 'lucide-react'
 import Link from 'next/link'
-import { motion, useReducedMotion } from 'framer-motion'
-import {
-  AlertCircle,
-  ChevronRight,
-  Clock,
-  MessageCircle,
-  PackageCheck,
-  RefreshCw,
-  Scale,
-  ShoppingBag,
-  Store,
-  Truck,
-  User,
-  X,
-} from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { handleSessionError } from '@/components/admin/ui/session'
 import {
   ADMIN,
   AdminPageHeader,
   Button,
-  Chip,
   EmptyState,
+  Field,
   IconButton,
+  Modal,
   SearchInput,
   SegmentedControl,
+  Select,
   SkeletonRows,
+  TextInput,
   buttonClasses,
   useDebouncedValue,
   useToast,
   type SegmentOption,
 } from '@/components/admin/ui'
+import { handleSessionError } from '@/components/admin/ui/session'
+import { orderStage } from '@/components/pult/OrderCard'
+import { PULT_NEW_ORDER } from '@/components/pult/shared'
 import { StatusBadge } from '@/components/shop/ui/StatusBadge'
 import { apiGet, errorMessage, isAbortError, withQuery } from '@/lib/shop/api-client'
-import { formatDate, formatDateTime, formatNumber, formatRsd, orderCodeLabel, plural, timeAgo } from '@/lib/shop/format'
+import { formatDateTime, formatNumber, formatRsd, itemsLabel, orderCodeLabel, plural, timeAgo } from '@/lib/shop/format'
 import { ORDER_STATUSES, STATUS_META } from '@/lib/shop/order-status'
 import type { DeliveryMethod, StaffOrderCounts, StaffOrderListItem } from '@/lib/shop/types'
-import { itemMotion } from './motion'
 import {
   ORDERS_PAGE_PATH,
   hasExtraFilters,
@@ -61,6 +52,7 @@ interface OrdersResponse {
 }
 
 type MethodFilter = 'sve' | DeliveryMethod
+type PeriodKey = 'sve' | 'danas' | 'juce' | 'sedam' | 'mesec' | 'prosli' | 'dani'
 
 function fetchOrders(filters: OrderFilters, offset: number, limit: number, signal?: AbortSignal) {
   return apiGet<OrdersResponse>(withQuery('/api/pult/porudzbine', orderApiParams(filters, offset, limit)), signal)
@@ -72,33 +64,53 @@ function mergeOrders(current: StaffOrderListItem[], next: StaffOrderListItem[]):
   return current.concat(next.filter((order) => !seen[order.id]))
 }
 
-function todayLocal(): string {
+/** GGGG-MM-DD u vremenu uređaja, pomeren za dati broj dana. */
+function localDay(shift = 0): string {
+  const d = new Date()
+  d.setDate(d.getDate() + shift)
+  return isoDay(d)
+}
+
+function isoDay(d: Date): string {
+  return `${d.getFullYear()}-${('0' + (d.getMonth() + 1)).slice(-2)}-${('0' + d.getDate()).slice(-2)}`
+}
+
+function monthRange(shift: number): { from: string; to: string } {
   const now = new Date()
-  const month = ('0' + (now.getMonth() + 1)).slice(-2)
-  const day = ('0' + now.getDate()).slice(-2)
-  return `${now.getFullYear()}-${month}-${day}`
+  const last = new Date(now.getFullYear(), now.getMonth() + shift + 1, 0)
+  return { from: isoDay(new Date(now.getFullYear(), now.getMonth() + shift, 1)), to: shift === 0 ? localDay() : isoDay(last) }
+}
+
+function periodRange(key: PeriodKey): { from: string | null; to: string | null } {
+  if (key === 'danas') return { from: localDay(), to: localDay() }
+  if (key === 'juce') return { from: localDay(-1), to: localDay(-1) }
+  if (key === 'sedam') return { from: localDay(-6), to: localDay() }
+  if (key === 'mesec') return monthRange(0)
+  if (key === 'prosli') return monthRange(-1)
+  return { from: null, to: null }
+}
+
+function periodOf(from: string | null, to: string | null): PeriodKey {
+  if (!from && !to) return 'sve'
+  const keys: PeriodKey[] = ['danas', 'juce', 'sedam', 'mesec', 'prosli']
+  for (const key of keys) {
+    const range = periodRange(key)
+    if (range.from === from && range.to === to) return key
+  }
+  return 'dani'
 }
 
 function emptyCopy(filters: OrderFilters): { title: string; description: string } {
   if (hasExtraFilters(filters)) {
-    return {
-      title: 'Nema porudžbina za ove filtere',
-      description: 'Proverite pretragu, način isporuke i period ili poništite filtere.',
-    }
+    return { title: 'Ništa ne odgovara izboru', description: 'Promenite pretragu, način isporuke ili period.' }
   }
   if (filters.status === 'aktivne') {
-    return {
-      title: 'Nema aktivnih porudžbina',
-      description: 'Sve je obrađeno. Nove porudžbine se pojavljuju ovde čim stignu.',
-    }
+    return { title: 'Sve je obrađeno', description: 'Nova porudžbina se pojavljuje ovde čim stigne.' }
   }
   if (filters.status === 'sve') {
     return { title: 'Još nema porudžbina', description: 'Prva porudžbina iz prodavnice pojaviće se ovde.' }
   }
-  return {
-    title: `Nema porudžbina sa statusom „${STATUS_META[filters.status].label}“`,
-    description: 'Izaberite drugi status iznad liste.',
-  }
+  return { title: `Nema porudžbina u koraku „${STATUS_META[filters.status].label}“`, description: 'Izaberite drugi korak iznad spiska.' }
 }
 
 export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }) {
@@ -109,6 +121,7 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
   const [method, setMethod] = useState<DeliveryMethod | null>(initialFilters.method)
   const [from, setFrom] = useState<string | null>(initialFilters.from)
   const [to, setTo] = useState<string | null>(initialFilters.to)
+  const [period, setPeriod] = useState<PeriodKey>(initialFilters.from || initialFilters.to ? 'dani' : 'sve')
   const [qInput, setQInput] = useState(initialFilters.q)
   const debouncedQ = useDebouncedValue(qInput.replace(/\s+/g, ' ').trim().slice(0, 80), 300)
 
@@ -126,9 +139,9 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
   const [loading, setLoading] = useState(true)
   const [loadingMore, setLoadingMore] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
-  const [updatedAt, setUpdatedAt] = useState<number | null>(null)
-  const [now, setNow] = useState(() => Date.now())
-  const [today, setToday] = useState<string | null>(null)
+  const [exportOpen, setExportOpen] = useState(false)
+  // vreme se zna tek u pregledaču: na serveru bi ispis bio drugačiji
+  const [now, setNow] = useState<number | null>(null)
 
   const filtersRef = useRef(filters)
   filtersRef.current = filters
@@ -141,10 +154,11 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
   const busyRef = useRef(false)
 
   useEffect(() => {
-    setToday(todayLocal())
-  }, [])
+    setNow(Date.now())
+    setPeriod(periodOf(initialFilters.from, initialFilters.to))
+  }, [initialFilters])
 
-  // prva strana za trenutne filtere
+  // prva strana za izabrane filtere
   useEffect(() => {
     const controller = new AbortController()
     const key = filterKey
@@ -157,7 +171,6 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
         setLoadedKey(key)
         setHasMore(res.orders.length === PAGE_SIZE)
         setCounts(res.counts)
-        setUpdatedAt(Date.now())
         setNow(Date.now())
         setLoading(false)
       })
@@ -170,8 +183,7 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
     return () => controller.abort()
   }, [filterKey])
 
-  // adresa stranice prati filtere (bez novog učitavanja stranice). Pretraga (ime, e-mail, telefon kupca) ne
-  // ide u adresu: ne sme da ostane u istoriji pregledača ni u povratnoj adresi posle ponovne prijave.
+  // Adresa stranice prati izbor. Pretraga (ime, telefon kupca) ne ide u adresu, da ne ostane u istoriji pregledača.
   const urlKey = orderFiltersSearch({ ...filters, q: '' })
   useEffect(() => {
     const target = ORDERS_PAGE_PATH + urlKey
@@ -195,12 +207,11 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
         setOrders(res.orders)
         setHasMore(res.orders.length === limit)
         setCounts(res.counts)
-        setUpdatedAt(Date.now())
         setError(null)
       } catch (err) {
-        // istekla prijava u pozadinskom osvežavanju: na prijavu, umesto da lista i broj novih tiho stoje
+        // istekla prijava u pozadinskom osvežavanju vodi na prijavu, umesto da spisak tiho stoji
         if (handleSessionError(err)) return
-        if (manual) toast.error('Lista nije osvežena', errorMessage(err, 'Pokušajte ponovo za trenutak.'))
+        if (manual) toast.error('Spisak nije osvežen', errorMessage(err, 'Pokušajte ponovo za trenutak.'))
       } finally {
         busyRef.current = false
         setRefreshing(false)
@@ -211,20 +222,15 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
   )
 
   useEffect(() => {
-    const tick = window.setInterval(() => {
+    const wake = () => {
       setNow(Date.now())
       if (document.visibilityState === 'visible') void refresh(false)
-    }, REFRESH_MS)
-    const onVisible = () => {
-      if (document.visibilityState === 'visible') {
-        setNow(Date.now())
-        void refresh(false)
-      }
     }
-    document.addEventListener('visibilitychange', onVisible)
+    const tick = window.setInterval(wake, REFRESH_MS)
+    document.addEventListener('visibilitychange', wake)
     return () => {
       window.clearInterval(tick)
-      document.removeEventListener('visibilitychange', onVisible)
+      document.removeEventListener('visibilitychange', wake)
     }
   }, [refresh])
 
@@ -240,57 +246,59 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
       setHasMore(res.orders.length === PAGE_SIZE)
       setCounts(res.counts)
     } catch (err) {
-      toast.error('Nisu učitane starije porudžbine', errorMessage(err, 'Pokušajte ponovo.'))
+      toast.error('Starije porudžbine nisu učitane', errorMessage(err, 'Pokušajte ponovo.'))
     } finally {
       busyRef.current = false
       setLoadingMore(false)
     }
   }
 
+  const choosePeriod = (key: PeriodKey) => {
+    setPeriod(key)
+    if (key === 'dani') return
+    const range = periodRange(key)
+    setFrom(range.from)
+    setTo(range.to)
+  }
+
   const resetFilters = () => {
     setQInput('')
     setMethod(null)
-    setFrom(null)
-    setTo(null)
+    choosePeriod('sve')
   }
-
-  const sumAll = counts
-    ? ORDER_STATUSES.reduce((sum, s) => sum + (counts[s] || 0), 0)
-    : null
 
   const statusOptions: SegmentOption<OrderStatusFilter>[] = [
     { value: 'aktivne', label: 'Aktivne', count: counts ? counts.aktivne : null },
   ]
-  for (const s of ORDER_STATUSES) {
-    statusOptions.push({ value: s, label: STATUS_META[s].label, count: counts ? counts[s] : null })
-  }
-  statusOptions.push({ value: 'sve', label: 'Sve', count: sumAll })
-
-  const methodOptions: SegmentOption<MethodFilter>[] = [
-    { value: 'sve', label: 'Svi načini' },
-    { value: 'kurir', label: 'Kurir', icon: <Truck aria-hidden="true" /> },
-    { value: 'preuzimanje', label: 'Preuzimanje', icon: <Store aria-hidden="true" /> },
-  ]
+  for (const s of ORDER_STATUSES) statusOptions.push({ value: s, label: STATUS_META[s].label, count: counts ? counts[s] : null })
+  statusOptions.push({
+    value: 'sve',
+    label: 'Sve',
+    count: counts ? ORDER_STATUSES.reduce((sum, s) => sum + (counts[s] || 0), 0) : null,
+  })
 
   const showList = orders.length > 0
   const stale = loading && loadedKey !== filterKey
   const empty = emptyCopy(filters)
-  const extra = hasExtraFilters({ status, q: qInput.trim(), method, from, to })
 
   return (
     <>
       <AdminPageHeader
-        eyebrow="Prodaja"
         title="Porudžbine"
-        description="Sve porudžbine prodavnice — od prijema do isporuke. Pakovanje se radi u Pultu."
         actions={
           <>
-            <Link href="/pult" className={buttonClasses('secondary', 'md')}>
-              <PackageCheck className="h-4 w-4" aria-hidden="true" />
-              Otvori Pult
+            <Link href={PULT_NEW_ORDER} className={buttonClasses('secondary', 'md')}>
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Nova telefonom
             </Link>
             <IconButton
-              label="Osveži listu"
+              label="Izvoz za knjigovođu"
+              variant="secondary"
+              onClick={() => setExportOpen(true)}
+              icon={<Download className="h-4 w-4" aria-hidden="true" />}
+            />
+            <IconButton
+              label="Osveži spisak"
               variant="secondary"
               onClick={() => void refresh(true)}
               disabled={refreshing || loading}
@@ -300,100 +308,62 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
         }
       />
 
-      <section aria-label="Filteri porudžbina" className={`${ADMIN.card} p-3 sm:p-4`}>
+      <section aria-label="Izbor porudžbina" className="space-y-3">
         <SegmentedControl<OrderStatusFilter>
           value={status}
           onChange={setStatus}
           options={statusOptions}
-          ariaLabel="Status porudžbine"
-          className="w-full"
+          ariaLabel="Korak porudžbine"
+          wide
         />
-        <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-end">
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-[minmax(0,1fr)_13rem_12rem]">
           <SearchInput
             value={qInput}
             onChange={setQInput}
-            placeholder="Ime, telefon ili broj porudžbine"
+            placeholder="Ime, telefon ili broj"
             ariaLabel="Pretraga porudžbina"
+            className="col-span-2 lg:col-span-1"
           />
-          <SegmentedControl<MethodFilter>
-            value={method || 'sve'}
-            onChange={(value) => setMethod(value === 'sve' ? null : value)}
-            options={methodOptions}
-            ariaLabel="Način isporuke"
-            size="sm"
-          />
-          <fieldset className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2">
-            <legend className="sr-only">Period porudžbine</legend>
-            <label className="block min-w-0">
-              <span className={`mb-1 block ${ADMIN.hint}`}>Od</span>
-              <input
-                type="date"
-                value={from || ''}
-                max={to || today || undefined}
-                onChange={(event) => setFrom(event.target.value || null)}
-                className={`${ADMIN.input} min-h-[44px] [color-scheme:dark]`}
-              />
-            </label>
-            <label className="block min-w-0">
-              <span className={`mb-1 block ${ADMIN.hint}`}>Do</span>
-              <input
-                type="date"
-                value={to || ''}
-                min={from || undefined}
-                max={today || undefined}
-                onChange={(event) => setTo(event.target.value || null)}
-                className={`${ADMIN.input} min-h-[44px] [color-scheme:dark]`}
-              />
-            </label>
-            <IconButton
-              label="Poništi period"
-              variant="ghost"
-              disabled={!from && !to}
-              onClick={() => {
-                setFrom(null)
-                setTo(null)
-              }}
-              icon={<X className="h-4 w-4" aria-hidden="true" />}
-            />
-          </fieldset>
+          <Select aria-label="Način isporuke" value={method || 'sve'} onChange={(e) => setMethod(e.target.value === 'sve' ? null : (e.target.value as MethodFilter as DeliveryMethod))}>
+            <option value="sve">Kurir i preuzimanje</option>
+            <option value="kurir">Samo kurir</option>
+            <option value="preuzimanje">Samo preuzimanje</option>
+          </Select>
+          <Select aria-label="Period" value={period} onChange={(e) => choosePeriod(e.target.value as PeriodKey)}>
+            <option value="sve">Bilo kada</option>
+            <option value="danas">Danas</option>
+            <option value="juce">Juče</option>
+            <option value="sedam">Poslednjih 7 dana</option>
+            <option value="mesec">Ovaj mesec</option>
+            <option value="prosli">Prošli mesec</option>
+            <option value="dani">Izaberi dane</option>
+          </Select>
         </div>
-        {extra ? (
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-cream-100/[0.06] pt-3 text-xs">
-            <span className={ADMIN.subtle}>Filteri:</span>
-            {qInput.trim() ? <Chip tone="sky">„{qInput.trim()}“</Chip> : null}
-            {method ? (
-              <Chip tone="violet" icon={method === 'kurir' ? <Truck aria-hidden="true" /> : <Store aria-hidden="true" />}>
-                {method === 'kurir' ? 'Kurir' : 'Preuzimanje'}
-              </Chip>
-            ) : null}
-            {from || to ? (
-              <Chip tone="honey" icon={<Clock aria-hidden="true" />}>
-                {from ? formatDate(from + 'T12:00:00') : 'početak'} – {to ? formatDate(to + 'T12:00:00') : 'danas'}
-              </Chip>
-            ) : null}
-            <button
-              type="button"
-              onClick={resetFilters}
-              className={`ml-auto inline-flex min-h-[44px] items-center rounded-xl px-3 font-semibold text-leaf-300 transition hover:text-leaf-200 ${ADMIN.focus}`}
+        <AnimatePresence initial={false}>
+          {period === 'dani' ? (
+            <motion.div
+              key="dani"
+              initial={reduce ? false : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={reduce ? undefined : { opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+              className="overflow-hidden"
             >
-              Poništi filtere
-            </button>
-          </div>
-        ) : null}
-        {extra && counts ? (
-          <p className={`mt-1 text-[11px] ${ADMIN.subtle}`}>Brojevi na karticama statusa su ukupni, bez filtera.</p>
-        ) : null}
+              <DayRange from={from} to={to} onChange={(a, b) => (setFrom(a), setTo(b))} />
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </section>
 
-      <section aria-label="Lista porudžbina" className="mt-5">
+      <section aria-label="Porudžbine" className="mt-4">
         {error && !showList ? (
-          <div role="alert" className={`${ADMIN.card} flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center`}>
-            <AlertCircle className="h-6 w-6 shrink-0 text-rose-300" aria-hidden="true" />
+          <div role="alert" className={`${ADMIN.card} flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center`}>
+            <AlertCircle className="h-6 w-6 shrink-0 text-rose-700" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-              <p className="font-semibold text-cream-50">Porudžbine nisu učitane</p>
-              <p className={`mt-1 text-sm ${ADMIN.muted}`}>{error}</p>
+              <p className="font-bold text-forest-900">Porudžbine nisu učitane</p>
+              <p className={`mt-0.5 text-sm ${ADMIN.muted}`}>{error}</p>
             </div>
-            <Button variant="secondary" onClick={() => void refresh(true)} icon={<RefreshCw className="h-4 w-4" aria-hidden="true" />}>
+            <Button variant="secondary" onClick={() => void refresh(true)}>
               Pokušaj ponovo
             </Button>
           </div>
@@ -409,13 +379,13 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
         {!showList && !loading && !error ? (
           <div className={ADMIN.card}>
             <EmptyState
-              icon={<ShoppingBag className="h-6 w-6" aria-hidden="true" />}
+              icon={<ShoppingBag aria-hidden="true" />}
               title={empty.title}
               description={empty.description}
               action={
                 hasExtraFilters(filters) ? (
                   <Button variant="secondary" onClick={resetFilters}>
-                    Poništi filtere
+                    Prikaži sve
                   </Button>
                 ) : undefined
               }
@@ -424,122 +394,131 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
         ) : null}
 
         {showList ? (
-          <div className={`${ADMIN.card} overflow-hidden transition-opacity duration-300 ${stale ? 'opacity-60' : ''}`} aria-busy={stale}>
-            <div
-              aria-hidden="true"
-              className="hidden grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_9.5rem] gap-4 border-b border-cream-100/[0.06] px-5 py-3 text-[11px] font-bold uppercase tracking-wider text-cream-200/45 lg:grid"
+          <>
+            <ul
+              data-testid="admin-orders-table"
+              aria-busy={stale}
+              className={`${ADMIN.card} divide-y divide-forest-900/[0.06] overflow-hidden transition-opacity duration-200 ${stale ? 'opacity-60' : ''}`}
             >
-              <span>Porudžbina i kupac</span>
-              <span>Stavke i isporuka</span>
-              <span className="text-right">Iznos</span>
-            </div>
-            <ul data-testid="admin-orders-table" className="divide-y divide-cream-100/[0.06]">
-              {orders.map((order, index) => (
-                <motion.li key={order.id} {...itemMotion(reduce, index % PAGE_SIZE)}>
+              {orders.map((order) => (
+                <li key={order.id}>
                   <OrderRow order={order} now={now} />
-                </motion.li>
+                </li>
               ))}
             </ul>
-          </div>
-        ) : null}
-
-        {showList ? (
-          <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-            <p className={`text-xs tabular-nums ${ADMIN.subtle}`} aria-live="polite">
-              Prikazano {formatNumber(orders.length)} {plural(orders.length, 'porudžbina', 'porudžbine', 'porudžbina')}
-              {updatedAt ? ` · osveženo ${timeAgo(new Date(updatedAt), now)}` : ''}
-            </p>
-            {hasMore ? (
-              <Button variant="secondary" loading={loadingMore} onClick={loadMore}>
-                Učitaj još
-              </Button>
-            ) : (
-              <p className={`text-xs ${ADMIN.subtle}`}>To su sve porudžbine za izabrane filtere.</p>
-            )}
-          </div>
+            <div className="mt-4 flex items-center justify-between gap-3">
+              <p className={`text-sm tabular-nums ${ADMIN.subtle}`} aria-live="polite">
+                {formatNumber(orders.length)} {plural(orders.length, 'porudžbina', 'porudžbine', 'porudžbina')}
+              </p>
+              {hasMore ? (
+                <Button variant="secondary" loading={loadingMore} onClick={loadMore}>
+                  Učitaj još
+                </Button>
+              ) : null}
+            </div>
+          </>
         ) : null}
       </section>
+
+      <ExportDialog open={exportOpen} onClose={() => setExportOpen(false)} />
     </>
   )
 }
 
-function OrderRow({ order, now }: { order: StaffOrderListItem; now: number }) {
-  const name = `${order.firstName} ${order.lastName}`.trim()
-  const okItems = Math.max(0, order.itemCount - order.missingCount)
-  const packing = order.status === 'u_pripremi' && okItems > 0
-  const progress = okItems > 0 ? Math.round((Math.min(order.pickedCount, okItems) / okItems) * 100) : 0
+function DayRange({ from, to, onChange }: { from: string | null; to: string | null; onChange: (from: string | null, to: string | null) => void }) {
+  return (
+    <div className="grid max-w-md grid-cols-2 gap-2 p-0.5">
+      <Field label="Od" htmlFor="period-od">
+        <TextInput id="period-od" type="date" value={from || ''} max={to || localDay()} onChange={(e) => onChange(e.target.value || null, to)} />
+      </Field>
+      <Field label="Do" htmlFor="period-do">
+        <TextInput id="period-do" type="date" value={to || ''} min={from || undefined} max={localDay()} onChange={(e) => onChange(from, e.target.value || null)} />
+      </Field>
+    </div>
+  )
+}
+
+/** Tabela porudžbina za knjigovođu: podrazumevano prošli mesec do petog, inače ovaj. */
+function ExportDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [range, setRange] = useState<{ from: string | null; to: string | null }>({ from: null, to: null })
+  useEffect(() => {
+    if (open) setRange(monthRange(new Date().getDate() <= 5 ? -1 : 0))
+  }, [open])
+  const ready = Boolean(range.from && range.to && range.from <= range.to)
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Izvoz za knjigovođu"
+      description="Tabela za Excel: roba, dostava, računi, otkupnina i povrat za svaku porudžbinu."
+      size="sm"
+      footer={
+        <a
+          href={ready ? `/api/admin/izvoz?od=${range.from}&do=${range.to}` : undefined}
+          aria-disabled={!ready}
+          download
+          onClick={() => window.setTimeout(onClose, 300)}
+          className={buttonClasses('primary', 'md', `w-full ${ready ? '' : 'pointer-events-none opacity-50'}`)}
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          Preuzmi tabelu
+        </a>
+      }
+    >
+      <DayRange from={range.from} to={range.to} onChange={(a, b) => setRange({ from: a, to: b })} />
+    </Modal>
+  )
+}
+
+function OrderRow({ order, now }: { order: StaffOrderListItem; now: number | null }) {
+  const name = `${order.firstName} ${order.lastName}`.trim() || 'Kupac bez imena'
+  const kurir = order.deliveryMethod === 'kurir'
+  const Way = kurir ? Truck : Store
+  const line = orderStage(order)
+  const picked = Math.min(order.pickedCount, order.itemCount)
+  const text =
+    order.status === 'u_pripremi'
+      ? `Spakovano ${picked} od ${order.itemCount}${order.assignedToName ? `, radi ${order.assignedToName}` : ''}`
+      : line
+        ? line.text
+        : ''
 
   return (
     <Link
       href={`/admin/porudzbine/${order.code}`}
       data-testid="admin-order-row"
       data-code={String(order.code)}
-      className={`group grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2.5 px-4 py-4 transition-colors hover:bg-cream-100/[0.04] sm:px-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_9.5rem] lg:items-center ${ADMIN.focus} focus-visible:ring-inset focus-visible:ring-offset-0`}
+      className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3.5 transition-colors hover:bg-forest-900/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-leaf-600 sm:px-5 lg:grid-cols-[11.5rem_minmax(0,1.1fr)_minmax(0,1.2fr)_minmax(0,1.3fr)_7.5rem_1rem] lg:gap-x-4"
     >
-      <div className="col-start-1 row-start-1 min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-sm font-bold tracking-wide text-cream-50">{orderCodeLabel(order.code)}</span>
-          <StatusBadge status={order.status} method={order.deliveryMethod} theme="dark" size="sm" pulse={order.status === 'nova'} />
-        </div>
-        <p className="mt-1 truncate text-[15px] font-semibold text-cream-100">{name || 'Kupac bez imena'}</p>
-        <p className={`truncate text-xs ${ADMIN.muted}`}>
-          {order.deliveryMethod === 'kurir' ? order.city || 'Grad nije upisan' : 'Lično preuzimanje u radnji'}
-        </p>
-      </div>
-
-      <div className="col-span-2 row-start-2 flex min-w-0 flex-wrap items-center gap-1.5 lg:col-span-1 lg:col-start-2 lg:row-start-1">
-        <Chip tone="gray" icon={order.deliveryMethod === 'kurir' ? <Truck aria-hidden="true" /> : <Store aria-hidden="true" />}>
-          {order.deliveryMethod === 'kurir' ? 'Kurir' : 'Preuzimanje'}
-        </Chip>
-        <Chip tone="gray">
-          {formatNumber(order.itemCount)} {plural(order.itemCount, 'artikal', 'artikla', 'artikala')}
-        </Chip>
-        {packing ? (
-          <Chip tone="sky" title="Spakovano od artikala koji su na stanju">
-            <span className="tabular-nums">
-              spakovano {Math.min(order.pickedCount, okItems)}/{okItems}
-            </span>
-            <span aria-hidden="true" className="ml-1.5 inline-block h-1.5 w-10 overflow-hidden rounded-full bg-sky-400/20 align-middle">
-              <span className="block h-full rounded-full bg-sky-300" style={{ width: `${progress}%` }} />
-            </span>
-          </Chip>
-        ) : null}
-        {order.missingCount > 0 ? (
-          <Chip tone="rose" icon={<AlertCircle aria-hidden="true" />}>
-            nema {order.missingCount}
-          </Chip>
-        ) : null}
-        {order.hasWeighted ? (
-          <Chip tone="honey" icon={<Scale aria-hidden="true" />} title="Ima artikle na meru — iznos se menja posle merenja">
-            na meru
-          </Chip>
-        ) : null}
-        {order.note ? (
-          <Chip tone="violet" icon={<MessageCircle aria-hidden="true" />} title={order.note}>
-            napomena
-          </Chip>
-        ) : null}
-        {order.assignedToName ? (
-          <Chip tone="leaf" icon={<User aria-hidden="true" />} title="Zadužena za pakovanje">
-            {order.assignedToName}
-          </Chip>
-        ) : null}
-      </div>
-
-      <div className="col-start-2 row-start-1 flex items-start justify-end gap-2 text-right lg:col-start-3">
-        <div>
-          <p className="text-[15px] font-bold tabular-nums text-cream-50">{formatRsd(order.total)}</p>
-          <p className={`mt-0.5 text-xs ${ADMIN.subtle}`}>
-            <time dateTime={order.createdAt} title={formatDateTime(order.createdAt)}>
-              {timeAgo(order.createdAt, now)}
-            </time>
-          </p>
-        </div>
-        <ChevronRight
-          className="mt-0.5 h-4 w-4 shrink-0 text-cream-200/30 transition group-hover:translate-x-0.5 group-hover:text-cream-100/70"
-          aria-hidden="true"
-        />
-      </div>
+      <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-2 lg:col-start-1">
+        <span className="shrink-0 text-[15px] font-extrabold tabular-nums tracking-tight text-forest-900">{orderCodeLabel(order.code)}</span>
+        <StatusBadge status={order.status} method={order.deliveryMethod} size="sm" />
+      </span>
+      <span className="col-start-1 row-start-2 mt-1 min-w-0 truncate text-[15px] font-bold text-forest-900 lg:col-start-2 lg:row-start-1 lg:mt-0">{name}</span>
+      <span className="col-start-1 row-start-3 mt-0.5 flex min-w-0 items-center gap-1.5 text-sm text-forest-900/65 lg:col-start-3 lg:row-start-1 lg:mt-0">
+        <Way className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span className="truncate">{kurir ? order.city || 'Kurirom' : 'U radnji'}</span>
+        <span aria-hidden="true">·</span>
+        <span className="shrink-0">{itemsLabel(order.itemCount)}</span>
+        {order.hasWeighted ? <Scale className="h-4 w-4 shrink-0 text-leaf-700" aria-label="Ima robe na meru" /> : null}
+        {order.source === 'telefon' ? <Phone className="h-4 w-4 shrink-0 text-sky-700" aria-label="Upisana telefonom" /> : null}
+        {order.note ? <MessageCircle className="h-4 w-4 shrink-0 text-honey-700" aria-label={`Napomena: ${order.note}`} /> : null}
+      </span>
+      <span
+        className={`col-span-2 row-start-4 min-w-0 truncate text-sm font-semibold lg:col-span-1 lg:col-start-4 lg:row-start-1 ${text || order.missingCount ? 'mt-0.5 lg:mt-0' : 'hidden lg:block'} ${
+          order.missingCount > 0 || (line && line.warn) ? 'text-rose-700' : 'text-forest-900/70'
+        }`}
+      >
+        {order.missingCount > 0 ? `${order.missingCount} ${plural(order.missingCount, 'artikal nije', 'artikla nisu', 'artikala nije')} na stanju${text ? '. ' : ''}` : ''}
+        {text}
+      </span>
+      <span className="col-start-2 row-span-2 row-start-1 self-start text-right lg:col-start-5 lg:row-span-1 lg:self-center">
+        <span className="block text-[15px] font-extrabold tabular-nums text-forest-900">{formatRsd(order.total)}</span>
+        <time dateTime={order.createdAt} title={formatDateTime(order.createdAt)} className="mt-0.5 block text-[13px] text-forest-900/55">
+          {now === null ? formatDateTime(order.createdAt) : timeAgo(order.createdAt, now)}
+        </time>
+      </span>
+      <ChevronRight className="hidden h-4 w-4 text-forest-900/30 transition group-hover:text-forest-900/70 lg:block" aria-hidden="true" />
     </Link>
   )
 }

@@ -1,4 +1,4 @@
-// Staklena kartica sa naslovom i akcijama. Bez 'use client' — radi i u Server Components.
+// Kartica sa naslovom i radnjama. Bez 'use client', radi i u Server Components.
 import type { ReactNode } from 'react'
 import { ADMIN } from './classes'
 
@@ -21,8 +21,8 @@ export function Panel({ title, description, actions, children, className = '', p
       {hasHeader ? (
         <header className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
           <div className="min-w-0">
-            {title ? <h2 className="font-display text-lg leading-snug text-cream-50">{title}</h2> : null}
-            {description ? <p className="mt-1 text-sm leading-relaxed text-cream-200/60">{description}</p> : null}
+            {title ? <h2 className="text-lg font-extrabold leading-snug tracking-tight text-forest-900">{title}</h2> : null}
+            {description ? <p className="mt-0.5 text-sm leading-relaxed text-forest-900/65">{description}</p> : null}
           </div>
           {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
         </header>

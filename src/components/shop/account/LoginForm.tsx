@@ -83,7 +83,7 @@ export function LoginForm({ redirectTo, registerHref }: { redirectTo: string; re
       initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="space-y-5"
+      className="space-y-3"
     >
       <TextField
         id="login-email"
@@ -123,7 +123,7 @@ export function LoginForm({ redirectTo, registerHref }: { redirectTo: string; re
         </FormNotice>
       ) : null}
 
-      <button type="submit" disabled={busy} className="btn-primary min-h-[48px] w-full disabled:cursor-wait disabled:opacity-80">
+      <button type="submit" disabled={busy} className="btn bg-leaf-700 text-white hover:bg-leaf-800 min-h-[52px] w-full text-base disabled:cursor-wait disabled:opacity-80">
         {busy ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -147,15 +147,12 @@ export function LoginForm({ redirectTo, registerHref }: { redirectTo: string; re
         </Link>
       </p>
 
-      <p className="rounded-2xl bg-cream-100/80 px-4 py-3.5 font-sans text-sm leading-relaxed text-ink/70">
-        Zaboravili ste lozinku? Pozovite nas na{' '}
-        <a
-          href={`tel:${site.phones.landline.e164}`}
-          className="whitespace-nowrap font-semibold text-forest-900 underline decoration-ink/20 underline-offset-4 hover:decoration-forest-900"
-        >
+      <p className="border-t border-forest-900/10 pt-4 text-center font-sans text-sm leading-relaxed text-forest-900/70">
+        Zaboravili ste lozinku? Pozovite{' '}
+        <a href={`tel:${site.phones.landline.e164}`} className="whitespace-nowrap font-bold text-forest-900 underline decoration-forest-900/25 underline-offset-2">
           {site.phones.landline.display}
         </a>{' '}
-        — pomoći ćemo vam da ponovo pristupite nalogu.
+        i vraćamo vam pristup.
       </p>
     </motion.form>
   )

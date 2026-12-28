@@ -1,4 +1,6 @@
-// Prijava i sesije (samo server): osoblje (una_staff, 14 dana) i kupci (una_kupac, 60 dana).
+// Prijava i sesije (samo server): osoblje (una_staff) i kupci (una_kupac).
+// Rok teče od poslednjeg korišćenja: tablet u radnji koji stalno radi ostaje prijavljen, a zaboravljen
+// uređaj se odjavljuje sam posle 14 (osoblje) ili 60 dana (kupac) bez korišćenja.
 // U bazi se čuva samo sha256 tokena. Lozinke: scrypt (crypto.ts).
 import { cookies } from 'next/headers'
 import { cache } from 'react'
@@ -14,6 +16,8 @@ export const STAFF_COOKIE = 'una_staff'
 export const CUSTOMER_COOKIE = 'una_kupac'
 const STAFF_TTL_DAYS = 14
 const CUSTOMER_TTL_DAYS = 60
+/** Kolačić traje duže od prijave; da li prijava još važi odlučuje baza. */
+const COOKIE_DAYS = 390
 
 const STAFF_DENIED = 'Pristup odbijen. Proverite korisničko ime i lozinku.'
 const CUSTOMER_DENIED = 'Pogrešan e-mail ili lozinka.'
@@ -145,9 +149,13 @@ async function deleteSessionByToken(token: string | null): Promise<void> {
   }
 }
 
-async function touchSession(tokenHash: string): Promise<void> {
+async function touchSession(tokenHash: string, days: number): Promise<void> {
   try {
-    await getSql()`update shop.sessions set last_seen_at = now() where token_hash = ${tokenHash}`
+    await getSql()`
+      update shop.sessions
+      set last_seen_at = now(), expires_at = greatest(expires_at, now() + make_interval(days => ${days}::int))
+      where token_hash = ${tokenHash}
+    `
   } catch {
     // nije kritično
   }
@@ -191,7 +199,7 @@ export const getStaff = cache(async (): Promise<StaffUser | null> => {
   `
   const row = rows[0]
   if (!row) return null
-  if (row.stale) await touchSession(hash)
+  if (row.stale) await touchSession(hash, STAFF_TTL_DAYS)
   return toStaffUser(row)
 })
 
@@ -236,7 +244,7 @@ export async function loginStaff(usernameInput: string, password: string, meta: 
   })
   await clearQuota('lp', `${meta.ipHash}|${username}`)
   await clearQuota('lu', username)
-  setSessionCookie(STAFF_COOKIE, token, STAFF_TTL_DAYS)
+  setSessionCookie(STAFF_COOKIE, token, COOKIE_DAYS)
   rememberDevice('staff', username)
   return toStaffUser(row)
 }
@@ -279,7 +287,7 @@ export async function changeStaffPassword(
     await tx`delete from shop.sessions where staff_id = ${staff.id}`
     return createSession(tx, { type: 'staff', id: staff.id }, meta)
   })
-  setSessionCookie(STAFF_COOKIE, token, STAFF_TTL_DAYS)
+  setSessionCookie(STAFF_COOKIE, token, COOKIE_DAYS)
   return { ...staff, mustChangePassword: false }
 }
 
@@ -317,6 +325,9 @@ interface CustomerRow {
   address: string | null
   city: string | null
   postal_code: string | null
+  street: string | null
+  house_number: string | null
+  address_extra: string | null
 }
 
 export function toCustomerUser(row: CustomerRow): CustomerUser {
@@ -329,6 +340,9 @@ export function toCustomerUser(row: CustomerRow): CustomerUser {
     address: row.address,
     city: row.city,
     postalCode: row.postal_code,
+    street: row.street,
+    houseNumber: row.house_number,
+    addressExtra: row.address_extra,
   }
 }
 
@@ -338,6 +352,7 @@ export const getCustomer = cache(async (): Promise<CustomerUser | null> => {
   const hash = sha256Hex(token)
   const rows = await getSql()<(CustomerRow & { stale: boolean })[]>`
     select c.id, c.email, c.first_name, c.last_name, c.phone, c.address, c.city, c.postal_code,
+           c.street, c.house_number, c.address_extra,
            ss.last_seen_at < now() - interval '5 minutes' as stale
     from shop.sessions ss
     join shop.customers c on c.id = ss.customer_id
@@ -349,7 +364,7 @@ export const getCustomer = cache(async (): Promise<CustomerUser | null> => {
   `
   const row = rows[0]
   if (!row) return null
-  if (row.stale) await touchSession(hash)
+  if (row.stale) await touchSession(hash, CUSTOMER_TTL_DAYS)
   return toCustomerUser(row)
 })
 
@@ -364,7 +379,8 @@ export async function loginCustomer(emailInput: string, password: string, meta: 
   const knownDevice = await guardLogin('customer', email, meta, { ip: 'ci', pair: 'cp', user: 'cu' })
 
   const rows = await getSql()<(CustomerRow & { password_hash: string; active: boolean })[]>`
-    select id, email, first_name, last_name, phone, address, city, postal_code, password_hash, active
+    select id, email, first_name, last_name, phone, address, city, postal_code, street, house_number, address_extra,
+           password_hash, active
     from shop.customers where email = ${email}
   `
   const row = rows[0]
@@ -381,7 +397,7 @@ export async function loginCustomer(emailInput: string, password: string, meta: 
   })
   await clearQuota('cp', `${meta.ipHash}|${email}`)
   await clearQuota('cu', email)
-  setSessionCookie(CUSTOMER_COOKIE, token, CUSTOMER_TTL_DAYS)
+  setSessionCookie(CUSTOMER_COOKIE, token, COOKIE_DAYS)
   rememberDevice('customer', email)
   return toCustomerUser(row)
 }
@@ -398,12 +414,12 @@ export async function registerCustomer(
       const rows = await tx<CustomerRow[]>`
         insert into shop.customers (email, password_hash, first_name, last_name, phone)
         values (${input.email}, ${hash}, ${input.firstName}, ${input.lastName}, ${input.phone})
-        returning id, email, first_name, last_name, phone, address, city, postal_code
+        returning id, email, first_name, last_name, phone, address, city, postal_code, street, house_number, address_extra
       `
       const token = await createSession(tx, { type: 'customer', id: rows[0].id }, meta)
       return { row: rows[0], token }
     })
-    setSessionCookie(CUSTOMER_COOKIE, result.token, CUSTOMER_TTL_DAYS)
+    setSessionCookie(CUSTOMER_COOKIE, result.token, COOKIE_DAYS)
     return toCustomerUser(result.row)
   } catch (err) {
     if (isUniqueViolation(err)) {
@@ -442,7 +458,7 @@ export async function changeCustomerPassword(
     await tx`delete from shop.sessions where customer_id = ${customer.id}`
     return createSession(tx, { type: 'customer', id: customer.id }, meta)
   })
-  setSessionCookie(CUSTOMER_COOKIE, token, CUSTOMER_TTL_DAYS)
+  setSessionCookie(CUSTOMER_COOKIE, token, COOKIE_DAYS)
 }
 
 /** Vlasnik resetuje lozinku kupca (nema slanja mejla): vraća privremenu lozinku za jednokratni prikaz. */

@@ -8,7 +8,13 @@ export const WINDOW_SECONDS = 900
 
 /** Unapred definisane granice (broj zahteva po 15 minuta). */
 export const LIMITS = {
-  order: 8,
+  /** pokušaji slanja sa jedne adrese, i oni koji ne uspeju (kupci na mobilnom internetu dele adresu) */
+  orderAttempt: 60,
+  /** napravljene porudžbine sa jedne adrese */
+  order: 20,
+  /** napravljene porudžbine sa istim brojem telefona */
+  orderPhone: 6,
+  request: 10,
   register: 5,
   adminMutation: 120,
   search: 300,

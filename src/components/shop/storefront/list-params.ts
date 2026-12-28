@@ -1,5 +1,6 @@
 // Parametri liste artikala u adresi (?q=, ?sort=, ?strana=) i linkovi koji čuvaju ostale parametre.
 // Bez 'use client' — koriste ih i serverske stranice i klijentske komponente.
+import { isProductTag } from '@/lib/shop/tags'
 
 export type SearchParamsInput = Record<string, string | string[] | undefined>
 
@@ -34,6 +35,30 @@ export interface ListQuery {
   sort?: string
   strana?: number
   akcije?: boolean
+  /** samo roba koja se meri (?na-meru=1) */
+  naMeru?: boolean
+  /** jedna potvrđena oznaka (?oznaka=bez-glutena) */
+  oznaka?: string
+  /** cela ponuda umesto početne strane (?sve=1), samo na /prodavnica */
+  sve?: boolean
+}
+
+/** Šta je u adresi. `list` = kupac je tražio listu, a ne početnu stranu. */
+export interface ListState extends Required<Omit<ListQuery, 'strana'>> {
+  page: number
+  list: boolean
+}
+
+export function readListState(params: SearchParamsInput): ListState {
+  const q = cleanSearch(firstParam(params.q))
+  const page = parsePage(firstParam(params.strana))
+  const akcije = firstParam(params.akcije) === '1'
+  const naMeru = firstParam(params['na-meru']) === '1'
+  const oznakaRaw = firstParam(params.oznaka)
+  const oznaka = isProductTag(oznakaRaw) ? oznakaRaw : ''
+  const sort = firstParam(params.sort)
+  const sve = firstParam(params.sve) === '1'
+  return { q, page, akcije, naMeru, oznaka, sort, sve, list: Boolean(q || akcije || naMeru || oznaka || sort || sve || page > 1) }
 }
 
 /**
@@ -43,26 +68,12 @@ export interface ListQuery {
 export function listHref(basePath: string, query: ListQuery): string {
   const parts: string[] = []
   if (query.akcije) parts.push('akcije=1')
+  if (query.naMeru) parts.push('na-meru=1')
+  if (query.oznaka) parts.push(`oznaka=${encodeURIComponent(query.oznaka)}`)
   const q = query.q ? cleanSearch(query.q) : ''
   if (q) parts.push(`q=${encodeURIComponent(q)}`)
+  if (query.sve && !parts.length) parts.push('sve=1')
   if (query.sort && query.sort !== 'popularno') parts.push(`sort=${encodeURIComponent(query.sort)}`)
   if (query.strana && query.strana > 1) parts.push(`strana=${query.strana}`)
   return parts.length ? `${basePath}?${parts.join('&')}` : basePath
-}
-
-/** Brojevi strana za prikaz: 1 … 4 5 [6] 7 8 … 20 (null = tri tačke). */
-export function pageWindow(current: number, total: number): (number | null)[] {
-  if (total <= 7) {
-    const all: number[] = []
-    for (let i = 1; i <= total; i++) all.push(i)
-    return all
-  }
-  const out: (number | null)[] = [1]
-  const start = Math.max(2, current - 1)
-  const end = Math.min(total - 1, current + 1)
-  if (start > 2) out.push(null)
-  for (let i = start; i <= end; i++) out.push(i)
-  if (end < total - 1) out.push(null)
-  out.push(total)
-  return out
 }

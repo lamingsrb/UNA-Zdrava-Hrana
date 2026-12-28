@@ -2,7 +2,7 @@
 // Namerno bez 'use client' i bez serverskih importa: isti modul koriste API rute, serverske
 // stranice i klijentski ekrani (pomoćne funkcije koje server zove ne smeju biti u 'use client' modulu).
 import type { ProductTag } from '@/lib/shop/tags'
-import type { CategoryTone, StockStatus, Unit } from '@/lib/shop/types'
+import type { CategoryTone, StockStatus, Unit, NetUnit } from '@/lib/shop/types'
 
 export const ADMIN_PAGE_SIZE = 50
 export const ADMIN_MAX_PAGE_SIZE = 100
@@ -10,6 +10,7 @@ export const ADMIN_MAX_PAGE_SIZE = 100
 export const PRODUCTS_PATH = '/admin/proizvodi'
 export const NEW_PRODUCT_PATH = '/admin/proizvodi/novi'
 export const QUICK_PHOTO_PATH = '/admin/proizvodi/fotografisanje'
+export const CATALOG_IMPORT_PATH = '/admin/proizvodi/uvoz'
 export const CATEGORIES_PATH = '/admin/kategorije'
 export const PRODUCTS_API = '/api/admin/proizvodi'
 export const CATEGORIES_API = '/api/admin/kategorije'
@@ -38,6 +39,12 @@ export const PRODUCT_LIMITS = {
   brandMax: 80,
   posNameMax: 160,
   descriptionMax: 4000,
+  ingredientsMax: 3000,
+  allergensMax: 600,
+  producerMax: 300,
+  originMax: 120,
+  storageMax: 300,
+  weightMaxG: 100000,
   priceMax: 10000000,
   qtyStepMax: 100,
   qtyMax: 1000,
@@ -173,12 +180,12 @@ export function isCategoryTone(value: unknown): value is CategoryTone {
 
 /** Tonovi za tamnu Kontrolnu tablu (klase moraju biti doslovne zbog Tailwind JIT-a). */
 export const ADMIN_TONES: Record<CategoryTone, { tile: string; swatch: string; text: string }> = {
-  leaf: { tile: 'bg-leaf-400/15 text-leaf-200 ring-leaf-400/30', swatch: 'bg-leaf-400', text: 'text-leaf-200' },
-  honey: { tile: 'bg-honey-400/15 text-honey-200 ring-honey-400/30', swatch: 'bg-honey-400', text: 'text-honey-200' },
-  rose: { tile: 'bg-rose-400/15 text-rose-200 ring-rose-400/30', swatch: 'bg-rose-400', text: 'text-rose-200' },
-  amber: { tile: 'bg-amber-400/15 text-amber-200 ring-amber-400/30', swatch: 'bg-amber-400', text: 'text-amber-200' },
-  sky: { tile: 'bg-sky-400/15 text-sky-200 ring-sky-400/30', swatch: 'bg-sky-400', text: 'text-sky-200' },
-  violet: { tile: 'bg-violet-400/15 text-violet-200 ring-violet-400/30', swatch: 'bg-violet-400', text: 'text-violet-200' },
+  leaf: { tile: 'bg-leaf-100 text-leaf-800 ring-leaf-300', swatch: 'bg-leaf-600', text: 'text-leaf-800' },
+  honey: { tile: 'bg-honey-100 text-honey-800 ring-honey-300', swatch: 'bg-honey-400', text: 'text-honey-800' },
+  rose: { tile: 'bg-rose-100 text-rose-700 ring-rose-300', swatch: 'bg-rose-500', text: 'text-rose-700' },
+  amber: { tile: 'bg-amber-100 text-amber-800 ring-amber-300', swatch: 'bg-amber-500', text: 'text-amber-800' },
+  sky: { tile: 'bg-sky-100 text-sky-800 ring-sky-300', swatch: 'bg-sky-500', text: 'text-sky-800' },
+  violet: { tile: 'bg-violet-100 text-violet-800 ring-violet-300', swatch: 'bg-violet-500', text: 'text-violet-800' },
   orange: { tile: 'bg-orange-400/15 text-orange-200 ring-orange-400/30', swatch: 'bg-orange-400', text: 'text-orange-200' },
   lime: { tile: 'bg-lime-400/15 text-lime-200 ring-lime-400/30', swatch: 'bg-lime-400', text: 'text-lime-200' },
   teal: { tile: 'bg-teal-400/15 text-teal-200 ring-teal-400/30', swatch: 'bg-teal-400', text: 'text-teal-200' },
@@ -239,6 +246,24 @@ export interface AdminProduct extends AdminProductListItem {
   maxPerOrder: number
   pickupOnly: boolean
   tags: ProductTag[]
+  /** neto količina sa pakovanja, za cenu po kilogramu ili litru */
+  netAmount: number | null
+  netUnit: NetUnit | null
+  /** masa sa pakovanjem, za kurira */
+  weightG: number | null
+  ingredients: string | null
+  allergens: string | null
+  producer: string | null
+  origin: string | null
+  storage: string | null
+  /** neko je sastojke i alergene prepisao sa pakovanja */
+  declarationChecked: boolean
+  declarationCheckedBy: string | null
+  declarationCheckedAt: string | null
+  /** cena iz kase ne menja cenu na sajtu */
+  priceLocked: boolean
+  promotionFrom: string | null
+  promotionTo: string | null
   createdAt: string
 }
 
@@ -295,6 +320,19 @@ export interface ProductPayload {
   sku: string
   barcode: string | null
   posName: string | null
+  netAmount: number | null
+  netUnit: NetUnit | null
+  weightG: number | null
+  ingredients: string | null
+  allergens: string | null
+  producer: string | null
+  origin: string | null
+  storage: string | null
+  declarationChecked: boolean
+  priceLocked: boolean
+  /** GGGG-MM-DD, prvi i poslednji dan akcije */
+  promotionFrom: string | null
+  promotionTo: string | null
 }
 
 export type ProductPatchPayload = Partial<ProductPayload> & {
@@ -368,6 +406,7 @@ export interface AdminProductQuery {
   category: number | 'bez' | null
   status: AdminStatusFilter
   photo: AdminPhotoFilter
+  stock: StockStatus | 'sve'
   featured: boolean
   offers?: boolean
   sort: AdminProductSort
@@ -380,6 +419,7 @@ export const DEFAULT_PRODUCT_QUERY: AdminProductQuery = {
   category: null,
   status: 'sve',
   photo: 'sve',
+  stock: 'sve',
   featured: false,
   sort: 'popularno',
   page: 1,
@@ -404,7 +444,7 @@ function isSort(value: unknown): value is AdminProductSort {
   return false
 }
 
-/** Parametri: ?q= &kategorija=<id>|bez &status=aktivni|neaktivni &foto=sa|bez &istaknuto=1 &sort= &strana= &velicina= */
+/** Parametri: ?q= &kategorija=<id>|bez &status=aktivni|neaktivni &foto=sa|bez &stanje=na_stanju|malo|nema &istaknuto=1 &sort= &strana= &velicina= */
 export function parseAdminProductQuery(get: QueryGetter): AdminProductQuery {
   const q = (get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 100)
 
@@ -420,6 +460,8 @@ export function parseAdminProductQuery(get: QueryGetter): AdminProductQuery {
   const status: AdminStatusFilter = rawStatus === 'aktivni' || rawStatus === 'neaktivni' ? rawStatus : 'sve'
   const rawPhoto = get('foto')
   const photo: AdminPhotoFilter = rawPhoto === 'sa' || rawPhoto === 'bez' ? rawPhoto : 'sve'
+  const rawStock = get('stanje')
+  const stock = STOCK_STATUSES.filter((s) => s === rawStock)[0] || 'sve'
   const featured = get('istaknuto') === '1'
   const rawSort = get('sort')
   const sort: AdminProductSort = isSort(rawSort) ? rawSort : 'popularno'
@@ -431,7 +473,7 @@ export function parseAdminProductQuery(get: QueryGetter): AdminProductQuery {
     ? Math.min(ADMIN_MAX_PAGE_SIZE, Math.max(10, parseInt(rawSize, 10)))
     : ADMIN_PAGE_SIZE
 
-  return { q, category, status, photo, featured, offers: get('akcije') === '1', sort, page, pageSize }
+  return { q, category, status, photo, stock, featured, offers: get('akcije') === '1', sort, page, pageSize }
 }
 
 /** Upit -> query string (bez "?"), podrazumevane vrednosti se izostavljaju. */
@@ -443,6 +485,7 @@ export function adminProductQueryString(query: Partial<AdminProductQuery>): stri
   else if (typeof query.category === 'number') params.set('kategorija', String(query.category))
   if (query.status && query.status !== 'sve') params.set('status', query.status)
   if (query.photo && query.photo !== 'sve') params.set('foto', query.photo)
+  if (query.stock && query.stock !== 'sve') params.set('stanje', query.stock)
   if (query.offers) params.set('akcije', '1')
   if (query.featured) params.set('istaknuto', '1')
   if (query.sort && query.sort !== 'popularno') params.set('sort', query.sort)
@@ -457,7 +500,7 @@ export function withQueryString(path: string, qs: string): string {
 
 /** Da li je bilo koji filter (osim sortiranja i strane) aktivan. */
 export function hasActiveFilters(query: AdminProductQuery): boolean {
-  return Boolean(query.q) || query.category !== null || query.status !== 'sve' || query.photo !== 'sve' || query.featured
+  return Boolean(query.q) || query.category !== null || query.status !== 'sve' || query.photo !== 'sve' || query.stock !== 'sve' || query.featured
 }
 
 /* ---------------------------------------------------------------- brojevi u formama */

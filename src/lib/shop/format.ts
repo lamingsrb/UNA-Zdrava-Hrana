@@ -10,6 +10,11 @@ export function roundMoney(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100
 }
 
+/** Ceo dinar: kurir ne može da naplati pare, pa se tako zaokružuje svaki red i ukupan iznos. */
+export function roundRsd(value: number): number {
+  return Math.round(value + 1e-7)
+}
+
 export function roundQty(value: number): number {
   return Math.round((value + Number.EPSILON) * 1000) / 1000
 }
@@ -43,6 +48,11 @@ export function formatQty(quantity: number, unit: Unit, opts: { grams?: boolean 
     return `${decimal3.format(roundQty(quantity))} kg`
   }
   return `${integer.format(Math.round(quantity))} kom`
+}
+
+/** Naziv artikla za prikaz: „450 g" se ne lomi na kraju reda. Podaci ostaju kakvi jesu. */
+export function keepUnits(name: string): string {
+  return name.replace(/(\d) +(kg|gr|g|mg|ml|dl|cl|l|kom|cm|mm)(?=$|[^a-zčćžšđ])/gi, '$1\u00A0$2')
 }
 
 /** Jedinica uz cenu: "/ kom" ili "/ kg". */
@@ -101,6 +111,18 @@ export function formatTime(value: string | Date | null | undefined): string {
   return timeFmt.format(toDate(value))
 }
 
+const dayKeyFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Belgrade', year: 'numeric', month: '2-digit', day: '2-digit' })
+
+/** Redni broj dana u Beogradu, da se „juče" računa po kalendaru, a ne po satima. */
+function dayNumber(time: number): number {
+  return Math.round(Date.parse(`${dayKeyFmt.format(new Date(time))}T00:00:00Z`) / 86400000)
+}
+
+/** Današnji datum u Beogradu, "2026-12-27". */
+export function belgradeDay(value: string | Date | number = Date.now()): string {
+  return dayKeyFmt.format(typeof value === 'number' ? new Date(value) : toDate(value))
+}
+
 /** "pre 3 min", "pre 2 h", "juče", "pre 4 dana". */
 export function timeAgo(value: string | Date | null | undefined, now: number = Date.now()): string {
   if (!value) return '—'
@@ -110,9 +132,9 @@ export function timeAgo(value: string | Date | null | undefined, now: number = D
   if (minutes < 60) return `pre ${minutes} min`
   const hours = Math.floor(minutes / 60)
   if (hours < 24) return `pre ${hours} h`
-  const days = Math.floor(hours / 24)
+  const days = Math.max(1, dayNumber(now) - dayNumber(toDate(value).getTime()))
   if (days === 1) return 'juče'
-  if (days < 30) return `pre ${days} dana`
+  if (days < 30) return `pre ${days} ${plural(days, 'dan', 'dana', 'dana')}`
   return formatDate(value)
 }
 
@@ -134,6 +156,18 @@ const GENERIC_COURIER = 'kurirska služba'
 export function courierDisplayName(name: string | null | undefined): string | null {
   const clean = (name || '').trim()
   return clean && clean.toLowerCase() !== GENERIC_COURIER ? clean : null
+}
+
+/** "1,2 kg" ili "850 g" za masu paketa. */
+export function formatWeight(grams: number | null | undefined): string {
+  if (grams === null || grams === undefined || !(grams > 0)) return '—'
+  return grams < 1000 ? `${integer.format(grams)} g` : `${new Intl.NumberFormat('sr-Latn-RS', { maximumFractionDigits: 2 }).format(grams / 1000)} kg`
+}
+
+/** Adresa u jednom redu iz odvojenih polja. */
+export function composeAddress(street: string | null, houseNumber: string | null, extra: string | null): string | null {
+  const first = [street, houseNumber].filter(Boolean).join(' ')
+  return [first, extra].filter(Boolean).join(', ') || null
 }
 
 /** Rečenica o ceni dostave za prikaz kupcu. */

@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server'
 import { ZodError } from 'zod'
 import { ERROR_MESSAGES, ShopError, isShopError } from './errors'
 import { hashIp } from './crypto'
-import { pickClientIp } from './client-ip'
+import { networkOf, pickClientIp } from './client-ip'
 
 const NO_STORE = 'no-store, max-age=0'
 
@@ -145,7 +145,7 @@ export interface ClientMeta {
 export function clientMeta(req: Request): ClientMeta {
   const ip = clientIp(req)
   const ua = req.headers.get('user-agent')
-  return { ip, ipHash: hashIp(ip), userAgent: ua ? ua.slice(0, 300) : null }
+  return { ip, ipHash: hashIp(networkOf(ip)), userAgent: ua ? ua.slice(0, 300) : null }
 }
 
 /** Parsiranje celobrojnog parametra iz URL-a; null ako nije ispravan. */

@@ -5,6 +5,7 @@ import { toCustomerUser } from './auth'
 import { trackingToken } from './crypto'
 import { getSql } from './db'
 import { ERROR_MESSAGES, ShopError } from './errors'
+import { composeAddress } from './format'
 import type { CustomerUser } from './types'
 import type { customerProfileSchema } from './validation'
 
@@ -20,6 +21,9 @@ interface CustomerProfileRow {
   address: string | null
   city: string | null
   postal_code: string | null
+  street: string | null
+  house_number: string | null
+  address_extra: string | null
 }
 
 /** Menja ime, telefon i adresu prijavljenog kupca; e-mail se ne menja ovde. */
@@ -30,11 +34,14 @@ export async function updateCustomerProfile(customerId: string, input: CustomerP
     set first_name = ${input.firstName},
         last_name = ${input.lastName},
         phone = ${input.phone ?? null},
-        address = ${input.address ?? null},
+        address = ${composeAddress(input.street, input.houseNumber, input.addressExtra)},
+        street = ${input.street ?? null},
+        house_number = ${input.houseNumber ?? null},
+        address_extra = ${input.addressExtra ?? null},
         city = ${input.city ?? null},
         postal_code = ${input.postalCode ?? null}
     where id = ${customerId} and active
-    returning id, email, first_name, last_name, phone, address, city, postal_code
+    returning id, email, first_name, last_name, phone, address, city, postal_code, street, house_number, address_extra
   `
   const row = rows[0]
   if (!row) throw new ShopError('UNAUTHORIZED', 401, ERROR_MESSAGES.UNAUTHORIZED)
@@ -48,9 +55,9 @@ export async function updateCustomerProfile(customerId: string, input: CustomerP
 export async function ownerTrackingToken(code: number, customerId: string): Promise<string | null> {
   if (!Number.isSafeInteger(code) || code <= 0) return null
   const sql = getSql()
-  const rows = await sql<{ id: string }[]>`
-    select id from shop.orders where code = ${code} and customer_id = ${customerId} limit 1
+  const rows = await sql<{ id: string; tracking_version: number }[]>`
+    select id, tracking_version from shop.orders where code = ${code} and customer_id = ${customerId} limit 1
   `
   const row = rows[0]
-  return row ? trackingToken(row.id) : null
+  return row ? trackingToken(row.id, row.tracking_version) : null
 }

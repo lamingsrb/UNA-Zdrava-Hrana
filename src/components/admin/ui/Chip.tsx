@@ -14,7 +14,7 @@ export function Chip({ tone = 'gray', icon, children, className = '', title }: C
   return (
     <span
       title={title}
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ring-inset [&>svg]:h-3 [&>svg]:w-3 ${CHIP_TONES[tone]} ${className}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[12.5px] font-bold leading-none [&>svg]:h-3.5 [&>svg]:w-3.5 ${CHIP_TONES[tone]} ${className}`}
     >
       {icon}
       {children}

@@ -24,7 +24,7 @@ export default async function AdminTablaLayout({ children }: { children: ReactNo
   // redirect() baca poseban izuzetak — zato je van try/catch bloka.
   if (!staff) redirect('/admin/prijava')
   if (staff.role !== 'admin') redirect('/pult')
-  if (staff.mustChangePassword) return <ForcePasswordChange staff={staff} theme="dark" area="admin" />
+  if (staff.mustChangePassword) return <ForcePasswordChange staff={staff} area="admin" />
 
   return <AdminShell staff={{ displayName: staff.displayName, username: staff.username }}>{children}</AdminShell>
 }

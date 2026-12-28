@@ -1,7 +1,7 @@
 // Kontrolna tabla — jedan kupac: profil + porudžbine (GET) i radnje nad nalogom (POST).
 // POST { action: 'reset_password' | 'deactivate' | 'activate' } → { customer, temporaryPassword }
 // Privremena lozinka se vraća samo u ovom odgovoru i nigde se ne čuva u čitljivom obliku.
-import { applyCustomerAction, customerActionSchema, getAdminCustomer } from '@/lib/shop/admin/ops-admin'
+import { applyCustomerAction, customerActionSchema, getAdminCustomer, parseCustomerRef } from '@/lib/shop/admin/ops-admin'
 import { requireStaff } from '@/lib/shop/auth'
 import { assertSameOrigin, notFound, ok, readJson, withErrors } from '@/lib/shop/http'
 import { enforceRateLimit, LIMITS } from '@/lib/shop/rate-limit'
@@ -24,7 +24,8 @@ function customerId(raw: string): string {
 
 export const GET = withErrors(async (_req: Request, { params }: RouteContext) => {
   await requireStaff({ role: 'admin' })
-  const customer = await getAdminCustomer(customerId(params.id))
+  const ref = parseCustomerRef(params.id)
+  const customer = ref ? await getAdminCustomer(ref) : null
   if (!customer) throw notFound(NOT_FOUND_MESSAGE)
   return ok({ customer })
 })

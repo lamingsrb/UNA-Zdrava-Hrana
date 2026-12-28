@@ -1,16 +1,23 @@
 'use client'
 
-// Polja forme za kasu i nalog kupca: velike mete za dodir, 16 px tekst (iOS ne zumira),
-// labela iznad, pomoćni tekst i greška povezani preko aria-describedby.
+// Polja forme za porudžbinu i nalog kupca. Natpis je u samom polju, iznad upisanog teksta: forma je
+// kraća, a natpis se vidi i kada je polje popunjeno. Tekst je 16 px (iOS tada ne uvećava stranu),
+// pomoćni tekst i greška povezani su preko aria-describedby.
 import { useState, type ReactNode } from 'react'
 import { AlertCircle, Check, Eye, EyeOff } from 'lucide-react'
 
-const INPUT_BASE =
-  'block w-full min-h-[52px] rounded-2xl border bg-white px-4 py-3 font-sans text-base text-forest-900 shadow-sm outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink/35 focus:ring-4 disabled:cursor-not-allowed disabled:bg-cream-100 disabled:text-ink/50'
-const INPUT_OK = 'border-ink/15 hover:border-ink/30 focus:border-leaf-500 focus:ring-leaf-500/15'
-const INPUT_ERROR = 'border-rose-400 hover:border-rose-500 focus:border-rose-500 focus:ring-rose-500/15'
+const BOX = 'relative rounded-2xl border bg-white transition-[border-color,box-shadow] duration-150 focus-within:ring-4'
+const BOX_OK = 'border-forest-900/15 hover:border-forest-900/30 focus-within:border-leaf-600 focus-within:ring-leaf-600/15'
+const BOX_ERROR = 'border-rose-500 focus-within:border-rose-600 focus-within:ring-rose-500/15'
+export const FIELD_CONTROL =
+  'block w-full rounded-2xl bg-transparent px-4 pb-2.5 pt-7 font-sans text-base font-semibold leading-6 text-forest-900 outline-none placeholder:font-medium placeholder:text-forest-900/35 focus-visible:ring-0 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:text-forest-900/50'
 
-function describedBy(...ids: Array<string | null | false | undefined>): string | undefined {
+/** Okvir polja u boji stanja; isti za tekst, mesto i napomenu. */
+export function fieldBox(error?: string | null): string {
+  return `${BOX} ${error ? BOX_ERROR : BOX_OK}`
+}
+
+export function describedBy(...ids: Array<string | null | false | undefined>): string | undefined {
   const list = ids.filter((id): id is string => typeof id === 'string' && id.length > 0)
   return list.length ? list.join(' ') : undefined
 }
@@ -18,21 +25,34 @@ function describedBy(...ids: Array<string | null | false | undefined>): string |
 export function FieldError({ id, message }: { id: string; message?: string | null }) {
   if (!message) return null
   return (
-    <p id={id} className="mt-2 flex items-start gap-1.5 font-sans text-sm font-medium text-rose-700">
+    <p id={id} className="mt-1.5 flex items-start gap-1.5 px-1 font-sans text-sm font-semibold text-rose-700">
       <AlertCircle className="mt-0.5 h-4 w-4 flex-none" aria-hidden="true" />
       <span>{message}</span>
     </p>
   )
 }
 
-function FieldLabel({ htmlFor, label, optional }: { htmlFor: string; label: string; optional?: boolean }) {
+export function FieldHint({ id, children }: { id: string; children?: ReactNode }) {
+  if (!children) return null
   return (
-    <label htmlFor={htmlFor} className="mb-2 flex items-baseline gap-2 font-sans text-sm font-semibold text-forest-900">
-      <span>{label}</span>
+    <p id={id} className="mt-1.5 px-1 font-sans text-[13px] leading-snug text-forest-900/60">
+      {children}
+    </p>
+  )
+}
+
+export function FieldLabel({ htmlFor, label, optional }: { htmlFor: string; label: string; optional?: boolean }) {
+  return (
+    <label
+      htmlFor={htmlFor}
+      className="pointer-events-none absolute left-4 right-4 top-2 z-10 truncate font-sans text-[13px] font-semibold leading-4 text-forest-900/60"
+    >
+      {label}
       {/* oznaka je samo vizuelna: obavezna polja nose aria-required, pa ime polja ostaje čisto ("E-mail") */}
       {optional ? (
-        <span aria-hidden="true" className="text-xs font-medium text-ink/50">
-          opciono
+        <span aria-hidden="true" className="font-medium text-forest-900/45">
+          {' '}
+          (nije obavezno)
         </span>
       ) : null}
     </label>
@@ -89,9 +109,9 @@ export function TextField({
   const hintId = hint ? `${id}-hint` : null
   const errorId = error ? `${id}-error` : null
   return (
-    <div className={className}>
-      <FieldLabel htmlFor={id} label={label} optional={optional} />
-      <div className="relative">
+    <div className={`min-w-0 ${className}`}>
+      <div className={fieldBox(error)}>
+        <FieldLabel htmlFor={id} label={label} optional={optional} />
         <input
           id={id}
           name={name || id}
@@ -109,15 +129,11 @@ export function TextField({
           aria-required={required ? true : undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(hintId, errorId)}
-          className={`${INPUT_BASE} ${error ? INPUT_ERROR : INPUT_OK} ${trailing ? 'pr-14' : ''}`}
+          className={`${FIELD_CONTROL} ${trailing ? 'pr-14' : ''}`}
         />
-        {trailing ? <div className="absolute inset-y-0 right-1 flex items-center">{trailing}</div> : null}
+        {trailing ? <div className="absolute inset-y-0 right-1.5 z-10 flex items-center">{trailing}</div> : null}
       </div>
-      {hint ? (
-        <p id={hintId || undefined} className="mt-2 font-sans text-sm text-ink/55">
-          {hint}
-        </p>
-      ) : null}
+      <FieldHint id={`${id}-hint`}>{hint}</FieldHint>
       <FieldError id={`${id}-error`} message={error} />
     </div>
   )
@@ -139,7 +155,7 @@ export function PasswordField(
           aria-label={visible ? 'Sakrij lozinku' : 'Prikaži lozinku'}
           aria-pressed={visible}
           aria-controls={props.id}
-          className="flex h-11 w-11 items-center justify-center rounded-xl text-ink/55 transition hover:bg-cream-100 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500"
+          className="flex h-11 w-11 items-center justify-center rounded-xl text-forest-900/60 transition-colors hover:bg-forest-900/5 hover:text-forest-900"
         >
           {visible ? <EyeOff className="h-5 w-5" aria-hidden="true" /> : <Eye className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -179,37 +195,33 @@ export function TextAreaField({
 }) {
   const hintId = hint ? `${id}-hint` : null
   const errorId = error ? `${id}-error` : null
-  const countId = maxLength ? `${id}-count` : null
+  // brojač tek kad je kraj blizu; pre toga samo smeta
+  const showCount = Boolean(maxLength && value.length > maxLength * 0.7)
+  const countId = showCount ? `${id}-count` : null
   return (
-    <div className={className}>
-      <FieldLabel htmlFor={id} label={label} optional={optional} />
-      <textarea
-        id={id}
-        name={name || id}
-        value={value}
-        rows={rows}
-        maxLength={maxLength}
-        placeholder={placeholder}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(hintId, errorId, countId)}
-        className={`${INPUT_BASE} ${error ? INPUT_ERROR : INPUT_OK} min-h-[104px] resize-y leading-relaxed`}
-      />
-      <div className="mt-2 flex items-start justify-between gap-3">
-        {hint ? (
-          <p id={hintId || undefined} className="font-sans text-sm text-ink/55">
-            {hint}
-          </p>
-        ) : (
-          <span />
-        )}
-        {maxLength ? (
-          <span id={countId || undefined} className="flex-none font-sans text-xs tabular-nums text-ink/45">
+    <div className={`min-w-0 ${className}`}>
+      <div className={fieldBox(error)}>
+        <FieldLabel htmlFor={id} label={label} optional={optional} />
+        <textarea
+          id={id}
+          name={name || id}
+          value={value}
+          rows={rows}
+          maxLength={maxLength}
+          placeholder={placeholder}
+          disabled={disabled}
+          onChange={(event) => onChange(event.target.value)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy(hintId, errorId, countId)}
+          className={`${FIELD_CONTROL} resize-none leading-relaxed`}
+        />
+        {showCount ? (
+          <span id={countId || undefined} className="absolute right-4 top-2 z-10 font-sans text-xs font-semibold tabular-nums text-forest-900/55">
             {value.length}/{maxLength}
           </span>
         ) : null}
       </div>
+      <FieldHint id={`${id}-hint`}>{hint}</FieldHint>
       <FieldError id={`${id}-error`} message={error} />
     </div>
   )
@@ -241,7 +253,7 @@ export function CheckboxField({
   return (
     <div className={className}>
       <div className="flex items-start gap-3">
-        <span className="relative mt-0.5 flex h-7 w-7 flex-none items-center justify-center">
+        <span className="relative mt-px flex h-6 w-6 flex-none items-center justify-center">
           <input
             id={id}
             name={name || id}
@@ -251,26 +263,26 @@ export function CheckboxField({
             onChange={(event) => onChange(event.target.checked)}
             aria-invalid={error ? true : undefined}
             aria-describedby={describedBy(hintId, errorId)}
-            className={`peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 bg-white transition checked:border-leaf-600 checked:bg-leaf-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-leaf-500/25 disabled:cursor-not-allowed disabled:opacity-50 ${
-              error ? 'border-rose-400' : 'border-ink/25 hover:border-leaf-500'
+            className={`peer h-6 w-6 cursor-pointer appearance-none rounded-lg border-2 bg-white transition-colors checked:border-leaf-700 checked:bg-leaf-700 disabled:cursor-not-allowed disabled:opacity-50 ${
+              error ? 'border-rose-500' : 'border-forest-900/25 hover:border-leaf-600'
             }`}
           />
           <Check
-            className="pointer-events-none absolute h-4 w-4 text-cream-50 opacity-0 transition-opacity peer-checked:opacity-100"
+            className="pointer-events-none absolute h-4 w-4 text-white opacity-0 transition-opacity peer-checked:opacity-100"
             strokeWidth={3}
             aria-hidden="true"
           />
         </span>
-        <label htmlFor={id} className="min-h-[28px] cursor-pointer pt-0.5 font-sans text-base leading-snug text-forest-900">
+        <label htmlFor={id} className="min-h-[26px] cursor-pointer pt-0.5 font-sans text-[15px] leading-snug text-forest-900">
           {children}
         </label>
       </div>
       {hint ? (
-        <p id={hintId || undefined} className="ml-10 mt-1.5 font-sans text-sm text-ink/55">
+        <p id={hintId || undefined} className="ml-9 mt-1 font-sans text-[13px] leading-snug text-forest-900/60">
           {hint}
         </p>
       ) : null}
-      <div className="ml-10">
+      <div className="ml-8">
         <FieldError id={`${id}-error`} message={error} />
       </div>
     </div>
@@ -290,17 +302,13 @@ export function FormNotice({
   id?: string
 }) {
   const styles =
-    tone === 'error'
-      ? 'border-rose-200 bg-rose-50 text-rose-900'
-      : tone === 'success'
-        ? 'border-leaf-200 bg-leaf-50 text-leaf-900'
-        : 'border-honey-200 bg-honey-50 text-forest-900'
+    tone === 'error' ? 'bg-rose-50 text-rose-900' : tone === 'success' ? 'bg-leaf-100 text-leaf-900' : 'bg-honey-100 text-forest-900'
   return (
     <div
       id={id}
       data-testid={testId}
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`rounded-2xl border px-4 py-3 font-sans text-sm leading-relaxed sm:text-base ${styles}`}
+      className={`rounded-2xl px-4 py-3 font-sans text-[15px] leading-relaxed ${styles}`}
     >
       {children}
     </div>

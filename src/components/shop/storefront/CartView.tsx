@@ -13,9 +13,9 @@ import { useMounted } from '@/components/admin/ui'
 import { ProductImage } from '@/components/shop/ui/ProductImage'
 import type { CartQuote, CartQuoteLine } from '@/lib/shop/cart-quote'
 import { clearCart, removeFromCart, removeManyFromCart, setCartQuantity, useCart } from '@/lib/shop/cart-store'
-import { courierDisplayName, deliveryFeeSentence, formatQty, formatRsd, itemsLabel } from '@/lib/shop/format'
+import { courierDisplayName, deliveryFeeSentence, formatQty, formatRsd, itemsLabel, keepUnits } from '@/lib/shop/format'
 import type { CartLine, DeliveryMethod } from '@/lib/shop/types'
-import { CART_URL, CHECKOUT_URL, productUrl, SHOP_BASE } from '@/lib/shop/urls'
+import { CHECKOUT_URL, productUrl, SHOP_BASE } from '@/lib/shop/urls'
 import { setDeliveryChoice, useDeliveryChoice } from './delivery-choice'
 import { EmptyState } from './EmptyState'
 import { getRememberedProduct } from './product-registry'
@@ -30,19 +30,21 @@ export interface CartViewProps {
   variant: CartViewVariant
   /** obaveštenje "ne primamo porudžbine" unutar korpe (strana korpe ga prikazuje sama, iznad naslova) */
   showClosedNotice?: boolean
-  /** zove se pre prelaska na drugu stranu (fioka se tada zatvara) */
+  /** zove se pre prelaska na drugu stranu (fioka se tada zatvara, a link zamenjuje njen unos u istoriji) */
   onNavigate?: () => void
+  /** samo zatvara fioku */
+  onClose?: () => void
 }
 
 const EMPTY_CART_BLOCKER = 'Korpa je prazna.'
 const DEFAULT_CLOSED_BLOCKER = 'Prodavnica trenutno ne prima porudžbine.'
 
 const primaryBase =
-  'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 font-sans text-[15px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-600 focus-visible:ring-offset-2 focus-visible:ring-offset-paper'
-const primaryButton = `${primaryBase} w-full bg-leaf-700 text-cream-50 shadow-soft hover:bg-leaf-800`
+  'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 font-sans text-[15px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-600 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas'
+const primaryButton = `${primaryBase} w-full bg-leaf-700 text-white shadow-soft hover:bg-leaf-800`
 const primaryDisabled = `${primaryBase} w-full cursor-not-allowed bg-forest-800/15 text-forest-900/55`
 const secondaryButton =
-  'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-4 font-sans text-sm font-bold text-leaf-700 ring-1 ring-cream-200 transition-colors hover:bg-cream-100'
+  'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-4 font-sans text-sm font-bold text-leaf-700 ring-1 ring-forest-900/10 transition-colors hover:bg-leaf-50'
 const smallAction =
   'inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 font-sans text-sm font-bold transition-colors'
 
@@ -58,7 +60,7 @@ function problemText(line: CartQuoteLine, unit: 'kom' | 'kg'): string | null {
       return 'Trenutno nema na stanju.'
     case 'quantity':
       return line.suggestedQuantity
-        ? `Ovu količinu nije moguće poručiti — moguće je ${formatQty(line.suggestedQuantity, unit)}.`
+        ? `Ovu količinu nije moguće poručiti, moguće je ${formatQty(line.suggestedQuantity, unit)}.`
         : 'Ovu količinu nije moguće poručiti.'
     case 'pickup_only':
       return 'Ovaj artikal može samo da se preuzme u radnji.'
@@ -76,17 +78,17 @@ function feeLabel(quote: CartQuote): string {
 function LineSkeleton() {
   return (
     <li className="flex gap-3 py-4" aria-hidden="true">
-      <div className="h-16 w-16 shrink-0 rounded-2xl bg-cream-200 motion-safe:animate-pulse sm:h-20 sm:w-20" />
+      <div className="h-16 w-16 shrink-0 rounded-2xl bg-forest-900/[0.07] motion-safe:animate-pulse sm:h-20 sm:w-20" />
       <div className="flex-1 space-y-2 pt-1">
-        <div className="h-4 w-3/4 rounded-full bg-cream-200 motion-safe:animate-pulse" />
-        <div className="h-3 w-1/3 rounded-full bg-cream-200 motion-safe:animate-pulse" />
-        <div className="h-11 w-36 rounded-full bg-cream-200/80 motion-safe:animate-pulse" />
+        <div className="h-4 w-3/4 rounded-full bg-forest-900/[0.07] motion-safe:animate-pulse" />
+        <div className="h-3 w-1/3 rounded-full bg-forest-900/[0.07] motion-safe:animate-pulse" />
+        <div className="h-11 w-36 rounded-full bg-forest-900/[0.07]/80 motion-safe:animate-pulse" />
       </div>
     </li>
   )
 }
 
-export function CartView({ variant, showClosedNotice = true, onNavigate }: CartViewProps) {
+export function CartView({ variant, showClosedNotice = true, onNavigate, onClose }: CartViewProps) {
   const mounted = useMounted()
   const reduce = useReducedMotion()
   const lines = useCart()
@@ -150,14 +152,14 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
     setDeliveryChoice(next)
   }
 
-  const linkProps = onNavigate ? { onClick: onNavigate } : {}
+  const linkProps = onNavigate ? { onClick: onNavigate, replace: true } : {}
 
   // ---- pre učitavanja korpe sa uređaja ----
   if (!mounted) {
     return (
       <div className={variant === 'drawer' ? 'flex-1 px-4 py-2 sm:px-5' : ''} role="status">
         <span className="sr-only">Učitavanje korpe</span>
-        <ul className="divide-y divide-cream-200">
+        <ul className="divide-y divide-forest-900/[0.07]">
           <LineSkeleton />
           <LineSkeleton />
         </ul>
@@ -175,11 +177,11 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
       >
         <EmptyState
           icon="bag"
-          title="Vaša korpa je prazna"
-          message="Dodajte proizvode iz prodavnice — korpa se čuva na ovom uređaju."
+          title="Korpa je prazna"
+          message="Šta god dodate, ostaje sačuvano na ovom uređaju."
           testId="cart-empty"
         >
-          <Link href={SHOP_BASE} {...linkProps} className={`${primaryBase} bg-leaf-700 text-cream-50 shadow-soft hover:bg-leaf-800`}>
+          <Link href={SHOP_BASE} {...linkProps} className={`${primaryBase} bg-leaf-700 text-white shadow-soft hover:bg-leaf-800`}>
             Pogledajte ponudu
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -239,7 +241,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
           <button
             type="button"
             onClick={() => chooseMethod('preuzimanje')}
-            className={`${smallAction} bg-leaf-700 text-cream-50 hover:bg-leaf-800`}
+            className={`${smallAction} bg-leaf-700 text-white hover:bg-leaf-800`}
           >
             Izaberi lično preuzimanje
           </button>
@@ -252,7 +254,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
             removeManyFromCart(pickupOnlyIds)
             setAnnouncement(`Uklonjeno iz korpe: ${itemsLabel(pickupOnlyIds.length)}.`)
           }}
-          className={`${smallAction} bg-paper text-forest-900 ring-1 ring-cream-200 hover:bg-cream-100`}
+          className={`${smallAction} bg-white text-forest-900 ring-1 ring-forest-900/10 hover:bg-leaf-50`}
         >
           Ukloni ih iz korpe
         </button>
@@ -269,6 +271,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
     const imageId = product ? product.imageId : remembered ? remembered.imageId : null
     const tone = product ? product.categoryTone : remembered ? remembered.categoryTone : null
     const icon = product ? product.categoryIcon : remembered ? remembered.categoryIcon : null
+    const brand = product ? product.brand : remembered ? remembered.brand : null
     const blocked = !!quoted && (quoted.problem === 'unavailable' || quoted.problem === 'out_of_stock')
     const rules = product && !blocked ? qtyRules(product) : null
     const problem = quoted ? problemText(quoted, unit) : null
@@ -286,15 +289,17 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
         data-product-id={cartLine.productId}
         className="overflow-hidden"
       >
-        <div className="flex gap-3 py-4">
+        <div className="flex gap-3 py-3.5">
           <ProductImage
             imageId={imageId}
             name={name}
             tone={tone}
             icon={icon}
+            unit={unit}
+            brand={brand}
             variant="t"
             compact
-            className={`h-16 w-16 shrink-0 overflow-hidden rounded-2xl sm:h-20 sm:w-20 ${blocked ? 'opacity-50 grayscale' : ''}`}
+            className={`h-[68px] w-[68px] shrink-0 rounded-2xl ${blocked ? 'opacity-50 grayscale' : ''}`}
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
@@ -305,10 +310,10 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
                     {...linkProps}
                     className="line-clamp-2 font-sans text-sm font-bold leading-snug text-forest-900 hover:text-leaf-700 sm:text-[15px]"
                   >
-                    {name}
+                    {keepUnits(name)}
                   </Link>
                 ) : (
-                  <p className="line-clamp-2 font-sans text-sm font-bold leading-snug text-forest-900">{name}</p>
+                  <p className="line-clamp-2 font-sans text-sm font-bold leading-snug text-forest-900">{keepUnits(name)}</p>
                 )}
                 {quoted && product && !blocked ? (
                   <p className="mt-0.5 font-sans text-xs font-semibold text-forest-800/65">
@@ -350,7 +355,9 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
                   onChange={(next) => changeQty(cartLine.productId, next)}
                   label={name}
                   allowRemove
+                  size="sm"
                   testIdPrefix="shop-qty"
+                  className="w-[132px]"
                 />
               ) : (
                 <span className="font-sans text-sm font-semibold text-forest-800/70">
@@ -382,7 +389,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
       ref={listRef}
       tabIndex={-1}
       aria-label="Artikli u korpi"
-      className="divide-y divide-cream-200 focus:outline-none"
+      className="divide-y divide-forest-900/[0.07] focus:outline-none"
     >
       {quote || error ? (
         <AnimatePresence initial={false}>{lines.map(renderLine)}</AnimatePresence>
@@ -401,7 +408,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
     return (
       <label
         className={`relative flex min-h-[64px] items-start gap-3 rounded-2xl border p-3 transition-colors focus-within:ring-2 focus-within:ring-leaf-600/40 ${
-          checked ? 'border-leaf-600 bg-leaf-50' : 'border-cream-200 bg-paper'
+          checked ? 'border-leaf-600 bg-leaf-50' : 'border-forest-900/10 bg-white'
         } ${enabled ? 'cursor-pointer hover:border-leaf-600/60' : 'cursor-not-allowed opacity-55'}`}
       >
         <input
@@ -512,20 +519,20 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
           </dd>
         </div>
       </dl>
-      <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-cream-200 pt-3">
+      <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-forest-900/[0.07] pt-3">
         <span className="font-sans text-base font-bold text-forest-900">Ukupno</span>
         <span data-testid="cart-total" className="font-display text-2xl font-semibold text-forest-900">
           {formatRsd(quote.total)}
         </span>
       </div>
-      {quote.deliveryFee === null && method === 'kurir' ? (
-        <p className="mt-1 text-right font-sans text-xs text-forest-800/70">+ dostava po cenovniku kurira</p>
+      {quote.hasWeighted ? (
+        <p className="mt-1 font-sans text-xs leading-snug text-forest-800/65">Roba na meru se meri pri pakovanju, pa iznos može malo da se pomeri.</p>
       ) : null}
     </div>
   ) : (
     <div className="space-y-2" aria-hidden="true">
-      <div className="h-4 w-full rounded-full bg-cream-200 motion-safe:animate-pulse" />
-      <div className="h-7 w-2/3 rounded-full bg-cream-200 motion-safe:animate-pulse" />
+      <div className="h-4 w-full rounded-full bg-forest-900/[0.07] motion-safe:animate-pulse" />
+      <div className="h-7 w-2/3 rounded-full bg-forest-900/[0.07] motion-safe:animate-pulse" />
     </div>
   )
 
@@ -563,7 +570,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
   const payNote = (
     <p className="flex items-center justify-center gap-1.5 text-center font-sans text-xs text-forest-800/70">
       <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-leaf-700" aria-hidden="true" />
-      Plaćate pouzećem — kuriru ili u radnji, kada preuzmete porudžbinu.
+      Plaćate kuriru ili u radnji, kada preuzmete porudžbinu.
     </p>
   )
 
@@ -585,29 +592,24 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
   if (variant === 'drawer') {
     return (
       <div ref={rootRef} tabIndex={-1} className="flex min-h-0 flex-1 flex-col focus:outline-none">
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 pb-5 pt-1 sm:px-5">
+        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 pb-6 pt-1 sm:px-5">
           {closedNotice}
           {pickupNotice}
           {lineList}
-          {methodFieldset}
           {settings?.storeOpen && method && <CartAddOns courier={method === 'kurir'} onNavigate={onNavigate} />}
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={onNavigate} className={secondaryButton}>
+          {methodFieldset}
+          {onClose ? (
+            <button type="button" onClick={onClose} className={`${secondaryButton} w-full`}>
               Nastavi kupovinu
             </button>
-            <Link href={CART_URL} {...linkProps} className={secondaryButton} data-testid="cart-page-link">
-              Pregled korpe
-            </Link>
-          </div>
+          ) : null}
         </div>
-        <div className="shrink-0 space-y-3 border-t border-cream-200 bg-paper px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3.5 shadow-[0_-12px_30px_-18px_rgb(16_27_20/0.25)] sm:px-5">
+        <div className="shrink-0 space-y-3 border-t border-forest-900/[0.07] bg-white px-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-3 sm:px-5">
           {freeProgress}
           {errorBox}
           {totals}
-          {refreshing ? <div className="flex justify-end">{refreshing}</div> : null}
           {blockerList}
           {checkout}
-          {payNote}
         </div>
         {live}
       </div>
@@ -623,9 +625,9 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
           {pickupNotice}
           <section
             aria-labelledby={`${uid}-artikli`}
-            className="rounded-3xl border border-cream-200 bg-paper px-4 py-2 shadow-soft sm:px-6 sm:py-3"
+            className="rounded-3xl border border-forest-900/10 bg-white px-4 py-2 shadow-soft sm:px-6 sm:py-3"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-cream-200 py-3">
+            <div className="flex items-center justify-between gap-3 border-b border-forest-900/[0.07] py-3">
               <h2 id={`${uid}-artikli`} className="font-display text-xl font-semibold text-forest-900">
                 Artikli ({lines.length})
               </h2>
@@ -647,7 +649,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
                   <button
                     type="button"
                     onClick={() => setConfirmClear(false)}
-                    className={`${smallAction} text-forest-900 hover:bg-cream-100`}
+                    className={`${smallAction} text-forest-900 hover:bg-leaf-50`}
                   >
                     Ne
                   </button>
@@ -656,7 +658,7 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className={`${smallAction} text-forest-800/70 hover:bg-cream-100 hover:text-forest-900`}
+                  className={`${smallAction} text-forest-800/70 hover:bg-leaf-50 hover:text-forest-900`}
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                   Isprazni korpu
@@ -667,12 +669,12 @@ export function CartView({ variant, showClosedNotice = true, onNavigate }: CartV
           </section>
           {settings?.storeOpen && method && <CartAddOns courier={method === 'kurir'} />}
           {methodFieldset ? (
-            <section className="rounded-3xl border border-cream-200 bg-paper p-4 shadow-soft sm:p-6">{methodFieldset}</section>
+            <section className="rounded-3xl border border-forest-900/10 bg-white p-4 shadow-soft sm:p-6">{methodFieldset}</section>
           ) : null}
         </div>
 
         <aside aria-label="Pregled porudžbine" className="lg:sticky lg:top-40">
-          <div className="space-y-4 rounded-3xl border border-cream-200 bg-paper p-5 shadow-soft sm:p-6">
+          <div className="space-y-4 rounded-3xl border border-forest-900/10 bg-white p-5 shadow-soft sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-display text-xl font-semibold text-forest-900">Pregled</h2>
               {refreshing}

@@ -189,24 +189,13 @@ export function productsLabel(n: number): string {
 }
 
 // ---------------------------------------------------------------- boje oznaka na grafikonima
-// Provereno alatom za palete (tamna površina #081F14): svetlina, zasićenost, razlikovanje kod
-// daltonizma i kontrast. Tekst nikad ne nosi ove boje — samo oznake (linija, luk, traka, tačka).
+// Proverene alatom za palete na beloj površini (svetlina, zasićenost, daltonizam, kontrast).
+// Tekst nikad ne nosi ove boje, samo oznake (linija, traka, tačka).
 
-export type PipelineStatus = 'nova' | 'u_pripremi' | 'spakovana' | 'poslata'
+export const DELIVERY_COLORS = { kurir: '#0284C7', preuzimanje: '#B97A12' } as const
 
-export const PIPELINE_ORDER: PipelineStatus[] = ['nova', 'u_pripremi', 'spakovana', 'poslata']
+/** jedna serija (promet, mini-grafikoni, trake) */
+export const SERIES_COLOR = '#27814C'
 
-export const PIPELINE_COLORS: Record<PipelineStatus, string> = {
-  nova: '#C98F22',
-  u_pripremi: '#0EA5E9',
-  spakovana: '#8B5CF6',
-  poslata: '#3F9A62',
-}
-
-export const DELIVERY_COLORS = { kurir: '#3B82F6', preuzimanje: '#D97706' } as const
-
-/** jedna serija (promet, mini-grafikoni, trake): leaf-400 */
-export const SERIES_COLOR = '#5BB37A'
-
-/** boja površine kartice — za prsten oko tačaka koje leže preko linije */
-export const SURFACE_COLOR = '#0A2316'
+/** boja kartice, za prsten oko tačaka koje leže preko linije */
+export const SURFACE_COLOR = '#FFFFFF'

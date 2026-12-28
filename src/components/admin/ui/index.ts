@@ -1,4 +1,4 @@
-// UI kit Kontrolne table (i Pulta, uz <UiProvider theme="light">).
+// UI kit Kontrolne table, Pulta i prodavnice.
 // Samo imenovani re-eksporti: deo modula je 'use client', a ADMIN/buttonClasses/CHIP_TONES
 // moraju ostati obični (serverski bezbedni) moduli da bi mogli da se pozovu i iz Server Components.
 export { ADMIN, CHIP_TONES } from './classes'
@@ -32,10 +32,9 @@ export { ConfirmProvider, useConfirm } from './ConfirmDialog'
 export type { ConfirmOptions, ConfirmFn } from './ConfirmDialog'
 export { ToastProvider, useToast } from './Toast'
 export type { ToastApi, ToastInput, ToastTone } from './Toast'
-export { UiProvider, AdminUiProvider } from './UiProvider'
-export { UiThemeProvider, useUiTheme } from './theme'
-export type { UiTheme } from './theme'
+export { UiProvider } from './UiProvider'
 export { useApiData, useDebouncedValue, useAsyncAction, useLeaveGuard } from './hooks'
 export { handleSessionError } from './session'
 export type { ApiDataState } from './hooks'
 export { useOverlay, useMounted } from './overlay'
+export { usePhoneParts } from './usePhoneParts'

@@ -1,15 +1,13 @@
 // Korpa kao cela strana (/prodavnica/korpa): artikli, količine, izbor dostave i iznos sa servera.
 // Sadržaj korpe živi u pregledaču, pa strana nije za pretraživače.
 import type { Metadata } from 'next'
-import { Breadcrumbs } from '@/components/shop/storefront/Breadcrumbs'
 import { CartView } from '@/components/shop/storefront/CartView'
-import { EYEBROW_CLASS } from '@/components/shop/storefront/labels'
 import { StoreBanner } from '@/components/shop/storefront/StoreBanner'
 import { UnavailablePage } from '@/components/shop/storefront/UnavailablePage'
 import { getPublicSettings } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
 import type { PublicSettings } from '@/lib/shop/types'
-import { CART_URL, SHOP_BASE } from '@/lib/shop/urls'
+import { CART_URL } from '@/lib/shop/urls'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,12 +29,10 @@ export default async function CartPage() {
   }
 
   return (
-    <div className="container-custom py-8 sm:py-12">
-      <StoreBanner settings={settings} className="mb-6 sm:mb-8" />
-      <Breadcrumbs items={[{ label: 'Prodavnica', href: SHOP_BASE }, { label: 'Korpa' }]} />
-      <p className={`mt-5 ${EYEBROW_CLASS}`}>Vaša porudžbina</p>
-      <h1 className="mt-1.5 font-display text-3xl font-semibold text-forest-900 sm:text-4xl">Korpa</h1>
-      <div className="mt-6 sm:mt-8">
+    <div className="container-shop pt-4 lg:pt-8">
+      <StoreBanner settings={settings} className="mb-4" />
+      <h1 className="font-display text-2xl font-semibold text-forest-900 lg:text-4xl">Korpa</h1>
+      <div className="mt-4 lg:mt-6">
         <CartView variant="page" showClosedNotice={false} />
       </div>
     </div>

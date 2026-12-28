@@ -1,66 +1,74 @@
-// Okvir svih strana prodavnice (/prodavnica/*): zaglavlje sajta, traka izloga (kategorije, pretraga,
-// nalog, korpa), sadržaj strane, podnožje i klijentska ostrva korpe (fioka, obaveštenje, donja traka).
-// Kategorije za traku čitamo uz zaštitu — ako baza nije dostupna, traka ostaje samo sa pretragom.
+// Okvir svih strana prodavnice (/prodavnica/*): zaglavlje sa pretragom, sadržaj, podnožje i klijentska
+// ostrva korpe (fioka, obaveštenje, donja navigacija).
+// Kategorije se čitaju uz zaštitu: ako baza nije dostupna, zaglavlje ostaje samo sa pretragom.
 // Bez šablona naslova: važi korenski '%s | UNA Zdrava Hrana Kragujevac'.
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { UiProvider } from '@/components/admin/ui'
 import { CartAddedNotice } from '@/components/shop/storefront/CartAddedNotice'
 import { CartDrawer } from '@/components/shop/storefront/CartDrawer'
-import { MobileCartBar } from '@/components/shop/storefront/MobileCartBar'
-import { ShopToolbar, type ToolbarCategory } from '@/components/shop/storefront/ShopToolbar'
-import Footer from '@/components/ui/Footer'
-import Header from '@/components/ui/Header'
-import { getCategories } from '@/lib/shop/catalog'
+import type { MenuCategory } from '@/components/shop/storefront/CategoryMenu'
+import { ShopFooter } from '@/components/shop/storefront/ShopFooter'
+import { ShopHeader } from '@/components/shop/storefront/ShopHeader'
+import { ShopTabBar } from '@/components/shop/storefront/ShopTabBar'
+import { getCategories, listProducts } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
 
-// Spisak kategorija u traci osvežava se najkasnije na pet minuta i na stranama koje se inače ne menjaju.
+// Spisak kategorija osvežava se najkasnije na pet minuta i na stranama koje se inače ne menjaju.
 export const revalidate = 300
 
 export const metadata: Metadata = {
   manifest: '/prodavnica/manifest.webmanifest',
-  appleWebApp: { capable: true, title: 'UNA Prodavnica', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'UNA', statusBarStyle: 'default' },
 }
 
-async function loadToolbarCategories(): Promise<ToolbarCategory[]> {
-  if (!isShopConfigured()) return []
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#FCFAF5',
+}
+
+interface Frame {
+  categories: MenuCategory[]
+  hasOffers: boolean
+}
+
+async function loadFrame(): Promise<Frame> {
+  if (!isShopConfigured()) return { categories: [], hasOffers: false }
   try {
-    const categories = await getCategories()
-    return categories.map((c) => ({
-      slug: c.slug,
-      name: c.name,
-      icon: c.icon,
-      tone: c.tone,
-      productCount: c.productCount,
-    }))
+    const [categories, offers] = await Promise.all([getCategories(), listProducts({ offers: true, pageSize: 1 })])
+    return {
+      categories: categories.map((c) => ({ slug: c.slug, name: c.name, icon: c.icon, tone: c.tone, productCount: c.productCount })),
+      hasOffers: offers.total > 0,
+    }
   } catch (err) {
-    console.error('[prodavnica] kategorije za traku nisu učitane:', err instanceof Error ? err.message : 'nepoznata greška')
-    return []
+    console.error('[prodavnica] kategorije za zaglavlje nisu učitane:', err instanceof Error ? err.message : 'nepoznata greška')
+    return { categories: [], hasOffers: false }
   }
 }
 
 export default async function ShopLayout({ children }: { children: ReactNode }) {
-  const categories = await loadToolbarCategories()
+  const { categories, hasOffers } = await loadFrame()
 
   return (
-    <UiProvider theme="light">
+    <UiProvider>
       <a
         href="#sadrzaj"
-        className="sr-only z-[100] rounded-xl bg-leaf-700 px-5 py-3 font-sans text-sm font-bold text-cream-50 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[100] rounded-xl bg-leaf-700 px-5 py-3 font-sans text-sm font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Preskoči na sadržaj
       </a>
-      <div className="hidden sm:block"><Header solid /></div>
-      <div className="sm:pt-[76px]">
-        <ShopToolbar categories={categories} />
-        <main id="sadrzaj" tabIndex={-1} className="min-h-[60vh] focus:outline-none">
+      <div className="min-h-screen bg-canvas">
+        <ShopHeader categories={categories} hasOffers={hasOffers} />
+        <main id="sadrzaj" tabIndex={-1} className="min-h-[62vh] focus:outline-none">
           {children}
         </main>
+        <ShopFooter />
       </div>
-      <Footer />
       <CartDrawer />
       <CartAddedNotice />
-      <MobileCartBar />
+      <ShopTabBar hasOffers={hasOffers} />
     </UiProvider>
   )
 }

@@ -46,7 +46,7 @@ const STORAGE: Array<{ name: string; kind: string; purpose: string; duration: st
   {
     name: 'una-kupac-podaci-v1',
     kind: 'lokalno skladište',
-    purpose: 'Vaši podaci za brže poručivanje — samo ako uključite „Zapamti moje podatke na ovom uređaju“.',
+    purpose: 'Vaši podaci za brže poručivanje, samo ako uključite „Zapamti moje podatke za sledeći put”.',
     duration: 'dok ne isključite tu opciju',
   },
   {
@@ -84,8 +84,8 @@ export default async function PrivacyPage() {
           poštanski broj (za dostavu na adresu) i napomenu uz porudžbinu.
         </li>
         <li>
-          <strong>Pri otvaranju naloga:</strong> e-mail, ime i prezime, broj telefona i adresu ako ih upišete, i lozinku
-          — nju čuvamo samo u obliku kriptografskog otiska, pa je ni mi ne možemo pročitati.
+          <strong>Pri otvaranju naloga:</strong> e-mail, ime i prezime, broj telefona i adresu ako ih upišete, i lozinku,
+          koju čuvamo samo u obliku kriptografskog otiska, pa je ni mi ne možemo pročitati.
         </li>
         <li>
           <strong>Tehnički podaci:</strong> pseudonimizovan otisak IP adrese (radi zaštite od zloupotrebe i ograničenja
@@ -105,14 +105,14 @@ export default async function PrivacyPage() {
       <h2>Kome ih dostavljamo</h2>
       <ul>
         <li>
-          <strong>Kurirskoj službi</strong> — ime, adresu, broj telefona i iznos za naplatu, samo radi isporuke.
+          <strong>Kurirskoj službi</strong>: ime, adresu, broj telefona i iznos za naplatu, samo radi isporuke.
         </li>
         <li>
           <strong>Pružaocima tehničkih usluga</strong> koji po našem nalogu hostuju sajt i bazu podataka i prenose
           saobraćaj do sajta.
         </li>
         <li>
-          <strong>Servisu PostHog (SAD)</strong> — samo anonimne podatke o kliku na kontakt ili o slanju obrasca, opisane
+          <strong>Servisu PostHog (SAD)</strong>: samo anonimne podatke o kliku na kontakt ili o slanju obrasca, opisane
           u delu o kolačićima, bez imena, telefona i sadržaja obrasca.
         </li>
         <li>
@@ -122,19 +122,19 @@ export default async function PrivacyPage() {
 
       <h2>Koliko dugo ih čuvamo</h2>
       <ul>
-        <li>Podatke o porudžbinama — koliko nalažu propisi o računovodstvu i porezima i dok traju rokovi za reklamacije.</li>
+        <li>Podatke o porudžbinama: koliko nalažu propisi o računovodstvu i porezima i dok traju rokovi za reklamacije.</li>
         <li>
-          Nalog — dok ga ne ugasite. Na vaš zahtev gasimo nalog; podaci o ranijim porudžbinama ostaju koliko to zakon
+          Nalog: dok ga ne ugasite. Na vaš zahtev gasimo nalog; podaci o ranijim porudžbinama ostaju koliko to zakon
           nalaže.
         </li>
-        <li>Zapise o pokušajima (zaštita od zloupotrebe) — najviše nekoliko dana.</li>
+        <li>Zapise o pokušajima (zaštita od zloupotrebe): najviše nekoliko dana.</li>
       </ul>
 
       <h2>Vaša prava</h2>
       <p>
         U skladu sa Zakonom o zaštiti podataka o ličnosti imate pravo da tražite pristup svojim podacima, njihovu
         ispravku ili brisanje, ograničenje obrade i prenos podataka, kao i da uložite prigovor na obradu. Zahtev pošaljite
-        na <a href={`mailto:${data.sellerEmail}`}>{data.sellerEmail}</a> — odgovaramo najkasnije u roku od 30 dana. Imate i
+        na <a href={`mailto:${data.sellerEmail}`}>{data.sellerEmail}</a>. Odgovaramo najkasnije u roku od 30 dana. Imate i
         pravo da podnesete pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti.
       </p>
 
@@ -158,7 +158,7 @@ export default async function PrivacyPage() {
       <p>
         Posećenost sajta merimo alatom Umami, koji radi bez kolačića i ne prati pojedinačne posetioce. Preko servisa
         PostHog brojimo klikove na dugmad za kontakt (poziv, Viber, e-mail, mapa) i slanje obrazaca na sajtu (na primer
-        porudžbine ili prijave na nalog). Tada se šalju samo vrsta događaja i adresa stranice na kojoj se desio — bez
+        porudžbine ili prijave na nalog). Tada se šalju samo vrsta događaja i adresa stranice na kojoj se desio, bez
         kolačića, bez sadržaja obrasca i bez imena ili telefona. Kao i pri svakom zahtevu na internetu, PostHog pri tome
         vidi IP adresu vašeg uređaja.
       </p>

@@ -2,12 +2,12 @@
 // ?foto=sa|bez, ?istaknuto=1, ?sort=, ?strana=). Prva strana se čita na serveru.
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Camera, LayoutGrid, Plus } from 'lucide-react'
+import { Camera, FileSpreadsheet, ListChecks, Plus } from 'lucide-react'
 import { CatalogUnavailable } from '@/components/admin/katalog/CatalogUnavailable'
 import { ProductsScreen } from '@/components/admin/katalog/ProductsScreen'
 import { catalogAccess, logCatalogError } from '@/components/admin/katalog/guard'
 import {
-  CATEGORIES_PATH,
+  CATALOG_IMPORT_PATH,
   NEW_PRODUCT_PATH,
   PRODUCTS_PATH,
   QUICK_PHOTO_PATH,
@@ -52,22 +52,24 @@ export default async function AdminProductsPage({
   return (
     <>
       <AdminPageHeader
-        eyebrow="Katalog"
         title="Proizvodi"
-        description="Cene, stanje, vidljivost i fotografije. Izmene odmah važe u prodavnici."
         actions={
           <>
-            <Link href={CATEGORIES_PATH} className={buttonClasses('ghost', 'md', 'min-h-11')}>
-              <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-              Kategorije
+            <Link href="/admin/proizvodi/provera" className={buttonClasses('secondary', 'md', 'max-sm:!px-3')}>
+              <ListChecks className="h-4 w-4 max-sm:hidden" aria-hidden="true" />
+              Za odluku
             </Link>
-            <Link href={QUICK_PHOTO_PATH} className={buttonClasses('secondary', 'md', 'min-h-11')}>
-              <Camera className="h-4 w-4" aria-hidden="true" />
-              Fotografisanje
+            <Link href={QUICK_PHOTO_PATH} className={buttonClasses('secondary', 'md', 'max-sm:!px-3')}>
+              <Camera className="h-4 w-4 max-sm:hidden" aria-hidden="true" />
+              Slikaj
             </Link>
-            <Link href={NEW_PRODUCT_PATH} className={buttonClasses('primary', 'md', 'min-h-11')}>
+            <Link href={CATALOG_IMPORT_PATH} className={buttonClasses('secondary', 'md', 'max-sm:!px-3')} data-testid="admin-catalog-link">
+              <FileSpreadsheet className="h-4 w-4 max-sm:hidden" aria-hidden="true" />
+              Katalog<span className="-ml-1 max-sm:sr-only"> dobavljača</span>
+            </Link>
+            <Link href={NEW_PRODUCT_PATH} className={buttonClasses('primary')}>
               <Plus className="h-4 w-4" aria-hidden="true" />
-              Novi proizvod
+              Nov
             </Link>
           </>
         }

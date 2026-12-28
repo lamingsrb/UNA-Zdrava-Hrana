@@ -1,18 +1,20 @@
 'use client'
 
-// Lični podaci i adresa za dostavu (PATCH /api/prodavnica/nalog/ja). Ovi podaci se upisuju u kasu
-// pri sledećoj porudžbini. E-mail adresa naloga se ovde ne menja.
+// Lični podaci i adresa za dostavu (PATCH /api/prodavnica/nalog/ja). Ovi podaci čekaju
+// kupca u sledećoj porudžbini. E-mail adresa naloga se ovde ne menja.
 import { useRouter } from 'next/navigation'
 import { useRef, useState, type FormEvent } from 'react'
 import { Check, Loader2 } from 'lucide-react'
+import { PlaceField } from '@/components/shop/checkout/PlaceField'
+import { splitAddress } from '@/components/shop/checkout/checkout-storage'
 import { FormNotice, TextField } from '@/components/shop/checkout/fields'
 import { apiPatch, errorMessage } from '@/lib/shop/api-client'
 import { formatPhoneDisplay } from '@/lib/shop/format'
 import type { CustomerUser } from '@/lib/shop/types'
-import { normalizePhone } from '@/lib/shop/validation'
+import { HOUSE_NUMBER_RE, normalizePhone } from '@/lib/shop/validation'
 import { PROFILE_API, focusFirstError, hasErrors, serverFieldErrors, type FormErrors } from './account-forms'
 
-const FIELDS = ['firstName', 'lastName', 'phone', 'address', 'city', 'postalCode'] as const
+const FIELDS = ['firstName', 'lastName', 'phone', 'city', 'postalCode', 'street', 'houseNumber', 'addressExtra'] as const
 type Field = (typeof FIELDS)[number]
 type Values = Record<Field, string>
 
@@ -20,7 +22,9 @@ const IDS: Record<string, string> = {
   firstName: 'profile-first-name',
   lastName: 'profile-last-name',
   phone: 'profile-phone',
-  address: 'profile-address',
+  street: 'profile-street',
+  houseNumber: 'profile-house-number',
+  addressExtra: 'profile-address-extra',
   city: 'profile-city',
   postalCode: 'profile-postal-code',
 }
@@ -30,13 +34,16 @@ function idFor(key: string): string {
 }
 
 function toValues(customer: CustomerUser): Values {
+  const address = customer.street
+    ? { street: customer.street, houseNumber: customer.houseNumber || '', addressExtra: customer.addressExtra || '' }
+    : splitAddress(customer.address || '')
   return {
     firstName: customer.firstName,
     lastName: customer.lastName,
     phone: customer.phone ? formatPhoneDisplay(customer.phone) : '',
-    address: customer.address || '',
     city: customer.city || '',
     postalCode: customer.postalCode || '',
+    ...address,
   }
 }
 
@@ -49,6 +56,8 @@ function validate(values: Values): FormErrors {
   }
   const postal = values.postalCode.replace(/\s+/g, '')
   if (postal && !/^\d{5}$/.test(postal)) found.postalCode = 'Poštanski broj ima 5 cifara.'
+  const number = values.houseNumber.trim()
+  if (number && !HOUSE_NUMBER_RE.test(number)) found.houseNumber = 'Broj, npr. 12, 12a, 12/4 ili bb.'
   return found
 }
 
@@ -92,7 +101,7 @@ export function ProfileForm({ customer }: { customer: CustomerUser }) {
       return
     }
     if (!dirty) {
-      setNotice({ tone: 'success', text: 'Podaci su već sačuvani — nema izmena.' })
+      setNotice({ tone: 'success', text: 'Podaci su već sačuvani, nema izmena.' })
       return
     }
 
@@ -103,14 +112,16 @@ export function ProfileForm({ customer }: { customer: CustomerUser }) {
         firstName: values.firstName.trim(),
         lastName: values.lastName.trim(),
         phone: nullable(values.phone),
-        address: nullable(values.address),
+        street: nullable(values.street),
+        houseNumber: nullable(values.houseNumber),
+        addressExtra: nullable(values.addressExtra),
         city: nullable(values.city),
         postalCode: nullable(values.postalCode.replace(/\s+/g, '')),
       })
       const fresh = toValues(result.customer)
       setSaved(fresh)
       setValues(fresh)
-      setNotice({ tone: 'success', text: 'Podaci su sačuvani. Upisaćemo ih u kasu pri sledećoj porudžbini.' })
+      setNotice({ tone: 'success', text: 'Podaci su sačuvani. Čekaju vas u sledećoj porudžbini.' })
       router.refresh()
     } catch (err) {
       const fields = serverFieldErrors(err)
@@ -131,8 +142,8 @@ export function ProfileForm({ customer }: { customer: CustomerUser }) {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} aria-busy={busy} aria-labelledby="profile-title" className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} aria-busy={busy} aria-labelledby="profile-title" className="space-y-2.5 sm:space-y-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         <TextField
           id="profile-first-name"
           name="firstName"
@@ -172,44 +183,52 @@ export function ProfileForm({ customer }: { customer: CustomerUser }) {
         onChange={(value) => update('phone', value)}
         error={errors.phone}
       />
-      <TextField
-        id="profile-address"
-        name="address"
-        label="Adresa za dostavu"
-        autoComplete="street-address"
-        maxLength={200}
+      <PlaceField
+        city={values.city}
+        postalCode={values.postalCode}
+        onCity={(value) => update('city', value)}
+        onPostalCode={(value) => update('postalCode', value)}
+        cityId="profile-city"
+        postalId="profile-postal-code"
+        cityError={errors.city}
+        postalError={errors.postalCode}
         optional
-        placeholder="Ulica i broj, sprat, stan"
-        value={values.address}
-        onChange={(value) => update('address', value)}
-        error={errors.address}
       />
-      <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_9rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)_8.5rem] items-start gap-2.5 sm:gap-3">
         <TextField
-          id="profile-city"
-          name="city"
-          label="Mesto"
-          autoComplete="address-level2"
-          maxLength={80}
-          optional
-          value={values.city}
-          onChange={(value) => update('city', value)}
-          error={errors.city}
+          id="profile-street"
+          name="street"
+          label="Ulica ili selo"
+          autoComplete="address-line1"
+          autoCapitalize="words"
+          maxLength={120}
+          value={values.street}
+          onChange={(value) => update('street', value)}
+          error={errors.street}
         />
         <TextField
-          id="profile-postal-code"
-          name="postalCode"
-          label="Poštanski broj"
-          inputMode="numeric"
-          autoComplete="postal-code"
-          maxLength={6}
-          optional
-          placeholder="34000"
-          value={values.postalCode}
-          onChange={(value) => update('postalCode', value)}
-          error={errors.postalCode}
+          id="profile-house-number"
+          name="houseNumber"
+          label="Broj"
+          autoComplete="off"
+          maxLength={20}
+          placeholder="12a ili bb"
+          value={values.houseNumber}
+          onChange={(value) => update('houseNumber', value)}
+          error={errors.houseNumber}
         />
       </div>
+      <TextField
+        id="profile-address-extra"
+        name="addressExtra"
+        label="Sprat, stan, interfon"
+        autoComplete="address-line2"
+        maxLength={120}
+        optional
+        value={values.addressExtra}
+        onChange={(value) => update('addressExtra', value)}
+        error={errors.addressExtra}
+      />
 
       {notice ? (
         <FormNotice tone={notice.tone} testId={notice.tone === 'error' ? 'profile-error' : 'profile-saved'}>
@@ -220,7 +239,7 @@ export function ProfileForm({ customer }: { customer: CustomerUser }) {
       <button
         type="submit"
         disabled={busy}
-        className="btn-primary min-h-[48px] w-full disabled:cursor-wait disabled:opacity-80 sm:w-auto"
+        className="btn bg-leaf-700 text-white hover:bg-leaf-800 min-h-[52px] w-full disabled:cursor-wait disabled:opacity-80"
       >
         {busy ? (
           <>

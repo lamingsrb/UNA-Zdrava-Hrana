@@ -21,7 +21,7 @@ export function Pagination({ page, pageSize, total, onChange, className = '' }: 
   const to = Math.min(total, current * pageSize)
   return (
     <nav aria-label="Stranice" className={`flex flex-wrap items-center justify-between gap-3 ${className}`}>
-      <p className="text-xs tabular-nums text-cream-200/55">
+      <p className="text-xs tabular-nums text-forest-900/60">
         {formatNumber(from)}–{formatNumber(to)} od {formatNumber(total)}
       </p>
       <div className="flex items-center gap-2">
@@ -34,7 +34,7 @@ export function Pagination({ page, pageSize, total, onChange, className = '' }: 
         >
           Prethodna
         </Button>
-        <span className="min-w-[3.5rem] text-center text-xs font-semibold tabular-nums text-cream-200/70">
+        <span className="min-w-[3.5rem] text-center text-xs font-semibold tabular-nums text-forest-900/75">
           {current} / {pages}
         </span>
         <Button

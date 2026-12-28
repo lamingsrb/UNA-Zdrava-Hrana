@@ -29,7 +29,7 @@ export function priceProblem(value: number | null, compareAtPrice: number | null
   if (value <= 0) return 'Cena mora biti veća od nule.'
   if (value > PRODUCT_LIMITS.priceMax) return `Cena može biti najviše ${formatRsd(PRODUCT_LIMITS.priceMax)}.`
   if (compareAtPrice !== null && roundTo(value, 2) >= compareAtPrice) {
-    return `Proizvod ima precrtanu (staru) cenu ${formatRsd(compareAtPrice)} — nova cena mora biti niža od nje. Precrtanu cenu menjate u izmeni proizvoda.`
+    return `Proizvod ima precrtanu (staru) cenu ${formatRsd(compareAtPrice)}, pa nova mora biti niža. Precrtanu cenu menjate u izmeni proizvoda.`
   }
   return null
 }
@@ -111,10 +111,10 @@ export function PriceCell({ name, price, compareAtPrice, unit, onCommit, onInval
   const suffix = unit === 'kg' ? 'RSD/kg' : 'RSD/kom'
   const ring =
     state === 'error'
-      ? 'ring-2 ring-rose-400/70 focus:ring-rose-400'
+      ? 'ring-2 ring-rose-400 focus:ring-rose-500'
       : state === 'saved'
-        ? 'ring-1 ring-leaf-400/60 focus:ring-2 focus:ring-leaf-400'
-        : 'ring-1 ring-cream-100/15 hover:ring-cream-100/30 focus:ring-2 focus:ring-leaf-400'
+        ? 'ring-1 ring-leaf-400 focus:ring-2 focus:ring-leaf-600'
+        : 'ring-1 ring-forest-900/[0.14] hover:ring-forest-900/25 focus:ring-2 focus:ring-leaf-600'
 
   return (
     <div className="relative w-full" data-state={state}>
@@ -155,14 +155,14 @@ export function PriceCell({ name, price, compareAtPrice, unit, onCommit, onInval
             event.currentTarget.blur()
           }
         }}
-        className={`block min-h-11 w-full rounded-xl bg-forest-950/70 py-2 pl-3 pr-[5.25rem] text-sm font-bold tabular-nums text-cream-50 outline-none transition placeholder:text-cream-200/30 ${ring} ${ADMIN.num}`}
+        className={`block min-h-11 w-full rounded-xl bg-white py-2 pl-3 pr-[5.25rem] text-[15px] font-bold tabular-nums text-forest-900 outline-none transition placeholder:text-forest-900/35 ${ring} ${ADMIN.num}`}
       />
-      <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center gap-1.5 text-xs font-semibold text-cream-200/50">
+      <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center gap-1.5 text-xs font-semibold text-forest-900/60">
         <AnimatePresence initial={false} mode="wait">
           {state === 'saving' ? (
             <motion.span
               key="saving"
-              className="inline-flex text-cream-200/70"
+              className="inline-flex text-forest-900/75"
               initial={reduce ? false : { opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
@@ -172,7 +172,7 @@ export function PriceCell({ name, price, compareAtPrice, unit, onCommit, onInval
           ) : state === 'saved' ? (
             <motion.span
               key="saved"
-              className="inline-flex text-leaf-300"
+              className="inline-flex text-leaf-700"
               initial={reduce ? false : { opacity: 0, scale: 0.4 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
@@ -184,7 +184,7 @@ export function PriceCell({ name, price, compareAtPrice, unit, onCommit, onInval
           ) : state === 'error' ? (
             <motion.span
               key="error"
-              className="inline-flex text-rose-300"
+              className="inline-flex text-rose-700"
               initial={reduce ? false : { opacity: 0, x: 4 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}

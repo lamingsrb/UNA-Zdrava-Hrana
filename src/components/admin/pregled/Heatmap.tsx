@@ -27,17 +27,17 @@ import { useSafeId } from './primitives'
 
 /** 0 = nema porudžbina, 1–5 = rastuća gustina (jedna nijansa, raste neprozirnost) */
 const LEVELS = [
-  'bg-cream-100/[0.05]',
-  'bg-leaf-400/20',
-  'bg-leaf-400/35',
-  'bg-leaf-400/55',
-  'bg-leaf-400/75',
-  'bg-leaf-400',
+  'bg-forest-900/[0.045]',
+  'bg-leaf-200',
+  'bg-leaf-300',
+  'bg-leaf-500',
+  'bg-leaf-700',
+  'bg-leaf-900',
 ]
 const DAYS = 7
 const HOURS = 24
-/** visina reda (h-6 = 24 px) + razmak od 2 px */
-const ROW_PITCH = 26
+/** visina n redova: polje (--cell, zavisi od širine ekrana) i razmak od 2 px */
+const rows = (n: number) => `${n} * (var(--cell) + 2px)`
 const LABEL_COLUMN = '2.25rem'
 
 interface Cell {
@@ -112,7 +112,7 @@ export function Heatmap({
     const x = event.clientX - rect.left
     const y = event.clientY - rect.top
     const h = Math.max(0, Math.min(HOURS - 1, Math.floor((x / rect.width) * HOURS)))
-    const d = Math.max(0, Math.min(DAYS - 1, Math.floor(y / ROW_PITCH)))
+    const d = Math.max(0, Math.min(DAYS - 1, Math.floor((y / rect.height) * DAYS)))
     if (!cell || cell.d !== d || cell.h !== h) setCell({ d, h })
     setFromKeyboard(false)
   }
@@ -171,32 +171,32 @@ export function Heatmap({
   const liveText = fromKeyboard && cell ? `${cellTitle(cell)}: ${ordersLabel(activeValue)}` : ''
 
   // oblačić: iznad polja (ispod za prva dva reda), poravnat da ne izlazi van kartice
-  let tooltipStyle: { left: string; top: number; transform: string } | null = null
+  let tooltipStyle: { left: string; top: string; transform: string } | null = null
   if (cell) {
     const below = cell.d < 2
     const tx = cell.h < 4 ? '-16px' : cell.h > HOURS - 5 ? 'calc(-100% + 16px)' : '-50%'
     const ty = below ? '0' : '-100%'
     tooltipStyle = {
       left: `calc(${LABEL_COLUMN} + (100% - ${LABEL_COLUMN}) * ${(cell.h + 0.5) / HOURS})`,
-      top: below ? (cell.d + 1) * ROW_PITCH + 4 : cell.d * ROW_PITCH - 4,
+      top: below ? `calc(${rows(cell.d + 1)} + 4px)` : `calc(${rows(cell.d)} - 4px)`,
       transform: `translate(${tx}, ${ty})`,
     }
   }
 
   return (
-    <section aria-labelledby={titleId} className={`${ADMIN.card} ${className}`}>
+    <section aria-labelledby={titleId} className={`${ADMIN.card} flex flex-col [--cell:1.875rem] sm:[--cell:1.5rem] xl:[--cell:2.25rem] ${className}`}>
       <header className="px-5 pt-5 sm:px-6 sm:pt-6">
-        <h2 id={titleId} className="font-display text-lg leading-snug text-cream-50">
+        <h2 id={titleId} className="text-lg font-extrabold tracking-tight text-forest-900">
           Kada kupci poručuju
         </h2>
-        <p className="mt-1 text-sm leading-relaxed text-cream-200/60">
+        <p className="mt-1 text-sm leading-relaxed text-forest-900/65">
           {empty || !peak
             ? `Porudžbine u ${option.long} po danu u nedelji i satu (beogradsko vreme).`
-            : `Najviše porudžbina stiže ${weekdayInstrumental(peak.d)} između ${peak.h} i ${peak.h + 1} h — ${ordersLabel(peakValue)} u ${option.long}.`}
+            : `Najviše porudžbina stiže ${weekdayInstrumental(peak.d)} između ${peak.h} i ${peak.h + 1} h, ${ordersLabel(peakValue)} u ${option.long}.`}
         </p>
       </header>
 
-      <div className="p-5 sm:p-6">
+      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div
           role="group"
           tabIndex={0}
@@ -231,7 +231,7 @@ export function Heatmap({
             {Array.from({ length: HOURS }, (_, h) => (
               <span
                 key={h}
-                className={`pt-1 text-[10px] tabular-nums text-cream-200/45 ${
+                className={`pt-1 text-[10px] tabular-nums text-forest-900/60 ${
                   h % 6 === 0 ? '' : h % 3 === 0 ? 'hidden sm:block' : 'invisible'
                 }`}
               >
@@ -243,7 +243,7 @@ export function Heatmap({
           <div
             ref={gridRef}
             className="absolute right-0 top-0"
-            style={{ left: LABEL_COLUMN, height: DAYS * ROW_PITCH - 2, touchAction: 'pan-y' }}
+            style={{ left: LABEL_COLUMN, height: `calc(${rows(DAYS)} - 2px)`, touchAction: 'pan-y' }}
             onPointerMove={pickAt}
             onPointerDown={pickAt}
             onPointerLeave={onPointerLeave}
@@ -252,14 +252,14 @@ export function Heatmap({
           {empty ? (
             <div
               className="pointer-events-none absolute right-0 top-0 grid place-items-center px-4 text-center"
-              style={{ left: LABEL_COLUMN, height: DAYS * ROW_PITCH - 2 }}
+              style={{ left: LABEL_COLUMN, height: `calc(${rows(DAYS)} - 2px)` }}
             >
-              <div className="max-w-sm rounded-2xl bg-forest-950/80 px-4 py-3 ring-1 ring-cream-100/10 backdrop-blur">
-                <p className="flex items-center justify-center gap-2 text-sm font-semibold text-cream-50">
-                  <CalendarClock className="h-4 w-4 text-leaf-300" aria-hidden="true" />
+              <div className="max-w-sm rounded-2xl bg-white/90 px-4 py-3 ring-1 ring-forest-900/[0.08] backdrop-blur">
+                <p className="flex items-center justify-center gap-2 text-sm font-semibold text-forest-900">
+                  <CalendarClock className="h-4 w-4 text-leaf-700" aria-hidden="true" />
                   Još nema podataka
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-cream-200/65">
+                <p className="mt-1 text-xs leading-relaxed text-forest-900/65">
                   Kada stignu porudžbine, ovde ćete videti u koje dane i sate kupci najčešće poručuju.
                 </p>
               </div>
@@ -269,13 +269,13 @@ export function Heatmap({
           {cell && tooltipStyle ? (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute z-10 w-max max-w-[220px] rounded-2xl bg-forest-950/95 px-3.5 py-2.5 shadow-xl ring-1 ring-cream-100/15 backdrop-blur"
+              className="pointer-events-none absolute z-10 w-max max-w-[220px] rounded-2xl bg-white px-3.5 py-2.5 shadow-lift ring-1 ring-forest-900/[0.08]"
               style={tooltipStyle}
             >
-              <p className="text-xs font-semibold text-cream-200/70">{cellTitle(cell)}</p>
-              <p className="mt-1 text-sm font-semibold text-cream-50">{ordersLabel(activeValue)}</p>
+              <p className="text-xs font-semibold text-forest-900/75">{cellTitle(cell)}</p>
+              <p className="mt-1 text-sm font-semibold text-forest-900">{ordersLabel(activeValue)}</p>
               {total > 0 ? (
-                <p className="text-xs text-cream-200/55">{formatShare(activeValue, total)} svih u periodu</p>
+                <p className="text-xs text-forest-900/60">{formatShare(activeValue, total)} svih u periodu</p>
               ) : null}
             </div>
           ) : null}
@@ -286,7 +286,7 @@ export function Heatmap({
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs text-cream-200/55" aria-hidden="true">
+          <div className="flex items-center gap-2 text-xs text-forest-900/60" aria-hidden="true">
             <span>Manje</span>
             <span className="flex gap-[2px]">
               {LEVELS.map((levelClass) => (
@@ -295,9 +295,9 @@ export function Heatmap({
             </span>
             <span>Više</span>
           </div>
-          <details className="w-full sm:w-auto">
+          <details className="w-full max-sm:hidden sm:w-auto">
             <summary
-              className={`inline-flex cursor-pointer select-none items-center rounded-lg text-sm font-semibold text-cream-200/70 transition hover:text-cream-50 ${ADMIN.focus}`}
+              className={`inline-flex cursor-pointer select-none items-center rounded-lg text-sm font-semibold text-forest-900/75 transition hover:text-forest-900 ${ADMIN.focus}`}
             >
               Prikaži podatke u tabeli
             </summary>
@@ -356,11 +356,11 @@ function DayRow({
 }) {
   return (
     <>
-      <span className="flex h-6 items-center text-[11px] font-semibold text-cream-200/55">{label}</span>
+      <span className="flex h-[var(--cell)] items-center text-[11px] font-semibold text-forest-900/60">{label}</span>
       {cells.map((c) => (
         <span
           key={c.h}
-          className={`h-6 rounded-[4px] ${c.className} ${c.active ? 'ring-2 ring-inset ring-cream-50' : ''}`}
+          className={`h-[var(--cell)] rounded-[4px] ${c.className} ${c.active ? 'ring-2 ring-inset ring-forest-900' : ''}`}
         />
       ))}
     </>

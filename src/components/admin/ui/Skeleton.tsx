@@ -1,7 +1,7 @@
 // Kostur za učitavanje. Bez 'use client'. Animacija samo kada korisnik ne traži smanjeno kretanje.
 
 export function Skeleton({ className = 'h-4 w-full' }: { className?: string }) {
-  return <div aria-hidden="true" className={`rounded-lg bg-cream-100/[0.07] motion-safe:animate-pulse ${className}`} />
+  return <div aria-hidden="true" className={`rounded-lg bg-forest-900/[0.06] motion-safe:animate-pulse ${className}`} />
 }
 
 export function SkeletonRows({ rows = 5, className = '' }: { rows?: number; className?: string }) {

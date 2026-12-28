@@ -8,7 +8,6 @@ import { useId, useRef, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { OVERLAY_SKIN } from './Modal'
 import { useMounted, useOverlay } from './overlay'
-import { useUiTheme, type UiTheme } from './theme'
 
 export type DrawerSize = 'sm' | 'md' | 'lg'
 
@@ -30,7 +29,6 @@ export interface DrawerProps {
   closeOnEscape?: boolean
   initialFocusRef?: RefObject<HTMLElement>
   hideCloseButton?: boolean
-  theme?: UiTheme
   className?: string
 }
 
@@ -46,12 +44,10 @@ export function Drawer({
   closeOnEscape = true,
   initialFocusRef,
   hideCloseButton = false,
-  theme,
   className = '',
 }: DrawerProps) {
   const mounted = useMounted()
-  const ctxTheme = useUiTheme()
-  const skin = OVERLAY_SKIN[theme || ctxTheme]
+  const skin = OVERLAY_SKIN
   const containerRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const descriptionId = useId()
@@ -91,7 +87,7 @@ export function Drawer({
               <div className="flex shrink-0 items-start justify-between gap-4 px-5 pb-3 pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-6 sm:pt-6">
                 <div className="min-w-0">
                   {title ? (
-                    <h2 id={titleId} className={`font-display text-xl leading-snug ${skin.title}`}>
+                    <h2 id={titleId} className={`text-xl font-extrabold leading-snug tracking-tight ${skin.title}`}>
                       {title}
                     </h2>
                   ) : null}

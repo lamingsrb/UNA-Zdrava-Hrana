@@ -4,8 +4,8 @@
 // prikazuje se jednom, menja se pri prvoj prijavi), izmena imena i uloge, nova lozinka,
 // isključivanje/uključivanje. Zaštite su na serveru (ne sebe, ne poslednjeg administratora).
 // API: GET/POST /api/admin/tim, PATCH/POST /api/admin/tim/{id}.
-import { motion, useReducedMotion } from 'framer-motion'
-import { KeyRound, Pencil, RefreshCw, ShieldCheck, User, UserCheck, UserPlus, UserX, Users } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { KeyRound, Pencil, RefreshCw, UserCheck, UserPlus, UserX, Users } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import {
   ADMIN,
@@ -187,9 +187,9 @@ export function TeamView({
     if (!name) errors.displayName = 'Upišite ime i prezime.'
     else if (name.length > 80) errors.displayName = 'Ime može imati najviše 80 znakova.'
     if (!USERNAME_RE.test(username.trim().toLowerCase())) {
-      errors.username = 'Korisničko ime: 3–32 znaka — mala slova, cifre, tačka, crtica ili donja crta.'
+      errors.username = 'Korisničko ime ima 3 do 32 znaka: mala slova, cifre, tačka, crtica ili donja crta.'
     }
-    if (password && !PASSWORD_RE.test(password)) errors.password = 'Lozinka: 10–64 znaka, bez razmaka.'
+    if (password && !PASSWORD_RE.test(password)) errors.password = 'Lozinka ima 10 do 64 znaka, bez razmaka.'
     if (!password) errors.password = 'Upišite privremenu lozinku ili napravite novu.'
     return errors
   }
@@ -297,14 +297,14 @@ export function TeamView({
     const proceed = await confirm(
       deactivating
         ? {
-            title: `Isključiti nalog — ${member.displayName}?`,
+            title: `Isključiti nalog ${member.displayName}?`,
             description:
               'Prijave ovog naloga se odmah prekidaju i više ne može da se prijavi u Pult ni u Kontrolnu tablu. Istorija rada ostaje sačuvana.',
             confirmLabel: 'Isključi nalog',
             tone: 'danger',
           }
         : {
-            title: `Uključiti nalog — ${member.displayName}?`,
+            title: `Uključiti nalog ${member.displayName}?`,
             description: 'Nalog će ponovo moći da se prijavi postojećom lozinkom.',
             confirmLabel: 'Uključi nalog',
             tone: 'primary',
@@ -332,7 +332,6 @@ export function TeamView({
   return (
     <>
       <AdminPageHeader
-        eyebrow="Podešavanja"
         title="Tim"
         description="Radnice rade u Pultu, administratori i u Kontrolnoj tabli. Svako ima svoj nalog i lozinku."
         actions={
@@ -370,140 +369,121 @@ export function TeamView({
         </div>
       ) : (
         <section aria-label="Članovi tima" className={`${ADMIN.card} overflow-hidden`}>
-          <p className={`border-b border-cream-100/[0.06] px-4 py-3 text-xs sm:px-5 ${ADMIN.subtle}`}>
+          <p className={`border-b border-forest-900/[0.07] px-4 py-3 text-[13px] font-semibold sm:px-5 ${ADMIN.muted}`}>
             Aktivnih: {activeCount} od {members.length}
           </p>
-          <ul data-testid="admin-team-table" className="divide-y divide-cream-100/[0.06]">
-            {members.map((member, index) => {
-              const self = member.id === currentStaffId
-              const lastAdmin = member.role === 'admin' && member.active && activeAdmins <= 1
-              const lockActive = self || (member.active && lastAdmin)
-              return (
-                <motion.li
-                  key={member.id}
-                  {...itemMotion(reduce, index)}
-                  data-testid="admin-team-row"
-                  data-username={member.username}
-                  className={`px-4 py-4 sm:px-5 ${member.active ? '' : 'bg-cream-100/[0.015]'}`}
-                >
-                  <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-                    <div className="flex min-w-0 flex-1 items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-bold ring-1 ${
-                          !member.active
-                            ? 'bg-cream-100/[0.05] text-cream-200/45 ring-cream-100/10'
-                            : member.role === 'admin'
-                              ? 'bg-honey-400/15 text-honey-200 ring-honey-300/25'
-                              : 'bg-leaf-400/15 text-leaf-200 ring-leaf-300/20'
-                        }`}
-                      >
-                        {initials(member.displayName)}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={`truncate text-[15px] font-semibold ${member.active ? 'text-cream-50' : 'text-cream-200/55'}`}
-                          >
-                            {member.displayName}
-                          </span>
-                          {self ? <Chip tone="sky">Vi</Chip> : null}
-                        </p>
-                        <p className={`truncate font-mono text-xs ${ADMIN.muted}`}>@{member.username}</p>
-                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                          <Chip
-                            tone={member.role === 'admin' ? 'honey' : 'leaf'}
-                            icon={member.role === 'admin' ? <ShieldCheck aria-hidden="true" /> : <User aria-hidden="true" />}
-                          >
-                            {ROLE_LABELS[member.role]}
-                          </Chip>
-                          {member.active ? (
-                            <Chip tone="leaf">aktivan nalog</Chip>
-                          ) : (
-                            <Chip tone="rose">isključen</Chip>
-                          )}
-                          {member.mustChangePassword && member.active ? (
-                            <Chip tone="honey" icon={<KeyRound aria-hidden="true" />}>
-                              menja lozinku pri prijavi
-                            </Chip>
-                          ) : null}
-                          <span className={`text-[11px] ${ADMIN.subtle}`}>
-                            {member.lastLoginAt ? (
-                              <>
-                                prijava{' '}
-                                <time
-                                  dateTime={member.lastLoginAt}
-                                  title={formatDateTime(member.lastLoginAt)}
-                                  suppressHydrationWarning
-                                >
-                                  {timeAgo(member.lastLoginAt, now)}
-                                </time>
-                              </>
-                            ) : (
-                              <>bez prijave · nalog od {formatDate(member.createdAt)}</>
-                            )}
-                          </span>
+          <ul data-testid="admin-team-table" className="divide-y divide-forest-900/[0.07]">
+            <AnimatePresence initial={false}>
+              {members.map((member, index) => {
+                const self = member.id === currentStaffId
+                const lastAdmin = member.role === 'admin' && member.active && activeAdmins <= 1
+                const lockActive = self || (member.active && lastAdmin)
+                return (
+                  <motion.li
+                    key={member.id}
+                    {...itemMotion(reduce, index)}
+                    data-testid="admin-team-row"
+                    data-username={member.username}
+                    className={`px-4 py-4 sm:px-5 ${member.active ? '' : 'bg-forest-900/[0.025]'}`}
+                  >
+                    <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+                      <div className="flex min-w-0 flex-1 items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${
+                            !member.active
+                              ? 'bg-forest-900/[0.06] text-forest-900/60'
+                              : member.role === 'admin'
+                                ? 'bg-honey-100 text-honey-900'
+                                : 'bg-leaf-100 text-leaf-800'
+                          }`}
+                        >
+                          {initials(member.displayName)}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`truncate text-base font-extrabold tracking-tight ${member.active ? 'text-forest-900' : 'text-forest-900/60'}`}
+                            >
+                              {member.displayName}
+                            </span>
+                            {self ? <Chip tone="sky">Vi</Chip> : null}
+                          </p>
+                          <p className={`truncate text-sm ${ADMIN.muted}`}>{member.username}</p>
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                            <Chip tone={member.role === 'admin' ? 'honey' : 'leaf'}>{ROLE_LABELS[member.role]}</Chip>
+                            {member.active ? null : <Chip tone="rose">isključen</Chip>}
+                            {member.mustChangePassword && member.active ? <Chip tone="honey">menja lozinku pri prijavi</Chip> : null}
+                            <span className={`text-[13px] ${ADMIN.subtle}`}>
+                              {member.lastLoginAt ? (
+                                <>
+                                  prijava{' '}
+                                  <time
+                                    dateTime={member.lastLoginAt}
+                                    title={formatDateTime(member.lastLoginAt)}
+                                    suppressHydrationWarning
+                                  >
+                                    {timeAgo(member.lastLoginAt, now)}
+                                  </time>
+                                </>
+                              ) : (
+                                <>još se nije prijavio, nalog od {formatDate(member.createdAt)}</>
+                              )}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="flex flex-wrap gap-2 lg:shrink-0 lg:justify-end">
-                      <Button
-                        variant="ghost"
-                        onClick={() => openEdit(member)}
-                        disabled={rowBusy !== null}
-                        icon={<Pencil className="h-4 w-4" aria-hidden="true" />}
-                        aria-label={`Izmeni — ${member.displayName}`}
-                      >
-                        Izmeni
-                      </Button>
-                      {member.active ? (
+                      <div className="flex flex-wrap max-sm:-ml-2 sm:gap-2 lg:shrink-0 lg:justify-end [&>button]:max-sm:!px-2.5">
                         <Button
                           variant="ghost"
-                          onClick={() => void resetPassword(member)}
-                          loading={rowBusy === `reset:${member.id}`}
-                          disabled={rowBusy !== null && rowBusy !== `reset:${member.id}`}
-                          icon={<KeyRound className="h-4 w-4" aria-hidden="true" />}
-                          aria-label={`Nova lozinka — ${member.displayName}`}
+                          onClick={() => openEdit(member)}
+                          disabled={rowBusy !== null}
+                          icon={<Pencil className="h-4 w-4" aria-hidden="true" />}
+                          aria-label={`Izmeni nalog ${member.displayName}`}
                         >
-                          Nova lozinka
+                          Izmeni
                         </Button>
-                      ) : null}
-                      <Button
-                        variant={member.active ? 'ghost' : 'secondary'}
-                        onClick={() => void toggleActive(member)}
-                        loading={rowBusy === `active:${member.id}`}
-                        disabled={lockActive || (rowBusy !== null && rowBusy !== `active:${member.id}`)}
-                        title={
-                          self
-                            ? 'Svoj nalog ne možete isključiti.'
-                            : lockActive
-                              ? 'Ovo je jedini aktivni administrator — prvo dodajte ili uključite drugog.'
-                              : undefined
-                        }
-                        icon={
-                          member.active ? (
-                            <UserX className="h-4 w-4" aria-hidden="true" />
-                          ) : (
-                            <UserCheck className="h-4 w-4" aria-hidden="true" />
-                          )
-                        }
-                        aria-label={`${member.active ? 'Isključi' : 'Uključi'} — ${member.displayName}`}
-                      >
-                        {member.active ? 'Isključi' : 'Uključi'}
-                      </Button>
+                        {member.active ? (
+                          <Button
+                            variant="ghost"
+                            onClick={() => void resetPassword(member)}
+                            loading={rowBusy === `reset:${member.id}`}
+                            disabled={rowBusy !== null && rowBusy !== `reset:${member.id}`}
+                            icon={<KeyRound className="h-4 w-4" aria-hidden="true" />}
+                            aria-label={`Nova lozinka za ${member.displayName}`}
+                          >
+                            Nova lozinka
+                          </Button>
+                        ) : null}
+                        {self ? null : (
+                          <Button
+                            variant={member.active ? 'ghost' : 'secondary'}
+                            onClick={() => void toggleActive(member)}
+                            loading={rowBusy === `active:${member.id}`}
+                            disabled={lockActive || (rowBusy !== null && rowBusy !== `active:${member.id}`)}
+                            title={lockActive ? 'Ovo je jedini aktivni administrator. Prvo dodajte ili uključite drugog.' : undefined}
+                            icon={
+                              member.active ? (
+                                <UserX className="h-4 w-4" aria-hidden="true" />
+                              ) : (
+                                <UserCheck className="h-4 w-4" aria-hidden="true" />
+                              )
+                            }
+                            aria-label={`${member.active ? 'Isključi' : 'Uključi'} nalog ${member.displayName}`}
+                          >
+                            {member.active ? 'Isključi' : 'Uključi'}
+                          </Button>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  {lockActive && member.active ? (
-                    <p className={`mt-2 text-[11px] lg:text-right ${ADMIN.subtle}`}>
-                      {self
-                        ? 'Ovo ste vi — svoj nalog ne možete isključiti.'
-                        : 'Jedini aktivni administrator ne može se isključiti.'}
-                    </p>
-                  ) : null}
-                </motion.li>
-              )
-            })}
+                    {lockActive && member.active && !self ? (
+                      <p className={`mt-2 text-[13px] lg:text-right ${ADMIN.subtle}`}>Jedini aktivni administrator ne može se isključiti.</p>
+                    ) : null}
+                  </motion.li>
+                )
+              })}
+            </AnimatePresence>
           </ul>
         </section>
       )}
@@ -547,7 +527,7 @@ export function TeamView({
               </>
             }
             extra={
-              <p className="text-sm text-cream-100">
+              <p className="text-sm text-forest-900">
                 Korisničko ime: <span className="select-all font-mono font-semibold">{created.member.username}</span>
               </p>
             }
@@ -569,7 +549,7 @@ export function TeamView({
               label="Korisničko ime"
               htmlFor="team-username"
               required
-              hint="Za prijavu: mala slova, cifre, tačka, crtica ili donja crta (3–32)."
+              hint="Mala slova i cifre, na primer marija."
               error={addErrors.username || null}
             >
               <TextInput
@@ -607,7 +587,7 @@ export function TeamView({
               label="Privremena lozinka"
               htmlFor="team-password"
               required
-              hint="Napravljena je automatski (12 nasumičnih znakova). Ako je menjate: najmanje 10 znakova, bez razmaka."
+              hint="Napravljena je sama. Ako je menjate, neka ima bar 10 znakova, bez razmaka."
               error={addErrors.password || null}
             >
               <div className="flex gap-2">
@@ -642,8 +622,8 @@ export function TeamView({
       <Modal
         open={editing !== null}
         onClose={closeEdit}
-        title={editing ? `Izmena — ${editing.displayName}` : 'Izmena'}
-        description={editing ? `Korisničko ime @${editing.username} se ne menja.` : undefined}
+        title={editing ? `Nalog ${editing.displayName}` : 'Izmena'}
+        description={editing ? `Korisničko ime ${editing.username} se ne menja.` : undefined}
         size="md"
         initialFocusRef={editNameRef}
         footer={
@@ -690,7 +670,7 @@ export function TeamView({
               {editingSelf ? (
                 <p className={`mt-2 ${ADMIN.hint}`}>Svoju ulogu ne možete da promenite.</p>
               ) : editingLastAdmin ? (
-                <p className={`mt-2 ${ADMIN.hint}`}>Ovo je jedini aktivni administrator — uloga ostaje ista.</p>
+                <p className={`mt-2 ${ADMIN.hint}`}>Ovo je jedini aktivni administrator, pa uloga ostaje ista.</p>
               ) : null}
               {editErrors.role ? <p className={`mt-1 ${ADMIN.error}`}>{editErrors.role}</p> : null}
             </fieldset>
@@ -720,7 +700,7 @@ export function TeamView({
               </>
             }
             extra={
-              <p className="text-sm text-cream-100">
+              <p className="text-sm text-forest-900">
                 Korisničko ime: <span className="select-all font-mono font-semibold">{resetResult.member.username}</span>
               </p>
             }
@@ -746,11 +726,9 @@ function RoleOption({
 }) {
   return (
     <label
-      className={`relative flex min-h-[44px] cursor-pointer gap-3 rounded-2xl p-3.5 ring-1 transition ${
-        checked
-          ? 'bg-leaf-400/10 ring-leaf-400/60'
-          : 'bg-cream-100/[0.03] ring-cream-100/10 hover:bg-cream-100/[0.06]'
-      } ${disabled ? 'cursor-not-allowed opacity-60' : ''} focus-within:ring-2 focus-within:ring-leaf-300`}
+      className={`relative flex min-h-[44px] cursor-pointer gap-3 rounded-2xl p-4 transition ${
+        checked ? 'bg-leaf-100' : 'bg-forest-900/[0.035] hover:bg-forest-900/[0.06]'
+      } ${disabled ? 'cursor-not-allowed opacity-60' : ''} focus-within:ring-2 focus-within:ring-leaf-600`}
     >
       <input
         type="radio"
@@ -764,21 +742,14 @@ function RoleOption({
       <span
         aria-hidden="true"
         className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-2 ${
-          checked ? 'ring-leaf-400' : 'ring-cream-100/25'
+          checked ? 'ring-leaf-600' : 'ring-forest-900/25'
         }`}
       >
-        {checked ? <span className="h-2.5 w-2.5 rounded-full bg-leaf-400" /> : null}
+        {checked ? <span className="h-2.5 w-2.5 rounded-full bg-leaf-600" /> : null}
       </span>
       <span className="min-w-0">
-        <span className="flex items-center gap-1.5 text-sm font-semibold text-cream-50">
-          {value === 'admin' ? (
-            <ShieldCheck className="h-4 w-4 text-honey-300" aria-hidden="true" />
-          ) : (
-            <User className="h-4 w-4 text-leaf-300" aria-hidden="true" />
-          )}
-          {ROLE_LABELS[value]}
-        </span>
-        <span className={`mt-0.5 block text-xs leading-relaxed ${ADMIN.muted}`}>{ROLE_HINTS[value]}</span>
+        <span className="block text-[15px] font-bold text-forest-900">{ROLE_LABELS[value]}</span>
+        <span className={`mt-0.5 block text-sm leading-relaxed ${ADMIN.muted}`}>{ROLE_HINTS[value]}</span>
       </span>
     </label>
   )

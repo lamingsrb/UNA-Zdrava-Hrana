@@ -1,90 +1,162 @@
-// Kompaktan uvod online prodavnice sa znacima poverenja. Serverska komponenta — ulazna animacija je
-// CSS (hero-in) i gasi se kada korisnik traži manje pokreta.
-import { ArrowRight, Leaf, MapPin, ShieldCheck, Sprout, Truck } from 'lucide-react'
-import { plural } from '@/lib/shop/format'
-import type { PublicSettings } from '@/lib/shop/types'
-import { site } from '@/lib/site'
+// Uvod prodavnice: jedna tema prema dobu godine, sa crtežima robe i jednim dugmetom. Na širokom ekranu
+// pored nje stoje dve manje kartice. Serverska komponenta; ulazna animacija je CSS.
+import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
+import { ProductArt } from '@/components/shop/ui/ProductArt'
+import type { ArtInput } from '@/lib/shop/product-art'
+import { belgradeDay } from '@/lib/shop/format'
+import type { PublicCategory } from '@/lib/shop/types'
+import { categoryUrl, CATEGORIES_URL, SHOP_BASE } from '@/lib/shop/urls'
+import { listHref } from './list-params'
 
-export interface ShopHeroProps {
-  settings: Pick<PublicSettings, 'courierEnabled' | 'pickupEnabled'>
+interface Theme {
+  /** prvi dan teme, "MM-DD" */
+  from: string
+  title: string
+  text: string
+  cta: string
+  slug: string
+  background: string
+  art: ArtInput[]
 }
 
-/** Uvodna rečenica samo o načinima koji su zaista uključeni u podešavanjima. */
-function introSentence(courier: boolean, pickup: boolean): string {
-  if (courier && pickup) return 'Poručite za par klikova — šaljemo kurirskom službom širom Srbije ili preuzmite u radnji u Bresnici.'
-  if (courier) return 'Poručite za par klikova — šaljemo kurirskom službom širom Srbije.'
-  if (pickup) return 'Poručite za par klikova i preuzmite porudžbinu u našoj radnji u Bresnici.'
-  return 'Pogledajte ponudu, a porudžbinu nam javite telefonom ili svratite u radnju u Bresnici.'
+const THEMES: Theme[] = [
+  {
+    from: '01-20',
+    title: 'Topli čaj, dobar med',
+    text: 'Listovi, korenje i plodovi na gram, i med iz naših krajeva.',
+    cta: 'Čajevi i kafa',
+    slug: 'cajevi-i-kafa',
+    background: 'from-[#7A3E1D] to-[#4A2310]',
+    art: [
+      { name: 'Čaj od nane', unit: 'kg', tone: 'leaf', icon: 'coffee' },
+      { name: 'Med livadski 900 g', tone: 'honey', icon: 'honey' },
+      { name: 'Čaj od šipka 50 g', tone: 'rose', icon: 'coffee' },
+    ],
+  },
+  {
+    from: '03-01',
+    title: 'Posna trpeza sa ukusom',
+    text: 'Semenke, mahunarke, namazi i sve za posne kolače.',
+    cta: 'Orašasti i semenke',
+    slug: 'orasasti-plodovi-semenke',
+    background: 'from-[#2C6A43] to-[#17432C]',
+    art: [
+      { name: 'Semenke bundeve', unit: 'kg', tone: 'leaf', icon: 'nut' },
+      { name: 'Tahini 300 g', tone: 'honey', icon: 'honey' },
+      { name: 'Urme', unit: 'kg', tone: 'orange', icon: 'nut' },
+    ],
+  },
+  {
+    from: '05-01',
+    title: 'Užina za put i plažu',
+    text: 'Orasi, suvo voće i sokovi, spakovani koliko vam treba.',
+    cta: 'Orašasti i semenke',
+    slug: 'orasasti-plodovi-semenke',
+    background: 'from-[#1E6E72] to-[#0F4347]',
+    art: [
+      { name: 'Badem', unit: 'kg', tone: 'orange', icon: 'nut' },
+      { name: 'Sok od borovnice 0,75 l', tone: 'violet', icon: 'cup-soda' },
+      { name: 'Suve kajsije', unit: 'kg', tone: 'orange', icon: 'nut' },
+    ],
+  },
+  {
+    from: '09-01',
+    title: 'Zdrava užina za školu',
+    text: 'Štanglice, žitarice i orašasti plodovi za svaki dan.',
+    cta: 'Slatkiši i grickalice',
+    slug: 'slatkisi-i-grickalice',
+    background: 'from-[#B4571B] to-[#7A3410]',
+    art: [
+      { name: 'Ovsena štanglica 40 g', tone: 'amber', icon: 'candy' },
+      { name: 'Lešnik', unit: 'kg', tone: 'orange', icon: 'nut' },
+      { name: 'Musli sa voćem 400 g', tone: 'rose', icon: 'wheat' },
+    ],
+  },
+  {
+    from: '11-10',
+    title: 'Sve za slavu i praznike',
+    text: 'Orasi, kakao, kore i ukrasi. Meru birate vi, od 100 grama.',
+    cta: 'Za torte i kolače',
+    slug: 'za-torte-i-proslave',
+    background: 'from-[#1F5B3B] to-[#0F2E1E]',
+    art: [
+      { name: 'Orah jezgro', unit: 'kg', tone: 'orange', icon: 'nut' },
+      { name: 'Med livadski 900 g', tone: 'honey', icon: 'honey' },
+      { name: 'Kakao prah 200 g', tone: 'amber', icon: 'cake' },
+    ],
+  },
+]
+
+function themeFor(day: string): Theme {
+  const md = day.slice(5)
+  let found = THEMES[THEMES.length - 1]
+  THEMES.forEach((theme) => {
+    if (theme.from <= md) found = theme
+  })
+  return found
 }
 
-export function ShopHero({ settings }: ShopHeroProps) {
-  const years = site.yearsInBusiness
-  const chips: { key: string; label: string; icon: typeof Truck }[] = []
-  if (settings.courierEnabled) chips.push({ key: 'dostava', label: 'Dostava širom Srbije', icon: Truck })
-  chips.push({ key: 'pouzece', label: 'Plaćanje pouzećem', icon: ShieldCheck })
-  if (settings.pickupEnabled) chips.push({ key: 'radnja', label: 'Preuzimanje u radnji', icon: MapPin })
-  chips.push({ key: 'iskustvo', label: `${years} ${plural(years, 'godina', 'godine', 'godina')} iskustva`, icon: Leaf })
+function SideCard({ href, title, text, art, className }: { href: string; title: string; text: string; art: ArtInput; className: string }) {
+  return (
+    <Link href={href} prefetch={false} className={`group relative flex min-h-0 flex-1 items-center overflow-hidden rounded-[28px] p-6 ${className}`}>
+      <span className="relative z-10 max-w-[62%]">
+        <span className="block font-display text-2xl font-semibold leading-tight text-forest-900">{title}</span>
+        <span className="mt-1.5 block font-sans text-sm leading-snug text-forest-800/75">{text}</span>
+        <span className="mt-3 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-leaf-800">
+          Pogledajte <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+        </span>
+      </span>
+      <ProductArt {...art} plain className="absolute -bottom-3 right-2 h-[92%] transition-transform duration-500 group-hover:-translate-y-1 motion-reduce:transition-none" />
+    </Link>
+  )
+}
+
+export function ShopHero({ categories, looseCount }: { categories: Pick<PublicCategory, 'slug'>[]; looseCount: number }) {
+  const theme = themeFor(belgradeDay())
+  const known = categories.some((c) => c.slug === theme.slug)
 
   return (
-    <section
-      aria-labelledby="prodavnica-naslov"
-      className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-leaf-700 via-leaf-800 to-forest-900 px-5 py-5 text-cream-50 shadow-lift sm:px-10 sm:py-12 lg:px-14"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full bg-honey-400/25 blur-3xl" />
-        <div className="absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-leaf-400/25 blur-3xl" />
-        <Sprout className="absolute -bottom-6 right-6 hidden h-44 w-44 rotate-12 text-cream-50/[0.07] md:block" strokeWidth={1.2} />
-        <Leaf className="absolute right-44 top-8 hidden h-20 w-20 -rotate-12 text-honey-300/20 lg:block" strokeWidth={1.4} />
-      </div>
-
-      <div className="max-w-2xl motion-safe:animate-hero-in">
-        <p className="inline-flex items-center gap-2 rounded-full bg-cream-50/10 px-3 py-1.5 font-sans text-xs font-bold uppercase tracking-widest text-honey-200 ring-1 ring-cream-50/15">
-          <span className="h-1.5 w-1.5 rounded-full bg-honey-300" aria-hidden="true" />
-          Online prodavnica
-        </p>
-        <h1
-          id="prodavnica-naslov"
-          className="mt-3 font-display text-[1.7rem] font-semibold leading-[1.08] text-balance sm:text-5xl lg:text-[3.4rem]"
-        >
-          Zdrava hrana,{' '}
-          <span className="text-honey-300">{settings.courierEnabled ? 'na vašim vratima.' : 'spremna za vas.'}</span>
-        </h1>
-        <p className="mt-2 max-w-xl font-sans text-sm sm:mt-4 leading-relaxed text-cream-50/85 sm:text-lg">
-          {introSentence(settings.courierEnabled, settings.pickupEnabled)}
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-2.5 sm:mt-6">
-          <a
-            href="#kategorije"
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-honey-400 px-6 font-sans text-sm font-extrabold text-forest-950 shadow-glow-honey transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+    <div className="grid gap-4 lg:h-[380px] lg:grid-cols-[minmax(0,1fr)_380px]">
+      <section aria-labelledby="uvod-naslov" className={`relative isolate overflow-hidden rounded-[26px] bg-gradient-to-br ${theme.background} text-white lg:rounded-[32px]`}>
+        <div className="relative z-10 flex h-full max-w-[66%] flex-col justify-center p-5 motion-safe:animate-hero-in sm:max-w-[56%] lg:p-12">
+          <h2 id="uvod-naslov" className="font-display text-[25px] font-semibold leading-[1.08] text-balance sm:text-4xl lg:text-[52px] lg:leading-[1.12]">
+            {theme.title}
+          </h2>
+          <p className="mt-2 font-sans text-[13px] leading-snug text-white/80 sm:text-base lg:mt-4 lg:max-w-md lg:text-lg">{theme.text}</p>
+          <Link
+            href={known ? categoryUrl(theme.slug) : CATEGORIES_URL}
+            prefetch={false}
+            className="mt-3.5 inline-flex h-11 items-center gap-2 self-start whitespace-nowrap rounded-full bg-white px-4 font-sans text-sm font-extrabold text-forest-900 transition-transform active:scale-95 lg:mt-7 lg:h-[52px] lg:px-7 lg:text-base"
           >
-            Pogledajte kategorije
+            {known ? theme.cta : 'Kategorije'}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href="#svi-proizvodi"
-            className="inline-flex min-h-[48px] items-center rounded-full px-6 font-sans text-sm font-bold text-cream-50 ring-1 ring-cream-50/35 transition-colors hover:bg-cream-50/10"
-          >
-            Svi proizvodi
-          </a>
+          </Link>
         </div>
-      </div>
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 w-[56%] sm:w-1/2">
+          <span className="absolute bottom-[-30%] right-[-12%] aspect-square h-[130%] rounded-full bg-white/10" />
+          <ProductArt {...theme.art[1]} plain className="absolute bottom-[34%] right-[6%] h-[56%] motion-safe:animate-float-slow [animation-delay:-3s]" />
+          <ProductArt {...theme.art[2]} plain className="absolute bottom-[3%] right-[44%] h-[50%] motion-safe:animate-float-slow [animation-delay:-5s] max-sm:hidden" />
+          <ProductArt {...theme.art[0]} plain className="absolute bottom-[-2%] right-[2%] h-[64%] sm:right-[8%]" />
+        </div>
+      </section>
 
-      <ul className="mt-4 hidden flex-wrap gap-2 sm:mt-8 sm:flex" aria-label="Zašto kod nas">
-        {chips.map((chip, index) => {
-          const Icon = chip.icon
-          return (
-            <li
-              key={chip.key}
-              style={{ animationDelay: `${0.15 + index * 0.08}s` }}
-              className="inline-flex items-center gap-2 rounded-full bg-cream-50/10 px-3.5 py-2 font-sans text-xs font-bold text-cream-50 ring-1 ring-cream-50/15 backdrop-blur-sm motion-safe:animate-hero-in sm:text-sm"
-            >
-              <Icon className="h-4 w-4 text-honey-300" aria-hidden="true" />
-              {chip.label}
-            </li>
-          )
-        })}
-      </ul>
-    </section>
+      <div className="hidden flex-col gap-4 lg:flex">
+        <SideCard
+          href={listHref(SHOP_BASE, { naMeru: true })}
+          title="Kupujte na meru"
+          text={looseCount ? `${looseCount} artikala merimo na gram, od 100 g.` : 'Merimo na gram, od 100 g.'}
+          art={{ name: 'Badem', unit: 'kg', tone: 'orange', icon: 'nut' }}
+          className="bg-[#FBE7D8]"
+        />
+        <SideCard
+          href={known && theme.slug === 'cajevi-i-kafa' ? categoryUrl('med-i-namazi') : categoryUrl('cajevi-i-kafa')}
+          title={theme.slug === 'cajevi-i-kafa' ? 'Med i namazi' : 'Čajevi i kafa'}
+          text={theme.slug === 'cajevi-i-kafa' ? 'Bagremov, livadski, šumski i domaći namazi.' : 'Domaće trave, zeleni čajevi i mlevena kafa.'}
+          art={{ name: '', tone: 'leaf', icon: theme.slug === 'cajevi-i-kafa' ? 'honey' : 'coffee' }}
+          className="bg-[#E4F1E6]"
+        />
+      </div>
+    </div>
   )
 }

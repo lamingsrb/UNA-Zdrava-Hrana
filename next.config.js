@@ -10,6 +10,40 @@ const PRIVATE_PAGE_HEADERS = [
   { key: 'Referrer-Policy', value: 'same-origin' },
 ]
 
+// Sve strane prodavnice, Pulta i Kontrolne table: ništa sa tuđih adresa, bez ugradnje u tuđe strane.
+// 'unsafe-inline' je potreban za skripte koje Next upisuje u stranu; adrese Cloudflare-a su za
+// njihovo merenje poseta, koje ubacuje sam Cloudflare. Merenje poseta sajta (Umami i klikovi na
+// kontakt) radi samo na stranama za kupce, a osoblje ga nema.
+const csp = (analytics) =>
+  [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${analytics ? ' https://unazdravahrana.com' : ''}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "media-src 'self' data: blob:",
+    "font-src 'self' data:",
+    `connect-src 'self' https://cloudflareinsights.com${analytics ? ' https://unazdravahrana.com https://us.i.posthog.com' : ''}`,
+    "frame-src 'self' https://www.google.com https://maps.google.com",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ')
+
+const securityHeaders = (analytics) => [
+  { key: 'Content-Security-Policy', value: csp(analytics) },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(self), geolocation=(), microphone=(), payment=(), usb=()' },
+  { key: 'Strict-Transport-Security', value: 'max-age=15552000' },
+]
+
+const SECURED_PAGES = [
+  ...['/prodavnica', '/prodavnica/:path*'].map((source) => ({ source, headers: securityHeaders(true) })),
+  ...['/pult', '/pult/:path*', '/admin', '/admin/:path*'].map((source) => ({ source, headers: securityHeaders(false) })),
+]
+
 const PRIVATE_PAGES = [
   '/admin',
   '/admin/:path*',
@@ -29,6 +63,8 @@ const nextConfig = {
   },
   async headers() {
     return [
+      // 'unsafe-eval' treba samo razvojnom serveru (react-refresh), pa politika važi u izgradnji
+      ...(process.env.NODE_ENV === 'production' ? SECURED_PAGES : []),
       ...PRIVATE_PAGES.map((source) => ({ source, headers: PRIVATE_PAGE_HEADERS })),
       {
         source: '/api/:path*',

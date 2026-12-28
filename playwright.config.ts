@@ -12,7 +12,8 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   forbidOnly: Boolean(process.env.CI),
-  timeout: 90 * 1000,
+  // na zauzetoj mašini jedan test ume da traje duže: E2E_TIMEOUT_S=240
+  timeout: Number(process.env.E2E_TIMEOUT_S || 90) * 1000,
   expect: { timeout: 15 * 1000 },
   outputDir: 'test-results',
   reporter: [['list']],

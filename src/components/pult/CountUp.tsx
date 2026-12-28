@@ -1,7 +1,7 @@
 'use client'
 
 // Broj koji se kratko „odbrojava" do nove vrednosti — pokret samo kad se broj zaista promeni.
-// Pre učitavanja prikazuje „—", nikad lažnu nulu.
+// Pre učitavanja prikazuje tačkicu, nikad lažnu nulu.
 import { animate, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
@@ -41,5 +41,5 @@ export function CountUp({ value, className = '' }: { value: number | null; class
     return () => controls.stop()
   }, [value, reduce])
 
-  return <span className={`tabular-nums ${className}`}>{shown === null ? '—' : shown}</span>
+  return <span className={`tabular-nums ${className}`}>{shown === null ? '·' : shown}</span>
 }

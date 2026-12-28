@@ -1,4 +1,4 @@
-// Kontrolna tabla — Pregled (?period=7d|30d|90d|12m). Prvi podaci se sastavljaju na serveru, pa
+// Kontrolna tabla: Pregled (?period=7d|30d|90d|12m). Prvi podaci se sastavljaju na serveru, pa
 // stranica stiže popunjena; dalje osvežavanje (na 60 s i pri promeni perioda) radi klijent.
 import type { Metadata } from 'next'
 import { OpsUnavailable } from '@/components/admin/ops/OpsUnavailable'
@@ -9,7 +9,7 @@ import { DEFAULT_STATS_PERIOD, getAdminStats, parseStatsPeriod, type AdminStats 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Founder centar',
+  title: 'Pregled',
 }
 
 export default async function AdminOverviewPage({

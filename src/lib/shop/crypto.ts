@@ -44,16 +44,17 @@ export function hashIp(ip: string): string {
 
 // ---------- token za praćenje porudžbine (ne čuva se u bazi) ----------
 
-export function trackingToken(orderId: string): string {
+/** Verzija je uz porudžbinu; kad se poveća, svi ranije poslati linkovi prestaju da važe. */
+export function trackingToken(orderId: string, version = 1): string {
   return createHmac('sha256', getSecret())
-    .update(`track:${orderId}`, 'utf8')
+    .update(version > 1 ? `track:${orderId}:${version}` : `track:${orderId}`, 'utf8')
     .digest('base64url')
     .slice(0, 24)
 }
 
-export function verifyTrackingToken(orderId: string, token: string | null | undefined): boolean {
+export function verifyTrackingToken(orderId: string, token: string | null | undefined, version = 1): boolean {
   if (!token || token.length !== 24) return false
-  return safeEqual(trackingToken(orderId), token)
+  return safeEqual(trackingToken(orderId, version), token)
 }
 
 // ---------- lozinke ----------

@@ -57,6 +57,10 @@ export interface ApiOptions {
   signal?: AbortSignal
 }
 
+/** Zaglavljen zahtev (promena mreže usred slanja) inače drži dugmad zaključana minutima. */
+const TIMEOUT_MS = 20000
+const UPLOAD_TIMEOUT_MS = 90000
+
 export async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
   const headers: Record<string, string> = { accept: 'application/json' }
   let body: BodyInit | undefined
@@ -68,6 +72,22 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
   }
 
   let response: Response
+  const controller = new AbortController()
+  let timedOut = false
+  const timer = setTimeout(() => {
+    timedOut = true
+    controller.abort()
+  }, options.formData ? UPLOAD_TIMEOUT_MS : TIMEOUT_MS)
+  const outer = options.signal
+  const relay = () => controller.abort()
+  if (outer) {
+    if (outer.aborted) controller.abort()
+    else outer.addEventListener('abort', relay)
+  }
+  const release = () => {
+    clearTimeout(timer)
+    if (outer) outer.removeEventListener('abort', relay)
+  }
   try {
     response = await fetch(path, {
       method: options.method || (body ? 'POST' : 'GET'),
@@ -75,9 +95,11 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
       body,
       credentials: 'same-origin',
       cache: 'no-store',
-      signal: options.signal,
+      signal: controller.signal,
     })
   } catch (err) {
+    release()
+    if (timedOut) throw new ShopApiError('INTERNAL', 0, 'Server ne odgovara. Proverite vezu i pokušajte ponovo.')
     if (isAbortError(err)) throw err
     throw new ShopApiError('INTERNAL', 0, 'Nema veze sa internetom. Proverite konekciju i pokušajte ponovo.')
   }
@@ -85,9 +107,14 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
   let payload: unknown = null
   try {
     payload = await response.json()
-  } catch {
+  } catch (err) {
+    if (isAbortError(err) && !timedOut) {
+      release()
+      throw err
+    }
     payload = null
   }
+  release()
 
   const parsed = payload as
     | { ok?: boolean; data?: T; error?: { code?: ShopErrorCode; message?: string; details?: unknown } }

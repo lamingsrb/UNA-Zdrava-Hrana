@@ -1,4 +1,4 @@
-// Kontrolna tabla — lista registrovanih kupaca (samo vlasnik).
+// Kontrolna tabla, svi kupci: nalozi i oni koji poručuju bez naloga (samo vlasnik).
 // GET ?q= ime / e-pošta / telefon; ?strana= (od 1). Strana ima 25 kupaca.
 import { listAdminCustomers } from '@/lib/shop/admin/ops-admin'
 import { requireStaff } from '@/lib/shop/auth'

@@ -39,7 +39,7 @@ function parseDate(value: string | null, name: string): string | null {
 }
 
 export const GET = withErrors(async (req: Request) => {
-  await requireStaff()
+  const staff = await requireStaff()
   const params = new URL(req.url).searchParams
 
   const methodParam = params.get('method')
@@ -63,6 +63,8 @@ export const GET = withErrors(async (req: Request) => {
     deliveryMethod,
     createdFrom: parseDate(params.get('from'), 'from'),
     createdTo: parseDate(params.get('to'), 'to'),
+    // radnici je dovoljno poslednjih mesec dana; cela istorija kupaca je samo za vlasnika
+    finishedWithinDays: staff.role === 'admin' ? null : 30,
     order: orderParam === 'newest' ? 'newest' : 'oldest',
     limit: limit === null ? 100 : limit,
     offset: offset === null ? 0 : offset,

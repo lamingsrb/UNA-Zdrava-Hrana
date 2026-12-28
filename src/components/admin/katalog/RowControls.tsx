@@ -26,7 +26,7 @@ export function SelectBox({ checked, onChange, label, indeterminate = false, dis
   return (
     <label
       className={`relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
-        disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:bg-cream-100/[0.06]'
+        disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:bg-forest-900/[0.045]'
       }`}
     >
       <input
@@ -36,15 +36,15 @@ export function SelectBox({ checked, onChange, label, indeterminate = false, dis
         disabled={disabled}
         aria-label={label}
         onChange={(event) => onChange(event.target.checked)}
-        className={`peer h-5 w-5 cursor-pointer appearance-none rounded-md bg-forest-950/70 ring-1 ring-inset ring-cream-100/25 transition checked:bg-leaf-400 checked:ring-leaf-400 indeterminate:bg-leaf-400 indeterminate:ring-leaf-400 disabled:cursor-not-allowed ${ADMIN.focus}`}
+        className={`peer h-5 w-5 cursor-pointer appearance-none rounded-md bg-white ring-1 ring-inset ring-forest-900/25 transition checked:bg-leaf-600 checked:ring-leaf-600 indeterminate:bg-leaf-600 indeterminate:ring-leaf-600 disabled:cursor-not-allowed ${ADMIN.focus}`}
       />
       <Check
-        className="pointer-events-none absolute h-3.5 w-3.5 text-forest-950 opacity-0 transition-opacity peer-checked:opacity-100"
+        className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 transition-opacity peer-checked:opacity-100"
         strokeWidth={3}
         aria-hidden="true"
       />
       <Minus
-        className="pointer-events-none absolute h-3.5 w-3.5 text-forest-950 opacity-0 transition-opacity peer-indeterminate:opacity-100"
+        className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 transition-opacity peer-indeterminate:opacity-100"
         strokeWidth={3}
         aria-hidden="true"
       />
@@ -77,11 +77,11 @@ export function RowSwitch({ checked, onChange, label, disabled = false }: RowSwi
     >
       <span
         className={`flex h-6 w-10 items-center rounded-full p-0.5 transition-colors duration-200 ${
-          checked ? 'bg-leaf-400' : 'bg-cream-100/15 group-hover:bg-cream-100/25'
+          checked ? 'bg-leaf-600' : 'bg-forest-900/[0.15] group-hover:bg-forest-900/25'
         }`}
       >
         <motion.span
-          className={`block h-5 w-5 rounded-full shadow-sm ${checked ? 'bg-forest-950' : 'bg-cream-50'}`}
+          className="block h-5 w-5 rounded-full bg-white shadow-sm"
           initial={false}
           animate={{ x: checked ? 16 : 0 }}
           transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 560, damping: 34 }}
@@ -110,14 +110,14 @@ export function FeaturedStar({ active, onToggle, name, disabled = false }: Featu
       type="button"
       aria-pressed={active}
       aria-label={label}
-      title={active ? 'Istaknut — kliknite da uklonite isticanje' : 'Istakni u prodavnici'}
+      title={active ? 'Ukloni isticanje' : 'Istakni u prodavnici'}
       disabled={disabled}
       onClick={() => {
         setPops((n) => n + 1)
         onToggle()
       }}
       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${ADMIN.focus} ${
-        active ? 'text-honey-300 hover:bg-honey-400/10' : 'text-cream-200/35 hover:bg-cream-100/10 hover:text-cream-100'
+        active ? 'text-honey-800 hover:bg-honey-100' : 'text-forest-900/50 hover:bg-forest-900/[0.06] hover:text-forest-900'
       }`}
     >
       <motion.span
@@ -136,15 +136,15 @@ export function FeaturedStar({ active, onToggle, name, disabled = false }: Featu
 /* ---------------------------------------------------------------- stanje zaliha */
 
 const STOCK_TONES: Record<StockStatus, string> = {
-  na_stanju: 'bg-leaf-400/10 text-leaf-200 ring-leaf-400/30',
-  malo: 'bg-honey-400/10 text-honey-200 ring-honey-400/35',
-  nema: 'bg-rose-400/10 text-rose-200 ring-rose-400/35',
+  na_stanju: 'bg-leaf-50 text-leaf-900',
+  malo: 'bg-honey-100 text-honey-900',
+  nema: 'bg-rose-100 text-rose-800',
 }
 
 const STOCK_DOTS: Record<StockStatus, string> = {
-  na_stanju: 'bg-leaf-400',
+  na_stanju: 'bg-leaf-600',
   malo: 'bg-honey-400',
-  nema: 'bg-rose-400',
+  nema: 'bg-rose-500',
 }
 
 export interface StockSelectProps {
@@ -170,10 +170,10 @@ export function StockSelect({ value, onChange, name, compact = false, disabled =
           const next = event.target.value
           if (isStockStatus(next) && next !== value) onChange(next)
         }}
-        className={`min-h-11 w-full cursor-pointer appearance-none rounded-xl py-2 pl-7 pr-8 text-sm font-semibold ring-1 ring-inset transition disabled:cursor-not-allowed disabled:opacity-50 ${STOCK_TONES[value]} ${ADMIN.focus}`}
+        className={`min-h-11 w-full cursor-pointer appearance-none rounded-xl py-2 pl-7 pr-8 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${STOCK_TONES[value]} ${ADMIN.focus}`}
       >
         {STOCK_STATUSES.map((status) => (
-          <option key={status} value={status} className="bg-forest-900 text-cream-50">
+          <option key={status} value={status} className="bg-white text-forest-900">
             {compact ? STOCK_SHORT_LABELS[status] : STOCK_LABELS[status]}
           </option>
         ))}

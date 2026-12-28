@@ -5,7 +5,7 @@
 // samo radi brze poruke. Izmena šalje samo promenjena polja uz vreme poslednje izmene (bez gaženja
 // tuđe izmene), a nesačuvane izmene se ne gube slučajnim zatvaranjem stranice.
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Camera, ExternalLink, ImageOff, Loader2, RefreshCw, Save, Trash2 } from 'lucide-react'
+import { Camera, ExternalLink, Loader2, RefreshCw, Trash2 } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
@@ -23,18 +23,18 @@ import {
   buttonClasses,
   useConfirm,
   useLeaveGuard,
+  usePhoneParts,
   useToast,
 } from '@/components/admin/ui'
 import { apiDelete, apiGet, apiPatch, apiPost, apiUpload, errorMessage, fieldErrors, isShopApiError } from '@/lib/shop/api-client'
 import { formatDateTime, formatRsd } from '@/lib/shop/format'
+import { ProductImage } from '@/components/shop/ui/ProductImage'
 import { slugify } from '@/lib/shop/search'
 import { PRODUCT_TAGS, TAG_LABELS, type ProductTag } from '@/lib/shop/tags'
-import type { StockStatus, Unit } from '@/lib/shop/types'
-import { productImageUrl, productUrl } from '@/lib/shop/urls'
-import { ProductThumb } from './ProductThumb'
+import type { NetUnit, StockStatus, Unit } from '@/lib/shop/types'
+import { productUrl } from '@/lib/shop/urls'
 import { photoFormData } from './image-resize'
 import {
-  NEW_PRODUCT_PATH,
   PRODUCTS_API,
   PRODUCTS_PATH,
   PRODUCT_LIMITS,
@@ -79,6 +79,18 @@ interface FormState {
   sku: string
   barcode: string
   posName: string
+  netAmount: string
+  netUnit: NetUnit | ''
+  weightG: string
+  ingredients: string
+  allergens: string
+  producer: string
+  origin: string
+  storage: string
+  declarationChecked: boolean
+  priceLocked: boolean
+  promotionFrom: string
+  promotionTo: string
 }
 
 type Errors = Partial<Record<keyof ProductPayload | 'form', string>>
@@ -109,6 +121,18 @@ function toForm(product: AdminProduct | null): FormState {
       sku: '',
       barcode: '',
       posName: '',
+      netAmount: '',
+      netUnit: '',
+      weightG: '',
+      ingredients: '',
+      allergens: '',
+      producer: '',
+      origin: '',
+      storage: '',
+      declarationChecked: false,
+      priceLocked: false,
+      promotionFrom: '',
+      promotionTo: '',
     }
   }
   return {
@@ -134,6 +158,18 @@ function toForm(product: AdminProduct | null): FormState {
     sku: product.sku,
     barcode: product.barcode || '',
     posName: product.posName || '',
+    netAmount: formatDecimalInput(product.netAmount, 3),
+    netUnit: product.netUnit || '',
+    weightG: product.weightG === null ? '' : String(product.weightG),
+    ingredients: product.ingredients || '',
+    allergens: product.allergens || '',
+    producer: product.producer || '',
+    origin: product.origin || '',
+    storage: product.storage || '',
+    declarationChecked: product.declarationChecked,
+    priceLocked: product.priceLocked,
+    promotionFrom: product.promotionFrom || '',
+    promotionTo: product.promotionTo || '',
   }
 }
 
@@ -160,6 +196,18 @@ function payloadOf(product: AdminProduct): ProductPayload {
     sku: product.sku,
     barcode: product.barcode,
     posName: product.posName,
+    netAmount: product.netAmount,
+    netUnit: product.netUnit,
+    weightG: product.weightG,
+    ingredients: product.ingredients,
+    allergens: product.allergens,
+    producer: product.producer,
+    origin: product.origin,
+    storage: product.storage,
+    declarationChecked: product.declarationChecked,
+    priceLocked: product.priceLocked,
+    promotionFrom: product.promotionFrom,
+    promotionTo: product.promotionTo,
   }
 }
 
@@ -208,6 +256,14 @@ function buildPayload(form: FormState): { payload: ProductPayload | null; errors
     errors.maxPerOrder = 'Najveća količina ne može biti manja od najmanje.'
   }
 
+  const netAmount = form.netAmount.trim() ? parseDecimalInput(form.netAmount, QUANTITY_INPUT) : null
+  if (form.netAmount.trim() && (netAmount === null || netAmount <= 0)) errors.netAmount = 'Upišite broj sa pakovanja, npr. 250.'
+  else if (netAmount !== null && !form.netUnit) errors.netAmount = 'Izaberite i jedinicu: g, ml ili kom.'
+  const weightG = form.weightG.trim() ? Number(form.weightG.trim()) : null
+  if (weightG !== null && !(weightG > 0 && isWhole(weightG))) errors.weightG = 'Upišite masu u celim gramima.'
+  if (form.promotionFrom && form.promotionTo && form.promotionFrom > form.promotionTo) errors.promotionTo = 'Akcija ne može da se završi pre nego što počne.'
+  if (form.declarationChecked && !form.ingredients.trim()) errors.ingredients = 'Pre potvrde deklaracije upišite sastojke.'
+
   const sku = form.sku.trim()
   if (!sku) errors.sku = 'Unesite šifru artikla.'
 
@@ -238,6 +294,18 @@ function buildPayload(form: FormState): { payload: ProductPayload | null; errors
       sku,
       barcode: text(form.barcode),
       posName: text(form.posName),
+      netAmount,
+      netUnit: netAmount === null ? null : form.netUnit || null,
+      weightG,
+      ingredients: text(form.ingredients),
+      allergens: text(form.allergens),
+      producer: text(form.producer),
+      origin: text(form.origin),
+      storage: text(form.storage),
+      declarationChecked: form.declarationChecked,
+      priceLocked: form.priceLocked,
+      promotionFrom: form.promotionFrom || null,
+      promotionTo: form.promotionTo || null,
     },
     errors,
   }
@@ -271,6 +339,18 @@ const PAYLOAD_KEYS: Array<keyof ProductPayload> = [
   'sku',
   'barcode',
   'posName',
+  'netAmount',
+  'netUnit',
+  'weightG',
+  'ingredients',
+  'allergens',
+  'producer',
+  'origin',
+  'storage',
+  'declarationChecked',
+  'priceLocked',
+  'promotionFrom',
+  'promotionTo',
 ]
 
 function diffPayload(before: ProductPayload, after: ProductPayload): Partial<ProductPayload> {
@@ -282,9 +362,48 @@ function diffPayload(before: ProductPayload, after: ProductPayload): Partial<Pro
   return patch
 }
 
-function Section({ id, title, description, children }: { id: string; title: string; description?: string; children: ReactNode }) {
+/** Kartice na telefonu; na širokom ekranu se vidi sve odjednom. */
+type Part = 'osnovno' | 'cena' | 'slika' | 'deklaracija' | 'ostalo'
+const PARTS: { value: Part; label: string }[] = [
+  { value: 'osnovno', label: 'Osnovno' },
+  { value: 'cena', label: 'Cena' },
+  { value: 'slika', label: 'Slika' },
+  { value: 'deklaracija', label: 'Deklaracija' },
+  { value: 'ostalo', label: 'Ostalo' },
+]
+
+/** Polje, njegova kartica i element koji dobija fokus, redom kojim stoje na strani. */
+const FIELD_PLACES: Array<[keyof ProductPayload, Part, string]> = [
+  ['name', 'osnovno', 'p-name'],
+  ['brand', 'osnovno', 'p-brand'],
+  ['categoryId', 'osnovno', 'p-category'],
+  ['description', 'osnovno', 'p-description'],
+  ['price', 'cena', 'p-price'],
+  ['compareAtPrice', 'cena', 'p-compare'],
+  ['promotionPrice', 'cena', 'p-promotion'],
+  ['promotionFrom', 'cena', 'p-promo-from'],
+  ['promotionTo', 'cena', 'p-promo-to'],
+  ['qtyStep', 'cena', 'p-step'],
+  ['minQty', 'cena', 'p-min'],
+  ['maxPerOrder', 'cena', 'p-max'],
+  ['stockStatus', 'slika', 'p-stock'],
+  ['netAmount', 'deklaracija', 'p-net'],
+  ['weightG', 'deklaracija', 'p-weight'],
+  ['ingredients', 'deklaracija', 'p-ingredients'],
+  ['allergens', 'deklaracija', 'p-allergens'],
+  ['producer', 'deklaracija', 'p-producer'],
+  ['origin', 'deklaracija', 'p-origin'],
+  ['storage', 'deklaracija', 'p-storage'],
+  ['recommendationCategoryId', 'ostalo', 'p-recommendation'],
+  ['sku', 'ostalo', 'p-sku'],
+  ['barcode', 'ostalo', 'p-barcode'],
+  ['posName', 'ostalo', 'p-posname'],
+  ['slug', 'ostalo', 'p-slug'],
+]
+
+function Section({ id, title, description, className, children }: { id: string; title: string; description?: string; className?: string; children: ReactNode }) {
   return (
-    <Panel id={id} title={title} description={description}>
+    <Panel id={id} title={title} description={description} className={className}>
       <div className="grid gap-5 sm:grid-cols-2">{children}</div>
     </Panel>
   )
@@ -313,6 +432,7 @@ export function ProductEditor({
   const [photoError, setPhotoError] = useState<string | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const leavingRef = useRef(false)
+  const { part, open, inPart } = usePhoneParts<Part>('osnovno')
 
   const built = useMemo(() => buildPayload(form), [form])
   const patch = useMemo(() => {
@@ -358,6 +478,19 @@ export function ProductEditor({
     }))
   }
 
+  /** Otvara karticu sa prvom greškom i postavlja kursor u to polje. */
+  function showFirstError(found: Errors) {
+    const place = FIELD_PLACES.filter(([key]) => found[key])[0]
+    if (!place) return
+    open(place[1])
+    window.setTimeout(() => {
+      const field = document.getElementById(place[2])
+      if (!field) return
+      field.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
+      field.focus({ preventScroll: true })
+    }, 40)
+  }
+
   async function reloadLatest() {
     if (!product) return
     try {
@@ -377,6 +510,7 @@ export function ProductEditor({
     if (saving) return
     if (!built.payload) {
       setErrors(built.errors)
+      showFirstError(built.errors)
       toast.error('Proverite označena polja')
       return
     }
@@ -410,6 +544,7 @@ export function ProductEditor({
       })
       next.form = errorMessage(err)
       setErrors(next)
+      showFirstError(next)
       toast.error('Nije sačuvano', errorMessage(err))
     } finally {
       setSaving(false)
@@ -470,35 +605,23 @@ export function ProductEditor({
   return (
     <>
       <AdminPageHeader
-        eyebrow="Katalog"
         title={title}
         description={
           creating
-            ? 'Popunite osnovne podatke — fotografiju dodajete posle čuvanja.'
+            ? 'Fotografiju dodajete posle prvog čuvanja.'
             : product
-              ? `Šifra ${product.sku} · poslednja izmena ${formatDateTime(product.updatedAt)}`
+              ? `Šifra ${product.sku}, menjano ${formatDateTime(product.updatedAt)}`
               : undefined
         }
         backHref={PRODUCTS_PATH}
         backLabel="Proizvodi"
+        tight
         actions={
-          !creating && product ? (
-            <>
-              {product.active ? (
-                <a
-                  href={productUrl(product.slug)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonClasses('secondary', 'md', 'min-h-11')}
-                >
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  Pogledaj u prodavnici
-                </a>
-              ) : null}
-              <Link href={NEW_PRODUCT_PATH} className={buttonClasses('ghost', 'md', 'min-h-11')}>
-                Novi proizvod
-              </Link>
-            </>
+          product && product.active ? (
+            <a href={productUrl(product.slug)} target="_blank" rel="noopener noreferrer" className={buttonClasses('secondary', 'md', 'max-sm:!w-11 max-sm:!px-0')}>
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              <span className="max-sm:sr-only">Na sajtu</span>
+            </a>
           ) : null
         }
       />
@@ -511,7 +634,7 @@ export function ProductEditor({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               role="alert"
-              className="flex flex-col gap-3 rounded-2xl bg-honey-400/10 p-4 text-sm text-honey-100 ring-1 ring-inset ring-honey-400/30 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-2xl bg-honey-100 p-4 text-sm text-honey-900 sm:flex-row sm:items-center sm:justify-between"
             >
               <span>Proizvod je u međuvremenu izmenjen na drugom mestu. Učitajte najnoviju verziju pa ponovite izmenu.</span>
               <Button variant="honey" size="sm" onClick={() => void reloadLatest()} icon={<RefreshCw className="h-4 w-4" aria-hidden="true" />}>
@@ -521,9 +644,18 @@ export function ProductEditor({
           ) : null}
         </AnimatePresence>
 
+        <SegmentedControl<Part>
+          value={part}
+          onChange={open}
+          ariaLabel="Deo proizvoda"
+          wide
+          className="lg:hidden"
+          options={PARTS.map((option) => ({ ...option, alert: FIELD_PLACES.some(([key, place]) => place === option.value && Boolean(errors[key])) }))}
+        />
+
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
-          <div className="min-w-0 space-y-5">
-            <Section id="osnovno" title="Osnovno">
+          <div className="min-w-0 max-lg:contents lg:space-y-5">
+            <Section id="osnovno" title="Osnovno" className={inPart('osnovno')}>
               <Field label="Naziv" htmlFor="p-name" required error={errors.name} className="sm:col-span-2">
                 <TextInput
                   id="p-name"
@@ -582,8 +714,8 @@ export function ProductEditor({
                         onClick={() => toggleTag(tag)}
                         className={`min-h-[44px] rounded-full px-4 text-sm font-semibold ring-1 ring-inset transition ${ADMIN.focus} ${
                           on
-                            ? 'bg-leaf-400/20 text-leaf-100 ring-leaf-400/50'
-                            : 'bg-forest-950/50 text-cream-200/70 ring-cream-100/15 hover:text-cream-50'
+                            ? 'bg-leaf-100 text-leaf-800 ring-leaf-600'
+                            : 'bg-white text-forest-900/75 ring-forest-900/15 hover:text-forest-900'
                         }`}
                       >
                         {TAG_LABELS[tag]}
@@ -594,7 +726,7 @@ export function ProductEditor({
               </fieldset>
             </Section>
 
-            <Section id="cena" title="Cena i količina">
+            <Section id="cena" title="Cena i količina" className={inPart('cena')}>
               <Field label="Redovna cena" htmlFor="p-price" required error={errors.price} hint={kg ? 'Cena za 1 kg' : 'Cena za 1 komad'}>
                 <TextInput
                   id="p-price"
@@ -609,7 +741,7 @@ export function ProductEditor({
                 label="Ranija cena"
                 htmlFor="p-compare"
                 error={errors.compareAtPrice}
-                hint="Unesite samo ako želite da prikažete raniju, višu cenu."
+                hint="Precrtana cena. Mora biti stvarna, najniža u prethodnih 30 dana."
               >
                 <TextInput
                   id="p-compare"
@@ -624,7 +756,7 @@ export function ProductEditor({
                 label="Online akcijska cena"
                 htmlFor="p-promotion"
                 error={errors.promotionPrice}
-                hint="Niža je od redovne. Ostavite prazno da završite akciju. Uvoz iz kase menja redovnu cenu."
+                hint="Prazno završava akciju."
               >
                 <TextInput
                   id="p-promotion"
@@ -635,6 +767,20 @@ export function ProductEditor({
                   trailing="RSD"
                 />
               </Field>
+              <Field label="Akcija traje" htmlFor="p-promo-from" error={errors.promotionFrom || errors.promotionTo} hint="Bez datuma važi dok je ne obrišete.">
+                <div className="grid grid-cols-2 gap-2">
+                  <TextInput id="p-promo-from" type="date" aria-label="Akcija od" value={form.promotionFrom} max={form.promotionTo || undefined} onChange={(e) => update('promotionFrom', e.target.value)} />
+                  <TextInput id="p-promo-to" type="date" aria-label="Akcija do" value={form.promotionTo} min={form.promotionFrom || undefined} invalid={!!errors.promotionTo} onChange={(e) => update('promotionTo', e.target.value)} />
+                </div>
+              </Field>
+              <div className="sm:col-span-2">
+                <Toggle
+                  checked={form.priceLocked}
+                  onChange={(v) => update('priceLocked', v)}
+                  label="Cenu na sajtu menjam samo ja"
+                  description="Nova cena iz kase se ne prenosi sama, nego čeka vašu odluku."
+                />
+              </div>
               <div className="sm:col-span-2">
                 <p className={ADMIN.label}>Prodaje se</p>
                 <SegmentedControl
@@ -650,45 +796,97 @@ export function ProductEditor({
                     : 'Na komad: kupac bira cele komade.'}
                 </p>
               </div>
-              <Field label={kg ? 'Korak (kg)' : 'Korak (kom)'} htmlFor="p-step" required error={errors.qtyStep}>
-                <TextInput id="p-step" inputMode="decimal" value={form.qtyStep} onChange={(e) => update('qtyStep', e.target.value)} invalid={!!errors.qtyStep} />
-              </Field>
-              <Field label={kg ? 'Najmanje (kg)' : 'Najmanje (kom)'} htmlFor="p-min" required error={errors.minQty}>
-                <TextInput id="p-min" inputMode="decimal" value={form.minQty} onChange={(e) => update('minQty', e.target.value)} invalid={!!errors.minQty} />
-              </Field>
-              <Field label={kg ? 'Najviše po porudžbini (kg)' : 'Najviše po porudžbini (kom)'} htmlFor="p-max" required error={errors.maxPerOrder}>
-                <TextInput id="p-max" inputMode="decimal" value={form.maxPerOrder} onChange={(e) => update('maxPerOrder', e.target.value)} invalid={!!errors.maxPerOrder} />
-              </Field>
+              <div className="grid grid-cols-3 items-end gap-2.5 sm:contents">
+                <Field label={kg ? 'Korak (kg)' : 'Korak (kom)'} htmlFor="p-step" required error={errors.qtyStep}>
+                  <TextInput id="p-step" inputMode="decimal" value={form.qtyStep} onChange={(e) => update('qtyStep', e.target.value)} invalid={!!errors.qtyStep} />
+                </Field>
+                <Field label={kg ? 'Najmanje (kg)' : 'Najmanje (kom)'} htmlFor="p-min" required error={errors.minQty}>
+                  <TextInput id="p-min" inputMode="decimal" value={form.minQty} onChange={(e) => update('minQty', e.target.value)} invalid={!!errors.minQty} />
+                </Field>
+                <Field
+                  label={
+                    <>
+                      Najviše <span className="max-sm:sr-only">po porudžbini </span>({kg ? 'kg' : 'kom'})
+                    </>
+                  }
+                  htmlFor="p-max"
+                  required
+                  error={errors.maxPerOrder}
+                >
+                  <TextInput id="p-max" inputMode="decimal" value={form.maxPerOrder} onChange={(e) => update('maxPerOrder', e.target.value)} invalid={!!errors.maxPerOrder} />
+                </Field>
+              </div>
               {priceValue !== null && priceValue > 0 ? (
                 <p className={`self-end pb-3 text-sm ${ADMIN.muted}`}>
-                  Kupac vidi: <span className="font-semibold text-cream-50">{formatRsd(Math.min(priceValue, parseDecimalInput(form.promotionPrice) || priceValue))}</span>
+                  Kupac vidi: <span className="font-semibold text-forest-900">{formatRsd(Math.min(priceValue, parseDecimalInput(form.promotionPrice) || priceValue))}</span>
                   {kg ? ' / kg' : ''}
                 </p>
               ) : null}
             </Section>
 
-            <Section id="preporuke" title="Preporuke">
+            <Section id="deklaracija" title="Deklaracija" description="Prepisuje se sa pakovanja. Kupac mora da je vidi pre kupovine." className={inPart('deklaracija')}>
+              <Field label="Neto količina" htmlFor="p-net" error={errors.netAmount} hint="Iz nje se računa cena po kilogramu ili litru.">
+                <div className="grid grid-cols-[minmax(0,1fr)_6rem] gap-2">
+                  <TextInput id="p-net" inputMode="decimal" value={form.netAmount} invalid={!!errors.netAmount} placeholder="npr. 250" onChange={(e) => update('netAmount', e.target.value)} />
+                  <Select aria-label="Jedinica neto količine" value={form.netUnit} onChange={(e) => update('netUnit', e.target.value as NetUnit | '')}>
+                    <option value="">?</option>
+                    <option value="g">g</option>
+                    <option value="ml">ml</option>
+                    <option value="kom">kom</option>
+                  </Select>
+                </div>
+              </Field>
+              <Field label="Masa za slanje" htmlFor="p-weight" error={errors.weightG} hint="Sa pakovanjem. Prazno je procena iz neto količine.">
+                <TextInput id="p-weight" inputMode="numeric" value={form.weightG} invalid={!!errors.weightG} trailing="g" onChange={(e) => update('weightG', e.target.value)} />
+              </Field>
+              <Field label="Sastojci" htmlFor="p-ingredients" error={errors.ingredients} className="sm:col-span-2">
+                <TextArea id="p-ingredients" rows={3} value={form.ingredients} maxLength={PRODUCT_LIMITS.ingredientsMax} invalid={!!errors.ingredients} onChange={(e) => update('ingredients', e.target.value)} />
+              </Field>
+              <Field label="Alergeni" htmlFor="p-allergens" error={errors.allergens} className="sm:col-span-2">
+                <TextInput id="p-allergens" value={form.allergens} maxLength={PRODUCT_LIMITS.allergensMax} placeholder="npr. gluten, može da sadrži tragove orašastih plodova" onChange={(e) => update('allergens', e.target.value)} />
+              </Field>
+              <Field label="Proizvođač ili uvoznik" htmlFor="p-producer" error={errors.producer}>
+                <TextInput id="p-producer" value={form.producer} maxLength={PRODUCT_LIMITS.producerMax} onChange={(e) => update('producer', e.target.value)} />
+              </Field>
+              <Field label="Zemlja porekla" htmlFor="p-origin" error={errors.origin}>
+                <TextInput id="p-origin" value={form.origin} maxLength={PRODUCT_LIMITS.originMax} onChange={(e) => update('origin', e.target.value)} />
+              </Field>
+              <Field label="Čuvanje" htmlFor="p-storage" error={errors.storage} className="sm:col-span-2">
+                <TextInput id="p-storage" value={form.storage} maxLength={PRODUCT_LIMITS.storageMax} placeholder="npr. na suvom i tamnom mestu" onChange={(e) => update('storage', e.target.value)} />
+              </Field>
+              <div className="sm:col-span-2">
+                <Toggle
+                  checked={form.declarationChecked}
+                  onChange={(v) => update('declarationChecked', v)}
+                  label="Provereno sa pakovanja"
+                  description={
+                    product && product.declarationCheckedAt
+                      ? `Potvrda: ${product.declarationCheckedBy || 'tim'}, ${formatDateTime(product.declarationCheckedAt)}.`
+                      : 'Oznake kao što je „bez glutena“ kupac vidi tek posle ove potvrde.'
+                  }
+                />
+              </div>
+            </Section>
+
+            <Section id="preporuke" title="Preporuke" className={inPart('ostalo')}>
               <Field
                 label="Šta ponuditi uz ovaj proizvod"
                 htmlFor="p-recommendation"
                 error={errors.recommendationCategoryId}
                 hint="Automatski prikaz bira dopunske proizvode iz srodnih kategorija."
               >
-                <select
-                  id="p-recommendation"
-                  value={form.recommendationCategoryId}
-                  onChange={(event) => update('recommendationCategoryId', event.target.value)}
-                  className="min-h-11 w-full rounded-xl border border-cream-100/15 bg-forest-950 px-3 text-sm text-cream-50"
-                >
+                <Select id="p-recommendation" value={form.recommendationCategoryId} onChange={(event) => update('recommendationCategoryId', event.target.value)}>
                   <option value="">Automatski</option>
                   {categories.map((category) => (
-                    <option key={category.id} value={String(category.id)}>{category.name}</option>
+                    <option key={category.id} value={String(category.id)}>
+                      {category.name}
+                    </option>
                   ))}
-                </select>
+                </Select>
               </Field>
             </Section>
 
-            <Section id="kasa" title="Kasa" description="Radnice po ovim podacima kucaju porudžbinu na kasi.">
+            <Section id="kasa" title="Kasa" description="Radnice po ovim podacima kucaju porudžbinu na kasi." className={inPart('ostalo')}>
               <Field label="Šifra artikla" htmlFor="p-sku" required error={errors.sku} hint="Šifra sa kase (jedinstvena)">
                 <TextInput
                   id="p-sku"
@@ -713,7 +911,7 @@ export function ProductEditor({
                 label="Naziv na kasi"
                 htmlFor="p-posname"
                 error={errors.posName}
-                hint={imported ? 'Uvezeno sa kase — menja se uvozom.' : 'Kako artikal piše na kasi, ako se razlikuje.'}
+                hint={imported ? 'Stiže iz kase, ne menja se ovde.' : 'Kako artikal piše na kasi, ako se razlikuje.'}
                 className="sm:col-span-2"
               >
                 <TextInput
@@ -728,20 +926,20 @@ export function ProductEditor({
             </Section>
           </div>
 
-          <div className="min-w-0 space-y-5">
-            <Panel title="Prikaz u prodavnici">
+          <div className="min-w-0 max-lg:contents lg:space-y-5">
+            <Panel title="Prikaz u prodavnici" className={inPart('slika')}>
               <div className="space-y-4">
                 <Toggle
                   checked={form.active}
                   onChange={(v) => update('active', v)}
-                  label="Aktivan"
-                  description="Vidljiv u prodavnici i može da se poruči."
+                  label="Na sajtu"
+                  description="Kupci ga vide i mogu da poruče."
                 />
                 <Toggle
                   checked={form.featured}
                   onChange={(v) => update('featured', v)}
                   label="Istaknut"
-                  description="Prikazuje se u redu „Izdvajamo”."
+                  description="Prikazuje se u redu „Izdvajamo“."
                 />
                 <Toggle
                   checked={form.pickupOnly}
@@ -761,29 +959,25 @@ export function ProductEditor({
               </div>
             </Panel>
 
-            <Panel title="Fotografija">
+            <Panel title="Fotografija" className={`max-lg:order-first ${inPart('slika')}`}>
               {creating || !product ? (
                 <p className={`text-sm ${ADMIN.muted}`}>Fotografiju dodajete posle prvog čuvanja proizvoda.</p>
               ) : (
                 <div className="space-y-4">
-                  <div className="relative mx-auto aspect-square w-full max-w-[16rem] overflow-hidden rounded-2xl bg-forest-950/60 ring-1 ring-inset ring-cream-100/10">
-                    {product.imageId ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        key={product.imageId}
-                        src={productImageUrl(product.imageId, 'm')}
-                        alt={`Fotografija: ${product.name}`}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-cream-200/50">
-                        <ImageOff className="h-8 w-8" aria-hidden="true" />
-                        <span className="text-sm">Još nema fotografije</span>
-                      </div>
-                    )}
+                  <div className="relative mx-auto w-full max-w-[16rem] overflow-hidden rounded-[24px]">
+                    <ProductImage
+                      key={product.imageId || 'crtez'}
+                      imageId={product.imageId}
+                      name={product.name}
+                      unit={product.unit}
+                      brand={product.brand}
+                      tone={product.categoryTone}
+                      icon={product.categoryIcon}
+                      className="aspect-square w-full"
+                    />
                     {photoBusy ? (
-                      <div className="absolute inset-0 flex items-center justify-center bg-forest-950/70" aria-live="polite">
-                        <Loader2 className="h-8 w-8 animate-spin text-leaf-300" aria-hidden="true" />
+                      <div className="absolute inset-0 flex items-center justify-center bg-white/70" aria-live="polite">
+                        <Loader2 className="h-8 w-8 animate-spin text-leaf-700" aria-hidden="true" />
                         <span className="sr-only">{photoBusy === 'upload' ? 'Otpremanje fotografije…' : 'Uklanjanje fotografije…'}</span>
                       </div>
                     ) : null}
@@ -798,7 +992,7 @@ export function ProductEditor({
                   />
                   <div className="flex flex-wrap gap-2">
                     <Button
-                      variant="honey"
+                      variant="secondary"
                       onClick={() => fileRef.current && fileRef.current.click()}
                       disabled={photoBusy !== null}
                       icon={<Camera className="h-4 w-4" aria-hidden="true" />}
@@ -829,15 +1023,11 @@ export function ProductEditor({
                       .
                     </p>
                   )}
-                  <div className="flex items-center gap-3">
-                    <ProductThumb imageId={product.imageId} size="sm" />
-                    <span className={`text-xs ${ADMIN.subtle}`}>Ovako izgleda u listi</span>
-                  </div>
                 </div>
               )}
             </Panel>
 
-            <Panel title="Adresa u prodavnici">
+            <Panel title="Adresa u prodavnici" className={inPart('ostalo')}>
               <Field
                 label="Adresa (slug)"
                 htmlFor="p-slug"
@@ -867,9 +1057,9 @@ export function ProductEditor({
           </div>
         </div>
 
-        <div className="sticky bottom-[calc(5.25rem_+_env(safe-area-inset-bottom))] z-20 lg:bottom-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-forest-900/95 px-4 py-3 shadow-[0_20px_60px_-20px_rgb(0_0_0/0.7)] ring-1 ring-cream-100/15 backdrop-blur-xl">
-            <p className={`text-sm ${errors.form ? 'font-semibold text-rose-300' : ADMIN.muted}`} aria-live="polite">
+        <div className={`sticky bottom-[calc(4.75rem_+_env(safe-area-inset-bottom))] z-20 lg:bottom-4 ${!creating && changedCount === 0 && built.payload && !errors.form ? 'max-lg:hidden' : ''}`}>
+          <div className="flex items-center justify-between gap-3 rounded-[24px] bg-white px-4 py-2.5 shadow-lift ring-1 ring-forest-900/[0.08] sm:py-3">
+            <p className={`text-sm ${errors.form ? 'font-semibold text-rose-700' : ADMIN.muted}`} aria-live="polite">
               {errors.form
                 ? errors.form
                 : creating
@@ -885,10 +1075,9 @@ export function ProductEditor({
               size="lg"
               loading={saving}
               disabled={saving || (!creating && changedCount === 0 && !!built.payload)}
-              icon={<Save className="h-4 w-4" aria-hidden="true" />}
               data-testid="admin-product-save"
             >
-              {creating ? 'Sačuvaj proizvod' : 'Sačuvaj izmene'}
+              Sačuvaj<span className="max-sm:sr-only">{creating ? ' proizvod' : ' izmene'}</span>
             </Button>
           </div>
         </div>

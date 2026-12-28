@@ -1,13 +1,12 @@
 // Praćenje porudžbine. Token se čita redom: iz kolačića koji middleware postavi pri otvaranju linka
 // iz potvrde (posle čega ?t= nestaje iz adrese), iz ?t= kao rezerve, a za prijavljenog kupca iz
-// njegovog naloga. Bez ispravnog tokena odgovor je uvek „nije pronađena" — ne otkriva se da li broj
+// njegovog naloga. Bez ispravnog tokena odgovor je uvek „nije pronađena": ne otkriva se da li broj
 // porudžbine postoji.
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { cookies } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { AlertCircle, ArrowLeft, Clock, ExternalLink, Info, Mail, MapPin, Phone, Scale, Store, Truck } from 'lucide-react'
-import { CopyTrackingLink } from '@/components/shop/checkout/CopyTrackingLink'
+import { ExternalLink, Mail, MapPin, Phone, Scale, Store, Truck } from 'lucide-react'
+import { OrderActions } from '@/components/shop/checkout/OrderActions'
 import { OrderStatusPill } from '@/components/shop/checkout/OrderStatusPill'
 import { OrderSuccessHero } from '@/components/shop/checkout/OrderSuccessHero'
 import { OrderTimeline } from '@/components/shop/checkout/OrderTimeline'
@@ -19,19 +18,10 @@ import { getCustomer } from '@/lib/shop/auth'
 import { ownerTrackingToken } from '@/lib/shop/customer-account'
 import { isShopConfigured } from '@/lib/shop/db'
 import { ShopError } from '@/lib/shop/errors'
-import {
-  deliveryMethodLabel,
-  formatDateTime,
-  formatPhoneDisplay,
-  formatQty,
-  formatRsd,
-  itemsLabel,
-  orderCodeLabel,
-  unitSuffix,
-} from '@/lib/shop/format'
+import { formatDateTime, formatPhoneDisplay, formatQty, formatRsd, itemsLabel, keepUnits, orderCodeLabel, unitSuffix } from '@/lib/shop/format'
 import { getPublicOrder } from '@/lib/shop/orders'
-import type { CustomerUser, PublicOrderView } from '@/lib/shop/types'
-import { ACCOUNT_URL, SHOP_BASE, orderTrackingPath, orderTrackingUrl, trackingCookieName } from '@/lib/shop/urls'
+import type { CustomerUser, PublicOrderView, Substitution } from '@/lib/shop/types'
+import { orderTrackingPath, orderTrackingUrl, trackingCookieName } from '@/lib/shop/urls'
 import { SITE_URL, site } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
@@ -47,14 +37,21 @@ const CODE_RE = /^\d{1,9}$/
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,128}$/
 const FRESH_MS = 30 * 60 * 1000
 
-const CARD = 'min-w-0 rounded-3xl border border-cream-200 bg-paper p-5 shadow-soft sm:p-7'
+const CARD = 'min-w-0 rounded-[24px] bg-white p-4 ring-1 ring-forest-900/[0.06] sm:p-6'
+const TITLE = 'font-display text-xl font-semibold leading-tight text-forest-900 sm:text-2xl'
+
+const SUBSTITUTION: Record<Substitution, string> = {
+  pozovi: 'Ako nečega nema, zovemo vas.',
+  zameni: 'Ako nečega nema, menjamo najsličnijim.',
+  izostavi: 'Ako nečega nema, izostavljamo.',
+}
 
 type LoadResult =
   | { kind: 'ok'; order: PublicOrderView; token: string }
   | { kind: 'not_found' }
   | { kind: 'unavailable' }
 
-// U log ide samo vrsta greške — nikad token, ime ili telefon kupca.
+// U log ide samo vrsta greške, nikad token, ime ili telefon kupca.
 function describeError(err: unknown): string {
   if (err instanceof ShopError) return `${err.code} (${err.status})`
   if (err instanceof Error) {
@@ -107,18 +104,18 @@ async function loadOrder(code: number, cookieToken: string | null, queryToken: s
 }
 
 function deliveryFeeText(order: PublicOrderView): string {
-  if (order.deliveryMethod === 'preuzimanje') return 'Bez troška'
-  if (order.deliveryFee === null) return 'Plaća se kuriru'
-  if (order.deliveryFee === 0) return 'Besplatna'
+  if (order.deliveryMethod === 'preuzimanje') return 'bez troška'
+  if (order.deliveryFee === null) return 'plaćate kuriru'
+  if (order.deliveryFee === 0) return 'besplatna'
   return formatRsd(order.deliveryFee)
 }
 
 function TotalsRow({ label, value, note }: { label: string; value: string; note?: string | null }) {
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-      <dt className="text-ink/65">{label}</dt>
-      <dd className="font-semibold text-forest-900">{value}</dd>
-      {note ? <dd className="w-full text-xs leading-relaxed text-ink/55">{note}</dd> : null}
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+      <dt className="text-forest-900/70">{label}</dt>
+      <dd className="text-right font-bold tabular-nums text-forest-900">{value}</dd>
+      {note ? <dd className="w-full text-[13px] leading-snug text-forest-900/60">{note}</dd> : null}
     </div>
   )
 }
@@ -139,7 +136,7 @@ export default async function OrderTrackingPage({
   if (result.kind === 'not_found') notFound()
   if (result.kind === 'unavailable') {
     return (
-      <div className="container-custom py-8 sm:py-12">
+      <div className="container-shop py-8">
         <ShopUnavailable
           title="Praćenje porudžbine je trenutno nedostupno"
           message="Ne možemo da učitamo porudžbinu u ovom trenutku. Pokušajte ponovo za nekoliko minuta ili nas pozovite i navedite broj porudžbine."
@@ -150,7 +147,6 @@ export default async function OrderTrackingPage({
   }
 
   const { order, token } = result
-  const customer = await safeCustomer()
   const codeLabel = orderCodeLabel(order.code)
   const kurir = order.deliveryMethod === 'kurir'
   const open = isOrderOpen(order.status)
@@ -160,78 +156,38 @@ export default async function OrderTrackingPage({
   const unweighed =
     preparing && order.items.some((item) => item.unit === 'kg' && item.status === 'ok' && item.packedQuantity === null)
   const subtotalChanged = Math.abs(order.originalSubtotal - order.subtotal) >= 0.01
-  const showShipment =
-    kurir && (order.status === 'poslata' || order.status === 'isporucena') && Boolean(order.courierName || order.trackingNumber)
-  const feeNote =
-    kurir && order.deliveryFee === null
-      ? `Troškove dostave plaćate kuriru prilikom preuzimanja, po cenovniku kurirske službe${
-          order.courierName ? ` (${order.courierName})` : ''
-        }.`
-      : null
-  const trackingUrl = `${SITE_URL}${orderTrackingUrl(order.code, token)}`
+  const showShipment = kurir && Boolean(order.trackingNumber || order.shipmentEvents.length || (order.status === 'poslata' && order.courierName))
   const phoneHref = `tel:${site.phones.landline.e164}`
+  const phoneLink = (
+    <a href={phoneHref} className="whitespace-nowrap font-bold underline underline-offset-2">
+      {site.phones.landline.display}
+    </a>
+  )
+  const reorder: { productId: number; quantity: number }[] = []
+  order.items.forEach((item) => {
+    if (item.productId !== null && item.status === 'ok') reorder.push({ productId: item.productId, quantity: item.quantity })
+  })
 
   return (
-    <div className="container-custom py-8 sm:py-12">
-      <Link
-        href={customer ? ACCOUNT_URL : SHOP_BASE}
-        className="mb-4 inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-semibold text-leaf-800 transition hover:text-leaf-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-leaf-500/30"
-      >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        {customer ? 'Sve moje porudžbine' : 'Nazad u prodavnicu'}
-      </Link>
+    <div className="container-shop pb-8 pt-3 lg:pb-16 lg:pt-8">
+      {fresh ? <OrderSuccessHero firstName={order.firstName} code={order.code} method={order.deliveryMethod} /> : null}
 
-      {fresh ? (
-        <OrderSuccessHero
-          firstName={order.firstName}
-          code={order.code}
-          method={order.deliveryMethod}
-          hasWeighted={order.hasWeighted}
-        />
-      ) : null}
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-8">
-        <div className="min-w-0 space-y-6">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-6">
+        <div className="min-w-0 space-y-3 sm:space-y-4">
           <section aria-labelledby="order-heading" className={CARD}>
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="min-w-0">
-                <p className="eyebrow text-xs text-leaf-700">
-                  <span className="eyebrow-dot" aria-hidden="true" />
-                  Praćenje porudžbine
-                </p>
-                <h1
-                  id="order-heading"
-                  className="mt-2 font-display text-3xl font-semibold leading-tight text-forest-900 sm:text-4xl"
-                >
-                  Porudžbina{' '}
-                  <span data-testid="order-code" className="whitespace-nowrap">
-                    {codeLabel}
-                  </span>
-                </h1>
-                <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-sm text-ink/60">
-                  <Clock className="h-4 w-4 flex-none" aria-hidden="true" />
-                  <span>Poručeno {formatDateTime(order.createdAt)}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{deliveryMethodLabel(order.deliveryMethod)}</span>
-                </p>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <h1 id="order-heading" className="font-display text-[22px] font-semibold leading-tight text-forest-900 sm:text-3xl">
+                Porudžbina{' '}
+                <span data-testid="order-code" className="whitespace-nowrap">
+                  {codeLabel}
+                </span>
+              </h1>
               <OrderStatusPill status={order.status} method={order.deliveryMethod} size="lg" testId="order-status" />
             </div>
-
-            <p className="mt-5 font-sans text-base leading-relaxed text-forest-900 sm:text-lg">
+            <p className="mt-2 font-sans text-[15px] leading-relaxed text-forest-900/80 sm:text-base">
               {customerStatusText(order.status, order.deliveryMethod)}
             </p>
-            {open ? (
-              <p className="mt-2 inline-flex items-center gap-2 font-sans text-xs text-ink/55">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf-400 opacity-60 motion-reduce:hidden" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-leaf-500" />
-                </span>
-                Status se osvežava automatski.
-              </p>
-            ) : null}
-
-            <div className="mt-7 border-t border-cream-200 pt-7">
+            <div className="mt-5">
               <OrderTimeline
                 status={order.status}
                 deliveryMethod={order.deliveryMethod}
@@ -245,88 +201,68 @@ export default async function OrderTrackingPage({
               />
             </div>
 
-            {order.status === 'otkazana' ? (
-              <div className="mt-7 flex gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-4 font-sans text-sm leading-relaxed text-stone-800">
-                <AlertCircle className="mt-0.5 h-5 w-5 flex-none text-stone-600" aria-hidden="true" />
-                <div className="min-w-0">
-                  <p className="font-semibold">Porudžbina je otkazana.</p>
-                  {order.cancelReason ? <p className="mt-1 break-words">Razlog: {order.cancelReason}</p> : null}
-                  <p className="mt-1">
-                    Ako mislite da je došlo do greške, pozovite nas na{' '}
-                    <a href={phoneHref} className="whitespace-nowrap font-semibold text-forest-900 underline underline-offset-2">
-                      {site.phones.landline.display}
-                    </a>
-                    .
-                  </p>
-                </div>
-              </div>
+            {order.status === 'otkazana' && order.cancelReason ? (
+              <p className="mt-5 break-words rounded-2xl bg-forest-900/[0.05] px-4 py-3 font-sans text-sm text-forest-900">{order.cancelReason}</p>
             ) : null}
-
             {order.status === 'vracena' ? (
-              <div className="mt-7 flex gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 font-sans text-sm leading-relaxed text-rose-900">
-                <AlertCircle className="mt-0.5 h-5 w-5 flex-none text-rose-600" aria-hidden="true" />
-                <div className="min-w-0">
-                  <p className="font-semibold">Pošiljka je vraćena prodavnici.</p>
-                  <p className="mt-1">
-                    Pozovite nas na{' '}
-                    <a href={phoneHref} className="whitespace-nowrap font-semibold underline underline-offset-2">
-                      {site.phones.landline.display}
-                    </a>{' '}
-                    da dogovorimo dalje korake.
-                  </p>
-                </div>
-              </div>
-            ) : null}
-
-            {showShipment ? (
-              <div className="mt-7 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 font-sans">
-                <dl className="grid gap-4 sm:grid-cols-2">
-                  {order.courierName ? (
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-sky-800">Kurirska služba</dt>
-                      <dd className="mt-1 flex items-center gap-2 text-sm font-semibold text-forest-900">
-                        <Truck className="h-4 w-4 flex-none text-sky-700" aria-hidden="true" />
-                        {order.courierName}
-                      </dd>
-                    </div>
-                  ) : null}
-                  {order.trackingNumber ? (
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-sky-800">Broj pošiljke</dt>
-                      <dd className="mt-1 select-all break-all font-mono text-sm font-semibold text-forest-900">
-                        {order.trackingNumber}
-                      </dd>
-                    </div>
-                  ) : null}
-                </dl>
-                {order.trackingNumber ? (
-                  <p className="mt-3 text-xs leading-relaxed text-ink/60">
-                    Sa brojem pošiljke kretanje paketa možete proveriti i kod kurirske službe.
-                  </p>
-                ) : null}
-              </div>
+              <p className="mt-5 rounded-2xl bg-rose-50 px-4 py-3 font-sans text-sm text-rose-900">Pozovite nas na {phoneLink} da dogovorimo dalje.</p>
             ) : null}
           </section>
 
+          {showShipment ? (
+            <section aria-labelledby="order-parcel-title" className={CARD}>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <h2 id="order-parcel-title" className={TITLE}>
+                  Paket
+                </h2>
+                <p className="font-sans text-sm font-semibold text-forest-900/70">{order.courierName || 'Kurirska služba'}</p>
+              </div>
+              {order.trackingNumber ? (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-leaf-50 px-4 py-2.5">
+                  <p className="min-w-0 font-sans text-sm text-forest-900/70">
+                    Broj pošiljke{' '}
+                    <span className="block select-all break-all text-base font-extrabold tracking-wide text-forest-900">{order.trackingNumber}</span>
+                  </p>
+                  {order.trackingUrl ? (
+                    <a
+                      href={order.trackingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-leaf-700 px-4 font-sans text-sm font-bold text-white hover:bg-leaf-800"
+                    >
+                      Prati kod kurira
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
+              {order.shipmentEvents.length ? (
+                <ol className="mt-4 space-y-3" aria-label="Kretanje paketa" data-testid="order-parcel-events">
+                  {order.shipmentEvents.map((event, i) => (
+                    <li key={`${event.at}-${event.code}`} className="flex gap-3 font-sans">
+                      <span aria-hidden="true" className={`mt-1.5 h-2.5 w-2.5 flex-none rounded-full ${i === 0 ? 'bg-honey-400 ring-4 ring-honey-100' : 'bg-forest-900/20'}`} />
+                      <p className="min-w-0 text-sm">
+                        <span className={i === 0 ? 'font-bold text-forest-900' : 'font-semibold text-forest-900/75'}>
+                          {[event.description || event.code, event.place].filter(Boolean).join(', ')}
+                        </span>
+                        <span className="block text-[13px] tabular-nums text-forest-900/60">{formatDateTime(event.at)}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+            </section>
+          ) : null}
+
           <section aria-labelledby="order-items-title" className={CARD}>
             <div className="flex items-baseline justify-between gap-3">
-              <h2 id="order-items-title" className="font-display text-xl font-semibold text-forest-900 sm:text-2xl">
-                Artikli
+              <h2 id="order-items-title" className={TITLE}>
+                Šta ste poručili
               </h2>
-              <p className="font-sans text-sm text-ink/55">{itemsLabel(order.itemCount)}</p>
+              <p className="font-sans text-sm text-forest-900/60">{itemsLabel(order.itemCount)}</p>
             </div>
 
-            {unweighed ? (
-              <p className="mt-4 flex gap-2.5 rounded-2xl bg-honey-50 p-3.5 font-sans text-sm leading-relaxed text-honey-900 ring-1 ring-honey-200">
-                <Scale className="mt-0.5 h-4 w-4 flex-none" aria-hidden="true" />
-                <span>
-                  Artikle na meru merimo pri pakovanju. Iznosi označeni sa ≈ su okvirni — tačan iznos vidite ovde
-                  posle merenja.
-                </span>
-              </p>
-            ) : null}
-
-            <ul className="mt-2 divide-y divide-cream-200">
+            <ul className="mt-2 divide-y divide-forest-900/[0.07]">
               {order.items.map((item, i) => {
                 const missing = item.status === 'nedostaje'
                 const estimate = preparing && !missing && item.unit === 'kg' && item.packedQuantity === null
@@ -334,209 +270,133 @@ export default async function OrderTrackingPage({
                   !missing &&
                   item.packedQuantity !== null &&
                   (item.unit === 'kg' || Math.abs(item.packedQuantity - item.quantity) > 0.0005)
-                    ? `${item.unit === 'kg' ? 'Izmereno' : 'Spakovano'}: ${formatQty(item.packedQuantity, item.unit)}`
+                    ? `${item.unit === 'kg' ? 'izmereno' : 'spakovano'} ${formatQty(item.packedQuantity, item.unit)}`
                     : null
                 return (
-                  <li key={`${i}-${item.name}`} className="flex gap-3 py-4 sm:gap-4">
+                  <li key={`${i}-${item.name}`} className="flex items-center gap-3 py-3">
                     <ProductImage
                       imageId={item.imageId}
                       name={item.name}
+                      tone={item.categoryTone}
+                      icon={item.categoryIcon}
+                      unit={item.unit}
                       variant="t"
                       compact
-                      className={`h-14 w-14 flex-none overflow-hidden rounded-2xl sm:h-16 sm:w-16 ${
-                        missing ? 'opacity-50 grayscale' : ''
-                      }`}
+                      className={`h-14 w-14 flex-none rounded-2xl ${missing ? 'opacity-50 grayscale' : ''}`}
                     />
                     <div className="min-w-0 flex-1 font-sans">
-                      <p
-                        className={`text-sm font-semibold leading-snug sm:text-base ${
-                          missing ? 'text-ink/50 line-through decoration-ink/30' : 'text-forest-900'
-                        }`}
-                      >
-                        {item.name}
+                      <p className={`text-[15px] font-bold leading-snug ${missing ? 'text-forest-900/50 line-through' : 'text-forest-900'}`}>{keepUnits(item.name)}</p>
+                      <p className="text-[13px] tabular-nums text-forest-900/65">
+                        {formatQty(item.quantity, item.unit)}, {formatRsd(item.unitPrice)} {unitSuffix(item.unit)}
+                        {packedNote ? <span className="font-bold text-leaf-800">, {packedNote}</span> : null}
                       </p>
-                      <p className="mt-0.5 text-xs text-ink/60 sm:text-sm">
-                        {formatQty(item.quantity, item.unit)} · {formatRsd(item.unitPrice)} {unitSuffix(item.unit)}
-                      </p>
-                      {missing ? (
-                        <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-700">
-                          <Info className="h-3.5 w-3.5" aria-hidden="true" />
-                          Nije bilo na stanju
-                        </p>
-                      ) : null}
-                      {packedNote ? <p className="mt-1 text-xs font-semibold text-leaf-800">{packedNote}</p> : null}
-                      {estimate ? (
-                        <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-honey-800">
-                          <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-                          Tačan iznos posle merenja
-                        </p>
-                      ) : null}
+                      {missing ? <p className="text-[13px] font-bold text-rose-700">Nije bilo na stanju, ne naplaćuje se</p> : null}
                     </div>
-                    <p className="flex-none text-right font-sans text-sm font-bold sm:text-base">
-                      {missing ? (
-                        <>
-                          <span className="text-ink/40 line-through" aria-hidden="true">
-                            {formatRsd(item.lineTotal)}
-                          </span>
-                          <span className="sr-only">Nije naplaćeno</span>
-                        </>
-                      ) : (
-                        <span className="text-forest-900">
-                          {estimate ? '≈ ' : ''}
-                          {formatRsd(item.lineTotal)}
-                        </span>
-                      )}
+                    <p className="flex-none text-right font-sans text-[15px] font-extrabold tabular-nums text-forest-900">
+                      {missing ? '' : `${estimate ? 'oko ' : ''}${formatRsd(item.lineTotal)}`}
                     </p>
                   </li>
                 )
               })}
             </ul>
 
-            <dl className="mt-1 space-y-2.5 border-t border-cream-200 pt-5 font-sans text-sm">
+            <dl className="space-y-2 border-t border-forest-900/10 pt-4 font-sans text-[15px]">
               <TotalsRow
-                label="Međuzbir"
+                label="Roba"
                 value={formatRsd(order.subtotal)}
-                note={
-                  subtotalChanged
-                    ? `Prvobitno ${formatRsd(order.originalSubtotal)} — iznos je usklađen pri pakovanju.`
-                    : null
-                }
+                note={subtotalChanged ? `Pri poručivanju ${formatRsd(order.originalSubtotal)}, usklađeno pri pakovanju.` : null}
               />
-              <TotalsRow label="Dostava" value={deliveryFeeText(order)} note={feeNote} />
-              <div className="flex items-baseline justify-between gap-4 border-t border-cream-200 pt-3">
-                <dt className="font-display text-lg font-semibold text-forest-900">Ukupno</dt>
-                <dd className="font-display text-2xl font-semibold text-forest-900">
-                  {unweighed ? '≈ ' : ''}
+              <TotalsRow label={kurir ? 'Dostava' : 'Preuzimanje u radnji'} value={deliveryFeeText(order)} />
+              <div className="flex items-baseline justify-between gap-4 pt-1">
+                <dt className="text-lg font-extrabold text-forest-900">Ukupno</dt>
+                <dd className="text-2xl font-extrabold tabular-nums tracking-tight text-forest-900">
+                  {unweighed ? 'oko ' : ''}
                   {formatRsd(order.total)}
                 </dd>
               </div>
-              <TotalsRow label="Plaćanje" value={paymentLabel(order.paymentMethod)} />
             </dl>
+            <p className="mt-2 font-sans text-sm text-forest-900/70">{paymentLabel(order.paymentMethod)}.</p>
+            {unweighed ? (
+              <p className="mt-3 flex gap-2 font-sans text-sm leading-snug text-forest-900/70">
+                <Scale className="mt-px h-4 w-4 flex-none text-leaf-700" aria-hidden="true" />
+                Robu na meru merimo pri pakovanju. Tačan iznos vidite ovde čim porudžbina bude spakovana.
+              </p>
+            ) : null}
           </section>
         </div>
 
-        <aside aria-label="Detalji porudžbine" className="min-w-0 space-y-6">
+        <aside aria-label="Detalji porudžbine" className="min-w-0 space-y-3 sm:space-y-4">
+          <section aria-label="Radnje" className={CARD}>
+            <OrderActions
+              code={order.code}
+              codeLabel={codeLabel}
+              url={`${SITE_URL}${orderTrackingUrl(order.code, token)}`}
+              canCancel={order.canCancel}
+              lines={reorder}
+            />
+          </section>
+
           <section aria-labelledby="order-delivery-title" className={CARD}>
-            <h2
-              id="order-delivery-title"
-              className="flex items-center gap-2.5 font-display text-lg font-semibold text-forest-900 sm:text-xl"
-            >
-              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-leaf-50 text-leaf-700 ring-1 ring-leaf-100">
-                {kurir ? <Truck className="h-5 w-5" aria-hidden="true" /> : <Store className="h-5 w-5" aria-hidden="true" />}
-              </span>
+            <h2 id="order-delivery-title" className={`flex items-center gap-2.5 ${TITLE}`}>
+              {kurir ? <Truck className="h-5 w-5 text-leaf-700" aria-hidden="true" /> : <Store className="h-5 w-5 text-leaf-700" aria-hidden="true" />}
               {kurir ? 'Dostava na adresu' : 'Preuzimanje u radnji'}
             </h2>
-
             {kurir ? (
-              <address className="mt-4 font-sans text-sm not-italic leading-relaxed text-ink/80">
-                <span className="block font-semibold text-forest-900">
+              <address className="mt-3 font-sans text-[15px] not-italic leading-relaxed text-forest-900/80">
+                <span className="block font-bold text-forest-900">
                   {order.firstName} {order.lastName}
                 </span>
                 {order.address ? <span className="block break-words">{order.address}</span> : null}
-                {order.postalCode || order.city ? (
-                  <span className="block">{[order.postalCode, order.city].filter(Boolean).join(' ')}</span>
-                ) : null}
+                {order.postalCode || order.city ? <span className="block">{[order.postalCode, order.city].filter(Boolean).join(' ')}</span> : null}
               </address>
             ) : (
-              <>
-                <address className="mt-4 flex gap-2.5 font-sans text-sm not-italic leading-relaxed text-ink/80">
-                  <MapPin className="mt-0.5 h-4 w-4 flex-none text-leaf-700" aria-hidden="true" />
-                  <span>
-                    <span className="block font-semibold text-forest-900">{site.name}</span>
-                    <span className="block">
-                      {site.address.street}, {site.address.landmarkInline}
-                    </span>
-                    <span className="block">
-                      {site.address.postalCode} {site.address.city}
-                    </span>
-                  </span>
-                </address>
-                <dl className="mt-4 space-y-1.5 rounded-2xl bg-cream-100/70 p-3.5 font-sans text-sm">
-                  <div className="flex justify-between gap-3">
-                    <dt className="text-ink/65">{site.hours.weekdays.label}</dt>
-                    <dd className="font-semibold text-forest-900">
-                      {site.hours.weekdays.opens} – {site.hours.weekdays.closes}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-3">
-                    <dt className="text-ink/65">{site.hours.sunday.label}</dt>
-                    <dd className="font-semibold text-forest-900">
-                      {site.hours.sunday.opens} – {site.hours.sunday.closes}
-                    </dd>
-                  </div>
-                </dl>
+              <address className="mt-3 font-sans text-[15px] not-italic leading-relaxed text-forest-900/80">
+                <span className="block font-bold text-forest-900">
+                  {site.address.street}, {site.address.landmarkInline}
+                </span>
+                <span className="block">
+                  {site.hours.weekdays.label} {site.hours.weekdays.opens}–{site.hours.weekdays.closes}
+                </span>
+                <span className="block">
+                  {site.hours.sunday.label} {site.hours.sunday.opens}–{site.hours.sunday.closes}
+                </span>
                 <a
                   href={site.maps.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-[44px] items-center gap-2 font-sans text-sm font-semibold text-leaf-800 underline-offset-4 transition hover:text-leaf-900 hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-leaf-500/30"
+                  className="mt-1 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-leaf-800"
                 >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
                   Putanja do radnje
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   <span className="sr-only">(otvara se u novom prozoru)</span>
                 </a>
-              </>
+              </address>
             )}
-
-            <dl className="mt-4 space-y-2 border-t border-cream-200 pt-4 font-sans text-sm text-ink/80">
-              <div className="flex items-center gap-2.5">
-                <dt>
-                  <Phone className="h-4 w-4 text-ink/45" aria-hidden="true" />
-                  <span className="sr-only">Telefon</span>
-                </dt>
-                <dd>{formatPhoneDisplay(order.phone)}</dd>
-              </div>
-              {order.email ? (
-                <div className="flex items-center gap-2.5">
-                  <dt>
-                    <Mail className="h-4 w-4 text-ink/45" aria-hidden="true" />
-                    <span className="sr-only">E-pošta</span>
-                  </dt>
-                  <dd className="min-w-0 break-all">{order.email}</dd>
-                </div>
-              ) : null}
-            </dl>
+            {order.phone || order.email ? (
+              <p className="mt-2 break-words font-sans text-sm text-forest-900/70">{[order.phone ? formatPhoneDisplay(order.phone) : '', order.email].filter(Boolean).join(', ')}</p>
+            ) : null}
+            {preparing ? <p className="mt-2 font-sans text-sm text-forest-900/70">{SUBSTITUTION[order.substitution]}</p> : null}
+            {order.note ? (
+              <p className="mt-3 whitespace-pre-line break-words rounded-2xl bg-honey-100 px-4 py-3 font-sans text-sm text-forest-900">{order.note}</p>
+            ) : null}
           </section>
 
-          {order.note ? (
-            <section aria-labelledby="order-note-title" className={CARD}>
-              <h2 id="order-note-title" className="font-display text-lg font-semibold text-forest-900">
-                Vaša napomena
-              </h2>
-              <p className="mt-2 whitespace-pre-line break-words font-sans text-sm leading-relaxed text-ink/75">
-                {order.note}
-              </p>
-            </section>
-          ) : null}
-
-          <CopyTrackingLink url={trackingUrl} codeLabel={codeLabel} />
-
-          <section
-            aria-labelledby="order-help-title"
-            className="relative overflow-hidden rounded-3xl bg-forest-900 p-5 text-cream-50 shadow-soft sm:p-7"
-          >
-            <span aria-hidden="true" className="glow-blob -right-16 -top-16 h-40 w-40 bg-leaf-500/25" />
-            <h2 id="order-help-title" className="relative font-display text-lg font-semibold sm:text-xl">
-              Pitanja o porudžbini?
+          <section aria-labelledby="order-help-title" className={CARD}>
+            <h2 id="order-help-title" className={TITLE}>
+              Pitanje ili izmena?
             </h2>
-            <p className="relative mt-1.5 font-sans text-sm leading-relaxed text-cream-100/75">
-              Pozovite nas ili pišite i navedite broj porudžbine{' '}
-              <strong className="whitespace-nowrap font-semibold text-cream-50">{codeLabel}</strong>.
-            </p>
-            <div className="relative mt-4 flex flex-col gap-2">
-              <a
-                href={phoneHref}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-cream-50 px-5 font-sans text-sm font-bold text-forest-900 transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-leaf-400/40"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
+            <p className="mt-1 font-sans text-sm text-forest-900/70">Navedite broj {codeLabel}.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <a href={phoneHref} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-leaf-100 px-3 font-sans text-[15px] font-bold text-leaf-900 hover:bg-leaf-200">
+                <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
                 {site.phones.landline.display}
               </a>
               <a
                 href={`mailto:${site.email}?subject=${encodeURIComponent(`Porudžbina ${codeLabel}`)}`}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/20 px-5 font-sans text-sm font-bold text-cream-50 transition hover:border-white/40 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-leaf-400/40"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-3 font-sans text-[15px] font-bold text-forest-900 ring-1 ring-inset ring-forest-900/15 hover:bg-leaf-50"
               >
-                <Mail className="h-4 w-4 flex-none" aria-hidden="true" />
-                <span className="truncate">{site.email}</span>
+                <Mail className="h-[18px] w-[18px]" aria-hidden="true" />
+                Pišite nam
               </a>
             </div>
           </section>

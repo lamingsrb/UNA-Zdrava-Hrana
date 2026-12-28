@@ -3,7 +3,8 @@
 import { getCustomer } from '@/lib/shop/auth'
 import { assertSameOrigin, clientMeta, ok, readJson, withErrors } from '@/lib/shop/http'
 import { createOrder, findRepeatedOrder } from '@/lib/shop/orders'
-import { enforceRateLimit, LIMITS } from '@/lib/shop/rate-limit'
+import { ERROR_MESSAGES, ShopError } from '@/lib/shop/errors'
+import { consumeQuota, enforceRateLimit, LIMITS, quotaExhausted } from '@/lib/shop/rate-limit'
 import { orderInputSchema } from '@/lib/shop/validation'
 
 export const runtime = 'nodejs'
@@ -28,9 +29,18 @@ export const POST = withErrors(async (req: Request) => {
       200,
     )
   }
-  await enforceRateLimit('order', meta.ipHash, LIMITS.order)
+  await enforceRateLimit('order-try', meta.ipHash, LIMITS.orderAttempt)
+  const phone = input.customer.phone
+  if ((await quotaExhausted('order', meta.ipHash, LIMITS.order)) || (await quotaExhausted('order-phone', phone, LIMITS.orderPhone))) {
+    throw new ShopError('RATE_LIMITED', 429, ERROR_MESSAGES.RATE_LIMITED)
+  }
   const customer = await getCustomer()
   const result = await createOrder(input, { customerId: customer ? customer.id : null, ipHash: meta.ipHash })
+  // broje se samo napravljene porudžbine: odbijena zbog promene cene ili nestašice ne troši kvotu
+  if (!result.idempotent) {
+    await consumeQuota('order', meta.ipHash, LIMITS.order)
+    await consumeQuota('order-phone', phone, LIMITS.orderPhone)
+  }
   return ok(
     {
       code: result.code,

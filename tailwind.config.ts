@@ -34,6 +34,8 @@ const config: Config = {
         },
         // topla "papirna" površina za kartice — umesto čisto bele
         paper: '#FFFDF7',
+        // podloga prodavnice: svetlija od krem pozadine sajta, da pastelne pločice artikala dođu do izražaja
+        canvas: '#FCFAF5',
         forest: {
           600: '#1E4D33',
           700: '#16402A',

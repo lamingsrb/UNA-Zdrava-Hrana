@@ -1,6 +1,27 @@
 // Zod šeme za ulaze API-ja (server). Poruke su na srpskom jer se prikazuju korisniku.
 import { z } from 'zod'
 
+// Granica bez sopstvenog teksta inače vraća englesku poruku biblioteke.
+z.setErrorMap((issue, ctx) => {
+  switch (issue.code) {
+    case z.ZodIssueCode.too_small:
+      return { message: issue.type === 'string' ? 'Polje je prekratko.' : 'Vrednost je premala.' }
+    case z.ZodIssueCode.too_big:
+      return { message: issue.type === 'string' ? 'Tekst je predugačak.' : 'Vrednost je prevelika.' }
+    case z.ZodIssueCode.invalid_type:
+      return { message: issue.received === 'undefined' ? 'Polje je obavezno.' : 'Vrednost nije ispravna.' }
+    case z.ZodIssueCode.unrecognized_keys:
+      return { message: 'Zahtev sadrži nepoznato polje. Osvežite stranicu.' }
+    case z.ZodIssueCode.invalid_enum_value:
+    case z.ZodIssueCode.invalid_literal:
+    case z.ZodIssueCode.invalid_string:
+    case z.ZodIssueCode.invalid_union:
+      return { message: 'Vrednost nije ispravna.' }
+    default:
+      return { message: ctx.defaultError }
+  }
+})
+
 // ---------- telefon ----------
 
 /** "064 123 4567", "+381641234567", "00381 64…" -> "+381641234567"; null ako nije srpski broj. */
@@ -63,6 +84,25 @@ const optionalEmail = z
   .pipe(z.union([z.literal(''), z.string().max(254).email('E-mail nije ispravan.')]))
   .transform((v) => (v === '' ? null : v))
 
+/** Drugi broj telefona je neobavezan; prazno = null. */
+const optionalPhone = z
+  .string()
+  .max(40, 'Telefon nije ispravan.')
+  .optional()
+  .nullable()
+  .transform((v, ctx) => {
+    if (!v || !v.trim()) return null
+    const n = normalizePhone(v)
+    if (!n) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Unesite ispravan broj telefona (npr. 064 123 4567).' })
+      return z.NEVER
+    }
+    return n
+  })
+
+/** "12", "12a", "12/4", "bb". Bez broja kurir ne može da nađe adresu. */
+export const HOUSE_NUMBER_RE = /^(?:\d{1,4}\s?[a-zčćšđž]?(?:\s?[\/-]\s?\d{0,4}\s?[a-z]?)?|b\.?\s?b\.?)$/i
+
 export const postalCodeSchema = z
   .string()
   .transform((v) => v.replace(/\s+/g, ''))
@@ -87,7 +127,10 @@ export const orderInputSchema = z
         lastName: trimmed(2, 60, 'Prezime'),
         email: optionalEmail,
         phone: phoneSchema,
-        address: optionalText(200, 'Adresa'),
+        phone2: optionalPhone,
+        street: optionalText(120, 'Ulica'),
+        houseNumber: optionalText(20, 'Broj'),
+        addressExtra: optionalText(120, 'Sprat, stan, interfon'),
         city: optionalText(80, 'Mesto'),
         postalCode: z
           .string()
@@ -97,6 +140,7 @@ export const orderInputSchema = z
         note: optionalText(500, 'Napomena'),
       })
       .strict(),
+    substitution: z.enum(['pozovi', 'zameni', 'izostavi']).default('pozovi'),
     items: z.array(cartItemSchema).min(1, 'Korpa je prazna.').max(50, 'Najviše 50 različitih artikala po porudžbini.'),
     termsAccepted: z.literal(true, {
       errorMap: () => ({ message: 'Potrebno je da prihvatite uslove kupovine.' }),
@@ -110,23 +154,30 @@ export const orderInputSchema = z
   .strict()
   .superRefine((value, ctx) => {
     if (value.deliveryMethod !== 'kurir') return
-    const c = value.customer
-    if (!c.address || c.address.length < 5) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['customer', 'address'], message: 'Unesite adresu za dostavu.' })
-    }
-    if (!c.city || c.city.length < 2) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['customer', 'city'], message: 'Unesite mesto.' })
-    }
-    if (!c.postalCode || !/^\d{5}$/.test(c.postalCode)) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['customer', 'postalCode'],
-        message: 'Poštanski broj ima 5 cifara.',
-      })
-    }
+    addressProblems(value.customer).forEach((p) => {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['customer', p.field], message: p.message })
+    })
   })
 
 export type OrderInput = z.infer<typeof orderInputSchema>
+
+/** Provera adrese po poljima; ista za kasu, izmenu u Pultu i telefonsku porudžbinu. */
+export function addressProblems(a: {
+  street: string | null
+  houseNumber: string | null
+  city: string | null
+  postalCode: string | null
+}): { field: 'street' | 'houseNumber' | 'city' | 'postalCode'; message: string }[] {
+  const out: { field: 'street' | 'houseNumber' | 'city' | 'postalCode'; message: string }[] = []
+  if (!a.street || a.street.length < 2) out.push({ field: 'street', message: 'Unesite naziv ulice ili sela.' })
+  if (!a.houseNumber) out.push({ field: 'houseNumber', message: 'Unesite broj (ili „bb").' })
+  else if (!HOUSE_NUMBER_RE.test(a.houseNumber)) out.push({ field: 'houseNumber', message: 'Broj, npr. 12, 12a, 12/4 ili bb.' })
+  if (!a.city || a.city.length < 2) out.push({ field: 'city', message: 'Unesite mesto.' })
+  if (!a.postalCode || !/^[1-3]\d{4}$/.test(a.postalCode)) {
+    out.push({ field: 'postalCode', message: 'Poštanski broj ima 5 cifara, npr. 34000.' })
+  }
+  return out
+}
 
 // ---------- lozinke i prijava ----------
 
@@ -214,7 +265,9 @@ export const customerProfileSchema = z
         }
         return n
       }),
-    address: optionalText(200, 'Adresa'),
+    street: optionalText(120, 'Ulica'),
+    houseNumber: optionalText(20, 'Broj'),
+    addressExtra: optionalText(120, 'Sprat, stan, interfon'),
     city: optionalText(80, 'Mesto'),
     postalCode: z
       .string()
@@ -253,6 +306,70 @@ export const staffOrderActionSchema = z.discriminatedUnion('action', [
       action: z.literal('item_weight'),
       itemId: z.string().uuid(),
       packedQuantity: z.number().positive().max(100).nullable(),
+      /** radnica je potvrdila količinu koja se više od 15 % razlikuje od poručene */
+      confirmed: z.boolean().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal('item_replace'),
+      itemId: z.string().uuid(),
+      productId: z.number().int().positive(),
+      quantity: z.number().positive().max(100),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal('item_add'),
+      productId: z.number().int().positive(),
+      quantity: z.number().positive().max(100),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal('details'),
+      firstName: trimmed(2, 60, 'Ime'),
+      lastName: trimmed(2, 60, 'Prezime'),
+      phone: phoneSchema,
+      phone2: optionalPhone,
+      deliveryMethod: z.enum(['kurir', 'preuzimanje']),
+      street: optionalText(120, 'Ulica'),
+      houseNumber: optionalText(20, 'Broj'),
+      addressExtra: optionalText(120, 'Sprat, stan, interfon'),
+      city: optionalText(80, 'Mesto'),
+      postalCode: optionalText(5, 'Poštanski broj'),
+    })
+    .strict(),
+  z.object({ action: z.literal('receipt'), done: z.boolean(), receiptNumber: optionalText(60, 'Broj računa') }).strict(),
+  /** stanje artikla u prodavnici, direktno sa stavke (npr. posle „nema na stanju") */
+  z.object({ action: z.literal('item_stock'), itemId: z.string().uuid(), stockStatus: z.enum(['na_stanju', 'malo', 'nema']) }).strict(),
+  z
+    .object({
+      action: z.literal('delivery_fee'),
+      /** null = kupac plaća kuriru po njegovom cenovniku */
+      deliveryFee: z.number().min(0).max(100000).nullable(),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal('cod_paid'),
+      amount: z.number().min(0).max(10000000).nullable(),
+      paidAt: z
+        .string()
+        .regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum nije ispravan.')
+        .nullable(),
+    })
+    .strict(),
+  z.object({ action: z.literal('restore'), reason: trimmed(3, 300, 'Razlog') }).strict(),
+  z
+    .object({
+      action: z.literal('return_items'),
+      items: z
+        .array(z.object({ itemId: z.string().uuid(), quantity: z.number().positive().max(1000) }).strict())
+        .min(1, 'Izaberite bar jedan artikal.')
+        .max(60),
+      reason: trimmed(3, 300, 'Razlog'),
+      refundAmount: z.number().min(0).max(10000000),
     })
     .strict(),
   z
@@ -264,8 +381,94 @@ export const staffOrderActionSchema = z.discriminatedUnion('action', [
     .strict(),
   z.object({ action: z.literal('note'), internalNote: optionalText(1000, 'Interna napomena') }).strict(),
   z.object({ action: z.literal('assign'), staffId: z.string().uuid().nullable() }).strict(),
+  z.object({ action: z.literal('new_link') }).strict(),
+  z.object({ action: z.literal('anonymize') }).strict(),
 ])
 
 export type StaffOrderAction = z.infer<typeof staffOrderActionSchema>
+/** telo zahteva kako ga šalje ekran (pre čišćenja) */
+export type StaffOrderActionInput = z.input<typeof staffOrderActionSchema>
 
 export const uuidSchema = z.string().uuid()
+
+// ---------- slanje ----------
+
+export const shipmentCreateSchema = z
+  .object({
+    orderId: z.string().uuid(),
+    weightG: z.number().int().min(1, 'Upišite masu paketa.').max(200000, 'Masa paketa je prevelika.'),
+    parcels: z.number().int().min(1).max(20).default(1),
+    note: optionalText(200, 'Napomena za kurira'),
+    trackingNumber: optionalText(80, 'Broj pošiljke'),
+  })
+  .strict()
+
+export const shipmentActionSchema = z.discriminatedUnion('action', [
+  z.object({ action: z.literal('number'), trackingNumber: optionalText(80, 'Broj pošiljke') }).strict(),
+  z.object({ action: z.literal('retry') }).strict(),
+  z.object({ action: z.literal('cancel') }).strict(),
+])
+
+export const labelsPrintedSchema = z.object({ shipmentIds: z.array(z.string().uuid()).min(1).max(100) }).strict()
+
+export const handoverSchema = z
+  .object({
+    orderIds: z.array(z.string().uuid()).min(1, 'Izaberite bar jedan paket.').max(100),
+    courierName: optionalText(80, 'Kurir'),
+  })
+  .strict()
+
+export const codPaidSchema = z
+  .object({
+    orderIds: z.array(z.string().uuid()).min(1, 'Izaberite bar jednu porudžbinu.').max(200),
+    paidAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum nije ispravan.'),
+  })
+  .strict()
+
+export const shippingSettingsSchema = z
+  .object({
+    carrier: z.enum(['rucno', 'post_express']),
+    trackingUrlTemplate: optionalText(300, 'Link za praćenje').refine(
+      (v) => v === null || (/^https:\/\/\S+$/.test(v) && v.indexOf('{broj}') > 0),
+      'Link počinje sa https:// i sadrži {broj} na mestu broja pošiljke.',
+    ),
+    defaultWeightG: z.number().int().min(1).max(100000),
+    maxWeightG: z.number().int().min(1000).max(200000),
+    contentText: trimmed(2, 100, 'Sadržaj paketa'),
+    senderName: optionalText(80, 'Pošiljalac'),
+    senderContact: optionalText(80, 'Kontakt osoba'),
+    senderPhone: optionalPhone,
+    senderStreet: optionalText(120, 'Ulica'),
+    senderNumber: optionalText(20, 'Broj'),
+    senderPostal: optionalText(5, 'Poštanski broj').refine((v) => v === null || /^\d{5}$/.test(v), 'Poštanski broj ima 5 cifara.'),
+    senderCity: optionalText(80, 'Mesto'),
+    codAccount: optionalText(24, 'Račun').refine(
+      (v) => v === null || /^\d{3}-\d{1,13}-\d{2}$/.test(v),
+      'Račun upišite sa crticama, npr. 160-123456-78.',
+    ),
+    paymentCode: z.string().regex(/^\d{3}$/, 'Šifra plaćanja ima 3 cifre.'),
+    courierPickup: z.boolean(),
+    codDueDays: z.number().int().min(1).max(60),
+    notifyNewOrders: z.boolean(),
+  })
+  .strict()
+
+export type ShippingSettingsInput = z.infer<typeof shippingSettingsSchema>
+
+// ---------- reklamacije i odustanci ----------
+
+export const claimCreateSchema = z
+  .object({
+    orderId: z.string().uuid().nullable(),
+    kind: z.enum(['reklamacija', 'odustanak', 'povrat']),
+    description: trimmed(2, 2000, 'Opis'),
+  })
+  .strict()
+
+export const claimUpdateSchema = z
+  .object({
+    status: z.enum(['otvorena', 'odgovoreno', 'resena', 'odbijena']),
+    resolution: optionalText(2000, 'Odgovor'),
+    refundAmount: z.number().min(0).max(10000000).nullable(),
+  })
+  .strict()

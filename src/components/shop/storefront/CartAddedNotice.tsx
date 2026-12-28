@@ -10,7 +10,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { ProductImage } from '@/components/shop/ui/ProductImage'
 import { CART_ADDED_EVENT, openCart } from '@/lib/shop/cart-store'
-import { formatQty } from '@/lib/shop/format'
+import { formatQty, keepUnits } from '@/lib/shop/format'
 import { getRememberedProduct, type RememberedProduct } from './product-registry'
 
 interface Notice {
@@ -77,7 +77,7 @@ export function CartAddedNotice() {
       <div aria-live="polite" aria-atomic="true" className="sr-only">
         {spoken}
       </div>
-      <div className="pointer-events-none fixed inset-x-4 bottom-24 z-[60] flex justify-center lg:inset-x-auto lg:bottom-6 lg:right-6 lg:w-[400px]">
+      <div className="pointer-events-none fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom))] z-[60] flex justify-center lg:inset-x-auto lg:bottom-6 lg:right-6 lg:w-[400px]">
         <AnimatePresence>
           {notice ? (
             <motion.div
@@ -91,7 +91,7 @@ export function CartAddedNotice() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: 16, scale: 0.97 }}
               transition={reduce ? { duration: 0 } : { type: 'spring', damping: 26, stiffness: 340 }}
-              className="pointer-events-auto flex w-full max-w-[420px] items-center gap-3 rounded-3xl bg-forest-900 py-2.5 pl-2.5 pr-1.5 text-cream-50 shadow-lift ring-1 ring-cream-50/10"
+              className="pointer-events-auto flex w-full max-w-[420px] items-center gap-3 rounded-[22px] bg-forest-900 py-2 pl-2 pr-1 text-white shadow-lift"
             >
               {notice.product ? (
                 <ProductImage
@@ -99,19 +99,21 @@ export function CartAddedNotice() {
                   name={notice.product.name}
                   tone={notice.product.categoryTone}
                   icon={notice.product.categoryIcon}
+                  unit={notice.product.unit}
+                  brand={notice.product.brand}
                   variant="t"
                   compact
                   className="hidden h-11 w-11 shrink-0 rounded-2xl min-[400px]:flex"
                 />
               ) : null}
               <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-widest text-honey-300">
+                <p className="flex items-center gap-1.5 font-sans text-xs font-bold text-leaf-200">
                   <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-                  Dodato u korpu
+                  U korpi
                 </p>
                 {notice.product ? (
                   <p className="mt-0.5 truncate font-sans text-sm font-bold">
-                    {notice.product.name}
+                    {keepUnits(notice.product.name)}
                     <span className="font-semibold text-cream-100/70">
                       {' '}
                       · {formatQty(notice.quantity, notice.product.unit)}
@@ -126,7 +128,7 @@ export function CartAddedNotice() {
                   openCart()
                 }}
                 data-testid="cart-added-open"
-                className="inline-flex h-11 shrink-0 items-center rounded-full bg-cream-50 px-4 font-sans text-sm font-bold text-forest-900 transition-colors hover:bg-honey-100"
+                className="inline-flex h-11 shrink-0 items-center rounded-full bg-white px-4 font-sans text-sm font-bold text-forest-900 transition-colors hover:bg-leaf-100"
               >
                 Otvori korpu
               </button>

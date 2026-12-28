@@ -24,7 +24,7 @@ export const ORDER_STATUSES: OrderStatus[] = [
 export const ACTIVE_STATUSES: OrderStatus[] = ['nova', 'u_pripremi', 'spakovana']
 
 export const STATUS_META: Record<OrderStatus, StatusMeta> = {
-  nova: { label: 'Nova', hint: 'Stigla je — treba je preuzeti u rad', tone: 'honey' },
+  nova: { label: 'Nova', hint: 'Stigla je, treba je preuzeti u rad', tone: 'honey' },
   u_pripremi: { label: 'U pripremi', hint: 'Artikli se kucaju i pakuju', tone: 'sky' },
   spakovana: { label: 'Spakovana', hint: 'Čeka kurira', tone: 'violet' },
   poslata: { label: 'Poslata', hint: 'Predata kuriru', tone: 'leaf' },
@@ -81,7 +81,8 @@ export function allowedTransitions(status: OrderStatus, method: DeliveryMethod):
   const prev = previousStatus(status, method)
   if (prev) result.push(prev)
   if (status === 'nova' || status === 'u_pripremi' || status === 'spakovana') result.push('otkazana')
-  if (method === 'kurir' && (status === 'poslata' || status === 'isporucena')) result.push('vracena')
+  // roba može da se vrati i u radnju, ne samo preko kurira
+  if (status === 'isporucena' || (method === 'kurir' && status === 'poslata')) result.push('vracena')
   return result
 }
 
@@ -98,7 +99,7 @@ export function nextActionLabel(status: OrderStatus, method: DeliveryMethod): st
   const next = nextStatus(status, method)
   if (!next) return null
   if (next === 'u_pripremi') return 'Preuzmi u rad'
-  if (next === 'spakovana') return method === 'kurir' ? 'Spakovano — čeka kurira' : 'Spakovano — spremno za preuzimanje'
+  if (next === 'spakovana') return method === 'kurir' ? 'Spakovano, čeka kurira' : 'Spakovano, spremno za preuzimanje'
   if (next === 'poslata') return 'Predato kuriru'
   if (next === 'isporucena') return method === 'kurir' ? 'Isporučeno' : 'Kupac preuzeo'
   return statusLabel(next, method)
@@ -156,17 +157,6 @@ export const TONE_LIGHT: Record<StatusTone, { badge: string; dot: string; ring: 
   forest: { badge: 'bg-forest-800 text-cream-50 ring-forest-700', dot: 'bg-forest-700', ring: 'ring-forest-600', soft: 'bg-leaf-50' },
   rose: { badge: 'bg-rose-100 text-rose-800 ring-rose-300', dot: 'bg-rose-500', ring: 'ring-rose-400', soft: 'bg-rose-50' },
   gray: { badge: 'bg-stone-200 text-stone-700 ring-stone-300', dot: 'bg-stone-400', ring: 'ring-stone-300', soft: 'bg-stone-50' },
-}
-
-/** Tamna tema (Kontrolna tabla). */
-export const TONE_DARK: Record<StatusTone, { badge: string; dot: string; text: string; bar: string }> = {
-  honey: { badge: 'bg-honey-400/15 text-honey-200 ring-honey-400/30', dot: 'bg-honey-400', text: 'text-honey-300', bar: 'bg-honey-400' },
-  sky: { badge: 'bg-sky-400/15 text-sky-200 ring-sky-400/30', dot: 'bg-sky-400', text: 'text-sky-300', bar: 'bg-sky-400' },
-  violet: { badge: 'bg-violet-400/15 text-violet-200 ring-violet-400/30', dot: 'bg-violet-400', text: 'text-violet-300', bar: 'bg-violet-400' },
-  leaf: { badge: 'bg-leaf-400/15 text-leaf-200 ring-leaf-400/30', dot: 'bg-leaf-400', text: 'text-leaf-300', bar: 'bg-leaf-400' },
-  forest: { badge: 'bg-leaf-300/10 text-cream-100 ring-cream-100/20', dot: 'bg-leaf-200', text: 'text-leaf-200', bar: 'bg-leaf-200' },
-  rose: { badge: 'bg-rose-400/15 text-rose-200 ring-rose-400/30', dot: 'bg-rose-400', text: 'text-rose-300', bar: 'bg-rose-400' },
-  gray: { badge: 'bg-cream-100/10 text-cream-200/80 ring-cream-100/15', dot: 'bg-cream-200/60', text: 'text-cream-200/70', bar: 'bg-cream-200/50' },
 }
 
 export function statusTone(status: OrderStatus): StatusTone {

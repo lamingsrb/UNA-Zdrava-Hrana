@@ -1,6 +1,6 @@
 'use client'
 
-// Kontrolna tabla — dnevnik izmena: ko je šta menjao i kada. Filter po vrsti (porudžbine, proizvodi, …),
+// Kontrolna tabla, dnevnik izmena: ko je šta menjao i kada. Filter po vrsti (porudžbine, proizvodi, …),
 // 30 zapisa po strani, grupisano po danima, osvežava se na minut. API: GET /api/admin/dnevnik?entity=&strana=.
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Clock, RefreshCw } from 'lucide-react'
@@ -74,7 +74,7 @@ function syncUrl(entity: EntityFilter, page: number) {
     const url = withQuery(PAGE_PATH, { entity: entity === 'all' ? null : entity, strana: page > 1 ? page : null })
     window.history.replaceState(window.history.state, '', url)
   } catch {
-    // adresa je samo udobnost — prikaz radi i bez nje
+    // adresa je samo udobnost, prikaz radi i bez nje
   }
 }
 
@@ -127,9 +127,8 @@ export function AuditView({ initialEntity, initialPage }: { initialEntity: Audit
   return (
     <>
       <AdminPageHeader
-        eyebrow="Pregled rada"
         title="Dnevnik izmena"
-        description="Ko je šta menjao: porudžbine, proizvodi, kategorije, kupci, tim i podešavanja."
+        description="Ko je šta promenio i kada."
         actions={
           <IconButton
             label="Osveži dnevnik"
@@ -147,11 +146,10 @@ export function AuditView({ initialEntity, initialPage }: { initialEntity: Audit
           onChange={changeEntity}
           options={FILTER_OPTIONS}
           ariaLabel="Vrsta izmene"
-          size="sm"
-          className="max-w-full"
+          wide
         />
         {data ? (
-          <p className={`text-xs ${ADMIN.subtle}`} aria-live="polite">
+          <p className={`text-[13px] ${ADMIN.subtle}`} aria-live="polite">
             {total === 0
               ? 'Nema zapisa'
               : `Ukupno ${formatNumber(total)} ${plural(total, 'zapis', 'zapisa', 'zapisa')}`}
@@ -203,14 +201,14 @@ export function AuditView({ initialEntity, initialPage }: { initialEntity: Audit
           groups.map((group, groupIndex) => (
             <section key={group.key} aria-label={group.key}>
               <h2
-                className={`sticky top-0 z-[1] border-b border-cream-100/[0.06] bg-forest-950/90 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur sm:px-5 ${ADMIN.subtle} ${
+                className={`border-b border-forest-900/[0.07] px-4 pb-2 pt-4 text-base font-extrabold tracking-tight text-forest-900 sm:px-5 ${
                   groupIndex > 0 ? 'border-t' : ''
                 }`}
                 suppressHydrationWarning
               >
                 {group.key === todayKey ? 'Danas' : group.key === yesterdayKey ? 'Juče' : group.key}
               </h2>
-              <ol className="divide-y divide-cream-100/[0.06]">
+              <ol className="divide-y divide-forest-900/[0.07]">
                 {group.items.map((item, index) => (
                   <AuditRow key={item.id} item={item} now={now} motionProps={itemMotion(reduce, index)} />
                 ))}
@@ -256,19 +254,15 @@ function AuditRow({
     >
       <span
         aria-hidden="true"
-        className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold ring-1 ${
-          item.actorName
-            ? 'bg-leaf-400/15 text-leaf-200 ring-leaf-300/20'
-            : 'bg-cream-100/[0.06] text-cream-200/70 ring-cream-100/10'
+        className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
+          item.actorName ? 'bg-leaf-100 text-leaf-800' : 'bg-forest-900/[0.06] text-forest-900/75'
         }`}
       >
         {item.actorName ? initials(item.actorName) : 'S'}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-sm leading-snug text-cream-50">
-          <span className="font-semibold">{actor}</span>
-          <span className={ADMIN.subtle}> · </span>
-          {auditActionLabel(item.action, item.entity)}
+        <p className="text-sm leading-snug text-forest-900">
+          <span className="font-bold">{actor}</span>: {auditActionLabel(item.action, item.entity)}
         </p>
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
           <Chip tone={entity ? ENTITY_TONE[entity] : 'gray'}>{entity ? ENTITY_LABELS[entity] : item.entity}</Chip>
@@ -285,7 +279,7 @@ function AuditRow({
         {details.length > 0 ? (
           <ul className="mt-1.5 space-y-0.5">
             {details.map((line, index) => (
-              <li key={`${index}:${line}`} className={`break-words text-xs leading-relaxed ${ADMIN.muted}`}>
+              <li key={`${index}:${line}`} className={`break-words text-[13px] leading-relaxed ${ADMIN.muted}`}>
                 {line}
               </li>
             ))}
@@ -298,7 +292,7 @@ function AuditRow({
         className="shrink-0 text-right text-xs tabular-nums"
         suppressHydrationWarning
       >
-        <span className="block font-semibold text-cream-100">{formatTime(item.createdAt)}</span>
+        <span className="block font-semibold text-forest-900">{formatTime(item.createdAt)}</span>
         <span className={`block ${ADMIN.subtle}`}>{timeAgo(item.createdAt, now)}</span>
       </time>
     </motion.li>

@@ -1,30 +1,22 @@
 'use client'
 
-// Pregled Kontrolne table. Period (7/30/90 dana, 12 meseci) se čuva u adresi (?period=) bez
-// ponovnog učitavanja stranice; podaci se sami osvežavaju na 60 s (useStats). Dok prodavnica nema
-// nijednu porudžbinu, prvi pogled je „Spremnost prodavnice" umesto praznih grafikona.
+// Pregled Kontrolne table: prvo šta čeka i dokle su stigle porudžbine, pa prodaja za izabrani period.
+// Period (7/30/90 dana, 12 meseci) se čuva u adresi (?period=) bez ponovnog učitavanja stranice; podaci se
+// sami osvežavaju na 60 s (useStats).
 import { motion, useReducedMotion } from 'framer-motion'
-import { AlertCircle, Clock, ExternalLink, LogIn, MapPin, RefreshCw, Sparkles, Store, TrendingUp } from 'lucide-react'
-import Link from 'next/link'
-import { useState, type ReactNode } from 'react'
-import { ADMIN, AdminPageHeader, Button, Skeleton, buttonClasses } from '@/components/admin/ui'
+import { AlertCircle, LogIn, RefreshCw } from 'lucide-react'
+import { useState } from 'react'
+import { ADMIN, AdminPageHeader, Button, SegmentedControl, Skeleton, buttonClasses, usePhoneParts } from '@/components/admin/ui'
 import type { AdminStats, StatsPeriod } from '@/lib/shop/admin/stats'
-import { formatTime } from '@/lib/shop/format'
+import { formatRsd, formatTime } from '@/lib/shop/format'
 import { DailyChart } from './DailyChart'
-import { FounderControls } from './FounderControls'
 import { Heatmap } from './Heatmap'
 import { KpiTiles } from './KpiTiles'
-import {
-  AlertsPanel,
-  CitiesDeliveryPanel,
-  PipelinePanel,
-  RecentOrdersPanel,
-  TodayStrip,
-  TopCategoriesPanel,
-  TopProductsPanel,
-} from './OverviewPanels'
+import { CitiesDeliveryPanel, RecentOrdersPanel, TopCategoriesPanel, TopProductsPanel } from './OverviewPanels'
 import { ReadinessPanel } from './ReadinessPanel'
-import { DEFAULT_PERIOD, PERIOD_OPTIONS, capitalize, periodOption, rangeLabel } from './format'
+import { PushPrompt } from '@/components/staff/PushPanel'
+import { FlowStrip, WaitingPanel, waitingRows } from './WaitingPanel'
+import { DEFAULT_PERIOD, PERIOD_OPTIONS, ordersLabel, rangeLabel } from './format'
 import { EASE_OUT } from './primitives'
 import { useStats } from './useStats'
 
@@ -33,7 +25,7 @@ import { useStats } from './useStats'
 function PeriodSwitch({ value, onChange }: { value: StatsPeriod; onChange: (next: StatsPeriod) => void }) {
   const reduce = useReducedMotion()
   return (
-    <div role="group" aria-label="Period" className="inline-flex max-w-full rounded-2xl bg-forest-950/60 p-1 ring-1 ring-cream-100/10">
+    <div role="group" aria-label="Period" className="inline-flex max-w-full overflow-x-auto rounded-2xl bg-forest-900/[0.045] p-1 [scrollbar-width:none]">
       {PERIOD_OPTIONS.map((option) => {
         const active = option.value === value
         return (
@@ -44,14 +36,14 @@ function PeriodSwitch({ value, onChange }: { value: StatsPeriod; onChange: (next
             aria-pressed={active}
             onClick={() => onChange(option.value)}
             className={`relative min-h-[40px] whitespace-nowrap rounded-xl px-3 text-sm font-semibold transition-colors sm:px-4 ${ADMIN.focus} ${
-              active ? 'text-forest-950' : 'text-cream-200/70 hover:text-cream-50'
+              active ? 'text-forest-900' : 'text-forest-900/65 hover:text-forest-900'
             }`}
           >
             {active ? (
               <motion.span
                 layoutId="pregled-period-pill"
                 aria-hidden="true"
-                className="absolute inset-0 rounded-xl bg-leaf-400 shadow-glow-leaf"
+                className="absolute inset-0 rounded-xl bg-white shadow-soft"
                 transition={{ duration: reduce ? 0 : 0.35, ease: EASE_OUT }}
               />
             ) : null}
@@ -70,18 +62,15 @@ function PeriodSwitch({ value, onChange }: { value: StatsPeriod; onChange: (next
 
 function PregledSkeleton() {
   return (
-    <div role="status" aria-live="polite" className="space-y-4 sm:space-y-6">
+    <div role="status" aria-live="polite">
       <span className="sr-only">Učitavanje pregleda…</span>
-      <div aria-hidden="true" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-        <Skeleton className="col-span-2 h-40 rounded-3xl lg:col-span-1" />
-        <Skeleton className="h-40 rounded-3xl" />
-        <Skeleton className="h-40 rounded-3xl" />
-        <Skeleton className="h-40 rounded-3xl" />
-        <Skeleton className="h-40 rounded-3xl" />
-      </div>
-      <div aria-hidden="true" className="grid gap-4 sm:gap-6 xl:grid-cols-3">
-        <Skeleton className="h-80 rounded-3xl xl:col-span-2" />
-        <Skeleton className="h-80 rounded-3xl" />
+      <div aria-hidden="true" className="space-y-3 sm:space-y-5">
+        <Skeleton className="h-[152px] rounded-[24px] lg:h-[76px]" />
+        <div className="grid gap-3 sm:gap-5 xl:grid-cols-2">
+          <Skeleton className="h-72 rounded-[24px]" />
+          <Skeleton className="h-72 rounded-[24px]" />
+        </div>
+        <Skeleton className="h-80 rounded-[24px]" />
       </div>
     </div>
   )
@@ -90,10 +79,10 @@ function PregledSkeleton() {
 function SessionExpiredNotice() {
   return (
     <section role="alert" className={`${ADMIN.card} mb-4 flex flex-col gap-3 p-5 sm:mb-6 sm:flex-row sm:items-center`}>
-      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-honey-400/15 text-honey-200 ring-1 ring-inset ring-honey-400/30">
+      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-honey-100 text-honey-800">
         <LogIn className="h-5 w-5" aria-hidden="true" />
       </span>
-      <p className="min-w-0 flex-1 text-sm text-cream-100/90">
+      <p className="min-w-0 flex-1 text-sm text-forest-900">
         Sesija je istekla, pa se brojevi više ne osvežavaju. Prijavite se ponovo.
       </p>
       <a href="/admin/prijava?next=%2Fadmin" className={buttonClasses('primary', 'md')}>
@@ -105,9 +94,9 @@ function SessionExpiredNotice() {
 
 function LoadFailed({ onRetry }: { onRetry: () => void }) {
   return (
-    <section role="alert" className={`${ADMIN.card} relative overflow-hidden p-6 sm:p-8`}>
+    <section role="alert" className={`${ADMIN.card} p-6 sm:p-8`}>
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-honey-400/15 text-honey-200 ring-1 ring-inset ring-honey-400/30">
+        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-honey-100 text-honey-800">
           <AlertCircle className="h-6 w-6" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
@@ -124,62 +113,12 @@ function LoadFailed({ onRetry }: { onRetry: () => void }) {
   )
 }
 
-// ---------------------------------------------------------------- početak (još nema porudžbina)
-
-const WHAT_APPEARS: Array<{ key: string; icon: ReactNode; text: string }> = [
-  { key: 'promet', icon: <TrendingUp className="h-4 w-4" aria-hidden="true" />, text: 'promet i porudžbine po danima' },
-  { key: 'top', icon: <Sparkles className="h-4 w-4" aria-hidden="true" />, text: 'najprodavaniji proizvodi i kategorije' },
-  { key: 'gradovi', icon: <MapPin className="h-4 w-4" aria-hidden="true" />, text: 'gradovi i odnos kurir / radnja' },
-  { key: 'sati', icon: <Clock className="h-4 w-4" aria-hidden="true" />, text: 'dani i sati kada se najviše poručuje' },
-]
-
-function LaunchHero({ className = '' }: { className?: string }) {
-  const reduce = useReducedMotion()
-  return (
-    <motion.section
-      initial={reduce ? false : { opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduce ? 0 : 0.5, ease: EASE_OUT }}
-      aria-labelledby="pregled-pocetak"
-      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br from-forest-800/80 via-forest-900/70 to-forest-950 p-6 ring-1 ring-leaf-400/20 sm:p-8 ${className}`}
-    >
-      <span aria-hidden="true" className="glow-blob -left-16 -top-20 h-56 w-56 bg-leaf-400/20" />
-      <span aria-hidden="true" className="glow-blob -bottom-24 -right-10 h-56 w-56 bg-honey-400/10" />
-      <div className="relative">
-        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-leaf-400/15 text-leaf-200 ring-1 ring-inset ring-leaf-400/30">
-          <Store className="h-6 w-6" aria-hidden="true" />
-        </span>
-        <h2 id="pregled-pocetak" className="mt-5 font-display text-2xl leading-tight text-cream-50 sm:text-3xl">
-          Prodavnica čeka prvu porudžbinu
-        </h2>
-        <p className="mt-3 max-w-prose text-sm leading-relaxed text-cream-200/70">
-          Čim kupac poruči, porudžbina stiže radnicama u Pult, a ovde se pojavljuju:
-        </p>
-        <ul className="mt-4 space-y-2">
-          {WHAT_APPEARS.map((item) => (
-            <li key={item.key} className="flex items-center gap-3 text-sm text-cream-100/90">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cream-100/[0.06] text-leaf-300">
-                {item.icon}
-              </span>
-              {item.text}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-6 flex flex-wrap gap-2">
-          <a href="/prodavnica" target="_blank" rel="noopener" className={buttonClasses('primary', 'md')}>
-            Pogledaj prodavnicu
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <Link href="/admin/proizvodi" className={buttonClasses('secondary', 'md')}>
-            Proizvodi
-          </Link>
-        </div>
-      </div>
-    </motion.section>
-  )
-}
-
 // ---------------------------------------------------------------- ekran
+
+type Part = 'danas' | 'prodaja' | 'artikli' | 'kupci' | 'sajt'
+
+/** Ispod ovoga su mape po satu i gradu samo šum, pa se ne prikazuju. */
+const ENOUGH_FOR_PATTERNS = 10
 
 export function PregledScreen({
   initialPeriod,
@@ -191,6 +130,12 @@ export function PregledScreen({
   const [period, setPeriod] = useState<StatsPeriod>(initialPeriod)
   const stats = useStats(period, initialData)
   const data = stats.data
+  const { part, open, inPart } = usePhoneParts<Part>('danas')
+  const [top, setTop] = useState<'proizvodi' | 'kategorije'>('proizvodi')
+  const [habit, setHabit] = useState<'kada' | 'kako'>('kada')
+  const sold = Boolean(data && data.topProducts.byRevenue.length)
+  const patterns = Boolean(data && (data.kpis.orders.current || 0) >= ENOUGH_FOR_PATTERNS)
+  const byPeriod = part === 'prodaja' || part === 'artikli' || part === 'kupci'
 
   function choosePeriod(next: StatsPeriod) {
     if (next === period) return
@@ -208,36 +153,19 @@ export function PregledScreen({
   // relativna vremena ("pre 5 min") računaju se od trenutka kada je server sastavio podatke,
   // pa server i pregledač ispisuju isto (podaci se ionako osvežavaju svakog minuta)
   const now = data ? Date.parse(data.generatedAt) : 0
-  const launch = data ? data.allTimeOrders === 0 : false
-  const shownPeriod = data ? data.period : period
-
-  const description = data ? (
-    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span>
-        {capitalize(periodOption(shownPeriod).long)} · {rangeLabel(data.range)}
-      </span>
-      <span className="inline-flex items-center gap-1.5 text-cream-200/45" aria-live="polite">
-        {stats.refreshing || stats.switching ? (
-          <>
-            <RefreshCw className="h-3.5 w-3.5 motion-safe:animate-spin" aria-hidden="true" />
-            Osvežava se…
-          </>
-        ) : (
-          <>· ažurirano u {formatTime(data.generatedAt)}</>
-        )}
-      </span>
-    </span>
-  ) : (
-    'Promet, porudžbine i stanje prodavnice na jednom mestu.'
-  )
 
   return (
     <div>
       <AdminPageHeader
-        eyebrow="Kontrolna tabla"
-        title="Founder centar"
-        description={description}
-        actions={<PeriodSwitch value={period} onChange={choosePeriod} />}
+        title="Pregled"
+        description={
+          data ? (
+            <>
+              Danas {ordersLabel(data.today.orders)}
+              {data.today.revenue > 0 ? `, ${formatRsd(Math.round(data.today.revenue))}` : ''}
+            </>
+          ) : undefined
+        }
       />
 
       {stats.sessionExpired ? <SessionExpiredNotice /> : null}
@@ -249,69 +177,102 @@ export function PregledScreen({
           <PregledSkeleton />
         )
       ) : (
-        <div
-          aria-busy={stats.switching}
-          className={`space-y-4 transition-opacity duration-300 sm:space-y-6 ${stats.switching ? 'opacity-60' : 'opacity-100'}`}
-        >
+        <div className="flex flex-col gap-3 sm:gap-5">
+          <SegmentedControl<Part>
+            value={part}
+            onChange={open}
+            ariaLabel="Deo pregleda"
+            wide
+            className="lg:hidden"
+            options={[
+              { value: 'danas' as Part, label: 'Danas' },
+              { value: 'prodaja' as Part, label: 'Prodaja' },
+              { value: 'artikli' as Part, label: 'Artikli' },
+              { value: 'kupci' as Part, label: 'Kupci' },
+              { value: 'sajt' as Part, label: 'Sajt', alert: data.readiness.done < data.readiness.total },
+            ].filter((option) => option.value === part || (option.value === 'artikli' ? sold : option.value === 'kupci' ? patterns : true))}
+          />
           {stats.error && !stats.sessionExpired ? (
-            <div
-              role="status"
-              className="flex flex-wrap items-center gap-3 rounded-2xl bg-honey-400/10 px-4 py-3 text-sm text-honey-100 ring-1 ring-inset ring-honey-400/25"
-            >
+            <div role="status" className="flex flex-wrap items-center gap-3 rounded-2xl bg-honey-100 px-4 py-2 text-sm text-honey-900">
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="min-w-0 flex-1">
-                Osvežavanje nije uspelo — prikazani su podaci od {formatTime(data.generatedAt)}.
-              </span>
-              <button
-                type="button"
-                onClick={stats.reload}
-                className={`min-h-[36px] rounded-xl px-3 font-semibold text-honey-100 underline-offset-4 hover:underline ${ADMIN.focus}`}
-              >
+              <span className="min-w-0 flex-1">Osvežavanje nije uspelo. Brojevi su od {formatTime(data.generatedAt)}.</span>
+              <button type="button" onClick={stats.reload} className={`min-h-[44px] rounded-xl px-3 font-bold underline-offset-4 hover:underline ${ADMIN.focus}`}>
                 Pokušaj ponovo
               </button>
             </div>
           ) : null}
 
-          <FounderControls data={data} />
-          <AlertsPanel alerts={data.alerts} now={now} />
+          <div className={inPart('danas')}>
+            <FlowStrip data={data} />
+          </div>
+          <div className={`grid gap-3 sm:gap-5 xl:grid-cols-2 ${inPart('danas')}`}>
+            <div className="flex min-w-0 flex-col gap-3 sm:gap-5">
+              <PushPrompt area="/admin" />
+              <WaitingPanel data={data} now={now} className="flex-1" />
+            </div>
+            {/* na telefonu samo kad ima mesta; sve porudžbine su na svojoj kartici u meniju */}
+            <RecentOrdersPanel data={data} now={now} className={waitingRows(data, now).length > 1 ? 'max-sm:hidden' : ''} />
+          </div>
 
-          {launch ? (
-            <>
-              <div className="grid gap-4 sm:gap-6 xl:grid-cols-5">
-                <LaunchHero className="xl:col-span-2" />
-                <ReadinessPanel data={data} className="xl:col-span-3" />
-              </div>
+          <div className={`flex-wrap items-center justify-between gap-x-3 gap-y-2 lg:flex lg:pt-3 ${byPeriod ? 'flex' : 'hidden'}`}>
+            <div className="min-w-0 max-sm:sr-only">
+              <h2 className="text-xl font-extrabold tracking-tight text-forest-900 sm:text-[22px]">Prodaja</h2>
+              <p className="text-sm text-forest-900/60" aria-live="polite">
+                {stats.refreshing || stats.switching ? 'Osvežava se…' : rangeLabel(data.range)}
+              </p>
+            </div>
+            <PeriodSwitch value={period} onChange={choosePeriod} />
+          </div>
+
+          <div aria-busy={stats.switching} className={`flex flex-col gap-3 transition-opacity duration-300 sm:gap-5 ${stats.switching ? 'opacity-60' : 'opacity-100'} ${byPeriod ? '' : 'max-lg:hidden'}`}>
+            <div className={`flex flex-col gap-3 sm:gap-5 ${inPart('prodaja')}`}>
               <KpiTiles data={data} />
               <DailyChart series={data.series} bucket={data.bucket} period={data.period} />
-            </>
-          ) : (
-            <>
-              <TodayStrip data={data} />
-              <KpiTiles data={data} />
-              <div className="grid gap-4 sm:gap-6 xl:grid-cols-3">
-                <DailyChart series={data.series} bucket={data.bucket} period={data.period} className="min-w-0 xl:col-span-2" />
-                <PipelinePanel data={data} />
+            </div>
+            {sold ? (
+              <div className={`grid gap-3 sm:gap-5 xl:grid-cols-2 ${inPart('artikli')}`}>
+                <SegmentedControl
+                  value={top}
+                  onChange={setTop}
+                  ariaLabel="Šta se poredi"
+                  size="sm"
+                  className="justify-self-start sm:hidden"
+                  options={[
+                    { value: 'proizvodi', label: 'Proizvodi' },
+                    { value: 'kategorije', label: 'Kategorije' },
+                  ]}
+                />
+                <TopProductsPanel data={data} className={top === 'proizvodi' ? '' : 'max-sm:hidden'} />
+                <TopCategoriesPanel data={data} className={top === 'kategorije' ? '' : 'max-sm:hidden'} />
               </div>
-              <div className="grid gap-4 sm:gap-6 xl:grid-cols-2">
-                <TopProductsPanel data={data} />
-                <TopCategoriesPanel data={data} />
+            ) : null}
+            {patterns ? (
+              <div className={`grid gap-3 sm:gap-5 xl:grid-cols-3 ${inPart('kupci')}`}>
+                <SegmentedControl
+                  value={habit}
+                  onChange={setHabit}
+                  ariaLabel="Šta se gleda"
+                  size="sm"
+                  className="justify-self-start sm:hidden"
+                  options={[
+                    { value: 'kada', label: 'Kada poručuju' },
+                    { value: 'kako', label: 'Kurir ili radnja' },
+                  ]}
+                />
+                <Heatmap heatmap={data.heatmap} period={data.period} className={`min-w-0 xl:col-span-2 ${habit === 'kada' ? '' : 'max-sm:hidden'}`} />
+                <CitiesDeliveryPanel data={data} className={habit === 'kako' ? '' : 'max-sm:hidden'} />
               </div>
-              <div className="grid gap-4 sm:gap-6 xl:grid-cols-3">
-                <Heatmap heatmap={data.heatmap} period={data.period} className="min-w-0 xl:col-span-2" />
-                <CitiesDeliveryPanel data={data} />
-              </div>
-              <div className="grid gap-4 sm:gap-6 xl:grid-cols-2">
-                <RecentOrdersPanel data={data} now={now} />
-                <ReadinessPanel data={data} />
-              </div>
-              {data.cancelled.cancelled + data.cancelled.returned > 0 ? (
-                <p className="text-center text-xs text-cream-200/45">
-                  Otkazane ({data.cancelled.cancelled}) i vraćene ({data.cancelled.returned}) porudžbine u ovom periodu ne
-                  ulaze u promet.
-                </p>
-              ) : null}
-            </>
-          )}
+            ) : null}
+            {data.cancelled.cancelled + data.cancelled.returned > 0 ? (
+              <p className="px-1 text-sm text-forest-900/60 max-lg:hidden">
+                U promet ne ulaze otkazane ({data.cancelled.cancelled}) i vraćene ({data.cancelled.returned}) porudžbine.
+              </p>
+            ) : null}
+          </div>
+
+          <div className={inPart('sajt')}>
+            <ReadinessPanel data={data} />
+          </div>
         </div>
       )}
     </div>

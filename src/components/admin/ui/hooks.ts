@@ -27,17 +27,18 @@ export interface ApiDataState<T> {
  * GET zahtev sa otkazivanjem i opcionim periodičnim osvežavanjem.
  * path === null → ne učitava ništa. Promena path-a zadržava prethodne podatke dok stižu novi.
  * refreshMs osvežava samo dok je kartica vidljiva i odmah po povratku na karticu.
+ * initial su podaci koje je već poslao server uz stranu; odmah se osveže u pozadini.
  */
-export function useApiData<T>(path: string | null, options: { refreshMs?: number } = {}): ApiDataState<T> {
-  const [data, setDataState] = useState<T | null>(null)
+export function useApiData<T>(path: string | null, options: { refreshMs?: number; initial?: T | null } = {}): ApiDataState<T> {
+  const [data, setDataState] = useState<T | null>(options.initial || null)
   const [error, setError] = useState<unknown>(null)
-  const [loading, setLoading] = useState<boolean>(Boolean(path))
+  const [loading, setLoading] = useState<boolean>(Boolean(path) && !options.initial)
   const [refreshing, setRefreshing] = useState(false)
   const [updatedAt, setUpdatedAt] = useState<number | null>(null)
   const controllerRef = useRef<AbortController | null>(null)
   const pathRef = useRef(path)
   pathRef.current = path
-  const hasDataRef = useRef(false)
+  const hasDataRef = useRef(Boolean(options.initial))
 
   const load = useCallback(async (background: boolean) => {
     const current = pathRef.current

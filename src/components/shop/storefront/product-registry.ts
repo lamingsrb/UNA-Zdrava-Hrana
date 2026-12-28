@@ -7,6 +7,7 @@ export interface RememberedProduct {
   name: string
   imageId: string | null
   unit: Unit
+  brand: string | null
   categoryTone: CategoryTone | null
   categoryIcon: string | null
 }
@@ -19,6 +20,7 @@ export function rememberProduct(product: RememberedProduct): void {
     name: product.name,
     imageId: product.imageId,
     unit: product.unit,
+    brand: product.brand,
     categoryTone: product.categoryTone,
     categoryIcon: product.categoryIcon,
   }

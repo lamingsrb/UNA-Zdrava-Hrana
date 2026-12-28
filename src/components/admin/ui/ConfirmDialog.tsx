@@ -14,7 +14,6 @@ import {
 } from 'react'
 import { Button } from './Button'
 import { Modal } from './Modal'
-import { useUiTheme } from './theme'
 
 export interface ConfirmOptions {
   title: string
@@ -35,7 +34,6 @@ function normalize(value: string): string {
 }
 
 export function ConfirmProvider({ children }: { children: ReactNode }) {
-  const theme = useUiTheme()
   const [options, setOptions] = useState<ConfirmOptions | null>(null)
   const [open, setOpen] = useState(false)
   const [typed, setTyped] = useState('')
@@ -71,15 +69,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     if (canConfirm) settle(true)
   }
 
-  const dark = theme === 'dark'
-  const iconWrap =
-    tone === 'danger'
-      ? dark
-        ? 'bg-rose-500/15 text-rose-300 ring-rose-400/30'
-        : 'bg-rose-50 text-rose-600 ring-rose-200'
-      : dark
-        ? 'bg-leaf-400/15 text-leaf-300 ring-leaf-400/30'
-        : 'bg-leaf-50 text-leaf-700 ring-leaf-200'
+  const iconWrap = tone === 'danger' ? 'bg-rose-100 text-rose-700' : 'bg-leaf-100 text-leaf-700'
 
   return (
     <ConfirmContext.Provider value={confirm}>
@@ -88,7 +78,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
         {options ? (
           <form onSubmit={onSubmit} className="pt-2">
             <div className="flex items-start gap-4">
-              <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ring-1 ring-inset ${iconWrap}`}>
+              <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${iconWrap}`}>
                 {tone === 'danger' ? (
                   <AlertTriangle className="h-5 w-5" aria-hidden="true" />
                 ) : (
@@ -96,20 +86,16 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                 )}
               </div>
               <div className="min-w-0 pt-0.5">
-                <h2 className={`font-display text-lg leading-snug ${dark ? 'text-cream-50' : 'text-ink'}`}>
-                  {options.title}
-                </h2>
+                <h2 className="text-lg font-extrabold leading-snug tracking-tight text-forest-900">{options.title}</h2>
                 {options.description ? (
-                  <div className={`mt-1.5 text-sm leading-relaxed ${dark ? 'text-cream-200/65' : 'text-ink/65'}`}>
-                    {options.description}
-                  </div>
+                  <div className="mt-1.5 text-sm leading-relaxed text-forest-900/65">{options.description}</div>
                 ) : null}
               </div>
             </div>
             {needsText ? (
               <label className="mt-5 block">
-                <span className={`text-xs font-semibold ${dark ? 'text-cream-200/70' : 'text-ink/70'}`}>
-                  Za potvrdu otkucajte <strong className={dark ? 'text-cream-50' : 'text-ink'}>{options.requireText}</strong>
+                <span className="text-[13px] font-semibold text-forest-900/70">
+                  Za potvrdu otkucajte <strong className="text-forest-900">{options.requireText}</strong>
                 </span>
                 <input
                   ref={inputRef}
@@ -118,11 +104,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                   autoComplete="off"
                   autoCapitalize="characters"
                   spellCheck={false}
-                  className={
-                    dark
-                      ? 'mt-1.5 block w-full rounded-xl bg-forest-950/70 px-3.5 py-2.5 text-sm text-cream-50 ring-1 ring-inset ring-cream-100/15 focus:outline-none focus:ring-2 focus:ring-rose-400'
-                      : 'mt-1.5 block w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-ink ring-1 ring-inset ring-ink/15 focus:outline-none focus:ring-2 focus:ring-rose-500'
-                  }
+                  className="mt-1.5 block w-full rounded-2xl bg-white px-3.5 py-2.5 text-[15px] text-forest-900 ring-1 ring-inset ring-forest-900/15 focus:outline-none focus:ring-2 focus:ring-rose-500"
                 />
               </label>
             ) : null}

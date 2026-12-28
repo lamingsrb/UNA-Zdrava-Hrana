@@ -14,6 +14,7 @@ export function searchUrl(query: string): string {
   return `${SHOP_BASE}?q=${encodeURIComponent(query)}`
 }
 
+export const CATEGORIES_URL = `${SHOP_BASE}/kategorije`
 export const CART_URL = `${SHOP_BASE}/korpa`
 export const CHECKOUT_URL = `${SHOP_BASE}/porudzbina`
 export const ACCOUNT_URL = `${SHOP_BASE}/nalog`

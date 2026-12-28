@@ -22,7 +22,7 @@ import { notFound } from '@/lib/shop/http'
 import { buildSearchText, likePattern, searchTokens, slugify } from '@/lib/shop/search'
 import { PRODUCT_TAGS, cleanTags, tagLabel } from '@/lib/shop/tags'
 import type { ProductTag } from '@/lib/shop/tags'
-import type { CategoryTone } from '@/lib/shop/types'
+import type { CategoryTone, NetUnit } from '@/lib/shop/types'
 import {
   BULK_MAX_IDS,
   CATEGORY_ICON_KEYS,
@@ -108,6 +108,8 @@ function quantitySchema(messages: { required: string; positive: string; max: str
     .transform((value) => roundTo(value, 3))
 }
 
+const daySchema = z.string({ invalid_type_error: 'Datum nije ispravan.' }).regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum nije ispravan.').refine((v) => !isNaN(Date.parse(`${v}T00:00:00Z`)), 'Datum nije ispravan.').nullable()
+
 const productFields = {
   name: nameSchema,
   slug: slugSchema,
@@ -161,6 +163,18 @@ const productFields = {
     PRODUCT_LIMITS.posNameMax,
     `Naziv u kasi može imati najviše ${PRODUCT_LIMITS.posNameMax} znakova.`,
   ),
+  netAmount: z.number({ invalid_type_error: 'Unesite neto količinu kao broj.' }).positive('Neto količina mora biti veća od nule.').max(1000000, 'Neto količina je prevelika.').transform((v) => roundTo(v, 3)).nullable(),
+  netUnit: z.enum(['g', 'ml', 'kom'], { errorMap: () => ({ message: 'Izaberite jedinicu neto količine.' }) }).nullable(),
+  weightG: z.number({ invalid_type_error: 'Unesite masu kao broj.' }).int('Masa se upisuje u celim gramima.').positive('Masa mora biti veća od nule.').max(PRODUCT_LIMITS.weightMaxG, 'Masa je prevelika.').nullable(),
+  ingredients: optionalText(PRODUCT_LIMITS.ingredientsMax, `Sastojci mogu imati najviše ${PRODUCT_LIMITS.ingredientsMax} znakova.`),
+  allergens: optionalText(PRODUCT_LIMITS.allergensMax, `Alergeni mogu imati najviše ${PRODUCT_LIMITS.allergensMax} znakova.`),
+  producer: optionalText(PRODUCT_LIMITS.producerMax, `Proizvođač može imati najviše ${PRODUCT_LIMITS.producerMax} znakova.`),
+  origin: optionalText(PRODUCT_LIMITS.originMax, `Zemlja porekla može imati najviše ${PRODUCT_LIMITS.originMax} znakova.`),
+  storage: optionalText(PRODUCT_LIMITS.storageMax, `Čuvanje može imati najviše ${PRODUCT_LIMITS.storageMax} znakova.`),
+  declarationChecked: z.boolean({ invalid_type_error: 'Neispravna vrednost.' }),
+  priceLocked: z.boolean({ invalid_type_error: 'Neispravna vrednost.' }),
+  promotionFrom: daySchema,
+  promotionTo: daySchema,
 }
 
 export const productCreateSchema = z
@@ -186,6 +200,18 @@ export const productCreateSchema = z
     sku: productFields.sku,
     barcode: productFields.barcode.optional(),
     posName: productFields.posName.optional(),
+    netAmount: productFields.netAmount.optional(),
+    netUnit: productFields.netUnit.optional(),
+    weightG: productFields.weightG.optional(),
+    ingredients: productFields.ingredients.optional(),
+    allergens: productFields.allergens.optional(),
+    producer: productFields.producer.optional(),
+    origin: productFields.origin.optional(),
+    storage: productFields.storage.optional(),
+    declarationChecked: productFields.declarationChecked.optional(),
+    priceLocked: productFields.priceLocked.optional(),
+    promotionFrom: productFields.promotionFrom.optional(),
+    promotionTo: productFields.promotionTo.optional(),
   })
   .strict()
 
@@ -212,6 +238,18 @@ export const productPatchSchema = z
     sku: productFields.sku.optional(),
     barcode: productFields.barcode.optional(),
     posName: productFields.posName.optional(),
+    netAmount: productFields.netAmount.optional(),
+    netUnit: productFields.netUnit.optional(),
+    weightG: productFields.weightG.optional(),
+    ingredients: productFields.ingredients.optional(),
+    allergens: productFields.allergens.optional(),
+    producer: productFields.producer.optional(),
+    origin: productFields.origin.optional(),
+    storage: productFields.storage.optional(),
+    declarationChecked: productFields.declarationChecked.optional(),
+    priceLocked: productFields.priceLocked.optional(),
+    promotionFrom: productFields.promotionFrom.optional(),
+    promotionTo: productFields.promotionTo.optional(),
     expectedUpdatedAt: z.string().datetime({ offset: true, message: 'Neispravno vreme izmene.' }).optional(),
   })
   .strict()
@@ -312,6 +350,19 @@ interface ProductDetailRow extends ProductRow {
   max_per_order: number | string
   pickup_only: boolean
   tags: string[] | null
+  net_amount: number | string | null
+  net_unit: NetUnit | null
+  weight_g: number | null
+  ingredients: string | null
+  allergens: string | null
+  producer: string | null
+  origin: string | null
+  storage: string | null
+  declaration_checked_at: Date | null
+  declaration_checked_by: string | null
+  price_locked: boolean
+  promotion_from: string | null
+  promotion_to: string | null
   created_at: Date
 }
 
@@ -338,7 +389,9 @@ function productColumns(db: ShopDb): Fragment {
 }
 
 function detailColumns(db: ShopDb): Fragment {
-  return db`${productColumns(db)}, p.description, p.recommendation_category_id, p.qty_step, p.min_qty, p.max_per_order, p.pickup_only, p.tags, p.created_at`
+  return db`${productColumns(db)}, p.description, p.recommendation_category_id, p.qty_step, p.min_qty, p.max_per_order, p.pickup_only, p.tags, p.created_at,
+    p.net_amount, p.net_unit, p.weight_g, p.ingredients, p.allergens, p.producer, p.origin, p.storage, p.declaration_checked_at,
+    p.declaration_checked_by, p.price_locked, p.promotion_from::text as promotion_from, p.promotion_to::text as promotion_to`
 }
 
 function toListItem(row: ProductRow): AdminProductListItem {
@@ -377,6 +430,20 @@ function toProduct(row: ProductDetailRow): AdminProduct {
     maxPerOrder: Number(row.max_per_order),
     pickupOnly: Boolean(row.pickup_only),
     tags: cleanTags(row.tags),
+    netAmount: row.net_amount === null ? null : Number(row.net_amount),
+    netUnit: row.net_unit,
+    weightG: row.weight_g,
+    ingredients: row.ingredients,
+    allergens: row.allergens,
+    producer: row.producer,
+    origin: row.origin,
+    storage: row.storage,
+    declarationChecked: row.declaration_checked_at !== null,
+    declarationCheckedBy: row.declaration_checked_by,
+    declarationCheckedAt: iso(row.declaration_checked_at),
+    priceLocked: row.price_locked,
+    promotionFrom: row.promotion_from,
+    promotionTo: row.promotion_to,
     createdAt: iso(row.created_at) || isoRequired(row.updated_at),
   }
 }
@@ -405,6 +472,18 @@ function payloadFromRow(row: ProductDetailRow): ProductPayload {
     sku: product.sku,
     barcode: product.barcode,
     posName: product.posName,
+    netAmount: product.netAmount,
+    netUnit: product.netUnit,
+    weightG: product.weightG,
+    ingredients: product.ingredients,
+    allergens: product.allergens,
+    producer: product.producer,
+    origin: product.origin,
+    storage: product.storage,
+    declarationChecked: product.declarationChecked,
+    priceLocked: product.priceLocked,
+    promotionFrom: product.promotionFrom,
+    promotionTo: product.promotionTo,
   }
 }
 
@@ -464,6 +543,15 @@ function assertProductRules(values: ProductPayload): void {
     if (!isWhole(values.qtyStep)) issues.push({ path: 'qtyStep', message: 'Za prodaju na komad korak mora biti ceo broj.' })
     if (!isWhole(values.minQty)) issues.push({ path: 'minQty', message: 'Za prodaju na komad unesite ceo broj.' })
     if (!isWhole(values.maxPerOrder)) issues.push({ path: 'maxPerOrder', message: 'Za prodaju na komad unesite ceo broj.' })
+  }
+  if ((values.netAmount === null) !== (values.netUnit === null)) {
+    issues.push({ path: 'netAmount', message: 'Uz neto količinu izaberite i jedinicu, ili oba polja ostavite prazna.' })
+  }
+  if (values.promotionFrom && values.promotionTo && values.promotionFrom > values.promotionTo) {
+    issues.push({ path: 'promotionTo', message: 'Akcija ne može da se završi pre nego što počne.' })
+  }
+  if (values.declarationChecked && !values.ingredients) {
+    issues.push({ path: 'ingredients', message: 'Pre potvrde deklaracije upišite sastojke.' })
   }
   if (values.maxPerOrder < values.minQty) {
     issues.push({ path: 'maxPerOrder', message: 'Najveća količina ne može biti manja od najmanje.' })
@@ -525,6 +613,18 @@ const PRODUCT_KEYS: Array<keyof ProductPayload> = [
   'sku',
   'barcode',
   'posName',
+  'netAmount',
+  'netUnit',
+  'weightG',
+  'ingredients',
+  'allergens',
+  'producer',
+  'origin',
+  'storage',
+  'declarationChecked',
+  'priceLocked',
+  'promotionFrom',
+  'promotionTo',
 ]
 
 function changedFields(before: ProductPayload, after: ProductPayload): string[] {
@@ -629,6 +729,7 @@ function baseFilter(db: ShopDb, query: AdminProductQuery, spec: SearchSpec): Fra
   if (search) parts.push(search)
   if (query.category === 'bez') parts.push(db`p.category_id is null`)
   else if (typeof query.category === 'number') parts.push(db`p.category_id = ${query.category}`)
+  if (query.stock !== 'sve') parts.push(db`p.stock_status = ${query.stock}`)
   return and(db, parts)
 }
 
@@ -824,6 +925,18 @@ export async function createProduct(actor: AuditActor, input: ProductCreateInput
     sku: input.sku,
     barcode: input.barcode ?? null,
     posName: input.posName ?? null,
+    netAmount: input.netAmount ?? null,
+    netUnit: input.netUnit ?? null,
+    weightG: input.weightG ?? null,
+    ingredients: input.ingredients ?? null,
+    allergens: input.allergens ?? null,
+    producer: input.producer ?? null,
+    origin: input.origin ?? null,
+    storage: input.storage ?? null,
+    declarationChecked: input.declarationChecked ?? false,
+    priceLocked: input.priceLocked ?? false,
+    promotionFrom: input.promotionFrom ?? null,
+    promotionTo: input.promotionTo ?? null,
   }
   assertProductRules(values)
   assertPromotion(values.promotionPrice, values.price)
@@ -836,13 +949,17 @@ export async function createProduct(actor: AuditActor, input: ProductCreateInput
       const rows = await tx<{ id: number }[]>`
         insert into shop.products (
           slug, sku, barcode, name, pos_name, brand, category_id, description, price, compare_at_price, promotion_price, recommendation_category_id,
-          unit, qty_step, min_qty, max_per_order, active, featured, pickup_only, stock_status, search_text, tags
+          unit, qty_step, min_qty, max_per_order, active, featured, pickup_only, stock_status, search_text, tags,
+          net_amount, net_unit, weight_g, ingredients, allergens, producer, origin, storage, price_locked, promotion_from, promotion_to,
+          declaration_checked_at, declaration_checked_by
         ) values (
           ${values.slug}, ${values.sku}, ${values.barcode}, ${values.name}, ${values.posName}, ${values.brand},
           ${values.categoryId}, ${values.description}, ${values.price}, ${values.compareAtPrice}, ${values.promotionPrice}, ${values.recommendationCategoryId},
           ${values.unit}, ${values.qtyStep}, ${values.minQty}, ${values.maxPerOrder}, ${values.active},
           ${values.featured}, ${values.pickupOnly}, ${values.stockStatus}, ${searchTextFor(values, categoryName)},
-          ${tx.array(tags)}::text[]
+          ${tx.array(tags)}::text[], ${values.netAmount}, ${values.netUnit}, ${values.weightG}, ${values.ingredients}, ${values.allergens},
+          ${values.producer}, ${values.origin}, ${values.storage}, ${values.priceLocked}, ${values.promotionFrom}, ${values.promotionTo},
+          ${values.declarationChecked ? tx`now()` : null}, ${values.declarationChecked ? actor.displayName : null}
         )
         returning id`
       const newId = Number(rows[0].id)
@@ -911,6 +1028,18 @@ export async function updateProduct(actor: AuditActor, id: number, patch: Produc
       assign(next, 'sku', changes.sku)
       assign(next, 'barcode', changes.barcode)
       assign(next, 'posName', changes.posName)
+      assign(next, 'netAmount', changes.netAmount)
+      assign(next, 'netUnit', changes.netUnit)
+      assign(next, 'weightG', changes.weightG)
+      assign(next, 'ingredients', changes.ingredients)
+      assign(next, 'allergens', changes.allergens)
+      assign(next, 'producer', changes.producer)
+      assign(next, 'origin', changes.origin)
+      assign(next, 'storage', changes.storage)
+      assign(next, 'declarationChecked', changes.declarationChecked)
+      assign(next, 'priceLocked', changes.priceLocked)
+      assign(next, 'promotionFrom', changes.promotionFrom)
+      assign(next, 'promotionTo', changes.promotionTo)
       if (changes.tags !== undefined) next.tags = cleanTags(changes.tags)
       if (changes.slug !== undefined) next.slug = resolveSlug(changes.slug, next.name)
       assertProductRules(next)
@@ -922,6 +1051,9 @@ export async function updateProduct(actor: AuditActor, id: number, patch: Produc
       const categoryName =
         next.categoryId === current.categoryId ? row.category_name : await lookupCategoryName(tx, next.categoryId)
       const tags: ProductTag[] = next.tags
+      // nova potvrda ili izmenjen sastav upisuju ko je i kada gledao pakovanje
+      const recheck = fields.some((f) => f === 'declarationChecked' || f === 'ingredients' || f === 'allergens')
+      const declared = !next.declarationChecked ? 'none' : recheck ? 'now' : 'keep'
       await tx`
         update shop.products set
           slug = ${next.slug},
@@ -945,7 +1077,20 @@ export async function updateProduct(actor: AuditActor, id: number, patch: Produc
           pickup_only = ${next.pickupOnly},
           stock_status = ${next.stockStatus},
           search_text = ${searchTextFor(next, categoryName)},
-          tags = ${tx.array(tags)}::text[]
+          tags = ${tx.array(tags)}::text[],
+          net_amount = ${next.netAmount},
+          net_unit = ${next.netUnit},
+          weight_g = ${next.weightG},
+          ingredients = ${next.ingredients},
+          allergens = ${next.allergens},
+          producer = ${next.producer},
+          origin = ${next.origin},
+          storage = ${next.storage},
+          price_locked = ${next.priceLocked},
+          promotion_from = ${next.promotionFrom},
+          promotion_to = ${next.promotionTo},
+          declaration_checked_at = ${declared === 'keep' ? tx`declaration_checked_at` : declared === 'now' ? tx`now()` : null},
+          declaration_checked_by = ${declared === 'keep' ? tx`declaration_checked_by` : declared === 'now' ? actor.displayName : null}
         where id = ${id}`
 
       const details: Record<string, unknown> = { fields, name: next.name }

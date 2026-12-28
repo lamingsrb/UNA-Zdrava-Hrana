@@ -31,7 +31,7 @@ export function OrderStatusPill({
       className={`inline-flex flex-none items-center whitespace-nowrap rounded-full font-sans font-semibold ring-1 ring-inset ${tone.badge} ${sizing} ${className}`}
     >
       <span aria-hidden="true" className={`flex-none rounded-full ${tone.dot} ${dot}`} />
-      {statusLabel(status, method)}
+      {status === 'nova' ? 'Primljena' : statusLabel(status, method)}
     </span>
   )
 }

@@ -26,10 +26,10 @@ export default async function LoginPage({
 }) {
   if (!isShopConfigured()) {
     return (
-      <div className="container-custom py-8 sm:py-12">
+      <div className="container-shop py-8">
         <ShopUnavailable
           title="Prijava je trenutno nedostupna"
-          message="Prijava na nalog trenutno ne radi. Pokušajte ponovo za nekoliko minuta — poručivanje je moguće i bez naloga kada prodavnica ponovo proradi."
+          message="Prijava na nalog trenutno ne radi. Pokušajte ponovo za nekoliko minuta."
           retryHref={LOGIN_URL}
         />
       </div>
@@ -43,7 +43,7 @@ export default async function LoginPage({
   try {
     customer = await getCustomer()
   } catch {
-    // baza trenutno ne odgovara — prikazujemo formu, a greška prijave biće jasno objašnjena
+    // baza trenutno ne odgovara: prikazujemo formu, a greška prijave biće jasno objašnjena
     customer = null
   }
   if (customer) redirect(redirectTo)
@@ -52,12 +52,11 @@ export default async function LoginPage({
 
   return (
     <AuthShell
-      eyebrow="Moj nalog"
       title="Prijavite se"
       description={
         fromCheckout
-          ? 'Posle prijave vraćamo vas u kasu, sa već upisanim podacima za dostavu.'
-          : 'Pratite svoje porudžbine i poručujte brže, sa već upisanim podacima za dostavu.'
+          ? 'Vraćamo vas na porudžbinu, sa već upisanom adresom.'
+          : 'Adresa vas čeka upisana, a porudžbine su na jednom mestu.'
       }
     >
       <LoginForm redirectTo={redirectTo} registerHref={authLink(REGISTER_URL, next)} />

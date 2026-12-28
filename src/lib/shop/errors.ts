@@ -59,7 +59,7 @@ export const ERROR_MESSAGES: Record<ShopErrorCode, string> = {
   OUT_OF_STOCK: 'Neki artikli trenutno nisu na stanju.',
   PICKUP_ONLY_ITEMS: 'Neki artikli mogu samo da se preuzmu lično u radnji.',
   MIN_ORDER: 'Iznos porudžbine je manji od minimalnog.',
-  PRICE_CHANGED: 'Cene su se u međuvremenu promenile — proverite korpu.',
+  PRICE_CHANGED: 'Cene su se u međuvremenu promenile, proverite korpu.',
   STORE_CLOSED: 'Online prodavnica trenutno ne prima porudžbine.',
   DELIVERY_UNAVAILABLE: 'Izabrani način isporuke trenutno nije dostupan.',
   IDEMPOTENCY_CONFLICT: 'Porudžbina je već poslata sa drugim podacima. Osvežite stranicu.',

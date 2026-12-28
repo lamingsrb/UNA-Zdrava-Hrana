@@ -32,7 +32,8 @@ test.describe('kasa', () => {
       firstName: 'Test',
       lastName: 'Kupac',
       phone: '123',
-      address: 'Probna ulica 12',
+      street: 'Probna ulica',
+      houseNumber: '12',
       city: 'Kragujevac',
       postalCode: '340',
     })

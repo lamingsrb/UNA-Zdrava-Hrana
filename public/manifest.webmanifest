@@ -1,0 +1,13 @@
+{
+  "name": "UNA Zdrava Hrana",
+  "short_name": "UNA",
+  "description": "UNA je prodavnica zdrave hrane u Kragujevcu, kod Mosta u Bresnici. Organski proizvodi, suplementi i vitamini, superhrana, čajevi, zdrave grickalice i prirodna kozmetika — više od 15 godina poverenja.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F1",
+  "theme_color": "#061A10",
+  "icons": [
+    { "src": "/una-logo-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/una-logo-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

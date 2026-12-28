@@ -1,0 +1,16 @@
+{
+  "id": "/pult",
+  "name": "UNA Pult",
+  "short_name": "UNA Pult",
+  "description": "Porudžbine, pakovanje i kurir",
+  "start_url": "/pult",
+  "scope": "/pult",
+  "display": "standalone",
+  "lang": "sr-Latn",
+  "background_color": "#FCFAF5",
+  "theme_color": "#FCFAF5",
+  "icons": [
+    { "src": "/una-logo-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/una-logo-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -26,7 +26,7 @@ export default async function RegisterPage({
 }) {
   if (!isShopConfigured()) {
     return (
-      <div className="container-custom py-8 sm:py-12">
+      <div className="container-shop py-8">
         <ShopUnavailable
           title="Otvaranje naloga je trenutno nedostupno"
           message="Nalog trenutno ne može da se napravi. Pokušajte ponovo za nekoliko minuta."
@@ -43,7 +43,7 @@ export default async function RegisterPage({
   try {
     customer = await getCustomer()
   } catch {
-    // baza trenutno ne odgovara — prikazujemo formu, a greška slanja biće jasno objašnjena
+    // baza trenutno ne odgovara: prikazujemo formu, a greška slanja biće jasno objašnjena
     customer = null
   }
   if (customer) redirect(redirectTo)
@@ -52,12 +52,11 @@ export default async function RegisterPage({
 
   return (
     <AuthShell
-      eyebrow="Moj nalog"
       title="Napravite nalog"
       description={
         fromCheckout
-          ? 'Posle otvaranja naloga vraćamo vas u kasu da završite porudžbinu.'
-          : 'Sačuvajte podatke za dostavu i pratite sve porudžbine na jednom mestu.'
+          ? 'Posle toga vas vraćamo na porudžbinu.'
+          : 'Sledeći put adresa vas čeka upisana, a porudžbine su na jednom mestu.'
       }
     >
       <RegisterForm redirectTo={redirectTo} loginHref={authLink(LOGIN_URL, next)} />

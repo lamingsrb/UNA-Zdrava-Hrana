@@ -1,12 +1,12 @@
 'use client'
 
-// „Spremnost prodavnice": šta je urađeno pre puštanja u rad (prsten napretka + spisak sa linkovima)
-// i brojevi kataloga. Najvažnije kada još nema porudžbina — tada je ovo prvi pogled vlasnika.
-import { CheckCircle2, ChevronRight, Circle, Info } from 'lucide-react'
+// Šta je u prodavnici podešeno, a šta nedostaje (prsten napretka i spisak sa linkovima), i brojevi kataloga.
+import { CheckCircle2, ChevronRight, Circle } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { ADMIN } from '@/components/admin/ui'
 import type { AdminStats, ReadinessKey } from '@/lib/shop/admin/stats'
-import { formatNumber, formatRsd } from '@/lib/shop/format'
+import { formatDateTime, formatNumber, formatRsd } from '@/lib/shop/format'
 import { ProgressRing } from './primitives'
 import { productsLabel } from './format'
 
@@ -14,7 +14,6 @@ interface ItemCopy {
   title: string
   detail: ReactNode
   href: string
-  action: string
 }
 
 function copyFor(key: ReadinessKey, data: AdminStats): ItemCopy {
@@ -25,17 +24,15 @@ function copyFor(key: ReadinessKey, data: AdminStats): ItemCopy {
         title: settings.storeOpen ? 'Prodavnica prima porudžbine' : 'Prodavnica je zatvorena',
         detail: settings.storeOpen ? 'Kupci mogu da poruče.' : 'Kupci vide proizvode, ali ne mogu da poruče.',
         href: '/admin/podesavanja',
-        action: 'Podešavanja',
       }
     case 'seller_ids':
       return {
         title: 'PIB i matični broj',
         detail:
           settings.hasPib && settings.hasMb
-            ? 'Upisani su — prikazuju se u uslovima kupovine.'
-            : 'Upišite ih — obavezni su na stranama sa uslovima kupovine.',
+            ? 'Upisani su i vide se u uslovima kupovine.'
+            : 'Zakon traži da ih kupac vidi u uslovima kupovine.',
         href: '/admin/podesavanja',
-        action: 'Upiši',
       }
     case 'delivery': {
       const fee =
@@ -51,9 +48,8 @@ function copyFor(key: ReadinessKey, data: AdminStats): ItemCopy {
         .join(' i ')
       return {
         title: 'Dostava i preuzimanje',
-        detail: methods ? `${methods.charAt(0).toUpperCase()}${methods.slice(1)} · ${fee}.` : 'Nijedan način isporuke nije uključen.',
+        detail: methods ? `${methods.charAt(0).toUpperCase()}${methods.slice(1)}, ${fee}.` : 'Nijedan način isporuke nije uključen.',
         href: '/admin/podesavanja',
-        action: 'Podesi',
       }
     }
     case 'photos':
@@ -64,7 +60,6 @@ function copyFor(key: ReadinessKey, data: AdminStats): ItemCopy {
             ? `${formatNumber(catalog.activeWithPhoto)} od ${productsLabel(catalog.activeProducts)} ima fotografiju.`
             : 'Još nema aktivnih proizvoda.',
         href: '/admin/proizvodi/fotografisanje',
-        action: 'Fotografiši',
       }
     case 'workers':
       return {
@@ -72,19 +67,17 @@ function copyFor(key: ReadinessKey, data: AdminStats): ItemCopy {
         detail:
           team.workers > 0
             ? `${formatNumber(team.workers)} ${team.workers === 1 ? 'nalog' : 'naloga'}${
-                team.workersPendingFirstLogin > 0 ? ` · ${formatNumber(team.workersPendingFirstLogin)} čeka prvu prijavu` : ''
+                team.workersPendingFirstLogin > 0 ? `, ${formatNumber(team.workersPendingFirstLogin)} čeka prvu prijavu` : ''
               }.`
             : 'Napravite naloge da bi radnice videle porudžbine u Pultu.',
         href: '/admin/tim',
-        action: 'Tim',
       }
     case 'announcement':
     default:
       return {
         title: 'Obaveštenje za kupce',
-        detail: settings.announcement ? 'Prikazuje se na vrhu prodavnice.' : 'Neobavezno — npr. radno vreme za praznike.',
+        detail: settings.announcement ? 'Prikazuje se na vrhu prodavnice.' : 'Nije obavezno, na primer radno vreme za praznike.',
         href: '/admin/podesavanja',
-        action: 'Napiši',
       }
   }
 }
@@ -94,98 +87,72 @@ export function ReadinessPanel({ data, className = '' }: { data: AdminStats; cla
   const ready = readiness.done === readiness.total
 
   const catalogTiles: Array<{ label: string; value: number; href: string }> = [
-    { label: 'Aktivnih proizvoda', value: catalog.activeProducts, href: '/admin/proizvodi?status=aktivni' },
-    { label: 'Kategorija', value: catalog.categoriesWithProducts, href: '/admin/kategorije' },
+    { label: 'Artikala na sajtu', value: catalog.activeProducts, href: '/admin/proizvodi?status=aktivni' },
+    { label: 'Na akciji', value: catalog.activeOffers, href: '/admin/proizvodi?akcije=1' },
+    { label: 'Istaknuto', value: catalog.featured, href: '/admin/proizvodi?istaknuto=1' },
     { label: 'Bez fotografije', value: catalog.activeWithoutPhoto, href: '/admin/proizvodi?foto=bez' },
-    { label: 'Istaknutih', value: catalog.featured, href: '/admin/proizvodi?istaknuto=1' },
-    { label: 'Samo u radnji', value: catalog.pickupOnly, href: '/admin/proizvodi' },
-    { label: 'Nema na stanju', value: catalog.outOfStock, href: '/admin/proizvodi' },
+    { label: 'Trenutno nema', value: catalog.outOfStock, href: '/admin/proizvodi?status=aktivni&stanje=nema' },
+    { label: 'Skriveno', value: catalog.inactiveProducts, href: '/admin/proizvodi?status=neaktivni' },
   ]
 
   return (
-    <section
-      data-testid="admin-readiness"
-      aria-labelledby="spremnost-naslov"
-      className={`relative overflow-hidden rounded-3xl bg-forest-900/60 p-5 ring-1 ring-cream-100/10 sm:p-6 ${className}`}
-    >
-      <span
-        aria-hidden="true"
-        className={`glow-blob -right-20 -top-24 h-56 w-56 ${ready ? 'bg-leaf-400/15' : 'bg-honey-400/10'}`}
-      />
-      <div className="relative flex items-center gap-5">
-        <ProgressRing
-          value={readiness.total ? readiness.done / readiness.total : 0}
-          size={104}
-          stroke={10}
-          label={`Spremnost prodavnice: ${readiness.percent}%`}
-        >
-          <span className="font-display text-2xl font-semibold text-cream-50">{readiness.percent}%</span>
-        </ProgressRing>
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-cream-200/55">Spremnost prodavnice</p>
-          <h2 id="spremnost-naslov" className="mt-1 font-display text-xl leading-snug text-cream-50">
-            {ready ? 'Sve je spremno za porudžbine' : `Urađeno ${readiness.done} od ${readiness.total}`}
-          </h2>
-          <p className="mt-1 text-sm text-cream-200/65">
-            {ready ? 'Ostaje samo da pratite porudžbine.' : 'Dovršite preostale korake — svaki vodi pravo na podešavanje.'}
-          </p>
+    <section data-testid="admin-readiness" aria-labelledby="spremnost-naslov" className={`${ADMIN.card} grid gap-5 p-5 sm:p-6 xl:grid-cols-2 xl:gap-8 ${className}`}>
+      <div>
+        <div className="flex items-center gap-4">
+          <ProgressRing value={readiness.total ? readiness.done / readiness.total : 0} size={72} stroke={8} label={`Spremnost prodavnice: ${readiness.percent}%`}>
+            <span className="text-[17px] font-extrabold tabular-nums text-forest-900">{readiness.percent}%</span>
+          </ProgressRing>
+          <div className="min-w-0">
+            <h2 id="spremnost-naslov" className="text-lg font-extrabold leading-snug tracking-tight text-forest-900">
+              {ready ? 'Prodavnica je potpuno podešena' : `Prodavnica: podešeno ${readiness.done} od ${readiness.total}`}
+            </h2>
+            <p className="mt-0.5 text-sm text-forest-900/65">{ready ? 'Ostaje samo da pratite porudžbine.' : 'Dodirnite stavku koja nedostaje.'}</p>
+          </div>
         </div>
+        <ul className="-mx-2 mt-3">
+          {readiness.items.map((item) => {
+            const copy = copyFor(item.key, data)
+            return (
+              <li key={item.key}>
+                <Link href={copy.href} className={`group flex min-h-[56px] items-center gap-3 rounded-2xl px-2 py-1.5 transition hover:bg-forest-900/[0.03] ${ADMIN.focus}`}>
+                  {item.done ? (
+                    <CheckCircle2 className="h-6 w-6 shrink-0 text-leaf-700" aria-hidden="true" />
+                  ) : (
+                    <Circle className={`h-6 w-6 shrink-0 ${item.optional ? 'text-forest-900/30' : 'text-honey-700'}`} aria-hidden="true" />
+                  )}
+                  <span className="min-w-0 flex-1 leading-snug">
+                    <span className="block text-[15px] font-bold text-forest-900">
+                      {copy.title}
+                      <span className="sr-only">{item.done ? ', urađeno' : ', nije urađeno'}</span>
+                    </span>
+                    <span className="block text-sm text-forest-900/65">{copy.detail}</span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-forest-900/30 transition group-hover:text-forest-900/70" aria-hidden="true" />
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
       </div>
 
-      <ul className="relative mt-5 space-y-1.5">
-        {readiness.items.map((item) => {
-          const copy = copyFor(item.key, data)
-          const infoOnly = item.key === 'delivery' && item.done && data.settings.deliveryFee === null
-          return (
-            <li key={item.key}>
-              <Link
-                href={copy.href}
-                className="group flex min-h-[56px] items-center gap-3 rounded-2xl px-3 py-2 transition hover:bg-cream-100/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-300"
-              >
-                {item.done ? (
-                  infoOnly ? (
-                    <Info className="h-5 w-5 shrink-0 text-sky-300" aria-hidden="true" />
-                  ) : (
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-leaf-300" aria-hidden="true" />
-                  )
-                ) : (
-                  <Circle className={`h-5 w-5 shrink-0 ${item.optional ? 'text-cream-200/30' : 'text-honey-300'}`} aria-hidden="true" />
-                )}
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-cream-50">
-                    {copy.title}
-                    {item.optional ? <span className="ml-1.5 text-xs font-normal text-cream-200/45">neobavezno</span> : null}
-                    <span className="sr-only">{item.done ? ' — urađeno' : ' — nije urađeno'}</span>
-                  </span>
-                  <span className="block text-xs leading-relaxed text-cream-200/60">{copy.detail}</span>
-                </span>
-                <span className="hidden shrink-0 items-center gap-1 text-xs font-semibold text-leaf-300 sm:inline-flex">
-                  {copy.action}
-                  <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-
-      <div className="relative mt-5 border-t border-cream-100/10 pt-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-cream-200/55">Katalog</p>
-        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <div className="flex flex-col max-sm:hidden">
+        <h3 className="text-lg font-extrabold tracking-tight text-forest-900">Katalog</h3>
+        <ul className="mt-3 grid flex-1 grid-cols-3 gap-2 xl:auto-rows-fr xl:grid-cols-2 xl:gap-3">
           {catalogTiles.map((tile) => (
             <li key={tile.label} className="min-w-0">
-              <Link
-                href={tile.href}
-                className="block min-h-[56px] rounded-2xl bg-forest-950/50 px-3 py-2.5 ring-1 ring-inset ring-cream-100/[0.08] transition hover:ring-cream-100/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-300"
-              >
-                <span className="block truncate text-xs text-cream-200/55">{tile.label}</span>
-                <span className="mt-0.5 block font-display text-xl font-semibold tabular-nums text-cream-50">
-                  {formatNumber(tile.value)}
-                </span>
+              <Link href={tile.href} className={`flex h-full flex-col justify-center rounded-2xl bg-forest-900/[0.035] px-3.5 py-3 transition xl:px-5 hover:bg-forest-900/[0.06] ${ADMIN.focus}`}>
+                <span className="block text-[22px] font-extrabold leading-tight tracking-tight tabular-nums text-forest-900 xl:text-[26px]">{formatNumber(tile.value)}</span>
+                <span className="mt-0.5 block truncate text-[13px] font-semibold text-forest-900/60">{tile.label}</span>
               </Link>
             </li>
           ))}
         </ul>
+        {catalog.priceCaptureAt ? (
+          <p className="mt-3 text-sm text-forest-900/65">
+            Cene iz kase su očitane {formatDateTime(catalog.priceCaptureAt)}.
+            {catalog.priceCaptureFresh ? null : <span className="font-bold text-honey-800"> Čeka se novo očitavanje.</span>}
+          </p>
+        ) : null}
       </div>
     </section>
   )

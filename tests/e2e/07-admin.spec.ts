@@ -2,7 +2,7 @@
 // izmena cene u listi proizvoda → nova cena u izlogu → zatvaranje prodavnice (kasa vraća
 // STORE_CLOSED) → ponovno otvaranje. Ide poslednja: menja stanje koje drugi testovi koriste.
 import { expect, test, type Page } from '@playwright/test'
-import { PRODUCTS, findProduct, postOrder, staffLogin } from './helpers'
+import { PRODUCTS, createOrder, findProduct, postOrder, staffLogin } from './helpers'
 
 async function setStoreOpen(page: Page, open: boolean) {
   await page.goto('/admin/podesavanja')
@@ -21,6 +21,8 @@ async function setStoreOpen(page: Page, open: boolean) {
 
 test.describe('Kontrolna tabla', () => {
   test('Pregled, cena proizvoda i zatvaranje prodavnice', async ({ page, request }) => {
+    const tea = await findProduct(request, PRODUCTS.kom)
+    await createOrder(request, { method: 'kurir', items: [{ productId: tea.id, quantity: 1 }] })
     await staffLogin(page, 'admin', 'lazar')
 
     // Pregled
@@ -32,7 +34,7 @@ test.describe('Kontrolna tabla', () => {
     await page.getByTestId('admin-period-7d').click()
     await expect(page.getByTestId('admin-period-7d')).toHaveAttribute('aria-pressed', 'true')
     await page.waitForURL((url) => url.searchParams.get('period') === '7d')
-    // raniji testovi su napravili porudžbine — statistika ih broji (API deli sesiju sa stranicom)
+    // statistika broji porudžbinu sa početka testa (API deli sesiju sa stranicom)
     const statsRes = await page.request.get('/api/admin/statistika?period=7d')
     expect(statsRes.status()).toBe(200)
     const stats = await statsRes.json()
@@ -58,7 +60,6 @@ test.describe('Kontrolna tabla', () => {
     await expect(page.getByTestId('shop-product-price')).toContainText('975')
 
     // zatvaranje prodavnice: izlog prikazuje obaveštenje, a kasa odbija porudžbinu
-    const tea = await findProduct(request, PRODUCTS.kom)
     await setStoreOpen(page, false)
     try {
       await page.goto('/prodavnica')

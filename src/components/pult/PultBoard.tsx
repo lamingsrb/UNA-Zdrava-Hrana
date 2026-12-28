@@ -1,24 +1,26 @@
 'use client'
 
-// Tabla porudžbina UNA Pulta: kartice po statusima sa živim brojevima, pretraga i velike kartice.
+// Tabla porudžbina UNA Pulta: kartice po koracima sa živim brojevima, pretraga i porudžbine.
 // Osvežava se sama na 10 s dok je kartica pregledača vidljiva, i odmah po povratku na nju.
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { AlertTriangle, ArrowRight, Loader2, PackageCheck, RefreshCw, Search, X } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Loader2, PackageCheck, Search, Truck, X } from 'lucide-react'
+import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useDebouncedValue } from '@/components/admin/ui'
 import { apiGet, errorMessage, isAbortError, withQuery } from '@/lib/shop/api-client'
-import { formatTime, plural } from '@/lib/shop/format'
-import { ORDER_STATUSES, STATUS_META, TONE_LIGHT } from '@/lib/shop/order-status'
+import { plural } from '@/lib/shop/format'
+import { ORDER_STATUSES } from '@/lib/shop/order-status'
 import type { StaffOrderCounts, StaffOrderListItem } from '@/lib/shop/types'
 import { BoardSkeleton } from './BoardSkeleton'
 import { CountUp } from './CountUp'
 import { OrderCard } from './OrderCard'
 import { usePultLive, useServerNow, type PultOrdersResponse } from './PultLiveProvider'
-import { SoundToggle } from './SoundToggle'
+import { PushPrompt } from '@/components/staff/PushPanel'
+import { SoundPrompt } from './SoundToggle'
 import { handleAuthError } from './client'
 import {
   ORDERS_API,
-  PULT_CARD,
+  PULT_COURIER,
   PULT_FOCUS,
   PULT_HOME,
   PULT_INPUT,
@@ -80,7 +82,6 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
   const [hasMore, setHasMore] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [stale, setStale] = useState<string | null>(null)
-  const [updatedAt, setUpdatedAt] = useState<number | null>(null)
   const [busyMode, setBusyMode] = useState<LoadMode | null>(null)
   const [loadedQuery, setLoadedQuery] = useState('')
 
@@ -153,7 +154,6 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
           setError(null)
           setStale(null)
           lastLoadRef.current = Date.now()
-          setUpdatedAt(lastLoadRef.current)
           lastCountRef.current = countFor(data.counts, current.tab)
           report({
             counts: data.counts,
@@ -303,15 +303,16 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
       ? `${resultCount}${hasMore ? '+' : ''} ${plural(resultCount, 'rezultat', 'rezultata', 'rezultata')} za „${loadedQuery}"`
       : ''
   const inPrep = counts ? counts.u_pripremi : 0
+  const forCourier = counts ? counts.zaKurira : 0
 
   let body
   if (orders === null) {
     body = error ? (
-      <div role="alert" className={`${PULT_CARD} flex flex-col items-center px-6 py-10 text-center`}>
+      <div role="alert" className="flex flex-col items-center px-6 py-14 text-center">
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-honey-100 text-honey-800">
           <AlertTriangle className="h-7 w-7" aria-hidden="true" />
         </span>
-        <p className="mt-4 max-w-md text-lg font-semibold text-ink">{error}</p>
+        <p className="mt-4 max-w-md text-lg font-bold text-forest-900">{error}</p>
         <button
           type="button"
           onClick={() => load('manual')}
@@ -339,12 +340,17 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
       action = { label: 'Otvori „U pripremi"', tab: 'u_pripremi' }
     }
     body = (
-      <div className={`${PULT_CARD} flex flex-col items-center px-6 py-12 text-center`}>
-        <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-leaf-50 text-leaf-700 ring-1 ring-inset ring-leaf-200">
-          <PackageCheck className="h-8 w-8" aria-hidden="true" />
-        </span>
-        <h2 className="mt-5 text-2xl font-semibold leading-snug text-ink">{title}</h2>
-        <p className="mt-2 max-w-md text-base leading-relaxed text-ink/65">{hint}</p>
+      <div className="flex min-h-[46vh] flex-col items-center justify-center px-6 text-center">
+        <motion.span
+          initial={reduce ? false : { scale: 0.7, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+          className="flex h-20 w-20 items-center justify-center rounded-[28px] bg-leaf-100 text-leaf-700"
+        >
+          <PackageCheck className="h-10 w-10" strokeWidth={1.8} aria-hidden="true" />
+        </motion.span>
+        <h2 className="mt-5 text-xl font-extrabold leading-snug text-forest-900">{title}</h2>
+        <p className="mt-1.5 max-w-sm text-[15px] leading-relaxed text-forest-900/65">{hint}</p>
         {action ? (
           <button
             type="button"
@@ -360,7 +366,7 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
   } else {
     body = (
       <>
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
           <AnimatePresence initial={false}>
             {orders.map((order) => (
               <motion.li
@@ -372,13 +378,13 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
                 transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE_OUT }}
                 className="min-w-0"
               >
-                <OrderCard order={order} now={now} fresh={live.isFresh(order.id)} />
+                <OrderCard order={order} now={now} fresh={live.isFresh(order.id)} showStatus={tab === 'sve'} />
               </motion.li>
             ))}
           </AnimatePresence>
         </ul>
         {hasMore ? (
-          <div className="mt-5 flex justify-center">
+          <div className="mt-4 flex justify-center">
             <button
               type="button"
               onClick={() => load('more')}
@@ -391,45 +397,22 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
           </div>
         ) : null}
         {orders.length >= MAX ? (
-          <p className="mt-5 text-center text-sm text-ink/60">Prikazano je prvih {MAX} — suzite pretragu.</p>
+          <p className="mt-4 text-center text-sm text-forest-900/60">Prikazano je prvih {MAX}. Suzite pretragu.</p>
         ) : null}
       </>
     )
   }
 
   return (
-    <div data-testid="pult-board" className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-3xl font-bold leading-tight text-ink sm:text-4xl">Porudžbine</h1>
-          <p className="mt-1 text-sm text-ink/60">
-            {updatedAt ? `Ažurirano u ${formatTime(new Date(updatedAt))} · osvežava se samo` : 'Učitavanje…'}
-          </p>
-        </div>
-        <div className="flex items-start gap-2">
-          <button
-            type="button"
-            onClick={() => load('manual')}
-            aria-label="Osveži porudžbine"
-            title="Osveži porudžbine"
-            className={pultButton('secondary', 'w-14 shrink-0 px-0')}
-          >
-            <RefreshCw
-              className={`h-5 w-5 ${busyMode === 'manual' ? 'motion-safe:animate-spin' : ''}`}
-              aria-hidden="true"
-            />
-          </button>
-          <SoundToggle />
-        </div>
-      </div>
+    <div data-testid="pult-board" className="space-y-3">
+      <h1 className="sr-only">Porudžbine</h1>
 
-      <div role="tablist" aria-label="Porudžbine po statusu" className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+      <div role="tablist" aria-label="Porudžbine po koraku" className="grid grid-cols-5 gap-1 rounded-[22px] bg-forest-900/[0.05] p-1">
         {PULT_TABS.map((t, index) => {
           const key = t.key
           const selected = key === tab
           const count = countFor(counts, key)
-          const dot = key === 'sve' ? 'bg-ink/30' : TONE_LIGHT[STATUS_META[key].tone].dot
-          const attention = key === 'nova' && !selected && !!count
+          const attention = key === 'nova' && !!count
           return (
             <button
               key={key}
@@ -445,19 +428,24 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
               data-testid={`pult-tab-${key}`}
               onClick={() => selectTab(key)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
-              className={`relative flex min-h-[72px] min-w-0 flex-col items-start justify-between gap-1 rounded-2xl px-3.5 py-2.5 text-left transition active:scale-[0.985] ${PULT_FOCUS} ${
-                selected
-                  ? 'bg-forest-800 text-cream-50 shadow-soft'
-                  : attention
-                    ? 'bg-honey-50 text-ink ring-2 ring-inset ring-honey-400 hover:bg-honey-100'
-                    : 'bg-white text-ink ring-1 ring-inset ring-ink/10 hover:bg-cream-100'
+              className={`relative flex min-h-[58px] min-w-0 flex-col items-center justify-center rounded-[18px] px-1 transition active:scale-[0.97] sm:min-h-[52px] sm:flex-row sm:gap-2 ${PULT_FOCUS} ${
+                selected ? 'text-forest-900' : 'text-forest-900/60 hover:text-forest-900'
               }`}
             >
-              <span className="flex min-w-0 items-center gap-2 text-sm font-semibold leading-tight">
-                <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${dot}`} />
-                <span className="truncate">{t.label}</span>
-              </span>
-              <CountUp value={count} className="font-display text-[26px] font-bold leading-none sm:text-3xl" />
+              {selected ? (
+                <motion.span
+                  layoutId={reduce ? undefined : 'pult-korak'}
+                  className="absolute inset-0 rounded-[18px] bg-white shadow-[0_1px_6px_rgb(16_27_20/0.10)]"
+                  transition={{ type: 'spring', stiffness: 520, damping: 42 }}
+                />
+              ) : null}
+              <CountUp
+                value={count}
+                className={`relative text-lg font-extrabold leading-tight sm:order-2 sm:text-base ${
+                  attention ? 'min-w-[26px] rounded-full bg-honey-400 px-1.5 text-center text-forest-950' : ''
+                }`}
+              />
+              <span className="relative max-w-full truncate text-[11.5px] font-bold leading-tight sm:text-sm">{t.label}</span>
             </button>
           )
         })}
@@ -467,10 +455,7 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
         <label htmlFor="pult-pretraga" className="sr-only">
           Pretraga porudžbina
         </label>
-        <Search
-          className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/45"
-          aria-hidden="true"
-        />
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-forest-900/45" aria-hidden="true" />
         <input
           id="pult-pretraga"
           type="search"
@@ -488,18 +473,16 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
             }
           }}
           placeholder="Ime, broj porudžbine ili telefon"
-          className={`${PULT_INPUT} appearance-none pl-12 [&::-webkit-search-cancel-button]:hidden ${query ? 'pr-24' : 'pr-4'}`}
+          className={`${PULT_INPUT} min-h-[48px] appearance-none pl-12 [&::-webkit-search-cancel-button]:hidden ${query ? 'pr-20' : 'pr-4'}`}
         />
         <div className="absolute inset-y-0 right-0 flex items-center">
-          {searching ? (
-            <Loader2 className="mr-1 h-5 w-5 text-ink/45 motion-safe:animate-spin" aria-hidden="true" />
-          ) : null}
+          {searching ? <Loader2 className="mr-1 h-5 w-5 text-forest-900/45 motion-safe:animate-spin" aria-hidden="true" /> : null}
           {query ? (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Obriši pretragu"
-              className={`grid h-14 w-14 place-items-center rounded-2xl text-ink/55 transition hover:text-ink ${PULT_FOCUS}`}
+              className={`grid h-12 w-12 place-items-center rounded-2xl text-forest-900/55 transition hover:text-forest-900 ${PULT_FOCUS}`}
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -510,14 +493,27 @@ export function PultBoard({ initialTab }: { initialTab: PultTab }) {
         </p>
       </div>
 
-      {stale ? (
-        <div
-          role="status"
-          className="flex items-start gap-3 rounded-2xl bg-honey-50 px-4 py-3 text-sm leading-relaxed text-honey-900 ring-1 ring-inset ring-honey-200"
+      <SoundPrompt />
+      {live.sound.enabled ? <PushPrompt area="/pult" /> : null}
+
+      {tab === 'spakovana' && forCourier > 0 && !loadedQuery ? (
+        <Link
+          href={PULT_COURIER}
+          className={`flex min-h-[56px] items-center gap-3 rounded-[20px] bg-leaf-700 px-4 text-white transition hover:bg-leaf-800 active:scale-[0.985] ${PULT_FOCUS}`}
         >
+          <Truck className="h-6 w-6 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1 text-[15px] font-bold leading-snug">
+            Predaj kuriru {forCourier} {plural(forCourier, 'paket', 'paketa', 'paketa')}
+          </span>
+          <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+        </Link>
+      ) : null}
+
+      {stale ? (
+        <div role="status" className="flex items-start gap-3 rounded-2xl bg-honey-100 px-4 py-3 text-sm leading-relaxed text-honey-900">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <p>
-            <span className="font-semibold">{stale}</span> Prikazani su poslednji učitani podaci.
+            <span className="font-bold">{stale}</span> Prikazani su poslednji učitani podaci.
           </p>
         </div>
       ) : null}

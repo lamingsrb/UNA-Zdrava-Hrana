@@ -3,7 +3,7 @@
 // koji UI objašnjava kupcu. Konačna provera je uvek createOrder u transakciji.
 import { z } from 'zod'
 import { getProductsByIds, getPublicSettings } from './catalog'
-import { formatQty, formatRsd, roundMoney, roundQty } from './format'
+import { formatQty, formatRsd, roundQty, roundRsd } from './format'
 import type { DeliveryMethod, PublicProduct, PublicSettings } from './types'
 
 export const cartQuoteInputSchema = z
@@ -164,7 +164,7 @@ export async function quoteCart(input: CartQuoteInput): Promise<CartQuote> {
     }
 
     const sellable = problem !== 'out_of_stock'
-    const lineTotal = sellable ? roundMoney(product.price * quantity) : 0
+    const lineTotal = sellable ? roundRsd(product.price * quantity) : 0
     if (sellable) {
       subtotal += lineTotal
       itemCount += 1
@@ -182,19 +182,19 @@ export async function quoteCart(input: CartQuoteInput): Promise<CartQuote> {
       suggestedQuantity,
     })
   }
-  subtotal = roundMoney(subtotal)
 
   let deliveryFee: number | null
   if (method === 'preuzimanje') deliveryFee = 0
-  else if (settings.freeDeliveryOver !== null && subtotal >= settings.freeDeliveryOver) deliveryFee = 0
-  else deliveryFee = settings.deliveryFee
-  const total = roundMoney(subtotal + (deliveryFee === null ? 0 : deliveryFee))
+  else if (settings.deliveryFee !== null && settings.freeDeliveryOver !== null && subtotal >= settings.freeDeliveryOver) deliveryFee = 0
+  else deliveryFee = settings.deliveryFee === null ? null : roundRsd(settings.deliveryFee)
+  const total = subtotal + (deliveryFee === null ? 0 : deliveryFee)
 
+  // prag nema smisla dok kupac prevoz ionako plaća kuriru
   const freeDeliveryRemaining =
-    method === 'kurir' && settings.freeDeliveryOver !== null && subtotal < settings.freeDeliveryOver
-      ? roundMoney(settings.freeDeliveryOver - subtotal)
+    method === 'kurir' && settings.deliveryFee !== null && settings.freeDeliveryOver !== null && subtotal < settings.freeDeliveryOver
+      ? Math.ceil(settings.freeDeliveryOver - subtotal)
       : null
-  const minOrderRemaining = subtotal < settings.minOrder ? roundMoney(settings.minOrder - subtotal) : null
+  const minOrderRemaining = subtotal < settings.minOrder ? Math.ceil(settings.minOrder - subtotal) : null
 
   const blockers: string[] = []
   if (!settings.storeOpen) {
@@ -204,7 +204,7 @@ export async function quoteCart(input: CartQuoteInput): Promise<CartQuote> {
   if (method === 'preuzimanje' && !settings.pickupEnabled) blockers.push('Lično preuzimanje trenutno nije dostupno.')
   if (!lines.length) blockers.push('Korpa je prazna.')
   if (lines.some((l) => l.problem === 'unavailable' || l.problem === 'out_of_stock')) {
-    blockers.push('Neki artikli trenutno nisu dostupni — uklonite ih iz korpe.')
+    blockers.push('Neki artikli trenutno nisu dostupni, uklonite ih iz korpe.')
   }
   lines.forEach((l) => {
     if (l.problem === 'quantity' && l.product) {
@@ -214,10 +214,10 @@ export async function quoteCart(input: CartQuoteInput): Promise<CartQuote> {
     }
   })
   if (lines.some((l) => l.problem === 'pickup_only')) {
-    blockers.push('Neki artikli mogu samo da se preuzmu lično u radnji — izaberite lično preuzimanje ili ih uklonite.')
+    blockers.push('Neki artikli mogu samo da se preuzmu lično u radnji: izaberite lično preuzimanje ili ih uklonite.')
   }
   if (minOrderRemaining !== null && lines.length) {
-    blockers.push(`Minimalan iznos porudžbine je ${formatRsd(settings.minOrder)} — nedostaje još ${formatRsd(minOrderRemaining)}.`)
+    blockers.push(`Minimalan iznos porudžbine je ${formatRsd(settings.minOrder)}, nedostaje još ${formatRsd(minOrderRemaining)}.`)
   }
 
   return {

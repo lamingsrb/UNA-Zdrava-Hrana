@@ -1,25 +1,22 @@
 'use client'
 // Lista proizvoda Kontrolne table: pretraga i filteri (čuvaju se u adresi stranice), izmena cene,
 // stanja, aktivnosti i isticanja direktno u redu (prikazuje se odmah, vraća se ako čuvanje ne uspe),
-// masovne izmene izabranih proizvoda i pregled spremnosti kataloga. Na telefonu je svaki red kartica.
+// i masovne izmene izabranih proizvoda. Na telefonu je svaki red kartica.
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   AlertTriangle,
   Boxes,
-  Camera,
   CheckCircle2,
   Eye,
   EyeOff,
-  ImageOff,
-  Layers,
   Package,
-  PackageCheck,
   Pencil,
   Plus,
   RefreshCw,
   Search,
   SlidersHorizontal,
   Star,
+  Tag,
   Tags,
   X,
 } from 'lucide-react'
@@ -42,9 +39,8 @@ import {
   useToast,
   type SegmentOption,
 } from '@/components/admin/ui'
-import { CategoryIcon } from '@/components/shop/ui/CategoryIcon'
 import { apiGet, apiPatch, apiPost, errorMessage, isAbortError } from '@/lib/shop/api-client'
-import { formatNumber, formatRsd, plural } from '@/lib/shop/format'
+import { formatNumber, formatRsd, keepUnits, plural } from '@/lib/shop/format'
 import type { StockStatus } from '@/lib/shop/types'
 import { PriceCell } from './PriceCell'
 import { ProductThumb } from './ProductThumb'
@@ -55,11 +51,9 @@ import {
   NEW_PRODUCT_PATH,
   PRODUCTS_API,
   PRODUCTS_PATH,
-  QUICK_PHOTO_PATH,
   STOCK_LABELS,
   STOCK_STATUSES,
   adminProductQueryString,
-  adminTone,
   hasActiveFilters,
   productApiPath,
   productEditPath,
@@ -74,34 +68,18 @@ import {
   type BulkAction,
   type BulkResult,
 } from './shared'
-import { CountUp, EASE_OUT_EXPO, LoadingBar, ProgressRing, Reveal } from './widgets'
+import { EASE_OUT_EXPO, LoadingBar } from './widgets'
 
 /* ---------------------------------------------------------------- pomoćne funkcije */
 
 type RowField = 'price' | 'active' | 'featured' | 'stockStatus'
 type RowPatch = Partial<Pick<AdminProductListItem, RowField>>
 type BulkDialog = 'menu' | 'category' | 'stock' | null
-type Preset = 'aktivni' | 'bez-foto' | 'bez-kategorije' | 'istaknuti'
-type PresetFilters = Pick<AdminProductQuery, 'status' | 'photo' | 'category' | 'featured'>
-
-const PRESETS: Record<Preset, PresetFilters> = {
-  aktivni: { status: 'aktivni', photo: 'sve', category: null, featured: false },
-  'bez-foto': { status: 'aktivni', photo: 'bez', category: null, featured: false },
-  'bez-kategorije': { status: 'sve', photo: 'sve', category: 'bez', featured: false },
-  istaknuti: { status: 'sve', photo: 'sve', category: null, featured: true },
-}
-
-const TILE_TONES = {
-  leaf: { icon: 'bg-leaf-400/15 text-leaf-200 ring-leaf-400/30', pressed: 'bg-leaf-400/[0.12] ring-leaf-400/50' },
-  honey: { icon: 'bg-honey-400/15 text-honey-200 ring-honey-400/30', pressed: 'bg-honey-400/[0.12] ring-honey-400/50' },
-  sky: { icon: 'bg-sky-400/15 text-sky-200 ring-sky-400/30', pressed: 'bg-sky-400/[0.12] ring-sky-400/50' },
-  violet: { icon: 'bg-violet-400/15 text-violet-200 ring-violet-400/30', pressed: 'bg-violet-400/[0.12] ring-violet-400/50' },
-} as const
 
 const STOCK_DOTS: Record<StockStatus, string> = {
-  na_stanju: 'bg-leaf-400',
+  na_stanju: 'bg-leaf-600',
   malo: 'bg-honey-400',
-  nema: 'bg-rose-400',
+  nema: 'bg-rose-500',
 }
 
 /** Ista normalizacija kao pri čitanju adrese (parseAdminProductQuery). */
@@ -109,15 +87,10 @@ function normalizeSearch(value: string): string {
   return value.replace(/\s+/g, ' ').trim().slice(0, 100)
 }
 
-function presetMatches(query: AdminProductQuery, preset: Preset): boolean {
-  const p = PRESETS[preset]
-  return (
-    !query.q &&
-    query.status === p.status &&
-    query.photo === p.photo &&
-    query.category === p.category &&
-    query.featured === p.featured
-  )
+function filterPill(on: boolean): string {
+  return `inline-flex min-h-11 items-center gap-2 rounded-2xl px-3.5 text-sm font-semibold transition-colors ${ADMIN.focus} ${
+    on ? 'bg-honey-100 text-honey-900' : 'bg-forest-900/[0.045] text-forest-900/70 hover:text-forest-900'
+  }`
 }
 
 function productsWord(count: number): string {
@@ -174,45 +147,6 @@ function bulkTitle(action: BulkAction, count: number, categories: AdminCategory[
   }
 }
 
-/* ---------------------------------------------------------------- pločica pregleda */
-
-interface StatTileProps {
-  label: string
-  value: number
-  hint: string
-  icon: ReactNode
-  tone: { icon: string; pressed: string }
-  pressed: boolean
-  index: number
-  onClick: () => void
-}
-
-function StatTile({ label, value, hint, icon, tone, pressed, index, onClick }: StatTileProps) {
-  const reduce = useReducedMotion()
-  return (
-    <motion.button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={reduce ? { duration: 0 } : { duration: 0.45, delay: 0.08 + index * 0.06, ease: EASE_OUT_EXPO }}
-      whileTap={reduce ? undefined : { scale: 0.985 }}
-      className={`relative flex min-h-[8.5rem] flex-col rounded-3xl p-4 text-left ring-1 ring-inset transition-colors sm:p-5 ${ADMIN.focus} ${
-        pressed ? tone.pressed : 'bg-forest-900/60 ring-cream-100/10 hover:bg-forest-900/80 hover:ring-cream-100/25'
-      }`}
-    >
-      <span className="flex items-start justify-between gap-2">
-        <span className={`grid h-10 w-10 place-items-center rounded-xl ring-1 ring-inset ${tone.icon}`}>{icon}</span>
-        {pressed ? <CheckCircle2 className="h-5 w-5 text-cream-50/80" aria-hidden="true" /> : null}
-      </span>
-      <CountUp value={value} className="mt-auto block pt-3 font-display text-3xl leading-none text-cream-50" />
-      <span className="mt-2 text-sm font-semibold text-cream-100">{label}</span>
-      <span className="mt-0.5 text-xs text-cream-200/55">{hint}</span>
-    </motion.button>
-  )
-}
-
 /* ---------------------------------------------------------------- ekran */
 
 export interface ProductsScreenProps {
@@ -227,6 +161,7 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
   const confirm = useConfirm()
 
   const [query, setQuery] = useState<AdminProductQuery>(() => ({ ...initialQuery, page: initial.page }))
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [searchDraft, setSearchDraft] = useState(initialQuery.q)
   const debouncedSearch = useDebouncedValue(normalizeSearch(searchDraft), 300)
   const [data, setData] = useState<AdminProductListResult>(initial)
@@ -451,15 +386,6 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
     setQuery((prev) => ({ ...DEFAULT_PRODUCT_QUERY, sort: prev.sort, pageSize: prev.pageSize }))
   }
 
-  const applyPreset = (preset: Preset) => {
-    if (presetMatches(query, preset)) {
-      resetFilters()
-      return
-    }
-    setSearchDraft('')
-    setQuery((prev) => ({ ...prev, ...PRESETS[preset], q: '', page: 1 }))
-  }
-
   const onCategoryChange = (value: string) => {
     if (value === '') updateQuery({ category: null })
     else if (value === 'bez') updateQuery({ category: 'bez' })
@@ -493,6 +419,9 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
   const selectedCount = selected.length
   const allSelected = items.length > 0 && items.every((item) => selectedSet.has(item.id))
   const filtersActive = hasActiveFilters(query)
+  // na telefonu su filteri iza dugmeta, a na njemu piše koliko ih je uključeno
+  const narrowed = Number(query.category !== null) + Number(query.photo !== 'sve') + Number(query.stock !== 'sve') + Number(query.featured) + Number(Boolean(query.offers))
+  const folded = filtersOpen ? '' : 'max-sm:hidden'
   const rangeFrom = (data.page - 1) * data.pageSize + 1
   const rangeTo = rangeFrom + items.length - 1
   const rangeText =
@@ -502,21 +431,6 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
         : 'Nema rezultata'
       : `Prikazano ${formatNumber(rangeFrom)}–${formatNumber(rangeTo)} od ${formatNumber(data.total)}`
 
-  const missing = overview.activeWithoutPhoto
-  const hasActive = overview.active > 0
-  const photoRatio = hasActive ? overview.activeWithPhoto / overview.active : 0
-  const photoPercent = !hasActive ? 0 : missing === 0 ? 100 : Math.min(99, Math.floor(photoRatio * 100))
-  const readinessCopy = !hasActive
-    ? 'Još nema aktivnih proizvoda. Proizvod se pojavljuje u prodavnici kada ga aktivirate.'
-    : missing === 0
-      ? 'Svi aktivni proizvodi imaju fotografiju — kupci vide ceo katalog sa slikama.'
-      : `${formatNumber(missing)} ${plural(
-          missing,
-          'aktivan proizvod još nema',
-          'aktivna proizvoda još nemaju',
-          'aktivnih proizvoda još nema',
-        )} fotografiju. Najbrže ih sredite telefonom, redom od najprodavanijih.`
-
   const categoryValue = query.category === null ? '' : String(query.category)
   const unknownCategory =
     typeof query.category === 'number' && !categories.some((category) => category.id === query.category)
@@ -525,50 +439,9 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
 
   const statusOptions: SegmentOption<AdminStatusFilter>[] = [
     { value: 'sve', label: 'Svi', count: counts.status.sve },
-    { value: 'aktivni', label: 'Aktivni', count: counts.status.aktivni },
-    { value: 'neaktivni', label: 'Neaktivni', count: counts.status.neaktivni },
+    { value: 'aktivni', label: 'Na sajtu', count: counts.status.aktivni },
+    { value: 'neaktivni', label: 'Skriveni', count: counts.status.neaktivni },
   ]
-  const photoOptions: SegmentOption<AdminPhotoFilter>[] = [
-    { value: 'sve', label: 'Sve', count: counts.photo.sve },
-    { value: 'sa', label: 'Sa slikom', count: counts.photo.sa },
-    { value: 'bez', label: 'Bez slike', count: counts.photo.bez },
-  ]
-
-  const tiles: Array<{ preset: Preset; label: string; value: number; hint: string; icon: ReactNode; tone: StatTileProps['tone'] }> = [
-    {
-      preset: 'aktivni',
-      label: 'Aktivni',
-      value: overview.active,
-      hint: `od ${formatNumber(overview.total)} u katalogu`,
-      icon: <PackageCheck className="h-5 w-5" aria-hidden="true" />,
-      tone: TILE_TONES.leaf,
-    },
-    {
-      preset: 'bez-foto',
-      label: 'Bez fotografije',
-      value: overview.activeWithoutPhoto,
-      hint: 'među aktivnima',
-      icon: <ImageOff className="h-5 w-5" aria-hidden="true" />,
-      tone: TILE_TONES.honey,
-    },
-    {
-      preset: 'bez-kategorije',
-      label: 'Bez kategorije',
-      value: overview.uncategorized,
-      hint: 'van svih kategorija',
-      icon: <Layers className="h-5 w-5" aria-hidden="true" />,
-      tone: TILE_TONES.sky,
-    },
-    {
-      preset: 'istaknuti',
-      label: 'Istaknuti',
-      value: overview.featured,
-      hint: 'označeni zvezdicom',
-      icon: <Star className="h-5 w-5" aria-hidden="true" />,
-      tone: TILE_TONES.violet,
-    },
-  ]
-
   const bulkActions: Array<{ key: string; label: string; menuLabel: string; icon: ReactNode; run: () => void }> = [
     {
       key: 'activate',
@@ -621,7 +494,6 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
     const editHref = productEditPath(item.id)
     const posName =
       item.posName && item.posName.trim().toLowerCase() !== item.name.trim().toLowerCase() ? item.posName : null
-    const tone = adminTone(item.categoryTone)
     return (
       <tr
         key={item.id}
@@ -629,10 +501,10 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
         data-product-id={item.id}
         data-product-slug={item.slug}
         data-selected={isSelected ? 'true' : undefined}
-        className={`grid grid-cols-[2.75rem_minmax(0,1fr)_minmax(0,1fr)_2.75rem] items-center gap-2 rounded-2xl p-2 ring-1 ring-inset transition-colors lg:table-row lg:rounded-none lg:border-t lg:border-cream-100/[0.06] lg:p-0 lg:ring-0 ${
+        className={`grid grid-cols-[2.75rem_minmax(0,1fr)_minmax(0,1fr)_2.75rem] items-center gap-2 rounded-[22px] p-2 ring-1 ring-inset transition-colors lg:table-row lg:rounded-none lg:border-t lg:border-forest-900/[0.07] lg:p-0 lg:ring-0 ${
           isSelected
-            ? 'bg-leaf-400/[0.08] ring-leaf-400/40 lg:bg-leaf-400/[0.06]'
-            : 'bg-forest-900/60 ring-cream-100/10 lg:bg-transparent lg:hover:bg-cream-100/[0.03]'
+            ? 'bg-leaf-50 ring-leaf-300 lg:bg-leaf-50'
+            : 'bg-white ring-forest-900/[0.07] lg:bg-transparent lg:hover:bg-forest-900/[0.025]'
         }`}
       >
         <td className="col-start-1 row-start-1 lg:w-14 lg:py-2.5 lg:pl-2">
@@ -650,52 +522,52 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
         <td className="col-span-2 col-start-2 row-start-1 min-w-0 lg:py-2.5 lg:pl-1 lg:pr-3">
           <div className="flex min-w-0 items-center gap-3">
             <Link href={editHref} tabIndex={-1} aria-hidden="true" className="shrink-0">
-              <ProductThumb imageId={item.imageId} size="md" className={item.active ? '' : 'opacity-60 grayscale'} />
+              <ProductThumb
+                imageId={item.imageId}
+                name={item.name}
+                unit={item.unit}
+                tone={item.categoryTone}
+                icon={item.categoryIcon}
+                className={item.active ? '' : 'opacity-60 grayscale'}
+              />
             </Link>
             <div className="min-w-0 flex-1">
               <Link
                 href={editHref}
-                className={`line-clamp-2 rounded-md text-sm font-semibold leading-snug transition-colors hover:text-leaf-200 ${
-                  item.active ? 'text-cream-50' : 'text-cream-200/70'
+                className={`line-clamp-2 rounded-md text-[15px] font-bold leading-snug transition-colors hover:text-leaf-800 ${
+                  item.active ? 'text-forest-900' : 'text-forest-900/75'
                 } ${ADMIN.focus}`}
               >
-                {item.name}
+                {keepUnits(item.name)}
               </Link>
               {posName ? (
-                <p className="mt-0.5 truncate text-xs text-cream-200/50" title={posName}>
+                <p className="mt-0.5 truncate text-xs text-forest-900/60" title={posName}>
                   Kasa: {posName}
                 </p>
               ) : null}
-              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-cream-200/55">
-                <span className="tabular-nums xl:hidden">Šifra {item.sku}</span>
-                <span className={`xl:hidden ${item.categoryName ? '' : 'text-honey-200/80'}`}>
+              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-forest-900/60">
+                <span className="tabular-nums 2xl:hidden">Šifra {item.sku}</span>
+                <span className={`2xl:hidden ${item.categoryName ? '' : 'text-honey-800'}`}>
                   {item.categoryName || 'Bez kategorije'}
                 </span>
                 {!item.active ? (
-                  <span className="rounded-md bg-honey-400/15 px-1.5 py-0.5 font-semibold text-honey-200 ring-1 ring-inset ring-honey-400/25">
-                    Neaktivan
-                  </span>
+                  <span className="rounded-full bg-honey-100 px-2 py-0.5 font-bold text-honey-800">Skriven</span>
                 ) : null}
               </div>
             </div>
           </div>
         </td>
 
-        <td className="hidden xl:table-cell xl:w-32 xl:py-2.5 xl:pr-3">
-          <span className="block font-mono text-xs text-cream-100/80">{item.sku}</span>
-          {item.barcode ? <span className="mt-0.5 block font-mono text-xs text-cream-200/45">{item.barcode}</span> : null}
+        <td className="hidden 2xl:table-cell 2xl:w-32 2xl:py-2.5 2xl:pr-3">
+          <span className="block font-mono text-xs text-forest-900/75">{item.sku}</span>
+          {item.barcode ? <span className="mt-0.5 block font-mono text-xs text-forest-900/60">{item.barcode}</span> : null}
         </td>
 
-        <td className="hidden xl:table-cell xl:w-48 xl:py-2.5 xl:pr-3">
+        <td className="hidden 2xl:table-cell 2xl:w-48 2xl:py-2.5 2xl:pr-3">
           {item.categoryName ? (
-            <span className="inline-flex max-w-full items-center gap-2">
-              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ring-1 ring-inset ${tone.tile}`}>
-                <CategoryIcon icon={item.categoryIcon} className="h-4 w-4" />
-              </span>
-              <span className="truncate text-sm text-cream-100/85">{item.categoryName}</span>
-            </span>
+            <span className="line-clamp-2 max-w-[11rem] text-sm text-forest-900">{item.categoryName}</span>
           ) : (
-            <span className="text-xs font-semibold text-honey-200/80">Bez kategorije</span>
+            <span className="text-xs font-semibold text-honey-800">Bez kategorije</span>
           )}
         </td>
 
@@ -709,7 +581,7 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
             onInvalid={(message) => toast.warning('Cena nije sačuvana', message)}
           />
           {item.compareAtPrice !== null ? (
-            <p className="mt-1 hidden text-xs text-cream-200/45 lg:block">
+            <p className="mt-1 hidden text-xs text-forest-900/60 lg:block">
               Precrtano: <span className="line-through">{formatRsd(item.compareAtPrice)}</span>
             </p>
           ) : null}
@@ -757,111 +629,44 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
   /* ---------------------------------------------------------------- prikaz */
 
   return (
-    <div className="space-y-6">
-      <section aria-labelledby="katalog-pregled-naslov" className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
-        <h2 id="katalog-pregled-naslov" className="sr-only">
-          Pregled kataloga
-        </h2>
-
-        <Reveal className="relative overflow-hidden rounded-3xl bg-forest-900/60 p-5 ring-1 ring-cream-100/10 sm:p-6">
-          <div
-            className={`pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full blur-3xl ${
-              missing > 0 ? 'bg-honey-400/10' : 'bg-leaf-400/10'
-            }`}
-            aria-hidden="true"
-          />
-          <div className="relative flex items-center gap-4 sm:gap-5">
-            <ProgressRing
-              value={missing === 0 && hasActive ? 1 : photoRatio}
-              size={96}
-              stroke={9}
-              label={hasActive ? `${photoPercent}% aktivnih proizvoda ima fotografiju` : 'Nema aktivnih proizvoda'}
-              barClassName={missing > 0 ? 'stroke-honey-400' : 'stroke-leaf-400'}
-            >
-              <span className="font-display text-2xl text-cream-50">{photoPercent}%</span>
-            </ProgressRing>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-cream-200/55">Spremnost kataloga</p>
-              <h3 className={`mt-1 text-lg leading-snug ${ADMIN.title}`}>Fotografije aktivnih proizvoda</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-cream-200/70">{readinessCopy}</p>
-            </div>
-          </div>
-          {missing > 0 ? (
-            <div className="relative mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-              <Link href={QUICK_PHOTO_PATH} className={buttonClasses('honey', 'md', 'min-h-11')}>
-                <Camera className="h-4 w-4" aria-hidden="true" />
-                Fotografiši preostale ({formatNumber(missing)})
-              </Link>
-              <button
-                type="button"
-                aria-pressed={presetMatches(query, 'bez-foto')}
-                onClick={() => applyPreset('bez-foto')}
-                className={buttonClasses('ghost', 'md', 'min-h-11')}
-              >
-                <ImageOff className="h-4 w-4" aria-hidden="true" />
-                {presetMatches(query, 'bez-foto') ? 'Prikaži sve proizvode' : 'Prikaži bez fotografije'}
-              </button>
-            </div>
-          ) : null}
-          {overview.outOfStock > 0 ? (
-            <p className="relative mt-4 flex items-center gap-2 text-xs text-cream-200/60">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-rose-400" aria-hidden="true" />
-              {formatNumber(overview.outOfStock)}{' '}
-              {plural(
-                overview.outOfStock,
-                'aktivan proizvod je označen',
-                'aktivna proizvoda su označena',
-                'aktivnih proizvoda je označeno',
-              )}{' '}
-              kao „Nema na stanju“.
-            </p>
-          ) : null}
-        </Reveal>
-
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          {tiles.map((tile, index) => (
-            <StatTile
-              key={tile.preset}
-              label={tile.label}
-              value={tile.value}
-              hint={tile.hint}
-              icon={tile.icon}
-              tone={tile.tone}
-              index={index}
-              pressed={presetMatches(query, tile.preset)}
-              onClick={() => applyPreset(tile.preset)}
-            />
-          ))}
-        </div>
-      </section>
-
+    <>
       <section
         ref={listRef}
         aria-labelledby="katalog-lista-naslov"
-        className="scroll-mt-20 md:rounded-3xl md:bg-forest-900/60 md:p-5 md:ring-1 md:ring-cream-100/10"
+        className="scroll-mt-20"
       >
         <h2 id="katalog-lista-naslov" className="sr-only">
           Lista proizvoda
         </h2>
 
-        <div className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,13rem)_minmax(0,12rem)]">
-          <SearchInput
-            value={searchDraft}
-            onChange={setSearchDraft}
-            onSubmit={(value) => {
-              const q = normalizeSearch(value)
-              setQuery((prev) => (prev.q === q ? prev : { ...prev, q, page: 1 }))
-            }}
-            placeholder="Naziv, šifra, barkod ili brend…"
-            ariaLabel="Pretraga proizvoda"
-            className="sm:col-span-2 lg:col-span-1"
-          />
-          <div className="min-w-0">
-            <label htmlFor="katalog-filter-kategorija" className="mb-1.5 block text-xs font-semibold text-cream-200/60">
-              Kategorija
-            </label>
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-[minmax(0,1fr)_13rem_10.5rem_10.5rem_12.5rem]">
+          <div className="col-span-2 flex gap-2 lg:col-span-1">
+            <SearchInput
+              value={searchDraft}
+              onChange={setSearchDraft}
+              onSubmit={(value) => {
+                const q = normalizeSearch(value)
+                setQuery((prev) => (prev.q === q ? prev : { ...prev, q, page: 1 }))
+              }}
+              placeholder="Naziv, šifra ili barkod"
+              ariaLabel="Pretraga proizvoda"
+              className="min-w-0 flex-1"
+            />
+            <Button
+              variant="secondary"
+              className={`!px-3.5 sm:hidden ${narrowed ? '!bg-leaf-100 !text-leaf-800' : ''}`}
+              aria-expanded={filtersOpen}
+              onClick={() => setFiltersOpen(!filtersOpen)}
+              icon={<SlidersHorizontal className="h-4 w-4" aria-hidden="true" />}
+            >
+              {narrowed ? <span className="tabular-nums">{narrowed}</span> : null}
+              <span className="sr-only">Filteri</span>
+            </Button>
+          </div>
+          <div className={`col-span-2 min-w-0 sm:col-span-1 ${folded}`}>
             <Select
               id="katalog-filter-kategorija"
+              aria-label="Kategorija"
               value={categoryValue}
               onChange={(event) => onCategoryChange(event.target.value)}
               className="min-h-11"
@@ -870,18 +675,41 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
               <option value="bez">Bez kategorije ({formatNumber(overview.uncategorized)})</option>
               {categories.map((category) => (
                 <option key={category.id} value={String(category.id)}>
-                  {category.name} ({formatNumber(category.productCount)}){category.active ? '' : ' — neaktivna'}
+                  {category.name} ({formatNumber(category.productCount)}){category.active ? '' : ', skrivena'}
                 </option>
               ))}
               {unknownCategory !== null ? <option value={String(unknownCategory)}>Kategorija više ne postoji</option> : null}
             </Select>
           </div>
-          <div className="min-w-0">
-            <label htmlFor="katalog-filter-redosled" className="mb-1.5 block text-xs font-semibold text-cream-200/60">
-              Redosled
-            </label>
+          <div className={`min-w-0 ${folded}`}>
+            <Select
+              aria-label="Fotografija"
+              value={query.photo}
+              onChange={(event) => updateQuery({ photo: event.target.value as AdminPhotoFilter })}
+            >
+              <option value="sve">Sa slikom i bez</option>
+              <option value="sa">Sa slikom ({formatNumber(counts.photo.sa)})</option>
+              <option value="bez">Bez slike ({formatNumber(counts.photo.bez)})</option>
+            </Select>
+          </div>
+          <div className={`min-w-0 ${folded}`}>
+            <Select
+              aria-label="Stanje"
+              value={query.stock}
+              onChange={(event) => updateQuery({ stock: event.target.value as AdminProductQuery['stock'] })}
+            >
+              <option value="sve">Svako stanje</option>
+              {STOCK_STATUSES.map((status) => (
+                <option key={status} value={status}>
+                  {STOCK_LABELS[status]}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div className={`col-span-2 min-w-0 sm:col-span-1 ${folded}`}>
             <Select
               id="katalog-filter-redosled"
+              aria-label="Redosled"
               value={query.sort}
               onChange={(event) => onSortChange(event.target.value)}
               className="min-h-11"
@@ -895,7 +723,7 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="mt-2 flex flex-wrap items-center gap-2">
           <div className="-m-0.5 max-w-full overflow-x-auto p-0.5">
             <SegmentedControl
               value={query.status}
@@ -906,37 +734,18 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
               ariaLabel="Status proizvoda"
             />
           </div>
-          <div className="-m-0.5 max-w-full overflow-x-auto p-0.5">
-            <SegmentedControl
-              value={query.photo}
-              onChange={(value) => {
-                if (value !== query.photo) updateQuery({ photo: value })
-              }}
-              options={photoOptions}
-              ariaLabel="Fotografija proizvoda"
-            />
-          </div>
           <button
             type="button"
             aria-pressed={query.featured}
             onClick={() => updateQuery({ featured: !query.featured })}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold ring-1 ring-inset transition-colors ${ADMIN.focus} ${
-              query.featured
-                ? 'bg-honey-400/15 text-honey-100 ring-honey-400/45'
-                : 'bg-forest-950/50 text-cream-200/75 ring-cream-100/10 hover:text-cream-50 hover:ring-cream-100/25'
-            }`}
+            className={`${filterPill(query.featured)} ${folded}`}
           >
             <Star className="h-4 w-4" fill={query.featured ? 'currentColor' : 'none'} aria-hidden="true" />
-            Istaknuti
-            <span className="rounded-full bg-cream-50/10 px-1.5 text-xs tabular-nums">{formatNumber(counts.featured)}</span>
+            Istaknuto {formatNumber(counts.featured)}
           </button>
-          <button
-            type="button"
-            aria-pressed={!!query.offers}
-            onClick={() => updateQuery({ offers: !query.offers })}
-            className={`min-h-11 rounded-xl px-3.5 text-sm font-semibold ring-1 ${ADMIN.focus} ${query.offers ? 'bg-honey-400/15 text-honey-100 ring-honey-400/45' : 'ring-cream-100/15'}`}
-          >
-            Akcije
+          <button type="button" aria-pressed={!!query.offers} onClick={() => updateQuery({ offers: !query.offers })} className={`${filterPill(!!query.offers)} ${folded}`}>
+            <Tag className="h-4 w-4" aria-hidden="true" />
+            Na akciji
           </button>
           {filtersActive || query.offers ? (
             <Button
@@ -950,7 +759,7 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
           ) : null}
         </div>
 
-        <div className="mt-4 flex items-center gap-2">
+        <div className="mt-2 flex items-center gap-1">
           <SelectBox
             checked={allSelected}
             indeterminate={selectedCount > 0 && !allSelected}
@@ -958,10 +767,10 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
             label="Izaberi sve proizvode na ovoj strani"
             disabled={items.length === 0}
           />
-          <p className="min-w-0 flex-1 text-sm text-cream-200/70" aria-live="polite">
+          <p className="min-w-0 flex-1 text-sm text-forest-900/75" aria-live="polite">
             {rangeText}
             {selectedCount > 0 ? (
-              <span className="font-semibold text-leaf-200"> · izabrano {formatNumber(selectedCount)}</span>
+              <span className="font-semibold text-leaf-800">, izabrano {formatNumber(selectedCount)}</span>
             ) : null}
           </p>
           <Button
@@ -988,8 +797,8 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
               transition={reduce ? { duration: 0 } : { duration: 0.25, ease: EASE_OUT_EXPO }}
               className="sticky top-[4.25rem] z-20 mt-3 lg:top-4"
             >
-              <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-forest-800/95 p-2 pl-4 shadow-glow-leaf ring-1 ring-inset ring-leaf-400/30 backdrop-blur">
-                <p className="mr-auto text-sm font-semibold text-cream-50">
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-white p-2 pl-4 shadow-lift ring-1 ring-forest-900/[0.08]">
+                <p className="mr-auto text-sm font-semibold text-forest-900">
                   Izabrano: <span className="tabular-nums">{formatNumber(selectedCount)}</span>
                 </p>
                 <div className="hidden flex-wrap items-center gap-1 sm:flex">
@@ -1031,10 +840,10 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
         {loadError ? (
           <div
             role="alert"
-            className="mt-3 flex flex-col gap-3 rounded-2xl bg-rose-500/10 p-4 ring-1 ring-inset ring-rose-400/30 sm:flex-row sm:items-center"
+            className="mt-3 flex flex-col gap-3 rounded-2xl bg-rose-100 p-4 sm:flex-row sm:items-center"
           >
-            <AlertTriangle className="h-5 w-5 shrink-0 text-rose-300" aria-hidden="true" />
-            <p className="flex-1 text-sm text-rose-100">{loadError}</p>
+            <AlertTriangle className="h-5 w-5 shrink-0 text-rose-700" aria-hidden="true" />
+            <p className="flex-1 text-sm text-rose-700">{loadError}</p>
             <Button
               variant="secondary"
               className="min-h-11"
@@ -1051,23 +860,23 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
           aria-busy={loading || undefined}
         >
           {items.length > 0 ? (
-            <div className="lg:overflow-x-auto">
+            <div className={`lg:overflow-x-auto lg:rounded-[24px] lg:bg-white lg:p-3 lg:ring-1 lg:ring-forest-900/[0.07]`}>
               <table data-testid="admin-products-table" className="block w-full text-left text-sm lg:table lg:min-w-[42rem]">
                 <caption className="sr-only">
-                  Proizvodi u katalogu — {rangeText}
+                  Proizvodi u katalogu, {rangeText}
                 </caption>
                 <thead className="hidden lg:table-header-group">
-                  <tr className="text-xs font-semibold uppercase tracking-wide text-cream-200/50">
+                  <tr className="text-[13px] font-semibold text-forest-900/60">
                     <th scope="col" className="w-14 pb-3 pl-2 font-semibold">
                       <span className="sr-only">Izbor</span>
                     </th>
                     <th scope="col" className="pb-3 pl-1 pr-3 font-semibold">
                       Proizvod
                     </th>
-                    <th scope="col" className="hidden pb-3 pr-3 font-semibold xl:table-cell">
+                    <th scope="col" className="hidden pb-3 pr-3 font-semibold 2xl:table-cell">
                       Šifra
                     </th>
-                    <th scope="col" className="hidden pb-3 pr-3 font-semibold xl:table-cell">
+                    <th scope="col" className="hidden pb-3 pr-3 font-semibold 2xl:table-cell">
                       Kategorija
                     </th>
                     <th scope="col" className="w-44 pb-3 pr-2 font-semibold">
@@ -1088,7 +897,7 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
                     </th>
                   </tr>
                 </thead>
-                <tbody className="block space-y-3 lg:table-row-group lg:space-y-0">{items.map(renderRow)}</tbody>
+                <tbody className="block space-y-2 lg:table-row-group lg:space-y-0">{items.map(renderRow)}</tbody>
               </table>
             </div>
           ) : !loading && !loadError ? (
@@ -1153,9 +962,9 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
                   setBulkDialog(null)
                   action.run()
                 }}
-                className={`flex min-h-12 w-full items-center gap-3 rounded-2xl bg-forest-950/50 px-4 text-left text-sm font-semibold text-cream-50 ring-1 ring-inset ring-cream-100/10 transition-colors hover:bg-cream-100/[0.06] disabled:opacity-50 ${ADMIN.focus}`}
+                className={`flex min-h-12 w-full items-center gap-3 rounded-2xl bg-forest-900/[0.035] px-4 text-left text-sm font-semibold text-forest-900 ring-1 ring-inset ring-forest-900/[0.08] transition-colors hover:bg-forest-900/[0.045] disabled:opacity-50 ${ADMIN.focus}`}
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-cream-100/[0.06] text-cream-100">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-forest-900/[0.045] text-forest-900">
                   {action.icon}
                 </span>
                 {action.menuLabel}
@@ -1258,13 +1067,13 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
                     className="peer sr-only"
                   />
                   <span
-                    className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 ring-1 ring-inset transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-leaf-300 ${
-                      checked ? 'bg-leaf-400/10 ring-leaf-400/50' : 'bg-forest-950/50 ring-cream-100/10 hover:bg-cream-100/[0.05]'
+                    className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 ring-1 ring-inset transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-leaf-600 ${
+                      checked ? 'bg-leaf-100 ring-leaf-400' : 'bg-forest-900/[0.035] ring-forest-900/[0.08] hover:bg-forest-900/[0.045]'
                     }`}
                   >
                     <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${STOCK_DOTS[status]}`} aria-hidden="true" />
-                    <span className="flex-1 text-sm font-semibold text-cream-50">{STOCK_LABELS[status]}</span>
-                    {checked ? <CheckCircle2 className="h-5 w-5 text-leaf-300" aria-hidden="true" /> : null}
+                    <span className="flex-1 text-sm font-semibold text-forest-900">{STOCK_LABELS[status]}</span>
+                    {checked ? <CheckCircle2 className="h-5 w-5 text-leaf-700" aria-hidden="true" /> : null}
                   </span>
                 </label>
               )
@@ -1272,6 +1081,6 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
           </div>
         </fieldset>
       </Modal>
-    </div>
+    </>
   )
 }

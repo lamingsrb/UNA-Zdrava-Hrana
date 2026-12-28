@@ -16,7 +16,6 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { useMounted } from './overlay'
-import { useUiTheme, type UiTheme } from './theme'
 
 export type ToastTone = 'success' | 'error' | 'info' | 'warning'
 
@@ -59,30 +58,20 @@ const TONE_ICON: Record<ToastTone, typeof Info> = {
   warning: AlertTriangle,
 }
 
-const SKIN: Record<UiTheme, { card: string; title: string; description: string; close: string; tone: Record<ToastTone, string>; bar: Record<ToastTone, string> }> = {
-  dark: {
-    card: 'bg-forest-900/95 ring-1 ring-cream-100/15 shadow-[0_18px_60px_-12px_rgb(0_0_0/0.7)] backdrop-blur-xl',
-    title: 'text-cream-50',
-    description: 'text-cream-200/65',
-    close: 'text-cream-200/50 hover:bg-cream-100/10 hover:text-cream-50',
-    tone: { success: 'text-leaf-300', error: 'text-rose-300', info: 'text-sky-300', warning: 'text-honey-300' },
-    bar: { success: 'bg-leaf-400', error: 'bg-rose-400', info: 'bg-sky-400', warning: 'bg-honey-400' },
-  },
-  light: {
-    card: 'bg-white ring-1 ring-ink/10 shadow-lift',
-    title: 'text-ink',
-    description: 'text-ink/65',
-    close: 'text-ink/45 hover:bg-ink/5 hover:text-ink',
-    tone: { success: 'text-leaf-600', error: 'text-rose-600', info: 'text-sky-600', warning: 'text-honey-600' },
-    bar: { success: 'bg-leaf-500', error: 'bg-rose-500', info: 'bg-sky-500', warning: 'bg-honey-500' },
-  },
+const SKIN: { card: string; title: string; description: string; close: string; tone: Record<ToastTone, string>; bar: Record<ToastTone, string> } = {
+  card: 'bg-white ring-1 ring-forest-900/10 shadow-lift',
+  title: 'text-forest-900',
+  description: 'text-forest-900/65',
+  close: 'text-forest-900/45 hover:bg-forest-900/[0.05] hover:text-forest-900',
+  tone: { success: 'text-leaf-600', error: 'text-rose-600', info: 'text-sky-600', warning: 'text-honey-600' },
+  bar: { success: 'bg-leaf-500', error: 'bg-rose-500', info: 'bg-sky-500', warning: 'bg-honey-500' },
 }
 
-function ToastCard({ item, theme, onDismiss }: { item: ToastItem; theme: UiTheme; onDismiss: (id: number) => void }) {
+function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: (id: number) => void }) {
   const [paused, setPaused] = useState(false)
   const remaining = useRef(item.duration)
   const reduce = useReducedMotion()
-  const skin = SKIN[theme]
+  const skin = SKIN
   const Icon = TONE_ICON[item.tone]
 
   useEffect(() => {
@@ -121,7 +110,7 @@ function ToastCard({ item, theme, onDismiss }: { item: ToastItem; theme: UiTheme
         type="button"
         onClick={() => onDismiss(item.id)}
         aria-label="Zatvori obaveštenje"
-        className={`absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-300 ${skin.close}`}
+        className={`absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-600 ${skin.close}`}
       >
         <X className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -130,7 +119,6 @@ function ToastCard({ item, theme, onDismiss }: { item: ToastItem; theme: UiTheme
 }
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const theme = useUiTheme()
   const mounted = useMounted()
   const [items, setItems] = useState<ToastItem[]>([])
   const sequence = useRef(0)
@@ -178,7 +166,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <ul className="flex w-full max-w-sm flex-col gap-2">
                 <AnimatePresence initial={false}>
                   {items.map((item) => (
-                    <ToastCard key={item.id} item={item} theme={theme} onDismiss={dismiss} />
+                    <ToastCard key={item.id} item={item} onDismiss={dismiss} />
                   ))}
                 </AnimatePresence>
               </ul>
@@ -193,7 +181,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 function warnMissingProvider(): number {
   if (process.env.NODE_ENV !== 'production') {
     // eslint-disable-next-line no-console
-    console.warn('useToast(): nedostaje <UiProvider> iznad komponente — obaveštenje nije prikazano.')
+    console.warn('useToast(): nedostaje <UiProvider> iznad komponente, obaveštenje nije prikazano.')
   }
   return 0
 }

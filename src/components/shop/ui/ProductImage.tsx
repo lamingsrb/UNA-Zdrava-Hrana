@@ -1,20 +1,28 @@
 'use client'
 
-// Slika artikla iz /api/prodavnica/slika/{id}; bez slike (ili ako ne učita) — topli placeholder
-// u boji kategorije sa ikonicom i inicijalima (Fraunces), da katalog bez fotografija ipak izgleda sređeno.
+// Slika artikla iz /api/prodavnica/slika/{id}; bez slike (ili ako ne učita) — crtež pakovanja na
+// pastelnoj podlozi kategorije, da katalog bez fotografija izgleda kao prodavnica, a ne kao spisak.
 import { useState } from 'react'
-import type { CategoryTone } from '@/lib/shop/types'
+import type { CategoryTone, Unit } from '@/lib/shop/types'
 import { productImageUrl } from '@/lib/shop/urls'
-import { CategoryIcon } from './CategoryIcon'
+import { ProductArt } from './ProductArt'
 import { toneClasses } from './tones'
 
-function initials(name: string): string {
-  const words = name
-    .replace(/[^0-9A-Za-zčćžšđČĆŽŠĐ\s]/g, ' ')
-    .split(/\s+/)
-    .filter((w) => w.length > 1 && !/^\d+$/.test(w))
-  const letters = words.slice(0, 2).map((w) => w.charAt(0).toUpperCase())
-  return letters.join('') || name.charAt(0).toUpperCase()
+export interface ProductImageProps {
+  imageId: string | null | undefined
+  name: string
+  tone?: CategoryTone | null
+  icon?: string | null
+  unit?: Unit | null
+  brand?: string | null
+  /** t = 360px sličica, m = 800px */
+  variant?: 't' | 'm'
+  /** klase okvira (određuje veličinu, npr. "aspect-square w-full rounded-2xl") */
+  className?: string
+  imgClassName?: string
+  eager?: boolean
+  /** sličica (lista, korpa) — crtež bez slova na etiketi */
+  compact?: boolean
 }
 
 export function ProductImage({
@@ -22,31 +30,19 @@ export function ProductImage({
   name,
   tone,
   icon,
+  unit,
+  brand,
   variant = 'm',
   className = '',
   imgClassName = 'object-cover',
   eager = false,
   compact = false,
-}: {
-  imageId: string | null | undefined
-  name: string
-  tone?: CategoryTone | null
-  icon?: string | null
-  /** t = 360px sličica, m = 800px */
-  variant?: 't' | 'm'
-  /** klase okvira (određuje veličinu, npr. "aspect-square w-full rounded-2xl") */
-  className?: string
-  imgClassName?: string
-  eager?: boolean
-  /** mali placeholder (lista, korpa) — samo ikonica, bez inicijala */
-  compact?: boolean
-}) {
+}: ProductImageProps) {
   const [failed, setFailed] = useState(false)
-  const t = toneClasses(tone)
 
   if (imageId && !failed) {
     return (
-      <div className={`relative overflow-hidden bg-cream-100 ${className}`}>
+      <div className={`relative overflow-hidden bg-white ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={productImageUrl(imageId, variant)}
@@ -61,22 +57,16 @@ export function ProductImage({
   }
 
   return (
-    <div
-      className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-br ${t.gradient} ${className}`}
-      role="img"
-      aria-label={name}
-    >
-      <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/50 blur-2xl" />
-      {compact ? (
-        <CategoryIcon icon={icon} className={`h-1/2 max-h-8 w-1/2 max-w-8 ${t.icon}`} strokeWidth={1.6} />
-      ) : (
-        <div className="relative flex flex-col items-center gap-2 px-3 text-center">
-          <CategoryIcon icon={icon} className={`h-9 w-9 ${t.icon} opacity-80`} strokeWidth={1.4} />
-          <span className={`font-display text-2xl font-semibold tracking-tight ${t.text} opacity-70`}>
-            {initials(name)}
-          </span>
-        </div>
-      )}
+    <div className={`relative flex items-center justify-center overflow-hidden ${toneClasses(tone).tile} ${className}`} role="img" aria-label={name}>
+      <ProductArt
+        name={name}
+        unit={unit}
+        brand={brand}
+        tone={tone}
+        icon={icon}
+        plain={compact}
+        className={compact ? 'h-[92%] w-[92%]' : 'h-[88%] w-[88%] transition-transform duration-500 group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100'}
+      />
     </div>
   )
 }

@@ -95,7 +95,7 @@ export function PasswordForm({ email }: { email: string }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-2xl border border-cream-200 bg-white px-4 text-left font-sans text-sm font-semibold text-forest-900 transition hover:border-leaf-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-leaf-500/30"
+        className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-2xl bg-leaf-50 px-4 text-left font-sans text-[15px] font-bold text-forest-900 transition-colors hover:bg-leaf-100"
       >
         <span className="flex items-center gap-2.5">
           <KeyRound className="h-4 w-4 text-leaf-700" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function PasswordForm({ email }: { email: string }) {
             transition={{ duration: reduceMotion ? 0.01 : 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <form noValidate onSubmit={onSubmit} aria-busy={busy} aria-label="Promena lozinke" className="space-y-5 pt-5">
+            <form noValidate onSubmit={onSubmit} aria-busy={busy} aria-label="Promena lozinke" className="space-y-2.5 pt-3">
               <PasswordField
                 id="account-pw-current"
                 name="currentPassword"

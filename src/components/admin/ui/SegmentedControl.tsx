@@ -3,8 +3,7 @@
 // Izbor jedne od nekoliko opcija (filteri, kartice). Animirani "klizač" ispod izabrane opcije.
 // Tastatura: strelice levo/desno (i Home/End) menjaju izbor, kao radio grupa.
 import { motion, useReducedMotion } from 'framer-motion'
-import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
-import { useUiTheme, type UiTheme } from './theme'
+import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
 
 export interface SegmentOption<V extends string> {
   value: V
@@ -12,6 +11,8 @@ export interface SegmentOption<V extends string> {
   /** broj stavki (prikazuje se kao značka) */
   count?: number | null
   icon?: ReactNode
+  /** crvena tačka: u tom delu nešto nije ispravno */
+  alert?: boolean
 }
 
 export interface SegmentedControlProps<V extends string> {
@@ -20,28 +21,19 @@ export interface SegmentedControlProps<V extends string> {
   options: SegmentOption<V>[]
   ariaLabel: string
   size?: 'sm' | 'md'
+  /** kartice strane: na telefonu cela širina, a što ne stane prevlači se prstom od ivice do ivice */
+  wide?: boolean
   className?: string
-  theme?: UiTheme
 }
 
-const SKIN: Record<UiTheme, { track: string; idle: string; active: string; pill: string; count: string; countActive: string }> = {
-  dark: {
-    track: 'bg-forest-950/60 ring-cream-100/10',
-    idle: 'text-cream-200/70 hover:text-cream-50',
-    active: 'text-forest-950',
-    pill: 'bg-leaf-400 shadow-glow-leaf',
-    count: 'bg-cream-100/10 text-cream-200/80',
-    countActive: 'bg-forest-950/15 text-forest-950',
-  },
-  light: {
-    track: 'bg-white ring-ink/10 shadow-soft',
-    idle: 'text-ink/60 hover:text-ink',
-    active: 'text-cream-50',
-    pill: 'bg-forest-800',
-    count: 'bg-ink/[0.07] text-ink/70',
-    countActive: 'bg-cream-50/20 text-cream-50',
-  },
-}
+const SKIN = {
+  track: 'bg-forest-900/[0.045]',
+  idle: 'text-forest-900/65 hover:text-forest-900',
+  active: 'text-forest-900',
+  pill: 'bg-white shadow-soft',
+  count: 'bg-forest-900/[0.07] text-forest-900/70',
+  countActive: 'bg-leaf-100 text-leaf-800',
+} as const
 
 export function SegmentedControl<V extends string>({
   value,
@@ -49,18 +41,26 @@ export function SegmentedControl<V extends string>({
   options,
   ariaLabel,
   size = 'md',
+  wide = false,
   className = '',
-  theme,
 }: SegmentedControlProps<V>) {
-  const ctxTheme = useUiTheme()
-  const skin = SKIN[theme || ctxTheme]
+  const skin = SKIN
   const layoutId = useId()
   const reduce = useReducedMotion()
   const refs = useRef<(HTMLButtonElement | null)[]>([])
-  const activeIndex = Math.max(
-    0,
-    options.findIndex((option) => option.value === value),
-  )
+  const scroller = useRef<HTMLDivElement>(null)
+  // -1: trenutni deo nema svoju karticu (otvara se dugmetom u zaglavlju)
+  const activeIndex = options.findIndex((option) => option.value === value)
+
+  // brojevi stižu posle prvog prikaza i menjaju širinu kartica
+  const widths = options.map((option) => option.count).join()
+  // izabrana kartica je uvek u kadru
+  useEffect(() => {
+    const box = scroller.current
+    const node = refs.current[activeIndex]
+    if (!box || !node || box.scrollWidth <= box.clientWidth) return
+    box.scrollTo({ left: node.offsetLeft - (box.clientWidth - node.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' })
+  }, [activeIndex, reduce, widths])
 
   const move = (index: number) => {
     const count = options.length
@@ -87,13 +87,18 @@ export function SegmentedControl<V extends string>({
     }
   }
 
-  const pad = size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-2 text-sm'
+  // pet kartica staje na širinu telefona samo sa užim razmakom
+  const pad =
+    size === 'sm' ? 'min-h-[32px] px-3 text-[13px]' : wide ? `min-h-[42px] text-sm sm:px-3.5 ${options.length > 4 ? 'px-2' : 'px-3'}` : 'min-h-[40px] px-3.5 text-sm'
 
-  return (
+  const track = (
     <div
+      ref={wide ? undefined : scroller}
       role="radiogroup"
       aria-label={ariaLabel}
-      className={`inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl p-1 ring-1 ring-inset [scrollbar-width:none] ${skin.track} ${className}`}
+      className={`relative inline-flex items-center rounded-2xl p-1 ${wide && options.length > 4 ? 'gap-0.5 sm:gap-1' : 'gap-1'} ${skin.track} ${
+        wide ? 'min-w-full sm:min-w-0' : `max-w-full overflow-x-auto [scrollbar-width:none] ${className}`
+      }`}
     >
       {options.map((option, index) => {
         const active = index === activeIndex
@@ -106,10 +111,10 @@ export function SegmentedControl<V extends string>({
             type="button"
             role="radio"
             aria-checked={active}
-            tabIndex={active ? 0 : -1}
+            tabIndex={active || (activeIndex < 0 && index === 0) ? 0 : -1}
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className={`relative inline-flex shrink-0 select-none items-center rounded-xl font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-leaf-300 ${pad} ${
+            className={`relative inline-flex shrink-0 select-none items-center justify-center rounded-xl font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-leaf-600 ${pad} ${wide ? 'grow sm:grow-0' : ''} ${
               active ? skin.active : skin.idle
             }`}
           >
@@ -133,10 +138,17 @@ export function SegmentedControl<V extends string>({
                   {option.count}
                 </span>
               ) : null}
+              {option.alert ? <span className="h-2 w-2 rounded-full bg-rose-600" aria-label="Proverite ovaj deo" /> : null}
             </span>
           </button>
         )
       })}
+    </div>
+  )
+  if (!wide) return track
+  return (
+    <div ref={scroller} className={`relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 ${className}`}>
+      {track}
     </div>
   )
 }

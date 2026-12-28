@@ -1,11 +1,12 @@
-// Kontrolna tabla — moj nalog: ime, korisničko ime, uloga, promena lozinke i odjava.
+// Kontrolna tabla, moj nalog: ko je prijavljen, obaveštenja na telefon, promena lozinke i odjava.
 import type { Metadata } from 'next'
-import { KeyRound, ShieldCheck } from 'lucide-react'
-import { ROLE_LABELS } from '@/components/admin/ops/labels'
+import { ROLE_LABELS, initials } from '@/components/admin/ops/labels'
 import { OpsUnavailable } from '@/components/admin/ops/OpsUnavailable'
-import { ADMIN, AdminPageHeader, Panel } from '@/components/admin/ui'
+import { ADMIN, AdminPageHeader } from '@/components/admin/ui'
 import { LogoutButton } from '@/components/staff/LogoutButton'
 import { PasswordChangeForm } from '@/components/staff/PasswordChangeForm'
+import { PhoneFold } from '@/components/staff/PhoneFold'
+import { PushPanel } from '@/components/staff/PushPanel'
 import { gateAdminPage } from '@/lib/shop/admin/ops-admin'
 
 export const dynamic = 'force-dynamic'
@@ -22,42 +23,28 @@ export default async function AdminAccountPage() {
 
   return (
     <>
-      <AdminPageHeader eyebrow="Nalog" title="Moj nalog" description="Vaši podaci za prijavu na Kontrolnu tablu i Pult." />
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
-        <Panel title="Profil">
-          <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-leaf-400/15 text-leaf-200 ring-1 ring-inset ring-leaf-400/30">
-              <ShieldCheck className="h-7 w-7" aria-hidden="true" />
+      <AdminPageHeader title="Moj nalog" />
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+        <div className="space-y-4">
+          <section className={`${ADMIN.card} flex items-center gap-4 p-5 sm:p-6`}>
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-leaf-100 text-lg font-extrabold text-leaf-800" aria-hidden="true">
+              {initials(staff.displayName)}
             </span>
-            <div className="min-w-0">
-              <p className={`${ADMIN.title} truncate text-2xl font-semibold`}>{staff.displayName}</p>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xl font-extrabold tracking-tight text-forest-900">{staff.displayName}</p>
               <p className={`text-sm ${ADMIN.muted}`}>
-                {staff.username} · {ROLE_LABELS[staff.role]}
+                {staff.username}, {ROLE_LABELS[staff.role].toLowerCase()}
               </p>
             </div>
-          </div>
-          <div className={`mt-6 border-t pt-5 ${ADMIN.divider}`}>
-            <LogoutButton
-              redirectTo="/admin/prijava"
-              className={`min-h-[44px] rounded-xl px-4 text-sm font-semibold text-rose-200 ring-1 ring-inset ring-rose-400/30 hover:bg-rose-400/10 ${ADMIN.focus}`}
-            >
+            <LogoutButton redirectTo="/admin/prijava" className={`min-h-[44px] shrink-0 rounded-full px-4 text-[15px] font-bold text-rose-700 hover:bg-rose-100 ${ADMIN.focus}`}>
               Odjavi se
             </LogoutButton>
-          </div>
-        </Panel>
-        <Panel
-          title={
-            <span className="inline-flex items-center gap-2">
-              <KeyRound className="h-4 w-4" aria-hidden="true" />
-              Promena lozinke
-            </span>
-          }
-        >
-          <PasswordChangeForm
-            theme="dark"
-            intro="Nova lozinka mora da ima najmanje 8 znakova. Posle promene ostali uređaji se odjavljuju."
-          />
-        </Panel>
+          </section>
+          <PushPanel area="/admin" className={`${ADMIN.card} p-5 sm:p-6`} />
+        </div>
+        <PhoneFold title="Promena lozinke" className={ADMIN.card}>
+          <PasswordChangeForm intro="Najmanje 8 znakova. Ostali uređaji se posle promene odjavljuju." />
+        </PhoneFold>
       </div>
     </>
   )

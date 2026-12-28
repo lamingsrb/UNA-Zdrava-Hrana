@@ -1,32 +1,24 @@
 'use client'
 
-// Kontrolna tabla — podešavanja prodavnice (jedan red u bazi). Grupe: Prodavnica, Dostava i preuzimanje,
-// Podaci prodavca i Uslovi kupovine (samo prikaz). Čuva se PUT /api/admin/podesavanja uz expectedUpdatedAt;
-// 409 { reason: 'stale' } znači da je neko drugi u međuvremenu sačuvao — nudi se učitavanje najnovijih
+// Kontrolna tabla, podešavanja prodavnice (jedan red u bazi). Grupe: Prodavnica, Dostava i preuzimanje,
+// Podaci prodavca. Čuva se PUT /api/admin/podesavanja uz expectedUpdatedAt;
+// 409 { reason: 'stale' } znači da je neko drugi u međuvremenu sačuvao, pa se nudi učitavanje najnovijih
 // vrednosti ili zadržavanje svojih izmena. Lepljiva traka na dnu pokazuje nesačuvane izmene.
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import {
-  AlertTriangle,
-  Briefcase,
-  CheckCircle,
-  FileText,
-  Power,
-  RotateCcw,
-  Save,
-  ShoppingBag,
-  Truck,
-} from 'lucide-react'
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { AlertTriangle, CheckCircle } from 'lucide-react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import {
   ADMIN,
   AdminPageHeader,
   Button,
   Field,
   Panel,
+  SegmentedControl,
   TextArea,
   TextInput,
   Toggle,
   useLeaveGuard,
+  usePhoneParts,
   useToast,
 } from '@/components/admin/ui'
 import { apiGet, apiPut, errorMessage, fieldErrors, isShopApiError } from '@/lib/shop/api-client'
@@ -95,7 +87,18 @@ const MAX_LEN = {
 const MAX_DELIVERY_FEE = 100000
 const MAX_AMOUNT = 10000000
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const AMOUNT_HINT = 'Upišite iznos u dinarima — samo cifre, decimale posle zareza.'
+const AMOUNT_HINT = 'Upišite iznos u dinarima, decimale posle zareza.'
+
+/** Kartice na telefonu; na širokom ekranu se vidi sve odjednom. */
+type Part = 'prodavnica' | 'dostava' | 'rokovi' | 'prodavac'
+
+const TERMS = ['courierName', 'deliveryTimeText', 'minOrder', 'orderCutoffText']
+
+function partOf(key: string): Part {
+  if (key.indexOf('seller') === 0) return 'prodavac'
+  if (key === 'storeOpen' || key === 'closedMessage' || key === 'announcement') return 'prodavnica'
+  return TERMS.indexOf(key) >= 0 ? 'rokovi' : 'dostava'
+}
 
 /** Redosled polja na strani: prvo neispravno polje dobija fokus. */
 const FIELD_ORDER: Array<[string, string]> = [
@@ -358,6 +361,7 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
   const [stale, setStale] = useState(false)
   const [reloading, setReloading] = useState(false)
   const [now, setNow] = useState(() => Date.now())
+  const { part, open, inPart } = usePhoneParts<Part>('prodavnica')
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60000)
@@ -390,11 +394,13 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
   const focusFirstError = (found: FormErrors) => {
     for (const [key, id] of FIELD_ORDER) {
       if (!found[key]) continue
-      const element = document.getElementById(id)
-      if (element) {
+      open(partOf(key))
+      window.setTimeout(() => {
+        const element = document.getElementById(id)
+        if (!element) return
         element.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
         element.focus({ preventScroll: true })
-      }
+      }, 40)
       return
     }
   }
@@ -486,7 +492,7 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
       setBaseline(latest)
       setStale(false)
       setNow(Date.now())
-      toast.info('Vaše izmene su zadržane', 'Sačuvajte ponovo — menjaju se samo polja koja ste vi izmenili.')
+      toast.info('Vaše izmene su zadržane', 'Sačuvajte ponovo. Menjaju se samo polja koja ste vi izmenili.')
     }
     setReloading(false)
   }
@@ -507,16 +513,26 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
   return (
     <>
       <AdminPageHeader
-        eyebrow="Prodavnica"
         title="Podešavanja"
-        description="Otvaranje prodavnice, dostava i preuzimanje, podaci prodavca."
+        description="Ovo važi za kupce čim sačuvate."
       />
 
-      <form data-testid="admin-settings-form" onSubmit={save} noValidate className="max-w-3xl space-y-5">
-        <Panel
-          title={<SectionTitle icon={<ShoppingBag className="h-4 w-4" aria-hidden="true" />}>Prodavnica</SectionTitle>}
-          description="Da li kupci trenutno mogu da poručuju i koje poruke vide."
-        >
+      <form data-testid="admin-settings-form" onSubmit={save} noValidate className="flex max-w-3xl flex-col gap-4 sm:gap-5">
+        <SegmentedControl<Part>
+          value={part}
+          onChange={open}
+          ariaLabel="Deo podešavanja"
+          wide
+          className="lg:hidden"
+          options={[
+            { value: 'prodavnica' as Part, label: 'Prodavnica' },
+            { value: 'dostava' as Part, label: 'Dostava' },
+            { value: 'rokovi' as Part, label: 'Rokovi' },
+            { value: 'prodavac' as Part, label: 'Prodavac' },
+          ].map((option) => ({ ...option, alert: Object.keys(errors).some((key) => Boolean(errors[key]) && partOf(key) === option.value) }))}
+        />
+
+        <Panel title="Prodavnica" className={inPart('prodavnica')}>
           <StoreSwitch
             open={form.storeOpen}
             reduce={Boolean(reduce)}
@@ -526,7 +542,7 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
             <Field
               label="Poruka kada je prodavnica zatvorena"
               htmlFor="settings-closed-message"
-              hint="Kupci je vide u prodavnici dok je zatvorena. Prazno = podrazumevana poruka."
+              hint="Ako ostane prazno, kupci vide uobičajenu poruku."
               error={errors.closedMessage || null}
               aside={<CharCount value={form.closedMessage} max={MAX_LEN.closedMessage} />}
             >
@@ -540,9 +556,9 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
               />
             </Field>
             <Field
-              label="Obaveštenje"
+              label="Obaveštenje na vrhu prodavnice"
               htmlFor="settings-announcement"
-              hint="Kratka poruka koju kupci vide u prodavnici. Prazno = bez obaveštenja."
+              hint="Na primer praznično radno vreme. Ako ostane prazno, traka se ne prikazuje."
               error={errors.announcement || null}
               aside={<CharCount value={form.announcement} max={MAX_LEN.announcement} />}
             >
@@ -558,43 +574,39 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
           </div>
         </Panel>
 
-        <Panel
-          title={<SectionTitle icon={<Truck className="h-4 w-4" aria-hidden="true" />}>Dostava i preuzimanje</SectionTitle>}
-          description="Načini isporuke, cena dostave i rokovi."
-        >
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-cream-100/[0.03] p-3.5 ring-1 ring-cream-100/10">
+        <Panel title="Dostava i preuzimanje" className={part === 'dostava' || part === 'rokovi' ? '' : 'max-lg:hidden'}>
+          <div className={`grid gap-3 sm:grid-cols-2 ${inPart('dostava')}`}>
+            <div className="rounded-2xl bg-forest-900/[0.035] p-4">
               <Toggle
                 id="settings-courier-enabled"
                 checked={form.courierEnabled}
                 onChange={(next) => update('courierEnabled', next)}
                 label="Dostava kurirom"
-                description="Kupci mogu da izaberu slanje na adresu."
               />
             </div>
-            <div className="rounded-2xl bg-cream-100/[0.03] p-3.5 ring-1 ring-cream-100/10">
+            <div className="rounded-2xl bg-forest-900/[0.035] p-4">
               <Toggle
                 id="settings-pickup-enabled"
                 checked={form.pickupEnabled}
                 onChange={(next) => update('pickupEnabled', next)}
                 label="Lično preuzimanje"
-                description="Kupci sami preuzimaju porudžbinu, bez troška dostave."
               />
             </div>
           </div>
           {errors.courierEnabled ? (
-            <p role="alert" className={`mt-2 flex items-start gap-1.5 ${ADMIN.error}`}>
+            <p role="alert" className={`mt-2 flex items-start gap-1.5 ${ADMIN.error} ${inPart('dostava')}`}>
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               {errors.courierEnabled}
             </p>
           ) : null}
 
-          <div className="mt-6 space-y-4">
+          <div className={`flex flex-col gap-4 lg:mt-6 ${part === 'rokovi' ? '' : 'mt-5'}`}>
             <Field
               label="Kurirska služba"
               htmlFor="settings-courier-name"
+              className={inPart('rokovi')}
               required
-              hint="Naziv koji kupci vide uz cenu dostave."
+              hint="Ovako piše kupcima."
               error={errors.courierName || null}
             >
               <TextInput
@@ -607,7 +619,7 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
               />
             </Field>
 
-            <fieldset>
+            <fieldset className={inPart('dostava')}>
               <legend className={ADMIN.label}>Cena dostave</legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 <ChoiceCard
@@ -615,26 +627,26 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
                   checked={form.feeMode === 'tariff'}
                   onSelect={() => update('feeMode', 'tariff')}
                   title="Po cenovniku kurira"
-                  description="Kupac plaća dostavu kuriru pri preuzimanju paketa."
+                  description="Kupac je plaća kuriru kad preuzme paket."
                 />
                 <ChoiceCard
                   name="settings-fee-mode"
                   checked={form.feeMode === 'fixed'}
                   onSelect={() => update('feeMode', 'fixed')}
-                  title="Fiksna cena"
-                  description="Cena dostave se dodaje na iznos porudžbine."
+                  title="Uvek ista cena"
+                  description="Dodaje se na iznos porudžbine."
                 />
               </div>
             </fieldset>
 
             <AnimatePresence initial={false}>
               {form.feeMode === 'fixed' ? (
-                <motion.div key="fee" {...reveal} className="overflow-hidden">
+                <motion.div key="fee" {...reveal} className={`overflow-hidden ${inPart('dostava')}`}>
                   <Field
                     label="Iznos dostave"
                     htmlFor="settings-delivery-fee"
                     required
-                    hint="0 = dostava je besplatna."
+                    hint="Nula znači da je dostava besplatna."
                     error={errors.deliveryFee || null}
                   >
                     <AmountInput
@@ -648,13 +660,13 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
               ) : null}
             </AnimatePresence>
 
-            <div className="rounded-2xl bg-cream-100/[0.03] p-3.5 ring-1 ring-cream-100/10">
+            <div className={`rounded-2xl bg-forest-900/[0.035] p-4 ${inPart('dostava')}`}>
               <Toggle
                 id="settings-free-delivery"
                 checked={form.freeDeliveryEnabled}
                 onChange={(next) => update('freeDeliveryEnabled', next)}
                 label="Besplatna dostava od iznosa"
-                description="Za porudžbine od tog iznosa kupac ne plaća dostavu."
+                description="Od tog iznosa naviše kupac ne plaća dostavu."
               />
               <AnimatePresence initial={false}>
                 {form.freeDeliveryEnabled ? (
@@ -679,11 +691,11 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
               </AnimatePresence>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={`grid gap-4 sm:grid-cols-2 ${inPart('rokovi')}`}>
               <Field
                 label="Rok isporuke"
                 htmlFor="settings-delivery-time"
-                hint="Npr. „2–3 radna dana“. Prikazuje se kupcu uz dostavu kurirom; prazno = rok se ne prikazuje."
+                hint="Na primer „2 do 3 radna dana”. Ako ostane prazno, kupac ne vidi rok."
                 error={errors.deliveryTimeText || null}
               >
                 <TextInput
@@ -699,7 +711,7 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
                 label="Najmanja porudžbina"
                 htmlFor="settings-min-order"
                 required
-                hint="0 = bez minimuma."
+                hint="Nula znači bez najmanjeg iznosa."
                 error={errors.minOrder || null}
               >
                 <AmountInput
@@ -712,9 +724,10 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
             </div>
 
             <Field
-              label="Rok za porudžbine"
+              label="Do kada se poručuje za isti dan"
               htmlFor="settings-order-cutoff"
-              hint="Prikazuje se kupcu uz informacije o dostavi i pri poručivanju. Nije obavezno."
+              className={inPart('rokovi')}
+              hint="Na primer „Porudžbine do 12 časova šaljemo istog dana”. Nije obavezno."
               error={errors.orderCutoffText || null}
               aside={<CharCount value={form.orderCutoffText} max={MAX_LEN.orderCutoffText} />}
             >
@@ -729,14 +742,12 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
             </Field>
           </div>
 
-          <div className="mt-6 rounded-2xl bg-forest-950/60 p-4 ring-1 ring-leaf-300/15" aria-live="polite">
-            <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${ADMIN.subtle}`}>
-              Pravila za kupce, ukratko
-            </p>
+          <div className={`mt-5 rounded-2xl bg-leaf-50 p-4 sm:mt-6 ${inPart('dostava')}`} aria-live="polite">
+            <p className="text-sm font-extrabold text-forest-900">Kupci će videti</p>
             <ul className="mt-2 space-y-1.5">
               {summary.map((line) => (
-                <li key={line} className="flex gap-2.5 text-sm leading-relaxed text-cream-100">
-                  <span aria-hidden="true" className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-leaf-300" />
+                <li key={line} className="flex gap-2.5 text-sm leading-relaxed text-forest-900">
+                  <span aria-hidden="true" className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-leaf-600" />
                   <span>{line}</span>
                 </li>
               ))}
@@ -745,8 +756,9 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
         </Panel>
 
         <Panel
-          title={<SectionTitle icon={<Briefcase className="h-4 w-4" aria-hidden="true" />}>Podaci prodavca</SectionTitle>}
-          description="Naziv i zakonski podaci prodavca. Polja nisu obavezna; PIB i matični broj moraju imati tačan broj cifara."
+          title="Podaci prodavca"
+          description="Zakon traži da ih kupac vidi pre poručivanja: naziv, adresa, PIB, matični broj i kontakt."
+          className={inPart('prodavac')}
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <Field
@@ -764,30 +776,32 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
                 onChange={(event) => update('sellerName', event.target.value)}
               />
             </Field>
-            <Field label="PIB" htmlFor="settings-seller-pib" hint="9 cifara." error={errors.sellerPib || null}>
-              <TextInput
-                id="settings-seller-pib"
-                value={form.sellerPib}
-                maxLength={20}
-                inputMode="numeric"
-                autoComplete="off"
-                className="font-mono tabular-nums"
-                invalid={Boolean(errors.sellerPib)}
-                onChange={(event) => update('sellerPib', event.target.value)}
-              />
-            </Field>
-            <Field label="Matični broj" htmlFor="settings-seller-mb" hint="8 cifara." error={errors.sellerMb || null}>
-              <TextInput
-                id="settings-seller-mb"
-                value={form.sellerMb}
-                maxLength={20}
-                inputMode="numeric"
-                autoComplete="off"
-                className="font-mono tabular-nums"
-                invalid={Boolean(errors.sellerMb)}
-                onChange={(event) => update('sellerMb', event.target.value)}
-              />
-            </Field>
+            <div className="grid grid-cols-2 gap-3 sm:contents">
+              <Field label="PIB" htmlFor="settings-seller-pib" hint="9 cifara." error={errors.sellerPib || null}>
+                <TextInput
+                  id="settings-seller-pib"
+                  value={form.sellerPib}
+                  maxLength={20}
+                  inputMode="numeric"
+                  autoComplete="off"
+                  className="font-mono tabular-nums"
+                  invalid={Boolean(errors.sellerPib)}
+                  onChange={(event) => update('sellerPib', event.target.value)}
+                />
+              </Field>
+              <Field label="Matični broj" htmlFor="settings-seller-mb" hint="8 cifara." error={errors.sellerMb || null}>
+                <TextInput
+                  id="settings-seller-mb"
+                  value={form.sellerMb}
+                  maxLength={20}
+                  inputMode="numeric"
+                  autoComplete="off"
+                  className="font-mono tabular-nums"
+                  invalid={Boolean(errors.sellerMb)}
+                  onChange={(event) => update('sellerMb', event.target.value)}
+                />
+              </Field>
+            </div>
             <Field
               label="Adresa"
               htmlFor="settings-seller-address"
@@ -830,32 +844,9 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
           </div>
         </Panel>
 
-        <Panel
-          title={<SectionTitle icon={<FileText className="h-4 w-4" aria-hidden="true" />}>Uslovi kupovine</SectionTitle>}
-          description="Verzija uslova koju kupac prihvata uz porudžbinu."
-        >
-          <dl className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <dt className={`text-xs ${ADMIN.subtle}`}>Važeća verzija</dt>
-              <dd className="mt-1.5">
-                <span className="inline-flex rounded-lg bg-cream-100/[0.06] px-2.5 py-1 font-mono text-sm text-cream-50 ring-1 ring-cream-100/10">
-                  {baseline.termsVersion}
-                </span>
-              </dd>
-            </div>
-            <div>
-              <dt className={`text-xs ${ADMIN.subtle}`}>Poslednja izmena podešavanja</dt>
-              <dd className="mt-1.5 text-sm text-cream-100" suppressHydrationWarning>
-                {baseline.updatedAt
-                  ? `${formatDateTime(baseline.updatedAt)}${baseline.updatedByName ? ` · ${baseline.updatedByName}` : ''}`
-                  : '—'}
-              </dd>
-            </div>
-          </dl>
-          <p className={`mt-4 ${ADMIN.hint}`}>
-            Verzija se upisuje uz svaku novu porudžbinu i ne menja se iz Kontrolne table.
-          </p>
-        </Panel>
+        <p className={`px-1 ${ADMIN.hint} ${inPart('prodavac')}`}>
+          Uslovi kupovine: verzija {baseline.termsVersion}. Upisuje se uz svaku porudžbinu.
+        </p>
 
         <div className="sticky bottom-[calc(5.25rem_+_env(safe-area-inset-bottom))] z-20 lg:bottom-4">
           <AnimatePresence initial={false}>
@@ -867,10 +858,10 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
                 exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
                 transition={{ duration: reduce ? 0 : 0.22, ease: EASE_OUT }}
                 role="alert"
-                className="mb-2 rounded-2xl bg-forest-950/95 p-4 ring-1 ring-honey-300/40 backdrop-blur-md"
+                className="mb-2 rounded-[20px] bg-honey-50 p-4 shadow-[0_12px_32px_-16px_rgba(20,46,31,0.45)]"
               >
-                <p className="flex items-start gap-2 text-sm font-semibold text-honey-100">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-honey-300" aria-hidden="true" />
+                <p className="flex items-start gap-2 text-sm font-semibold text-honey-900">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-honey-800" aria-hidden="true" />
                   Neko je u međuvremenu sačuvao druga podešavanja.
                 </p>
                 <p className={`mt-1 text-sm ${ADMIN.muted}`}>
@@ -890,29 +881,22 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
           </AnimatePresence>
 
           <div
-            className={`flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.75)] ring-1 backdrop-blur-md transition-colors duration-200 sm:flex-nowrap ${
-              dirty ? 'bg-forest-950/95 ring-honey-300/40' : 'bg-forest-950/90 ring-cream-100/10'
-            }`}
+            className="flex items-center gap-3 rounded-[20px] bg-white px-4 py-3 shadow-[0_12px_32px_-16px_rgba(20,46,31,0.45)]"
           >
             <div className="min-w-0 flex-1" aria-live="polite">
               {dirty ? (
-                <p className="flex items-center gap-2 text-sm font-semibold text-honey-100">
-                  <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
-                    {reduce ? null : (
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-honey-300/60" />
-                    )}
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-honey-300" />
-                  </span>
-                  Nesačuvano: {changed.length} {plural(changed.length, 'izmena', 'izmene', 'izmena')}
+                <p className="flex items-center gap-2 text-sm font-bold text-forest-900">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-honey-400" />
+                  {changed.length} {plural(changed.length, 'izmena nije sačuvana', 'izmene nisu sačuvane', 'izmena nije sačuvano')}
                 </p>
               ) : (
-                <p className="flex items-center gap-2 text-sm font-semibold text-cream-100">
-                  <CheckCircle className="h-4 w-4 text-leaf-300" aria-hidden="true" />
-                  Sve izmene su sačuvane
+                <p className="flex items-center gap-2 text-sm font-semibold text-forest-900">
+                  <CheckCircle className="h-4 w-4 text-leaf-700" aria-hidden="true" />
+                  Sačuvano
                 </p>
               )}
               {baseline.updatedAt ? (
-                <p className={`mt-0.5 truncate text-xs ${ADMIN.subtle}`}>
+                <p className={`mt-0.5 hidden truncate text-[13px] sm:block ${ADMIN.subtle}`}>
                   Poslednja izmena{' '}
                   <time
                     dateTime={baseline.updatedAt}
@@ -921,27 +905,17 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
                   >
                     {timeAgo(baseline.updatedAt, now)}
                   </time>
-                  {baseline.updatedByName ? ` · ${baseline.updatedByName}` : ''}
+                  {baseline.updatedByName ? `, ${baseline.updatedByName}` : ''}
                 </p>
               ) : null}
             </div>
             <div className="flex shrink-0 gap-2">
               {dirty ? (
-                <Button
-                  variant="ghost"
-                  onClick={discard}
-                  disabled={saving}
-                  icon={<RotateCcw className="h-4 w-4" aria-hidden="true" />}
-                >
+                <Button variant="ghost" onClick={discard} disabled={saving}>
                   Poništi
                 </Button>
               ) : null}
-              <Button
-                type="submit"
-                loading={saving}
-                icon={<Save className="h-4 w-4" aria-hidden="true" />}
-                data-testid="admin-settings-save"
-              >
+              <Button type="submit" loading={saving} data-testid="admin-settings-save">
                 Sačuvaj
               </Button>
             </div>
@@ -952,25 +926,11 @@ export function SettingsForm({ initial }: { initial: AdminSettings }) {
   )
 }
 
-function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <span className="flex items-center gap-2.5">
-      <span
-        aria-hidden="true"
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-leaf-400/15 text-leaf-200 ring-1 ring-leaf-300/20"
-      >
-        {icon}
-      </span>
-      {children}
-    </span>
-  )
-}
-
 function CharCount({ value, max }: { value: string; max: number }) {
   const length = value.length
   const near = length > max * 0.9
   return (
-    <span className={`text-[11px] tabular-nums ${near ? 'text-honey-200' : ADMIN.subtle}`} aria-hidden="true">
+    <span className={`text-[12.5px] tabular-nums ${near ? 'text-honey-800' : ADMIN.subtle}`} aria-hidden="true">
       {length}/{max}
     </span>
   )
@@ -1019,36 +979,28 @@ function StoreSwitch({ open, reduce, onToggle }: { open: boolean; reduce: boolea
       aria-describedby="settings-store-open-desc"
       data-testid="admin-settings-store-open"
       onClick={onToggle}
-      className={`flex min-h-[72px] w-full items-center gap-4 rounded-2xl p-4 text-left ring-1 transition-colors duration-200 sm:p-5 ${
-        open ? 'bg-leaf-400/10 ring-leaf-400/40 hover:bg-leaf-400/15' : 'bg-rose-400/10 ring-rose-400/40 hover:bg-rose-400/15'
+      className={`flex min-h-[72px] w-full items-center gap-4 rounded-2xl p-4 text-left transition-colors duration-200 sm:p-5 ${
+        open ? 'bg-leaf-100' : 'bg-rose-100'
       } ${ADMIN.focus}`}
     >
-      <span
-        aria-hidden="true"
-        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
-          open ? 'bg-leaf-400/20 text-leaf-200' : 'bg-rose-400/20 text-rose-200'
-        }`}
-      >
-        <Power className="h-5 w-5" />
-      </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-base font-semibold text-cream-50">
+        <span className="block text-lg font-extrabold tracking-tight text-forest-900">
           {open ? 'Prodavnica je otvorena' : 'Prodavnica je zatvorena'}
         </span>
         <span id="settings-store-open-desc" className={`mt-0.5 block text-sm leading-relaxed ${ADMIN.muted}`}>
           {open
-            ? 'Kupci mogu da šalju porudžbine.'
-            : 'Nove porudžbine se ne primaju; kupci vide poruku ispod.'}
+            ? 'Kupci mogu da poručuju.'
+            : 'Kupci mogu da gledaju, ali ne i da poruče.'}
         </span>
       </span>
       <span
         aria-hidden="true"
         className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full p-1 transition-colors duration-200 ${
-          open ? 'bg-leaf-400' : 'bg-cream-100/20'
+          open ? 'bg-leaf-700' : 'bg-forest-900/25'
         }`}
       >
         <motion.span
-          className="block h-6 w-6 rounded-full bg-cream-50 shadow"
+          className="block h-6 w-6 rounded-full bg-white shadow"
           initial={false}
           animate={{ x: open ? 24 : 0 }}
           transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 34 }}
@@ -1073,22 +1025,22 @@ function ChoiceCard({
 }) {
   return (
     <label
-      className={`relative flex min-h-[44px] cursor-pointer gap-3 rounded-2xl p-3.5 ring-1 transition focus-within:ring-2 focus-within:ring-leaf-300 ${
-        checked ? 'bg-leaf-400/10 ring-leaf-400/60' : 'bg-cream-100/[0.03] ring-cream-100/10 hover:bg-cream-100/[0.06]'
+      className={`relative flex min-h-[44px] cursor-pointer gap-3 rounded-2xl p-4 transition focus-within:ring-2 focus-within:ring-leaf-600 ${
+        checked ? 'bg-leaf-100' : 'bg-forest-900/[0.035] hover:bg-forest-900/[0.06]'
       }`}
     >
       <input type="radio" name={name} checked={checked} onChange={onSelect} className="sr-only" />
       <span
         aria-hidden="true"
         className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ring-2 ${
-          checked ? 'ring-leaf-400' : 'ring-cream-100/25'
+          checked ? 'ring-leaf-600' : 'ring-forest-900/25'
         }`}
       >
-        {checked ? <span className="h-2.5 w-2.5 rounded-full bg-leaf-400" /> : null}
+        {checked ? <span className="h-2.5 w-2.5 rounded-full bg-leaf-600" /> : null}
       </span>
       <span className="min-w-0">
-        <span className="block text-sm font-semibold text-cream-50">{title}</span>
-        <span className={`mt-0.5 block text-xs leading-relaxed ${ADMIN.muted}`}>{description}</span>
+        <span className="block text-[15px] font-bold text-forest-900">{title}</span>
+        <span className={`mt-0.5 block text-sm leading-relaxed ${ADMIN.muted}`}>{description}</span>
       </span>
     </label>
   )

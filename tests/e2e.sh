@@ -11,7 +11,11 @@
 # Režimi (promenljive okruženja):
 #   E2E_DB_ONLY=1     samo baza i skripte: migracije, nalozi, katalog, SQL i provere skripti (bez builda)
 #   E2E_SKIP_BUILD=1  bez npm run build (koristi postojeći .next istog stabla)
+#   E2E_APP_PORT=<n>  stalan port aplikacije (uz E2E_SKIP_BUILD: port za koji je .next izgrađen)
+#   E2E_SPECS="<f…>"  samo ti fajlovi iz tests/e2e, npr. "01-storefront 04-pult" (delovi mogu
+#                     uporedo, svaki u svojoj kopiji stabla)
 #   E2E_GREP=<regex>  samo testovi čiji naziv odgovara (playwright --grep)
+#   E2E_TIMEOUT_S=<n> rok jednog testa u sekundama (podrazumevano 90)
 #   E2E_AFTER=<cmd>   komanda posle testova, dok server još radi (npr. snimci za vizuelnu proveru);
 #                     dobija E2E_BASE_URL i CHROMIUM_PATH
 #   CHROMIUM_PATH     putanja do Chromium-a (podrazumevano: chromium ili chromium-browser iz PATH-a)
@@ -43,8 +47,8 @@ free_port() {
 SUFFIX=$(random_hex 4)
 CONTAINER="una-e2e-${SUFFIX}"
 DB_PORT=$(free_port)
-APP_PORT=$(free_port)
-while [ "$APP_PORT" = "$DB_PORT" ]; do APP_PORT=$(free_port); done
+APP_PORT=${E2E_APP_PORT:-$(free_port)}
+while [ "$APP_PORT" = "$DB_PORT" ]; do DB_PORT=$(free_port); done
 PG_PASSWORD=$(random_hex 18)
 SHOP_APP_PASSWORD=$(random_hex 18)
 SHOP_SECRET_VALUE=$(random_hex 32)
@@ -258,6 +262,10 @@ fi
 export DATABASE_URL="$APP_URL"
 export SHOP_SECRET="$SHOP_SECRET_VALUE"
 export SHOP_COOKIE_SECURE=0
+# posrednik (unutrašnja ruta) i obaveštenja na telefon: tajne važe samo za ovo pokretanje
+BRIDGE_SECRET=$(random_hex 32)
+PUSH_PRIVATE_KEY=$(node_eval "process.stdout.write(require('crypto').generateKeyPairSync('ec',{namedCurve:'P-256'}).privateKey.export({format:'jwk'}).d)")
+export BRIDGE_SECRET PUSH_PRIVATE_KEY
 # kao u produkciji iza Cloudflare tunela: IP klijenta samo iz CF-Connecting-IP
 export SHOP_CLIENT_IP_HEADER=cf-connecting-ip
 export NEXT_PUBLIC_SITE_URL="$BASE_URL"
@@ -340,6 +348,7 @@ export CHROMIUM_PATH
 [ -n "$CHROMIUM_PATH" ] && printf 'Chromium: %s\n' "$("$CHROMIUM_PATH" --version 2>/dev/null || printf '%s' "$CHROMIUM_PATH")"
 PW_TMP=$(mktemp -d /tmp/una-pw.XXXXXX)
 PW_ARGS=()
+for spec in ${E2E_SPECS:-}; do PW_ARGS+=("tests/e2e/$spec"); done
 if [ -n "${E2E_GREP:-}" ]; then PW_ARGS+=(--grep "$E2E_GREP"); fi
 set +e
 TMPDIR="$PW_TMP" E2E_BASE_URL="$BASE_URL" E2E_STAFF_TEMP_PASSWORD=1234   node_modules/.bin/playwright test "${PW_ARGS[@]+"${PW_ARGS[@]}"}"

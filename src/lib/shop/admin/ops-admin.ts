@@ -23,6 +23,7 @@ import { ShopError } from '@/lib/shop/errors'
 import { formatRsd } from '@/lib/shop/format'
 import { likePattern } from '@/lib/shop/search'
 import type { DeliveryMethod, OrderStatus, PublicSettings, StaffRole, StaffUser } from '@/lib/shop/types'
+import { uuidSchema } from '@/lib/shop/validation'
 
 // ---------------------------------------------------------------------------
 // Zaštita stranica Kontrolne table (layout radi isto, ali stranice i layout se renderuju paralelno,
@@ -68,8 +69,11 @@ export function generateTempPassword(): string {
 // ---------------------------------------------------------------------------
 
 export interface AdminCustomerListItem {
+  /** uuid naloga; za kupca bez naloga `p-` + uuid njegove poslednje porudžbine (telefon ne ide u adresu) */
   id: string
-  email: string
+  /** false = poručuje bez naloga, prepoznaje se po telefonu */
+  registered: boolean
+  email: string | null
   firstName: string
   lastName: string
   phone: string | null
@@ -116,7 +120,8 @@ export interface CustomerActionResult {
 
 interface CustomerListRow {
   id: string
-  email: string
+  registered: boolean
+  email: string | null
   first_name: string
   last_name: string
   phone: string | null
@@ -172,6 +177,7 @@ function searchTokens(q: string | null | undefined): string[] {
 function mapCustomer(row: CustomerListRow): AdminCustomerListItem {
   return {
     id: row.id,
+    registered: row.registered,
     email: row.email,
     firstName: row.first_name,
     lastName: row.last_name,
@@ -184,6 +190,40 @@ function mapCustomer(row: CustomerListRow): AdminCustomerListItem {
     totalSpent: Number(row.total_spent) || 0,
     lastOrderAt: iso(row.last_order_at),
   }
+}
+
+/** Porudžbine bez naloga vode se po telefonu; obrisani lični podaci se ne prikazuju. */
+const GUEST_PREFIX = 'p-'
+
+/** Svi koji su ikada poručili: nalozi i kupci bez naloga (jedan red po telefonu). */
+function buyers(sql: ShopDb) {
+  return sql`
+    select c.id::text as id, true as registered, c.email, c.first_name, c.last_name, c.phone, c.city, c.active,
+           c.created_at, c.last_login_at,
+           coalesce(o.order_count, 0) as order_count, coalesce(o.total_spent, 0) as total_spent, o.last_order_at
+    from shop.customers c
+    left join lateral (
+      select count(*)::int as order_count,
+             sum(x.total) filter (where x.status not in ('otkazana', 'vracena')) as total_spent,
+             max(x.created_at) as last_order_at
+      from shop.orders x where x.customer_id = c.id
+    ) o on true
+    union all
+    select ${GUEST_PREFIX} || l.id::text, false, l.email, l.first_name, l.last_name, g.phone, l.city, true,
+           g.first_order_at, null::timestamptz, g.order_count, coalesce(g.total_spent, 0), g.last_order_at
+    from (
+      select x.phone, count(*)::int as order_count,
+             sum(x.total) filter (where x.status not in ('otkazana', 'vracena')) as total_spent,
+             min(x.created_at) as first_order_at, max(x.created_at) as last_order_at
+      from shop.orders x where x.customer_id is null and x.anonymized_at is null
+      group by x.phone
+    ) g
+    join lateral (
+      select y.id, y.email, y.first_name, y.last_name, y.city
+      from shop.orders y where y.customer_id is null and y.anonymized_at is null and y.phone = g.phone
+      order by y.created_at desc, y.code desc limit 1
+    ) l on true
+  `
 }
 
 /** Lista kupaca sa brojem porudžbina, vrednošću i poslednjom porudžbinom (najskorije aktivni prvi). */
@@ -204,18 +244,19 @@ export async function listAdminCustomers(
       const digits = token.replace(/[^0-9]/g, '')
       let phone = sql`false`
       if (digits.length >= 3) {
-        phone = sql`regexp_replace(coalesce(c.phone, ''), '[^0-9]', '', 'g') like ${'%' + digits + '%'}`
+        phone = sql`regexp_replace(coalesce(b.phone, ''), '[^0-9]', '', 'g') like ${'%' + digits + '%'}`
         if (digits.charAt(0) === '0' && digits.length >= 4) {
           // 064… → +38164…
-          phone = sql`(${phone} or regexp_replace(coalesce(c.phone, ''), '[^0-9]', '', 'g') like ${
+          phone = sql`(${phone} or regexp_replace(coalesce(b.phone, ''), '[^0-9]', '', 'g') like ${
             '%381' + digits.slice(1) + '%'
           })`
         }
       }
       w = sql`${w} and (
-        replace(translate(lower(c.first_name), ${FOLD_FROM}, ${FOLD_TO}), 'dj', 'd') like ${folded}
-        or replace(translate(lower(c.last_name), ${FOLD_FROM}, ${FOLD_TO}), 'dj', 'd') like ${folded}
-        or lower(c.email) like ${raw}
+        replace(translate(lower(b.first_name), ${FOLD_FROM}, ${FOLD_TO}), 'dj', 'd') like ${folded}
+        or replace(translate(lower(b.last_name), ${FOLD_FROM}, ${FOLD_TO}), 'dj', 'd') like ${folded}
+        or replace(translate(lower(coalesce(b.city, '')), ${FOLD_FROM}, ${FOLD_TO}), 'dj', 'd') like ${folded}
+        or lower(coalesce(b.email, '')) like ${raw}
         or ${phone}
       )`
     }
@@ -223,22 +264,11 @@ export async function listAdminCustomers(
   }
 
   const [countRows, rows] = await Promise.all([
-    sql<{ total: number }[]>`select count(*)::int as total from shop.customers c where ${where()}`,
+    sql<{ total: number }[]>`with b as (${buyers(sql)}) select count(*)::int as total from b where ${where()}`,
     sql<CustomerListRow[]>`
-      select c.id, c.email, c.first_name, c.last_name, c.phone, c.city, c.active, c.created_at, c.last_login_at,
-             coalesce(o.order_count, 0) as order_count,
-             coalesce(o.total_spent, 0) as total_spent,
-             o.last_order_at
-      from shop.customers c
-      left join lateral (
-        select count(*)::int as order_count,
-               sum(x.total) filter (where x.status not in ('otkazana', 'vracena')) as total_spent,
-               max(x.created_at) as last_order_at
-        from shop.orders x
-        where x.customer_id = c.id
-      ) o on true
-      where ${where()}
-      order by coalesce(o.last_order_at, c.created_at) desc, c.id
+      with b as (${buyers(sql)})
+      select * from b where ${where()}
+      order by coalesce(b.last_order_at, b.created_at) desc, b.id
       limit ${pageSize} offset ${(page - 1) * pageSize}
     `,
   ])
@@ -251,9 +281,60 @@ export async function listAdminCustomers(
   }
 }
 
+function mapCustomerOrder(o: CustomerOrderRow): AdminCustomerOrder {
+  return {
+    id: o.id,
+    code: Number(o.code),
+    status: o.status,
+    deliveryMethod: o.delivery_method,
+    total: Number(o.total) || 0,
+    itemCount: Number(o.item_count) || 0,
+    createdAt: isoRequired(o.created_at),
+  }
+}
+
+/** Kupac bez naloga: podaci iz poslednje porudžbine i sve porudžbine sa istog telefona. */
+export async function getGuestCustomer(orderId: string, db: ShopDb = getSql()): Promise<AdminCustomerDetail | null> {
+  const rows = await db<(CustomerDetailRow & { orders: number })[]>`
+    with mine as (
+      select x.* from shop.orders x
+      where x.customer_id is null and x.anonymized_at is null
+        and x.phone = (select o.phone from shop.orders o where o.id = ${orderId} and o.customer_id is null and o.anonymized_at is null)
+    ), totals as (
+      select count(*)::int as order_count,
+             sum(total) filter (where status not in ('otkazana', 'vracena')) as total_spent,
+             min(created_at) as first_order_at, max(created_at) as last_order_at
+      from mine
+    )
+    select ${GUEST_PREFIX} || l.id::text as id, false as registered, l.email, l.first_name, l.last_name, l.phone, a.address, a.city, a.postal_code,
+           true as active, t.first_order_at as created_at, t.last_order_at as updated_at, null::timestamptz as last_login_at,
+           t.order_count, coalesce(t.total_spent, 0) as total_spent, t.last_order_at
+    from totals t
+    join lateral (select * from mine order by created_at desc, code desc limit 1) l on true
+    left join lateral (select address, city, postal_code from mine where address is not null order by created_at desc limit 1) a on true
+  `
+  const row = rows[0]
+  if (!row) return null
+  const orders = await db<CustomerOrderRow[]>`
+    select id, code, status, delivery_method, total, item_count, created_at
+    from shop.orders
+    where customer_id is null and anonymized_at is null and phone = ${row.phone}
+    order by created_at desc, code desc
+    limit 50
+  `
+  return {
+    ...mapCustomer(row),
+    address: row.address,
+    postalCode: row.postal_code,
+    updatedAt: isoRequired(row.updated_at),
+    orders: orders.map(mapCustomerOrder),
+  }
+}
+
 export async function getAdminCustomer(id: string, db: ShopDb = getSql()): Promise<AdminCustomerDetail | null> {
+  if (id.indexOf(GUEST_PREFIX) === 0) return getGuestCustomer(id.slice(GUEST_PREFIX.length), db)
   const rows = await db<CustomerDetailRow[]>`
-    select c.id, c.email, c.first_name, c.last_name, c.phone, c.address, c.city, c.postal_code, c.active,
+    select c.id, true as registered, c.email, c.first_name, c.last_name, c.phone, c.address, c.city, c.postal_code, c.active,
            c.created_at, c.updated_at, c.last_login_at,
            coalesce(o.order_count, 0) as order_count,
            coalesce(o.total_spent, 0) as total_spent,
@@ -282,16 +363,16 @@ export async function getAdminCustomer(id: string, db: ShopDb = getSql()): Promi
     address: row.address,
     postalCode: row.postal_code,
     updatedAt: isoRequired(row.updated_at),
-    orders: orders.map((o) => ({
-      id: o.id,
-      code: Number(o.code),
-      status: o.status,
-      deliveryMethod: o.delivery_method,
-      total: Number(o.total) || 0,
-      itemCount: Number(o.item_count) || 0,
-      createdAt: isoRequired(o.created_at),
-    })),
+    orders: orders.map(mapCustomerOrder),
   }
+}
+
+/** Oznaka kupca iz adrese: uuid naloga ili `p-` + uuid porudžbine kupca bez naloga. */
+export function parseCustomerRef(raw: string): string | null {
+  const guest = raw.indexOf(GUEST_PREFIX) === 0
+  const parsed = uuidSchema.safeParse(guest ? raw.slice(GUEST_PREFIX.length) : raw)
+  if (!parsed.success) return null
+  return guest ? GUEST_PREFIX + parsed.data : parsed.data
 }
 
 export const customerActionSchema = z
@@ -426,7 +507,7 @@ const usernameSchema = z
   .max(64, 'Korisničko ime: najviše 32 znaka.')
   .transform((value) => value.trim().toLowerCase())
   .refine((value) => USERNAME_RE.test(value), {
-    message: 'Korisničko ime: 3–32 znaka — mala slova, brojevi, tačka, crtica ili donja crta.',
+    message: 'Korisničko ime: 3–32 znaka, mala slova, brojevi, tačka, crtica ili donja crta.',
   })
 
 const displayNameSchema = z
@@ -503,7 +584,7 @@ export async function createTeamMember(actor: StaffUser, input: TeamCreateInput)
     })
   } catch (err) {
     if (isUniqueViolation(err)) {
-      throw new ShopError('CONFLICT', 409, 'Korisničko ime je zauzeto — izaberite drugo.', { field: 'username' })
+      throw new ShopError('CONFLICT', 409, 'Korisničko ime je zauzeto, izaberite drugo.', { field: 'username' })
     }
     throw err
   }

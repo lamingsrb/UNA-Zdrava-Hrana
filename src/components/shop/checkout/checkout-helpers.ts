@@ -69,13 +69,13 @@ export function customerStatusText(status: OrderStatus, method: DeliveryMethod):
   const kurir = method === 'kurir'
   switch (status) {
     case 'nova':
-      return 'Porudžbina je primljena i čeka da je preuzmemo u pripremu.'
+      return 'Primili smo porudžbinu. Čim počnemo da je pakujemo, ovde se vidi.'
     case 'u_pripremi':
       return 'Pripremamo i pakujemo vašu porudžbinu.'
     case 'spakovana':
       return kurir
         ? 'Porudžbina je spakovana i čeka predaju kurirskoj službi.'
-        : 'Porudžbina je spremna — možete je preuzeti u radnji.'
+        : 'Porudžbina je spremna, možete je preuzeti u radnji.'
     case 'poslata':
       return 'Porudžbina je predata kurirskoj službi i na putu je do vaše adrese.'
     case 'isporucena':

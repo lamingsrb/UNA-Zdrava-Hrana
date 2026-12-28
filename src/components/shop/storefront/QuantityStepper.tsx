@@ -16,7 +16,7 @@ export interface QuantityStepperProps {
   label: string
   /** minus na minimumu uklanja artikal (vraća 0) — kartica i korpa */
   allowRemove?: boolean
-  size?: 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg'
   /** prefiks za data-testid: <prefix>-minus, <prefix>-input, <prefix>-plus */
   testIdPrefix?: string
   disabled?: boolean
@@ -113,13 +113,14 @@ export function QuantityStepper({
   }
 
   const big = size === 'lg'
-  const btn = big ? 'h-14 w-14' : 'h-11 w-11'
-  const icon = big ? 'h-5 w-5' : 'h-4 w-4'
+  const small = size === 'sm'
+  const btn = big ? 'h-12 w-12' : small ? 'h-10 w-10' : 'h-11 w-11'
+  const icon = big ? 'h-5 w-5' : 'h-[18px] w-[18px]'
   const tap = reduce || disabled ? undefined : { scale: 0.88 }
 
   return (
     <div
-      className={`inline-flex items-center rounded-full border border-cream-200 bg-cream-50 p-0.5 ${
+      className={`inline-flex items-center rounded-full bg-white p-0.5 ring-1 ring-forest-900/10 ${
         disabled ? 'opacity-60' : ''
       } ${className}`}
       role="group"
@@ -136,7 +137,7 @@ export function QuantityStepper({
         disabled={disabled || (atMin && !allowRemove)}
         aria-label={removeMode ? `Ukloni iz korpe: ${label}` : `Smanji količinu: ${label}`}
         data-testid={`${testIdPrefix}-minus`}
-        className={`flex ${btn} shrink-0 items-center justify-center rounded-full text-forest-800 transition-colors hover:bg-cream-200 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent ${
+        className={`flex ${btn} shrink-0 items-center justify-center rounded-full text-forest-800 transition-colors hover:bg-forest-900/5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent ${
           removeMode ? 'hover:bg-rose-50 hover:text-rose-700' : ''
         }`}
       >
@@ -167,7 +168,7 @@ export function QuantityStepper({
           }
           data-testid={`${testIdPrefix}-input`}
           className={`w-full min-w-0 bg-transparent text-center font-sans font-bold tabular-nums text-forest-900 outline-none focus-visible:rounded-lg focus-visible:ring-2 focus-visible:ring-leaf-600 ${
-            big ? 'h-12 text-lg' : 'h-10 text-base tracking-tight'
+            big ? 'h-12 text-[17px] tracking-tight lg:text-lg' : small ? 'h-10 text-[15px] tracking-tight' : 'h-10 text-base tracking-tight'
           }`}
         />
       </motion.div>
@@ -181,7 +182,7 @@ export function QuantityStepper({
         disabled={disabled || atMax}
         aria-label={`Povećaj količinu: ${label}`}
         data-testid={`${testIdPrefix}-plus`}
-        className={`flex ${btn} shrink-0 items-center justify-center rounded-full bg-leaf-600 text-cream-50 shadow-soft transition-colors hover:bg-leaf-700 disabled:cursor-not-allowed disabled:bg-cream-200 disabled:text-forest-800/40 disabled:shadow-none`}
+        className={`flex ${btn} shrink-0 items-center justify-center rounded-full bg-leaf-700 text-white transition-colors hover:bg-leaf-800 disabled:cursor-not-allowed disabled:bg-forest-900/10 disabled:text-forest-800/40`}
       >
         <Plus className={icon} aria-hidden="true" />
       </motion.button>

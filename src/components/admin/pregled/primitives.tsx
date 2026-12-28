@@ -2,7 +2,7 @@
 
 // Zajednički delovi Pregleda: broj koji odbrojava do vrednosti, promena prema prethodnom periodu,
 // mini-grafikon, prsten napretka, trakasta lista i podeljena traka. Tekst je uvek u bojama teksta
-// tamne teme; boja serije je samo na oznakama (linija, traka, tačka).
+// kontrolne table; boja serije je samo na oznakama (linija, traka, tačka).
 import { animate, motion, useReducedMotion } from 'framer-motion'
 import { Minus, TrendingDown, TrendingUp } from 'lucide-react'
 import Link from 'next/link'
@@ -71,8 +71,8 @@ export function monotonePath(points: ChartPoint[]): string {
 // ---------------------------------------------------------------- broj koji odbrojava
 
 /**
- * Prikazuje "—" dok nema vrednosti, pa odbrojava od 0 (ili od prethodne vrednosti) do nove.
- * Čitač ekrana odmah dobija konačnu vrednost; uz smanjeno pomeranje broj se samo postavi.
+ * Prvi put odmah prikazuje tačan broj (i pre nego što se JavaScript učita), a posle promene odbrojava
+ * od prethodne vrednosti do nove. Čitač ekrana odmah dobija konačnu vrednost.
  */
 export function AnimatedNumber({
   value,
@@ -84,8 +84,8 @@ export function AnimatedNumber({
   className?: string
 }) {
   const reduce = useReducedMotion()
-  const [shown, setShown] = useState<number | null>(null)
-  const shownRef = useRef<number | null>(null)
+  const [shown, setShown] = useState<number | null>(value !== null && isFinite(value) ? value : null)
+  const shownRef = useRef<number | null>(shown)
 
   useEffect(() => {
     if (value === null || !isFinite(value)) {
@@ -93,14 +93,14 @@ export function AnimatedNumber({
       setShown(null)
       return
     }
-    const from = shownRef.current === null ? 0 : shownRef.current
-    if (reduce || from === value) {
+    const from = shownRef.current
+    if (reduce || from === null || from === value) {
       shownRef.current = value
       setShown(value)
       return
     }
     const controls = animate(from, value, {
-      duration: 1,
+      duration: 0.7,
       ease: EASE_OUT,
       onUpdate: (latest: number) => {
         shownRef.current = latest
@@ -126,7 +126,7 @@ export function DeltaPill({ delta, className = '' }: { delta: number | null; cla
     return (
       <span
         title="Nema podataka za prethodni period"
-        className={`inline-flex items-center rounded-full bg-cream-100/[0.06] px-2 py-0.5 text-xs font-semibold text-cream-200/55 ring-1 ring-inset ring-cream-100/10 ${className}`}
+        className={`inline-flex items-center rounded-full bg-forest-900/[0.045] px-2 py-0.5 text-xs font-semibold text-forest-900/60 ${className}`}
       >
         <span aria-hidden="true">—</span>
         <span className="sr-only">Nema podataka za poređenje sa prethodnim periodom</span>
@@ -137,14 +137,14 @@ export function DeltaPill({ delta, className = '' }: { delta: number | null; cla
   const up = !neutral && delta > 0
   const Icon = neutral ? Minus : up ? TrendingUp : TrendingDown
   const tone = neutral
-    ? 'bg-cream-100/[0.06] text-cream-200/70 ring-cream-100/10'
+    ? 'bg-forest-900/[0.045] text-forest-900/75'
     : up
-      ? 'bg-leaf-400/15 text-leaf-200 ring-leaf-400/25'
-      : 'bg-rose-400/15 text-rose-200 ring-rose-400/25'
+      ? 'bg-leaf-100 text-leaf-800'
+      : 'bg-rose-100 text-rose-700'
   const text = neutral ? '0%' : formatDeltaPercent(delta)
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ring-1 ring-inset ${tone} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12.5px] font-bold tabular-nums ${tone} ${className}`}
     >
       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
       <span aria-hidden="true">{text}</span>
@@ -189,7 +189,7 @@ export function Sparkline({ values, className = 'h-9 w-full' }: { values: number
           d={line}
           fill="none"
           stroke={empty ? 'currentColor' : SERIES_COLOR}
-          className={empty ? 'text-cream-100/15' : undefined}
+          className={empty ? 'text-forest-900/35' : undefined}
           strokeWidth={2}
           vectorEffect="non-scaling-stroke"
           strokeLinejoin="round"
@@ -237,7 +237,7 @@ export function ProgressRing({
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={label}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden="true">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-cream-100/10" />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-forest-900/[0.08]" />
         {clamped > 0 ? (
           <motion.circle
             cx={size / 2}
@@ -296,21 +296,22 @@ export interface BarListItem {
   linkTitle?: string
 }
 
-export function BarList({ items, ariaLabel }: { items: BarListItem[]; ariaLabel: string }) {
+/** phoneRows: na telefonu se prikazuje samo toliko prvih redova, da kartica stane na ekran. */
+export function BarList({ items, ariaLabel, phoneRows }: { items: BarListItem[]; ariaLabel: string; phoneRows?: number }) {
   const reduce = useReducedMotion()
   let max = 0
   for (const item of items) if (item.value > max) max = item.value
   return (
     <ol aria-label={ariaLabel} className="-mx-2 space-y-0.5">
-      {items.map((item) => {
+      {items.map((item, index) => {
         const pct = max > 0 && item.value > 0 ? Math.max(2, (item.value / max) * 100) : 0
         const body = (
           <div className="flex items-center gap-3">
             {item.leading}
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-3">
-                <span className="min-w-0 truncate text-sm font-semibold text-cream-50">{item.label}</span>
-                <span className="shrink-0 text-sm font-semibold tabular-nums text-cream-100">{item.valueLabel}</span>
+                <span className="min-w-0 truncate text-sm font-semibold text-forest-900">{item.label}</span>
+                <span className="shrink-0 text-sm font-semibold tabular-nums text-forest-900">{item.valueLabel}</span>
               </div>
               <div className="mt-1.5 flex items-center gap-3">
                 <div className="h-2 min-w-0 flex-1">
@@ -323,19 +324,19 @@ export function BarList({ items, ariaLabel }: { items: BarListItem[]; ariaLabel:
                   />
                 </div>
                 {item.secondary ? (
-                  <span className="shrink-0 text-xs tabular-nums text-cream-200/55">{item.secondary}</span>
+                  <span className="shrink-0 text-xs tabular-nums text-forest-900/60">{item.secondary}</span>
                 ) : null}
               </div>
             </div>
           </div>
         )
         return (
-          <li key={item.key}>
+          <li key={item.key} className={phoneRows && index >= phoneRows ? 'max-sm:hidden' : ''}>
             {item.href ? (
               <Link
                 href={item.href}
                 title={item.linkTitle}
-                className={`block rounded-2xl px-2 py-2 transition hover:bg-cream-100/[0.04] ${ADMIN.focus}`}
+                className={`block rounded-2xl px-2 py-2 transition hover:bg-forest-900/[0.025] ${ADMIN.focus}`}
               >
                 {body}
               </Link>
@@ -381,7 +382,7 @@ export function SplitBar({
     <div>
       <div role="img" aria-label={`${ariaLabel}: ${description}`} className="flex h-3 w-full gap-[2px]">
         {total === 0 ? (
-          <div className="h-full w-full rounded bg-cream-100/[0.06]" />
+          <div className="h-full w-full rounded bg-forest-900/[0.045]" />
         ) : (
           visible.map((s, i) => (
             <motion.div
@@ -401,12 +402,12 @@ export function SplitBar({
             <div className="flex items-center gap-3">
               <Swatch color={s.color} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-cream-50">{s.label}</span>
-                {s.detail ? <span className="block text-xs text-cream-200/55">{s.detail}</span> : null}
+                <span className="block truncate text-sm font-semibold text-forest-900">{s.label}</span>
+                {s.detail ? <span className="block text-xs text-forest-900/60">{s.detail}</span> : null}
               </span>
               <span className="shrink-0 text-right">
-                <span className="block text-sm font-semibold tabular-nums text-cream-100">{valueLabel(s.value)}</span>
-                <span className="block text-xs tabular-nums text-cream-200/55">{formatShare(s.value, total)}</span>
+                <span className="block text-sm font-semibold tabular-nums text-forest-900">{valueLabel(s.value)}</span>
+                <span className="block text-xs tabular-nums text-forest-900/60">{formatShare(s.value, total)}</span>
               </span>
             </div>
           )
@@ -415,7 +416,7 @@ export function SplitBar({
               {s.href ? (
                 <Link
                   href={s.href}
-                  className={`block rounded-2xl px-2 py-2 transition hover:bg-cream-100/[0.04] ${ADMIN.focus}`}
+                  className={`block rounded-2xl px-2 py-2 transition hover:bg-forest-900/[0.025] ${ADMIN.focus}`}
                 >
                   {row}
                 </Link>

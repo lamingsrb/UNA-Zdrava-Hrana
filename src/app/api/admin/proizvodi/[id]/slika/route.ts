@@ -26,9 +26,9 @@ interface RouteContext {
 const MULTIPART_OVERHEAD = 64 * 1024
 /**
  * Fotografisanje kataloga ide brzo (jedna slika na nekoliko sekundi), pa otpremanje ima sopstveni,
- * veći prozor od ostalih izmena — 300 slika na 15 minuta po nalogu.
+ * veći prozor od ostalih izmena: 1200 slika na 15 minuta po nalogu (i za slike iz kataloga dobavljača).
  */
-const PHOTO_UPLOAD_LIMIT = 300
+const PHOTO_UPLOAD_LIMIT = 1200
 
 function productId(raw: string): number {
   const id = intParam(raw, 1, 2147483647)

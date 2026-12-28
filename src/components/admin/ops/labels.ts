@@ -71,6 +71,8 @@ const ACTION_LABELS: Record<string, string> = {
   'customer.password_reset': 'Nova privremena lozinka za kupca',
   'customer.deactivate': 'Isključen nalog kupca',
   'customer.activate': 'Uključen nalog kupca',
+  'product.catalog_import': 'Upisan katalog dobavljača',
+  'product.price_review': 'Odluka o ceni iz kase',
 }
 
 const VERB_LABELS: Record<string, string> = {

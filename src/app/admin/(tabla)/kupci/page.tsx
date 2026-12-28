@@ -1,9 +1,8 @@
-// Kontrolna tabla — kupci sa nalogom (?q=, ?strana=, ?kupac=<id> otvara bočni panel).
+// Kontrolna tabla, svi kupci (?q=, ?strana=, ?kupac=<oznaka> otvara bočni panel).
 import type { Metadata } from 'next'
 import { CustomersView } from '@/components/admin/ops/CustomersView'
 import { OpsUnavailable } from '@/components/admin/ops/OpsUnavailable'
-import { gateAdminPage } from '@/lib/shop/admin/ops-admin'
-import { uuidSchema } from '@/lib/shop/validation'
+import { gateAdminPage, parseCustomerRef } from '@/lib/shop/admin/ops-admin'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,12 +26,11 @@ export default async function AdminCustomersPage({
 
   const q = first(searchParams.q).replace(/\s+/g, ' ').trim().slice(0, 100)
   const page = Math.max(1, Math.min(10000, parseInt(first(searchParams.strana), 10) || 1))
-  const kupac = first(searchParams.kupac)
   return (
     <CustomersView
       initialQuery={q}
       initialPage={page}
-      initialCustomerId={uuidSchema.safeParse(kupac).success ? kupac : null}
+      initialCustomerId={parseCustomerRef(first(searchParams.kupac))}
     />
   )
 }

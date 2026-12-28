@@ -1,18 +1,21 @@
 'use client'
 
-// Kupovina na strani proizvoda: izbor količine, "Dodaj u korpu" i koliko je već u korpi.
+// Kupovina na strani proizvoda. Na telefonu je traka zalepljena za dno ekrana (količina i „Dodaj" sa
+// iznosom), na širokom ekranu stoji u toku strane. Roba na meru ima i brze količine.
 // Dodavanje nikada ne prelazi najveću dozvoljenu količinu (zbir onoga što je u korpi i izbora).
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, ShoppingBag } from 'lucide-react'
-import { useId, useMemo, useState, type MouseEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { useMounted, useToast } from '@/components/admin/ui'
 import { addToCart, getCartQuantity, openCart, useCart } from '@/lib/shop/cart-store'
-import { formatQty, formatRsd, roundMoney } from '@/lib/shop/format'
+import { formatQty, formatRsd, roundRsd } from '@/lib/shop/format'
 import type { PublicProduct } from '@/lib/shop/types'
 import { flyToCart } from './fly-to-cart'
 import { rememberProduct } from './product-registry'
 import { clampQty, qtyRules } from './qty'
 import { QuantityStepper } from './QuantityStepper'
+
+const QUICK_KG = [0.1, 0.25, 0.5, 1]
 
 export function ProductPurchase({ product }: { product: PublicProduct }) {
   const toast = useToast()
@@ -21,12 +24,15 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
   const lines = useCart()
   const rules = useMemo(() => qtyRules(product), [product])
   const [qty, setQty] = useState(rules.min)
-  const inputId = useId()
+  const [added, setAdded] = useState(false)
+  const timer = useRef(0)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const line = mounted ? lines.filter((l) => l.productId === product.id)[0] : undefined
   const inCart = line ? line.quantity : 0
-  const soldOut = product.stockStatus === 'nema'
   const atLimit = inCart >= rules.max - 1e-9
+  const quick = rules.unit === 'kg' ? QUICK_KG.filter((q) => q >= rules.min - 1e-9 && q <= rules.max + 1e-9) : []
 
   const onAdd = (event: MouseEvent<HTMLButtonElement>) => {
     const source = event.currentTarget
@@ -35,10 +41,7 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
     const target = clampQty(current + qty, rules)
     const delta = Math.round((target - current) * 1000) / 1000
     if (delta <= 0) {
-      toast.warning(
-        'Dostigli ste najveću količinu',
-        `Za ovaj artikal možete poručiti najviše ${formatQty(rules.max, rules.unit)}.`,
-      )
+      toast.warning('Dostigli ste najveću količinu', `Za ovaj artikal možete poručiti najviše ${formatQty(rules.max, rules.unit)}.`)
       return
     }
     addToCart(product.id, delta)
@@ -47,75 +50,37 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
       return
     }
     if (delta < qty - 1e-9) {
-      toast.info(
-        'Količina je prilagođena',
-        `U korpi je sada ${formatQty(target, rules.unit)} — to je najveća količina za ovaj artikal.`,
-      )
+      toast.info('Količina je prilagođena', `U korpi je sada ${formatQty(target, rules.unit)}, najviše što može za ovaj artikal.`)
     }
     flyToCart(source)
+    setAdded(true)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setAdded(false), 1600)
   }
-
-  if (soldOut) {
-    return (
-      <div className="rounded-3xl border border-cream-200 bg-paper p-4 shadow-soft sm:p-5">
-        <button
-          type="button"
-          disabled
-          data-testid="shop-add-to-cart"
-          className="flex min-h-[56px] w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-forest-800/10 px-6 font-sans text-base font-bold text-forest-900/55"
-        >
-          Trenutno nema na stanju
-        </button>
-        <p className="mt-3 text-center font-sans text-sm text-forest-800/70">
-          Pogledajte slične proizvode ispod ili nas pozovite da proverimo kada stiže.
-        </p>
-      </div>
-    )
-  }
-
-  const amount = roundMoney(product.price * qty)
 
   return (
-    <div className="rounded-3xl border border-cream-200 bg-paper p-4 shadow-soft sm:p-5">
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-        <div>
-          <label htmlFor={inputId} className="block font-sans text-xs font-bold uppercase tracking-widest text-forest-800/70">
-            Količina{rules.unit === 'kg' ? ' (kg)' : ''}
-          </label>
-          <QuantityStepper
-            value={qty}
-            rules={rules}
-            onChange={(next) => setQty(next > 0 ? next : rules.min)}
-            label={product.name}
-            size="lg"
-            testIdPrefix="shop-qty"
-            inputId={inputId}
-            className="mt-1.5"
-          />
+    <div>
+      {quick.length > 1 ? (
+        <div role="group" aria-label="Brze količine" className="flex gap-2">
+          {quick.map((amount) => {
+            const on = Math.abs(amount - qty) < 1e-9
+            return (
+              <button
+                key={amount}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setQty(amount)}
+                className={`flex min-h-[52px] flex-1 flex-col items-center justify-center rounded-2xl font-sans leading-tight transition-colors ${
+                  on ? 'bg-leaf-100 text-leaf-900 ring-2 ring-leaf-600' : 'bg-white text-forest-900 ring-1 ring-forest-900/10 hover:bg-leaf-50'
+                }`}
+              >
+                <span className="text-sm font-extrabold">{formatQty(amount, 'kg')}</span>
+                <span className="text-xs font-semibold tabular-nums text-forest-800/65">{formatRsd(roundRsd(product.price * amount))}</span>
+              </button>
+            )
+          })}
         </div>
-        <div className="text-right">
-          <p className="font-sans text-xs font-semibold text-forest-800/65">Za izabranu količinu</p>
-          <p className="font-display text-2xl font-semibold text-forest-900" aria-live="polite">
-            {formatRsd(amount)}
-          </p>
-        </div>
-      </div>
-
-      <motion.button
-        type="button"
-        onClick={onAdd}
-        disabled={atLimit}
-        whileTap={reduce || atLimit ? undefined : { scale: 0.97 }}
-        data-testid="shop-add-to-cart"
-        className={`mt-4 flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-full px-6 font-sans text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-600 focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${
-          atLimit
-            ? 'cursor-not-allowed bg-forest-800/10 text-forest-900/55'
-            : 'bg-leaf-700 text-cream-50 shadow-soft hover:bg-leaf-800'
-        }`}
-      >
-        <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-        {atLimit ? 'U korpi je najveća količina' : 'Dodaj u korpu'}
-      </motion.button>
+      ) : null}
 
       <AnimatePresence initial={false}>
         {inCart > 0 ? (
@@ -127,24 +92,60 @@ export function ProductPurchase({ product }: { product: PublicProduct }) {
             transition={{ duration: reduce ? 0 : 0.2 }}
             className="overflow-hidden"
           >
-            <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-leaf-50 py-1 pl-3.5 pr-1.5 ring-1 ring-leaf-100">
+            <div className={`flex items-center justify-between gap-3 rounded-2xl bg-leaf-100 pl-4 pr-1.5 ${quick.length > 1 ? 'mt-3' : ''}`}>
               <p className="flex min-w-0 items-center gap-2 font-sans text-sm text-forest-900" data-testid="shop-in-cart">
                 <Check className="h-4 w-4 shrink-0 text-leaf-700" strokeWidth={3} aria-hidden="true" />
                 <span className="truncate">
                   U korpi: <strong>{formatQty(inCart, rules.unit)}</strong>
                 </span>
               </p>
-              <button
-                type="button"
-                onClick={openCart}
-                className="inline-flex min-h-[44px] shrink-0 items-center rounded-full px-3 font-sans text-sm font-bold text-leaf-700 transition-colors hover:bg-leaf-100"
-              >
+              <button type="button" onClick={openCart} className="h-11 shrink-0 rounded-full px-3 font-sans text-sm font-bold text-leaf-800">
                 Otvori korpu
               </button>
             </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
+
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-forest-900/[0.07] bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl lg:static lg:z-auto lg:mt-4 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+        <div className="mx-auto flex max-w-xl items-center gap-2.5 lg:max-w-none">
+          <QuantityStepper
+            value={qty}
+            rules={rules}
+            onChange={(next) => setQty(next > 0 ? next : rules.min)}
+            label={product.name}
+            size="lg"
+            testIdPrefix="shop-qty"
+            className={`shrink-0 lg:w-[176px] ${rules.unit === 'kg' ? 'w-[164px]' : 'w-[148px]'}`}
+          />
+          <motion.button
+            type="button"
+            onClick={onAdd}
+            disabled={atLimit}
+            whileTap={reduce || atLimit ? undefined : { scale: 0.97 }}
+            data-testid="shop-add-to-cart"
+            className={`flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-4 font-sans text-[15px] font-extrabold transition-colors ${
+              atLimit ? 'cursor-not-allowed bg-forest-900/10 text-forest-900/55' : 'bg-leaf-700 text-white hover:bg-leaf-800'
+            }`}
+          >
+            {atLimit ? (
+              'Najveća količina'
+            ) : added ? (
+              <>
+                <Check className="h-5 w-5" strokeWidth={3} aria-hidden="true" />
+                Dodato
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="hidden h-5 w-5 min-[400px]:block" aria-hidden="true" />
+                <span className="truncate">
+                  Dodaj <span className="tabular-nums">· {formatRsd(roundRsd(product.price * qty))}</span>
+                </span>
+              </>
+            )}
+          </motion.button>
+        </div>
+      </div>
     </div>
   )
 }

@@ -33,12 +33,12 @@ export default async function ReturnsPage() {
       </p>
       <ol>
         <li>
-          U roku od 14 dana pošaljite izjavu o odustanku — e-mailom na{' '}
+          U roku od 14 dana pošaljite izjavu o odustanku e-mailom na{' '}
           <a href={`mailto:${data.sellerEmail}`}>{data.sellerEmail}</a> ili poštom na adresu radnje. Možete da koristite
           obrazac ispod ili da izjavu napišete svojim rečima; dovoljno je da bude jasno da odustajete.
         </li>
         <li>
-          Proizvode vratite najkasnije 14 dana od dana slanja izjave — poštom ili kurirom na adresu radnje, ili lično u
+          Proizvode vratite najkasnije 14 dana od dana slanja izjave, poštom ili kurirom na adresu radnje, ili lično u
           radnji. Troškove vraćanja snosite vi.
         </li>
         <li>
@@ -67,7 +67,7 @@ export default async function ReturnsPage() {
       <h2>Reklamacije</h2>
       <p>
         Ako ste dobili oštećen ili pogrešan proizvod, ako nešto nedostaje u paketu ili proizvod nije u skladu sa
-        porudžbinom, javite nam se što pre — najbolje istog dana — telefonom na{' '}
+        porudžbinom, javite nam se što pre, najbolje istog dana, telefonom na{' '}
         <a href={`tel:${data.sellerPhoneE164}`}>{data.sellerPhoneDisplay}</a>, e-mailom ili u radnji. Navedite broj
         porudžbine ili priložite račun; fotografija proizvoda i paketa mnogo pomaže.
       </p>
@@ -76,7 +76,7 @@ export default async function ReturnsPage() {
         <li>Odgovor na reklamaciju dajemo najkasnije u roku od 8 dana od dana prijema.</li>
         <li>Reklamaciju rešavamo najkasnije u roku od 15 dana od dana kada je izjavljena.</li>
         <li>
-          Ako je reklamacija opravdana, proizvod zamenjujemo, vraćamo novac ili umanjujemo cenu — u skladu sa zakonom i
+          Ako je reklamacija opravdana, proizvod zamenjujemo, vraćamo novac ili umanjujemo cenu, u skladu sa zakonom i
           u dogovoru sa vama.
         </li>
       </ul>

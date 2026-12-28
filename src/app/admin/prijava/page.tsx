@@ -63,13 +63,13 @@ export default async function AdminLoginPage({
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center px-4 py-5 sm:px-8 [@media(max-height:719px)]:hidden">
         <Link
           href={siteHref('/')}
-          aria-label="UNA — nazad na sajt prodavnice"
-          className="pointer-events-auto rounded-2xl opacity-90 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-300 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
+          aria-label="UNA, nazad na sajt prodavnice"
+          className="pointer-events-auto rounded-2xl opacity-90 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-600 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
           <AdminWordmark subtitle="Nazad na sajt" />
         </Link>
       </div>
-      <StaffLoginForm area="admin" theme="dark" next={next} />
+      <StaffLoginForm area="admin" next={next} />
     </div>
   )
 }

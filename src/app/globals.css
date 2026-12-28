@@ -35,6 +35,22 @@
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
   }
 
+  /* širina prodavnice: gušća ivica na telefonu, više kolona na širokom ekranu */
+  .container-shop {
+    @apply mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8;
+  }
+
+  /* vodoravni red (police, čipovi) koji izlazi do ivice ekrana i skroluje se bez trake */
+  .shop-rail {
+    @apply -mx-4 flex overflow-x-auto overscroll-x-contain px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8;
+    @apply scroll-px-4 sm:scroll-px-6 lg:scroll-px-8;
+    scrollbar-width: none;
+  }
+
+  .shop-rail::-webkit-scrollbar {
+    display: none;
+  }
+
   .section-padding {
     @apply py-20 sm:py-28 lg:py-32;
   }

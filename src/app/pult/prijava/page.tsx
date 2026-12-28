@@ -39,5 +39,5 @@ export default async function PultLoginPage({
   // redirect() baca poseban izuzetak — zato je van try/catch bloka.
   if (staff) redirect(safePultNext(next, staff.role) || PULT_HOME)
 
-  return <StaffLoginForm area="pult" theme="light" next={next} />
+  return <StaffLoginForm area="pult" next={next} />
 }

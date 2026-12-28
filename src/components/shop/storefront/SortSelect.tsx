@@ -1,69 +1,55 @@
 'use client'
 
-// Izbor sortiranja liste. Promena vodi na prvu stranu i čuva pretragu (?q=). Bez JavaScript-a radi
-// kao obična GET forma. Opcije stižu sa servera (SORT_LABELS je u serverskom modulu kataloga).
-import { ChevronDown } from 'lucide-react'
+// Izbor redosleda liste. Promena vodi na prvu stranu i čuva pretragu i filtere. Bez JavaScript-a radi
+// kao obična GET forma.
+import { ArrowUpDown } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useTransition, type ChangeEvent } from 'react'
+import { useTransition } from 'react'
 import { Spinner } from '@/components/shop/ui/Spinner'
-import { listHref } from './list-params'
+import { listHref, type ListQuery } from './list-params'
 
 export interface SortOption {
   value: string
   label: string
 }
 
-export interface SortSelectProps {
-  basePath: string
-  value: string
-  options: SortOption[]
-  /** trenutna pretraga koja ostaje posle promene sortiranja */
-  q?: string
-  offers?: boolean
-  className?: string
-}
-
-export function SortSelect({ basePath, value, options, q = '', offers = false, className = '' }: SortSelectProps) {
+export function SortSelect({ basePath, value, options, query, className = '' }: { basePath: string; value: string; options: SortOption[]; query: ListQuery; className?: string }) {
   const router = useRouter()
   const [pending, startTransition] = useTransition()
-  const selectId = `sort-${basePath.replace(/[^a-z0-9]+/gi, '-')}`
-
-  const onChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const next = event.target.value
-    startTransition(() => {
-      router.push(listHref(basePath, { q, sort: next, strana: 1, akcije: offers }), { scroll: false })
-    })
-  }
+  const hidden: [string, string | undefined | false][] = [
+    ['akcije', query.akcije && '1'],
+    ['na-meru', query.naMeru && '1'],
+    ['oznaka', query.oznaka],
+    ['q', query.q],
+    ['sve', query.sve && '1'],
+  ]
 
   return (
-    <form action={basePath} method="get" className={`flex items-center gap-2 ${className}`}>
-      {offers ? <input type="hidden" name="akcije" value="1" /> : null}
-      {q ? <input type="hidden" name="q" value={q} /> : null}
-      <label htmlFor={selectId} className="shrink-0 font-sans text-sm font-semibold text-forest-800/80">
-        Poređaj
-      </label>
-      <div className="relative">
-        <select
-          id={selectId}
-          name="sort"
-          value={value}
-          onChange={onChange}
-          aria-busy={pending || undefined}
-          data-testid="shop-sort-select"
-          className="h-11 min-w-0 appearance-none rounded-full border border-cream-200 bg-paper py-0 pl-4 pr-10 font-sans text-sm font-bold text-forest-900 shadow-soft outline-none transition-colors hover:border-leaf-300 focus-visible:ring-2 focus-visible:ring-leaf-600"
-        >
-          {options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-forest-800/70">
-          {pending ? <Spinner className="h-4 w-4" label="Učitavanje" /> : <ChevronDown className="h-4 w-4" aria-hidden="true" />}
-        </span>
-      </div>
+    <form action={basePath} method="get" className={`relative shrink-0 ${className}`}>
+      {hidden.map(([name, v]) => (v ? <input key={name} type="hidden" name={name} value={v} /> : null))}
+      <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-forest-800/70">
+        {pending ? <Spinner className="h-4 w-4" label="Učitavanje" /> : <ArrowUpDown className="h-4 w-4" aria-hidden="true" />}
+      </span>
+      <select
+        name="sort"
+        value={value}
+        aria-label="Poređaj proizvode"
+        aria-busy={pending || undefined}
+        data-testid="shop-sort-select"
+        onChange={(event) => {
+          const sort = event.target.value
+          startTransition(() => router.replace(listHref(basePath, { ...query, sort, strana: 1 }), { scroll: false }))
+        }}
+        className="h-10 appearance-none rounded-full bg-white pl-9 pr-4 font-sans text-sm font-bold text-forest-900 outline-none ring-1 ring-forest-900/10 focus-visible:ring-2 focus-visible:ring-leaf-600"
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
       <noscript>
-        <button type="submit" className="btn btn-outline-dark h-11 px-4 py-0">
+        <button type="submit" className="ml-2 h-10 rounded-full bg-leaf-700 px-4 font-sans text-sm font-bold text-white">
           Primeni
         </button>
       </noscript>

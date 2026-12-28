@@ -58,19 +58,19 @@ export default async function TermsPage() {
         <li>Upišite svoje podatke, pregledajte porudžbinu i pošaljite je dugmetom „Poručite uz obavezu plaćanja“.</li>
       </ol>
       <p>
-        Posle slanja dobijate broj porudžbine (na primer UNA-1001) i lični link za praćenje. Sačuvajte taj link — preko
+        Posle slanja dobijate broj porudžbine (na primer UNA-1001) i lični link za praćenje. Sačuvajte taj link, preko
         njega vidite status porudžbine. Ako neki proizvod nije na stanju ili treba nešto da proverimo, pozvaćemo vas na
         broj telefona iz porudžbine.
       </p>
       <p>
         Porudžbinu smatramo prihvaćenom kada je radnja preuzme u rad (status „U pripremi“). Ako želite da otkažete
-        porudžbinu, pozovite nas što pre — dok porudžbina nije poslata, otkazivanje je jednostavno.
+        porudžbinu, pozovite nas što pre. Dok porudžbina nije poslata, otkazivanje je jednostavno.
       </p>
 
       <h2>4. Plaćanje</h2>
       <ul>
         <li>
-          <strong>Dostava na adresu:</strong> plaćanje pouzećem — gotovinom kuriru, prilikom preuzimanja pošiljke.
+          <strong>Dostava na adresu:</strong> plaćanje pouzećem, gotovinom kuriru, prilikom preuzimanja pošiljke.
         </li>
         <li>
           <strong>Preuzimanje u radnji:</strong> plaćate u radnji, kada preuzmete porudžbinu.
@@ -86,7 +86,7 @@ export default async function TermsPage() {
       </p>
       <p>
         Proizvodi koje ne šaljemo kurirom (na primer oni koji moraju da stoje u frižideru) mogu samo da se preuzmu
-        u radnji — u prodavnici su posebno označeni. Sve o dostavi i preuzimanju pročitajte na strani <Link href={`${SHOP_BASE}/dostava`}>Dostava</Link>.
+        u radnji. U prodavnici su posebno označeni. Sve o dostavi i preuzimanju pročitajte na strani <Link href={`${SHOP_BASE}/dostava`}>Dostava</Link>.
       </p>
 
       <h2>6. Odustanak od kupovine</h2>
@@ -96,7 +96,7 @@ export default async function TermsPage() {
       </p>
       <ul>
         <li>
-          Izjavu o odustanku pošaljite e-mailom ili poštom — možete da koristite obrazac sa strane{' '}
+          Izjavu o odustanku pošaljite e-mailom ili poštom. Možete da koristite obrazac sa strane{' '}
           <Link href={`${SHOP_BASE}/povrat`}>Povraćaj i reklamacije</Link>.
         </li>
         <li>Proizvode vratite najkasnije 14 dana od dana slanja izjave. Troškove vraćanja snosite vi.</li>
@@ -141,7 +141,7 @@ export default async function TermsPage() {
 
       <h2>10. Izmene uslova</h2>
       <p>
-        Uslove možemo povremeno da izmenimo. Za svaku porudžbinu važe uslovi objavljeni u trenutku njenog slanja — uz
+        Uslove možemo povremeno da izmenimo. Za svaku porudžbinu važe uslovi objavljeni u trenutku njenog slanja, uz
         porudžbinu čuvamo i verziju uslova koje ste prihvatili.
       </p>
 

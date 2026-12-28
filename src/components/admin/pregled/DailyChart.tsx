@@ -275,19 +275,19 @@ export function DailyChart({
   let summary = `${metricName} u ${option.long}: ${totalText}`
   summary += hasPrevious ? ` (${option.previous}: ${previousText}).` : '.'
   if (bestIndex >= 0) {
-    summary += ` Najjači ${isMonth ? 'mesec' : 'dan'}: ${lowerFirst(bucketLabelLong(series[bestIndex].key, bucket))} — ${formatValue(best)}.`
+    summary += ` Najjači ${isMonth ? 'mesec' : 'dan'}: ${lowerFirst(bucketLabelLong(series[bestIndex].key, bucket))}, ${formatValue(best)}.`
   }
 
   const animationKey = `${period}:${metric}`
 
   return (
     <section data-testid="admin-chart-daily" aria-labelledby={titleId} className={`${ADMIN.card} ${className}`}>
-      <header className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5 sm:px-6 sm:pt-6">
-        <div className="min-w-0 flex-1">
-          <h2 id={titleId} className="font-display text-lg leading-snug text-cream-50">
+      <header className="flex flex-col gap-3 px-4 pt-4 sm:flex-row sm:items-start sm:justify-between sm:px-6 sm:pt-6">
+        <div className="min-w-0 sm:flex-1">
+          <h2 id={titleId} className="text-lg font-extrabold tracking-tight text-forest-900 max-sm:sr-only">
             {metricName} po {isMonth ? 'mesecima' : 'danima'}
           </h2>
-          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-cream-200/60">{summary}</p>
+          <p className="mt-0.5 max-w-2xl text-sm leading-relaxed text-forest-900/65 max-sm:sr-only">{summary}</p>
         </div>
         <SegmentedControl<Metric>
           value={metric}
@@ -298,15 +298,15 @@ export function DailyChart({
         />
       </header>
 
-      <div className="px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
+      <div className="px-4 pb-4 pt-3 sm:px-6 sm:pb-6 sm:pt-4">
         {hasPrevious ? (
-          <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-cream-200/65">
+          <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-forest-900/65">
             <span className="inline-flex items-center gap-2">
               <LineKey color={SERIES_COLOR} />
               Ovaj period
             </span>
             <span className="inline-flex items-center gap-2">
-              <LineKey className="bg-cream-200/35" />
+              <LineKey className="bg-forest-900/25" />
               Prethodni period
             </span>
           </div>
@@ -319,7 +319,7 @@ export function DailyChart({
           aria-label={`Grafikon: ${lowerFirst(metricName)} po ${isMonth ? 'mesecima' : 'danima'}. Strelicama levo i desno birate ${isMonth ? 'mesec' : 'dan'}.`}
           onKeyDown={onKeyDown}
           onBlur={onBlur}
-          className={`relative h-56 rounded-xl sm:h-64 lg:h-72 ${ADMIN.focus}`}
+          className={`relative h-48 rounded-xl sm:h-64 lg:h-72 ${ADMIN.focus}`}
         >
           {ready ? (
             <svg
@@ -347,10 +347,10 @@ export function DailyChart({
                       y1={y}
                       y2={y}
                       strokeWidth={1}
-                      className={tick === 0 ? 'stroke-cream-100/20' : 'stroke-cream-100/[0.07]'}
+                      className={tick === 0 ? 'stroke-forest-900/[0.14]' : 'stroke-forest-900/[0.07]'}
                     />
                     {maxValue > 0 ? (
-                      <text x={plotLeft} y={y - 6} className="fill-cream-200/45 text-[11px]">
+                      <text x={plotLeft} y={y - 6} className="fill-forest-900/60 text-[11px]">
                         {compactTicks ? compactNumber(tick) : formatNumber(tick)}
                       </text>
                     ) : null}
@@ -364,7 +364,7 @@ export function DailyChart({
                   x={r2(xAt(label.i))}
                   y={plotBottom + 19}
                   textAnchor={label.anchor}
-                  className="fill-cream-200/50 text-[11px]"
+                  className="fill-forest-900/60 text-[11px]"
                 >
                   {bucketLabelShort(series[label.i].key, bucket)}
                 </text>
@@ -377,7 +377,7 @@ export function DailyChart({
                   strokeWidth={1.5}
                   strokeLinejoin="round"
                   strokeLinecap="round"
-                  className="stroke-cream-200/35"
+                  className="stroke-forest-900/25"
                 />
               ) : null}
 
@@ -426,7 +426,7 @@ export function DailyChart({
                     y1={plotTop - 8}
                     y2={plotBottom}
                     strokeWidth={1}
-                    className="stroke-cream-100/30"
+                    className="stroke-forest-900/25"
                   />
                   {hasPrevious ? (
                     <circle
@@ -435,7 +435,7 @@ export function DailyChart({
                       r={3.5}
                       stroke={SURFACE_COLOR}
                       strokeWidth={2}
-                      className="fill-cream-200/60"
+                      className="fill-forest-900/65"
                     />
                   ) : null}
                   <circle
@@ -465,11 +465,11 @@ export function DailyChart({
 
           {ready && !anyOrders ? (
             <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center px-6 text-center">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-cream-100/[0.06] text-leaf-300 ring-1 ring-inset ring-cream-100/10">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-leaf-100 text-leaf-700">
                 <LineChart className="h-5 w-5" aria-hidden="true" />
               </span>
-              <p className="mt-3 text-sm font-semibold text-cream-50">Još nema porudžbina u ovom periodu</p>
-              <p className="mt-1 max-w-xs text-xs leading-relaxed text-cream-200/60">
+              <p className="mt-3 text-sm font-semibold text-forest-900">Još nema porudžbina u ovom periodu</p>
+              <p className="mt-1 max-w-xs text-xs leading-relaxed text-forest-900/65">
                 Grafikon se popunjava sam čim stignu porudžbine.
               </p>
             </div>
@@ -478,26 +478,26 @@ export function DailyChart({
           {activePoint ? (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 z-10 rounded-2xl bg-forest-950/95 px-3.5 py-3 shadow-xl ring-1 ring-cream-100/15 backdrop-blur"
+              className="pointer-events-none absolute top-0 z-10 rounded-2xl bg-white px-3.5 py-3 shadow-lift ring-1 ring-forest-900/[0.08]"
               style={{ left: tooltipLeft, width: Math.min(TOOLTIP_WIDTH, width) }}
             >
-              <p className="text-xs font-semibold text-cream-200/70">{bucketLabelLong(activePoint.key, bucket)}</p>
+              <p className="text-xs font-semibold text-forest-900/75">{bucketLabelLong(activePoint.key, bucket)}</p>
               <p className="mt-1.5 flex items-center gap-2">
                 <LineKey color={SERIES_COLOR} />
-                <span className="text-base font-semibold text-cream-50">{formatValue(valueOf(activePoint))}</span>
+                <span className="text-base font-semibold text-forest-900">{formatValue(valueOf(activePoint))}</span>
               </p>
-              <p className="mt-0.5 pl-6 text-xs text-cream-200/60">
+              <p className="mt-0.5 pl-6 text-xs text-forest-900/65">
                 {metric === 'revenue' ? ordersLabel(activePoint.orders) : formatRsd(activePoint.revenue)}
               </p>
               {hasPrevious ? (
-                <div className="mt-2 border-t border-cream-100/10 pt-2">
+                <div className="mt-2 border-t border-forest-900/[0.08] pt-2">
                   <p className="flex items-center gap-2">
-                    <LineKey className="bg-cream-200/35" />
-                    <span className="text-sm font-semibold text-cream-100">
+                    <LineKey className="bg-forest-900/25" />
+                    <span className="text-sm font-semibold text-forest-900">
                       {formatValue(previousOf(activePoint))}
                     </span>
                   </p>
-                  <p className="mt-0.5 pl-6 text-xs text-cream-200/55">{previousLabel(activePoint.key)}</p>
+                  <p className="mt-0.5 pl-6 text-xs text-forest-900/60">{previousLabel(activePoint.key)}</p>
                 </div>
               ) : null}
             </div>
@@ -508,9 +508,9 @@ export function DailyChart({
           {liveText}
         </p>
 
-        <details className="mt-4">
+        <details className="mt-4 max-sm:hidden">
           <summary
-            className={`inline-flex cursor-pointer select-none items-center rounded-lg text-sm font-semibold text-cream-200/70 transition hover:text-cream-50 ${ADMIN.focus}`}
+            className={`inline-flex cursor-pointer select-none items-center rounded-lg text-sm font-semibold text-forest-900/75 transition hover:text-forest-900 ${ADMIN.focus}`}
           >
             Prikaži podatke u tabeli
           </summary>

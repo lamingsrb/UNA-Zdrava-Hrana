@@ -136,9 +136,9 @@ export function RegisterForm({ redirectTo, loginHref }: { redirectTo: string; lo
       initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="space-y-5"
+      className="space-y-2.5 sm:space-y-3"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         <TextField
           id="register-first-name"
           name="firstName"
@@ -177,7 +177,6 @@ export function RegisterForm({ redirectTo, loginHref }: { redirectTo: string; lo
         value={values.email}
         onChange={(value) => update('email', value)}
         error={errors.email}
-        hint="Sa ovom adresom se prijavljujete."
       />
       <TextField
         id="register-phone"
@@ -192,7 +191,6 @@ export function RegisterForm({ redirectTo, loginHref }: { redirectTo: string; lo
         value={values.phone}
         onChange={(value) => update('phone', value)}
         error={errors.phone}
-        hint="Upisuje se u kasu umesto vas pri sledećoj porudžbini."
       />
       <PasswordField
         id="register-password"
@@ -263,7 +261,7 @@ export function RegisterForm({ redirectTo, loginHref }: { redirectTo: string; lo
         </FormNotice>
       ) : null}
 
-      <button type="submit" disabled={busy} className="btn-primary min-h-[48px] w-full disabled:cursor-wait disabled:opacity-80">
+      <button type="submit" disabled={busy} className="btn bg-leaf-700 text-white hover:bg-leaf-800 min-h-[52px] w-full text-base disabled:cursor-wait disabled:opacity-80">
         {busy ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />

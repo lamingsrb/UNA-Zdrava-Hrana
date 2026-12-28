@@ -1,8 +1,8 @@
 'use client'
 
-// Kontrolna tabla — kupci sa nalogom: pretraga (ime, e-pošta, telefon), broj porudžbina, ukupna
-// potrošnja i poslednja porudžbina; bočni panel sa profilom i porudžbinama. Radnje: privremena
-// lozinka (prikazuje se jednom) i isključivanje/uključivanje naloga (uz potvrdu).
+// Kontrolna tabla, svi koji su poručili: nalozi i kupci bez naloga (po telefonu). Pretraga (ime,
+// mesto, e-pošta, telefon), broj porudžbina, ukupna potrošnja i poslednja porudžbina; bočni panel sa
+// porudžbinama. Radnje nad nalogom: privremena lozinka (prikazuje se jednom) i isključivanje (uz potvrdu).
 // API: GET /api/admin/kupci?q=&strana=, GET/POST /api/admin/kupci/{id}.
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -14,7 +14,6 @@ import {
   MapPin,
   Phone,
   RefreshCw,
-  ShoppingBag,
   UserCheck,
   UserX,
   Users,
@@ -55,7 +54,7 @@ import {
   timeAgo,
 } from '@/lib/shop/format'
 import { initials } from './labels'
-import { CountUp, itemMotion } from './motion'
+import { itemMotion } from './motion'
 import { OneTimeSecret } from './OneTimeSecret'
 
 type CustomerActionKind = 'reset_password' | 'deactivate' | 'activate'
@@ -105,7 +104,7 @@ export function CustomersView({
   )
 
   useEffect(() => {
-    // pretraga (ime, e-mail, telefon) ne ide u adresu — ostala bi u istoriji pregledača
+    // pretraga (ime, e-mail, telefon) ne ide u adresu, ostala bi u istoriji pregledača
     const params = new URLSearchParams()
     if (page > 1) params.set('strana', String(page))
     if (selectedId) params.set('kupac', selectedId)
@@ -193,25 +192,24 @@ export function CustomersView({
   }
 
   const totalLabel = data
-    ? `${formatNumber(data.total)} ${plural(data.total, 'kupac', 'kupca', 'kupaca')}${q ? ' za ovu pretragu' : ' sa nalogom'}`
+    ? `${formatNumber(data.total)} ${plural(data.total, 'kupac', 'kupca', 'kupaca')}${q ? ' za ovu pretragu' : ''}`
     : null
 
   return (
     <>
       <AdminPageHeader
-        eyebrow="Prodaja"
         title="Kupci"
-        description="Kupci koji su napravili nalog u prodavnici. Porudžbine bez naloga su u listi porudžbina."
+        description="Svi koji su poručili, sa nalogom ili bez njega."
       />
 
       <div className={`${ADMIN.card} p-3 sm:p-4`}>
         <SearchInput
           value={qInput}
           onChange={setQInput}
-          placeholder="Ime, e-pošta ili telefon"
+          placeholder="Ime, mesto ili telefon"
           ariaLabel="Pretraga kupaca"
         />
-        <p className={`mt-2 min-h-[1rem] px-1 text-xs ${ADMIN.subtle}`} aria-live="polite">
+        <p className={`mt-2 min-h-[1.25rem] px-1 text-[13px] ${ADMIN.subtle}`} aria-live="polite">
           {totalLabel}
         </p>
       </div>
@@ -226,9 +224,9 @@ export function CustomersView({
 
         {!data && !list.loading && list.error ? (
           <div role="alert" className={`${ADMIN.card} flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center`}>
-            <AlertCircle className="h-6 w-6 shrink-0 text-rose-300" aria-hidden="true" />
+            <AlertCircle className="h-6 w-6 shrink-0 text-rose-700" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-              <p className="font-semibold text-cream-50">Kupci nisu učitani</p>
+              <p className="font-semibold text-forest-900">Kupci nisu učitani</p>
               <p className={`mt-1 text-sm ${ADMIN.muted}`}>
                 {errorMessage(list.error, 'Pokušajte ponovo za trenutak.')}
               </p>
@@ -247,11 +245,11 @@ export function CustomersView({
           <div className={ADMIN.card}>
             <EmptyState
               icon={<Users className="h-6 w-6" aria-hidden="true" />}
-              title={q ? 'Nema kupaca za ovu pretragu' : 'Još nema kupaca sa nalogom'}
+              title={q ? 'Nema kupaca za ovu pretragu' : 'Još nema kupaca'}
               description={
                 q
-                  ? 'Proverite ime, e-poštu ili broj telefona.'
-                  : 'Kupci se pojavljuju ovde kada naprave nalog u prodavnici.'
+                  ? 'Proverite ime, mesto ili broj telefona.'
+                  : 'Kupac se pojavljuje ovde čim stigne prva porudžbina.'
               }
               action={
                 q ? (
@@ -271,7 +269,7 @@ export function CustomersView({
           >
             <div
               aria-hidden="true"
-              className="hidden grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_7rem_8.5rem_8rem_1rem] gap-4 border-b border-cream-100/[0.06] px-5 py-3 text-[11px] font-bold uppercase tracking-wider text-cream-200/45 lg:grid"
+              className="hidden grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_7rem_8.5rem_8rem_1rem] gap-4 border-b border-forest-900/[0.07] px-5 py-3 text-[13px] font-semibold text-forest-900/55 lg:grid"
             >
               <span>Kupac</span>
               <span>Kontakt</span>
@@ -280,7 +278,7 @@ export function CustomersView({
               <span className="text-right">Poslednja</span>
               <span />
             </div>
-            <ul data-testid="admin-customers-table" className="divide-y divide-cream-100/[0.06]">
+            <ul data-testid="admin-customers-table" className="divide-y divide-forest-900/[0.07]">
               {items.map((row, index) => (
                 <motion.li key={row.id} {...itemMotion(reduce, index)}>
                   <CustomerRow row={row} now={now} selected={row.id === selectedId} onOpen={openCustomer} />
@@ -305,10 +303,10 @@ export function CustomersView({
         open={selectedId !== null}
         onClose={closeDrawer}
         title={header ? fullName(header) : 'Kupac'}
-        description={header ? header.email : undefined}
+        description={header ? header.email || 'Poručuje bez naloga' : undefined}
         size="md"
         footer={
-          customer ? (
+          customer && customer.registered ? (
             <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end">
               {customer.active ? (
                 <>
@@ -352,8 +350,8 @@ export function CustomersView({
           <CustomerDetailBody customer={customer} now={now} secret={visibleSecret} />
         ) : detail.error && !detail.loading ? (
           <div role="alert" className="flex flex-col items-start gap-3 py-6">
-            <AlertCircle className="h-6 w-6 text-rose-300" aria-hidden="true" />
-            <p className="font-semibold text-cream-50">Profil kupca nije učitan</p>
+            <AlertCircle className="h-6 w-6 text-rose-700" aria-hidden="true" />
+            <p className="font-semibold text-forest-900">Profil kupca nije učitan</p>
             <p className={`text-sm ${ADMIN.muted}`}>{errorMessage(detail.error, 'Pokušajte ponovo za trenutak.')}</p>
             <Button
               variant="secondary"
@@ -398,58 +396,56 @@ function CustomerRow({
       data-customer-id={row.id}
       onClick={() => onOpen(row.id)}
       aria-haspopup="dialog"
-      className={`group grid w-full grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-4 text-left transition-colors hover:bg-cream-100/[0.04] sm:px-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_7rem_8.5rem_8rem_1rem] lg:gap-4 ${
-        selected ? 'bg-leaf-400/[0.06]' : ''
+      className={`group grid w-full grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-4 text-left transition-colors hover:bg-forest-900/[0.025] sm:px-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_7rem_8.5rem_8rem_1rem] lg:gap-4 ${
+        selected ? 'bg-leaf-50' : ''
       } ${ADMIN.focus} focus-visible:ring-inset focus-visible:ring-offset-0`}
     >
       <span className="col-span-2 flex min-w-0 items-center gap-3 lg:col-span-1">
         <span
           aria-hidden="true"
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-bold ring-1 ${
-            row.active
-              ? 'bg-leaf-400/15 text-leaf-200 ring-leaf-300/20'
-              : 'bg-cream-100/[0.05] text-cream-200/50 ring-cream-100/10'
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${
+            row.active ? 'bg-leaf-100 text-leaf-800' : 'bg-forest-900/[0.06] text-forest-900/60'
           }`}
         >
           {initials(name)}
         </span>
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-2">
-            <span className={`truncate text-[15px] font-semibold ${row.active ? 'text-cream-50' : 'text-cream-200/60'}`}>
+            <span className={`truncate text-[15px] font-bold ${row.active ? 'text-forest-900' : 'text-forest-900/65'}`}>
               {name}
             </span>
-            {!row.active ? <Chip tone="rose">isključen</Chip> : null}
+            {row.registered ? <Chip tone={row.active ? 'leaf' : 'rose'}>{row.active ? 'ima nalog' : 'isključen nalog'}</Chip> : null}
           </span>
-          <span className={`block truncate text-xs ${ADMIN.muted}`}>{row.email}</span>
+          <span className={`block truncate text-[13px] ${ADMIN.muted}`}>{row.city || row.email || 'Preuzima u radnji'}</span>
         </span>
       </span>
 
-      <span className={`col-span-3 row-start-2 min-w-0 text-xs lg:col-span-1 lg:row-start-auto ${ADMIN.muted}`}>
+      <span className={`hidden min-w-0 text-sm lg:block ${ADMIN.muted}`}>
         <span className="block truncate tabular-nums">
           {row.phone ? formatPhoneDisplay(row.phone) : 'Telefon nije upisan'}
         </span>
-        {row.city ? <span className="block truncate">{row.city}</span> : null}
+        {row.email && row.city ? <span className="block truncate text-[13px]">{row.email}</span> : null}
       </span>
 
-      <span className="col-span-3 row-start-3 flex flex-wrap gap-1.5 lg:hidden">
-        <Chip tone="gray" icon={<ShoppingBag aria-hidden="true" />}>
+      <span className={`col-span-3 row-start-2 flex items-baseline justify-between gap-3 text-sm lg:hidden ${ADMIN.muted}`}>
+        <span className="min-w-0 truncate">
           {formatNumber(row.orderCount)} {plural(row.orderCount, 'porudžbina', 'porudžbine', 'porudžbina')}
-        </Chip>
-        {row.totalSpent > 0 ? <Chip tone="leaf">{formatRsd(row.totalSpent)}</Chip> : null}
-        {row.lastOrderAt ? (
-          <Chip tone="gray">
-            poslednja <span suppressHydrationWarning>{timeAgo(row.lastOrderAt, now)}</span>
-          </Chip>
-        ) : null}
+          {row.lastOrderAt ? (
+            <>
+              , poslednja <span suppressHydrationWarning>{timeAgo(row.lastOrderAt, now)}</span>
+            </>
+          ) : null}
+        </span>
+        <span className="shrink-0 font-bold tabular-nums text-forest-900">{formatRsd(row.totalSpent)}</span>
       </span>
 
-      <span className="hidden text-right text-sm font-semibold tabular-nums text-cream-100 lg:block">
+      <span className="hidden text-right text-sm font-semibold tabular-nums text-forest-900 lg:block">
         {formatNumber(row.orderCount)}
       </span>
-      <span className="hidden text-right text-sm font-semibold tabular-nums text-cream-100 lg:block">
+      <span className="hidden text-right text-sm font-semibold tabular-nums text-forest-900 lg:block">
         {formatRsd(row.totalSpent)}
       </span>
-      <span className={`hidden text-right text-xs lg:block ${ADMIN.muted}`}>
+      <span className={`hidden text-right text-[13px] lg:block ${ADMIN.muted}`}>
         {row.lastOrderAt ? (
           <time dateTime={row.lastOrderAt} title={formatDateTime(row.lastOrderAt)} suppressHydrationWarning>
             {timeAgo(row.lastOrderAt, now)}
@@ -459,7 +455,7 @@ function CustomerRow({
         )}
       </span>
       <ChevronRight
-        className="col-start-3 row-start-1 h-4 w-4 justify-self-end text-cream-200/30 transition group-hover:translate-x-0.5 group-hover:text-cream-100/70 lg:col-start-auto lg:row-start-auto"
+        className="col-start-3 row-start-1 h-4 w-4 justify-self-end text-forest-900/35 transition group-hover:translate-x-0.5 group-hover:text-forest-900/75 lg:col-start-auto lg:row-start-auto"
         aria-hidden="true"
       />
     </button>
@@ -482,27 +478,17 @@ function CustomerDetailBody({
 
   return (
     <div className="space-y-6" data-testid="admin-customer-detail" data-customer-id={customer.id}>
-      <div className="flex flex-wrap items-center gap-2">
-        {customer.active ? (
-          <Chip tone="leaf" icon={<UserCheck aria-hidden="true" />}>
-            Nalog je aktivan
-          </Chip>
-        ) : (
-          <Chip tone="rose" icon={<UserX aria-hidden="true" />}>
-            Nalog je isključen
-          </Chip>
-        )}
-        <Chip tone="gray">Nalog od {formatDate(customer.createdAt)}</Chip>
-        <Chip tone="gray">
+      {customer.registered ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <Chip tone={customer.active ? 'leaf' : 'rose'}>{customer.active ? 'Ima nalog' : 'Nalog je isključen'}</Chip>
+          <Chip tone="gray">Nalog od {formatDate(customer.createdAt)}</Chip>
           {customer.lastLoginAt ? (
-            <>
+            <Chip tone="gray">
               Prijava <span suppressHydrationWarning>{timeAgo(customer.lastLoginAt, now)}</span>
-            </>
-          ) : (
-            'Bez prijave'
-          )}
-        </Chip>
-      </div>
+            </Chip>
+          ) : null}
+        </div>
+      ) : null}
 
       {secret ? (
         <OneTimeSecret
@@ -519,84 +505,82 @@ function CustomerDetailBody({
       ) : null}
 
       <dl className="grid grid-cols-3 gap-2">
-        <div className={`${ADMIN.inset} p-3`}>
-          <dt className={`text-[11px] font-semibold ${ADMIN.subtle}`}>Porudžbine</dt>
-          <dd className="mt-1 font-display text-2xl text-cream-50">
-            <CountUp value={customer.orderCount} />
-          </dd>
+        <div className={`${ADMIN.inset} p-4`}>
+          <dt className={`text-[13px] font-semibold ${ADMIN.muted}`}>Porudžbine</dt>
+          <dd className="mt-0.5 text-2xl font-extrabold tabular-nums tracking-tight text-forest-900">{formatNumber(customer.orderCount)}</dd>
         </div>
-        <div className={`${ADMIN.inset} col-span-2 p-3`}>
-          <dt className={`text-[11px] font-semibold ${ADMIN.subtle}`}>Potrošeno (bez otkazanih i vraćenih)</dt>
-          <dd className="mt-1 font-display text-2xl text-cream-50">
-            <CountUp value={customer.totalSpent} format="rsd" />
-          </dd>
+        <div className={`${ADMIN.inset} col-span-2 p-4`}>
+          <dt className={`text-[13px] font-semibold ${ADMIN.muted}`}>Kupio za</dt>
+          <dd className="mt-0.5 text-2xl font-extrabold tabular-nums tracking-tight text-forest-900">{formatRsd(customer.totalSpent)}</dd>
         </div>
       </dl>
 
       <section aria-labelledby="customer-contact-title">
-        <h3 id="customer-contact-title" className={`text-[11px] font-bold uppercase tracking-wider ${ADMIN.subtle}`}>
+        <h3 id="customer-contact-title" className="text-base font-extrabold tracking-tight text-forest-900">
           Kontakt
         </h3>
         <ul className="mt-2 space-y-1 text-sm">
-          <li>
-            <a
-              href={`mailto:${customer.email}`}
-              className={`-mx-2 flex min-h-[44px] items-center gap-3 rounded-xl px-2 text-cream-100 transition hover:bg-cream-100/[0.05] ${ADMIN.focus}`}
-            >
-              <Mail className="h-4 w-4 shrink-0 text-leaf-300" aria-hidden="true" />
-              <span className="min-w-0 truncate">{customer.email}</span>
-            </a>
-          </li>
           {customer.phone ? (
             <li>
               <a
                 href={`tel:${customer.phone}`}
-                className={`-mx-2 flex min-h-[44px] items-center gap-3 rounded-xl px-2 text-cream-100 transition hover:bg-cream-100/[0.05] ${ADMIN.focus}`}
+                className={`-mx-2 flex min-h-[44px] items-center gap-3 rounded-xl px-2 text-forest-900 transition hover:bg-forest-900/[0.045] ${ADMIN.focus}`}
               >
-                <Phone className="h-4 w-4 shrink-0 text-leaf-300" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-leaf-700" aria-hidden="true" />
                 <span className="tabular-nums">{formatPhoneDisplay(customer.phone)}</span>
               </a>
             </li>
           ) : null}
-          <li className="flex min-h-[44px] items-center gap-3 text-cream-100">
-            <MapPin className="h-4 w-4 shrink-0 text-leaf-300" aria-hidden="true" />
-            <span className={address ? 'min-w-0' : ADMIN.muted}>{address || 'Adresa nije upisana'}</span>
+          {customer.email ? (
+            <li>
+              <a
+                href={`mailto:${customer.email}`}
+                className={`-mx-2 flex min-h-[44px] items-center gap-3 rounded-xl px-2 text-forest-900 transition hover:bg-forest-900/[0.045] ${ADMIN.focus}`}
+              >
+                <Mail className="h-4 w-4 shrink-0 text-leaf-700" aria-hidden="true" />
+                <span className="min-w-0 truncate">{customer.email}</span>
+              </a>
+            </li>
+          ) : null}
+          <li className="flex min-h-[44px] items-center gap-3 text-forest-900">
+            <MapPin className="h-4 w-4 shrink-0 text-leaf-700" aria-hidden="true" />
+            <span className={address ? 'min-w-0' : ADMIN.muted}>{address || 'Preuzima u radnji'}</span>
           </li>
         </ul>
       </section>
 
       <section aria-labelledby="customer-orders-title">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 id="customer-orders-title" className={`text-[11px] font-bold uppercase tracking-wider ${ADMIN.subtle}`}>
+          <h3 id="customer-orders-title" className="text-base font-extrabold tracking-tight text-forest-900">
             Porudžbine
           </h3>
           {customer.orders.length > 0 && customer.orderCount > customer.orders.length ? (
-            <span className={`text-[11px] ${ADMIN.subtle}`}>poslednjih {customer.orders.length}</span>
+            <span className={`text-[13px] ${ADMIN.subtle}`}>poslednjih {customer.orders.length}</span>
           ) : null}
         </div>
         {customer.orders.length === 0 ? (
-          <p className={`mt-2 text-sm ${ADMIN.muted}`}>Kupac još nema porudžbina preko naloga.</p>
+          <p className={`mt-2 text-sm ${ADMIN.muted}`}>Napravio je nalog, ali još nije poručio.</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {customer.orders.map((order, index) => (
               <motion.li key={order.id} {...itemMotion(reduce, index)}>
                 <Link
                   href={`/admin/porudzbine/${order.code}`}
-                  className={`group flex min-h-[56px] items-center gap-3 rounded-2xl bg-cream-100/[0.03] px-3 py-2.5 ring-1 ring-cream-100/[0.06] transition hover:bg-cream-100/[0.06] ${ADMIN.focus}`}
+                  className={`group flex min-h-[56px] items-center gap-3 rounded-2xl bg-forest-900/[0.035] px-3.5 py-2.5 transition hover:bg-forest-900/[0.06] ${ADMIN.focus}`}
                 >
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-sm font-bold text-cream-50">{orderCodeLabel(order.code)}</span>
-                      <StatusBadge status={order.status} method={order.deliveryMethod} theme="dark" size="sm" />
+                      <span className="text-sm font-extrabold text-forest-900">{orderCodeLabel(order.code)}</span>
+                      <StatusBadge status={order.status} method={order.deliveryMethod} size="sm" />
                     </span>
-                    <span className={`mt-0.5 block text-xs ${ADMIN.muted}`}>
-                      <span suppressHydrationWarning>{formatDateTime(order.createdAt)}</span> ·{' '}
+                    <span className={`mt-0.5 block text-[13px] ${ADMIN.muted}`}>
+                      <span suppressHydrationWarning>{formatDateTime(order.createdAt)}</span>,{' '}
                       {formatNumber(order.itemCount)} {plural(order.itemCount, 'artikal', 'artikla', 'artikala')}
                     </span>
                   </span>
-                  <span className="shrink-0 text-sm font-semibold tabular-nums text-cream-100">{formatRsd(order.total)}</span>
+                  <span className="shrink-0 text-sm font-semibold tabular-nums text-forest-900">{formatRsd(order.total)}</span>
                   <ChevronRight
-                    className="h-4 w-4 shrink-0 text-cream-200/30 transition group-hover:translate-x-0.5 group-hover:text-cream-100/70"
+                    className="h-4 w-4 shrink-0 text-forest-900/35 transition group-hover:translate-x-0.5 group-hover:text-forest-900/75"
                     aria-hidden="true"
                   />
                 </Link>

@@ -35,14 +35,14 @@ export function LogoutButton({ className = '' }: { className?: string }) {
         onClick={logout}
         disabled={busy}
         data-testid="account-logout"
-        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-ink/15 bg-white px-5 font-sans text-sm font-bold text-forest-900 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-leaf-500/30 disabled:cursor-wait disabled:opacity-70"
+        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-4 font-sans text-sm font-bold text-forest-900 ring-1 ring-inset ring-forest-900/10 transition-colors hover:bg-rose-50 hover:text-rose-800 disabled:cursor-wait disabled:opacity-70"
       >
         {busy ? (
           <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
         ) : (
           <LogOut className="h-4 w-4" aria-hidden="true" />
         )}
-        {busy ? 'Odjavljujemo vas…' : 'Odjavite se'}
+        {busy ? 'Odjavljujemo…' : 'Odjavi se'}
       </button>
       {error ? (
         <p role="alert" className="mt-2 font-sans text-sm text-rose-800">

@@ -40,7 +40,9 @@ test.describe('Pult', () => {
 
     await next.click()
     await expect(next).toHaveText(/Predato kuriru/)
+    // roba ne izlazi iz radnje bez iskucanog računa: Pult to pita pre predaje
     await next.click()
+    await page.getByRole('button', { name: 'Iskucan je' }).click()
     await expect(next).toHaveText(/Isporučeno/)
 
     // kupac (bez prijave) otvara link za praćenje iz potvrde

@@ -24,7 +24,7 @@ export default async function PultWorkLayout({ children }: { children: ReactNode
   }
 
   if (!staff) redirect(PULT_LOGIN)
-  if (staff.mustChangePassword) return <ForcePasswordChange staff={staff} theme="light" area="pult" />
+  if (staff.mustChangePassword) return <ForcePasswordChange staff={staff} area="pult" />
 
   return (
     <PultLiveProvider>

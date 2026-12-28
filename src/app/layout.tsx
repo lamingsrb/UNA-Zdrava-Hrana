@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import Script from 'next/script'
+import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { SITE_URL, site } from '@/lib/site'
 import './globals.css'
 
@@ -29,6 +30,8 @@ export const metadata: Metadata = {
     default: 'UNA Zdrava Hrana — prodavnica zdrave hrane u Kragujevcu',
     template: '%s | UNA Zdrava Hrana Kragujevac',
   },
+  // fajl u public/, a ne app/manifest.ts: taj bi važio i za prodavnicu, Pult i Kontrolnu tablu
+  manifest: '/manifest.webmanifest',
   description:
     'Prodavnica zdrave hrane u Kragujevcu, kod mosta u Bresnici. Organski proizvodi, ' +
     'suplementi, superhrana i prirodna kozmetika. 15+ godina poverenja. Otvoreni svakog dana.',
@@ -92,6 +95,7 @@ export default function RootLayout({
     <html lang="sr-Latn" className={`${fraunces.variable} ${manrope.variable}`}>
       <body className="font-sans">
         {children}
+        <SiteAnalytics>
         {/* Umami self-hosted analytics (AEO referral tracking) — isti funnel
             kao fakturko.io / bizflowai.io; c007aa82-bb16-43b0-94a1-270b5addb7fe je placeholder
             koji integrator zamenjuje pravim website UUID-om iz Umami-ja.
@@ -120,6 +124,7 @@ if(navigator.sendBeacon){navigator.sendBeacon(EP,new Blob([b],{type:'application
 document.addEventListener('click',function(e){var t=e.target,el=t&&t.closest?t.closest('a[href],[data-lead]'):null;if(!el)return;var a=act(el);if(a)send(a)},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&f.tagName==='FORM')send(f.getAttribute('data-lead')||'form_submit')},true);
 })();` }} />
+        </SiteAnalytics>
       </body>
     </html>
   )

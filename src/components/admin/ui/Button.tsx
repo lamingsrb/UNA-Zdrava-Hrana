@@ -3,7 +3,6 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { Spinner } from '@/components/shop/ui/Spinner'
 import { buttonClasses, iconButtonClasses, type ButtonSize, type ButtonVariant } from './button-classes'
-import { useUiTheme, type UiTheme } from './theme'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
@@ -12,23 +11,19 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean
   icon?: ReactNode
   iconRight?: ReactNode
-  /** podrazumevano iz UiProvider-a */
-  theme?: UiTheme
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'primary', size = 'md', loading = false, icon, iconRight, theme, className = '', children, disabled, type = 'button', ...rest },
+  { variant = 'primary', size = 'md', loading = false, icon, iconRight, className = '', children, disabled, type = 'button', ...rest },
   ref,
 ) {
-  const ctxTheme = useUiTheme()
-  const t = theme || ctxTheme
   return (
     <button
       ref={ref}
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={buttonClasses(variant, size, className, t)}
+      className={buttonClasses(variant, size, className)}
       {...rest}
     >
       {loading ? <Spinner className={size === 'lg' ? 'h-5 w-5' : 'h-4 w-4'} label="Sačekajte" /> : icon}
@@ -45,11 +40,9 @@ export interface IconButtonProps extends Omit<ButtonProps, 'icon' | 'iconRight' 
 }
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { label, icon, variant = 'ghost', size = 'md', loading = false, theme, className = '', disabled, type = 'button', title, ...rest },
+  { label, icon, variant = 'ghost', size = 'md', loading = false, className = '', disabled, type = 'button', title, ...rest },
   ref,
 ) {
-  const ctxTheme = useUiTheme()
-  const t = theme || ctxTheme
   return (
     <button
       ref={ref}
@@ -58,7 +51,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       title={title || label}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={iconButtonClasses(variant, size, className, t)}
+      className={iconButtonClasses(variant, size, className)}
       {...rest}
     >
       {loading ? <Spinner className="h-4 w-4" label="Sačekajte" /> : icon}

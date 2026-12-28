@@ -11,6 +11,7 @@ import { useOverlay } from '@/components/admin/ui'
 import { OPEN_CART_EVENT, useCartCount } from '@/lib/shop/cart-store'
 import { itemsLabel } from '@/lib/shop/format'
 import { CartView } from './CartView'
+import { useBackToClose } from './use-back-to-close'
 import { useMediaQuery, WIDE_QUERY } from './use-media-query'
 
 export function CartDrawer() {
@@ -24,6 +25,12 @@ export function CartDrawer() {
 
   const close = useCallback(() => setOpen(false), [])
   useOverlay(open, { onClose: close, containerRef: panelRef })
+  const release = useBackToClose(open, close)
+  // prelazak na drugu stranu iz korpe: link zamenjuje dodatni unos u istoriji
+  const leave = useCallback(() => {
+    release()
+    setOpen(false)
+  }, [release])
 
   useEffect(() => {
     const onOpen = () => setOpen(true)
@@ -63,7 +70,7 @@ export function CartDrawer() {
             tabIndex={-1}
             data-testid="cart-drawer"
             {...panelMotion}
-            className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-cream-50 shadow-lift focus:outline-none sm:h-full sm:max-h-none sm:w-[440px] sm:rounded-l-[28px] sm:rounded-tr-none"
+            className="relative flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-[28px] bg-canvas shadow-lift focus:outline-none sm:h-full sm:w-[440px] sm:rounded-l-[28px] sm:rounded-tr-none"
           >
             <span aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-12 shrink-0 rounded-full bg-forest-900/15 sm:hidden" />
             <div className="flex shrink-0 items-center justify-between gap-3 px-4 pb-2 pt-2 sm:px-5 sm:pb-3 sm:pt-5">
@@ -81,12 +88,12 @@ export function CartDrawer() {
                 data-autofocus
                 aria-label="Zatvori korpu"
                 data-testid="cart-drawer-close"
-                className="-mr-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-forest-900 transition-colors hover:bg-cream-200"
+                className="-mr-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-forest-900 transition-colors hover:bg-forest-900/5"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <CartView variant="drawer" onNavigate={close} />
+            <CartView variant="drawer" onNavigate={leave} onClose={close} />
           </motion.div>
         </div>
       ) : null}

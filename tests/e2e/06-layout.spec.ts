@@ -8,14 +8,15 @@ async function expectHeaderOneRow(page: Page) {
   await expect(nav).toBeVisible()
   const items = nav.locator('div.lg\\:flex > a')
   const count = await items.count()
-  expect(count).toBeGreaterThan(3)
   const boxes: Array<{ y: number; height: number; text: string }> = []
   for (let i = 0; i < count; i += 1) {
     const item = items.nth(i)
+    // poslednji linkovi se na užem ekranu namerno ne prikazuju
+    if (!(await item.isVisible())) continue
     const box = await item.boundingBox()
-    expect(box, `stavka ${i} nema dimenzije`).toBeTruthy()
     if (box) boxes.push({ y: box.y + box.height / 2, height: box.height, text: (await item.innerText()).trim() })
   }
+  expect(boxes.length).toBeGreaterThan(3)
   const first = boxes[0]
   for (const b of boxes) {
     // svi linkovi na istoj visini (jedan red) i nijedan se ne prelama u dva reda

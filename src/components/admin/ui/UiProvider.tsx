@@ -1,22 +1,14 @@
 'use client'
 
-// Tema + obaveštenja + potvrde. Kontrolna tabla: <AdminUiProvider> (u src/app/admin/layout.tsx).
-// UNA Pult: <UiProvider theme="light"> u svom layout-u.
+// Obaveštenja i potvrde za prodavnicu, Pult i Kontrolnu tablu.
 import type { ReactNode } from 'react'
 import { ConfirmProvider } from './ConfirmDialog'
 import { ToastProvider } from './Toast'
-import { UiThemeProvider, type UiTheme } from './theme'
 
-export function UiProvider({ theme = 'dark', children }: { theme?: UiTheme; children: ReactNode }) {
+export function UiProvider({ children }: { children: ReactNode }) {
   return (
-    <UiThemeProvider value={theme}>
-      <ToastProvider>
-        <ConfirmProvider>{children}</ConfirmProvider>
-      </ToastProvider>
-    </UiThemeProvider>
+    <ToastProvider>
+      <ConfirmProvider>{children}</ConfirmProvider>
+    </ToastProvider>
   )
-}
-
-export function AdminUiProvider({ children }: { children: ReactNode }) {
-  return <UiProvider theme="dark">{children}</UiProvider>
 }

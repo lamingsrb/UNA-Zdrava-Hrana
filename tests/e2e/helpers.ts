@@ -51,7 +51,8 @@ export interface OrderCustomer {
   lastName: string
   phone: string
   email?: string | null
-  address?: string | null
+  street?: string | null
+  houseNumber?: string | null
   city?: string | null
   postalCode?: string | null
   note?: string | null
@@ -62,7 +63,8 @@ export const COURIER_CUSTOMER: OrderCustomer = {
   lastName: 'Kupac',
   phone: '064 123 4567',
   email: 'kupac@example.com',
-  address: 'Probna ulica 12',
+  street: 'Probna ulica',
+  houseNumber: '12',
   city: 'Kragujevac',
   postalCode: '34000',
 }
@@ -103,7 +105,8 @@ export async function postOrder(
         lastName: c.lastName,
         email: c.email === undefined ? null : c.email,
         phone: c.phone,
-        address: input.method === 'kurir' ? c.address || null : null,
+        street: input.method === 'kurir' ? c.street || null : null,
+        houseNumber: input.method === 'kurir' ? c.houseNumber || null : null,
         city: input.method === 'kurir' ? c.city || null : null,
         postalCode: input.method === 'kurir' ? c.postalCode || null : null,
         note: c.note === undefined ? null : c.note,
@@ -172,9 +175,12 @@ export async function fillCheckout(page: Page, method: 'kurir' | 'preuzimanje', 
   await page.locator('#checkout-phone').fill(customer.phone)
   if (customer.email) await page.locator('#checkout-email').fill(customer.email)
   if (method === 'kurir') {
-    await page.locator('#checkout-address').fill(customer.address || '')
+    // mesto pre poštanskog broja: izbor mesta sam upisuje broj, a upisan broj ima prednost
     await page.locator('#checkout-city').fill(customer.city || '')
+    await page.locator('#checkout-city').press('Escape')
     await page.locator('#checkout-postal-code').fill(customer.postalCode || '')
+    await page.locator('#checkout-address').fill(customer.street || '')
+    await page.locator('#checkout-house-number').fill(customer.houseNumber || '')
   }
   await page.locator('#checkout-terms').check()
 }

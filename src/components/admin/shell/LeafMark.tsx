@@ -1,26 +1,22 @@
-// Znak UNA Kontrolne table: list u zelenom zaobljenom kvadratu. Bez 'use client' — radi i na serveru.
+// Znak UNA Kontrolne table: list u zelenom zaobljenom kvadratu, isti kao u Pultu. Bez 'use client'.
 import { Leaf } from 'lucide-react'
 
 export function LeafMark({ className = 'h-10 w-10', iconClassName = 'h-5 w-5' }: { className?: string; iconClassName?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-leaf-300 via-leaf-500 to-leaf-700 text-forest-950 shadow-glow-leaf ring-1 ring-inset ring-white/20 ${className}`}
-    >
-      <span className="absolute -right-2 -top-2 h-1/2 w-1/2 rounded-full bg-white/25 blur-md" />
-      <Leaf className={`relative ${iconClassName}`} strokeWidth={2.2} />
+    <span aria-hidden="true" className={`inline-flex shrink-0 items-center justify-center rounded-xl bg-leaf-700 text-white ${className}`}>
+      <Leaf className={iconClassName} />
     </span>
   )
 }
 
-/** Znak + naziv ("UNA" + podnaslov). */
-export function AdminWordmark({ subtitle = 'Kontrolna tabla', compact = false }: { subtitle?: string; compact?: boolean }) {
+/** Znak i naziv. */
+export function AdminWordmark({ subtitle = 'Kontrolna tabla' }: { subtitle?: string }) {
   return (
-    <span className="flex min-w-0 items-center gap-3">
-      <LeafMark className={compact ? 'h-9 w-9 rounded-xl' : 'h-10 w-10'} iconClassName={compact ? 'h-[18px] w-[18px]' : 'h-5 w-5'} />
+    <span className="flex min-w-0 items-center gap-2.5">
+      <LeafMark className="h-9 w-9" />
       <span className="min-w-0 leading-tight">
-        <span className="block font-display text-lg font-semibold tracking-tight text-cream-50">UNA</span>
-        <span className="block truncate text-xs font-semibold uppercase tracking-widest2 text-leaf-300/80">{subtitle}</span>
+        <span className="block text-[17px] font-extrabold tracking-tight text-forest-900">UNA</span>
+        <span className="block truncate text-[12.5px] font-semibold text-forest-900/55">{subtitle}</span>
       </span>
     </span>
   )
