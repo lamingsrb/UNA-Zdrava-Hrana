@@ -87,7 +87,8 @@ test.describe('pre zvaničnog otvaranja', () => {
       // korpa radi i čeka, a dugme za poručivanje ne vodi nikuda
       await addFromSearch(shop, PRODUCTS.kom)
       await expect(shop.getByTestId('cart-added-notice')).toContainText('Sačuvano u korpi')
-      await shop.getByTestId('cart-added-open').click()
+      // ne kroz obaveštenje: ono se samo sklanja, a preopterećena mašina ne stigne da ga dodirne
+      await shop.getByTestId('mobile-cart-bar').click()
       const drawer = shop.getByTestId('cart-drawer')
       await expect(drawer.getByTestId('cart-store-closed')).toContainText('Korpa vas čeka do otvaranja')
       const order = drawer.getByTestId('cart-checkout-link')
@@ -132,6 +133,9 @@ test.describe('pre zvaničnog otvaranja', () => {
     await staffLogin(page, 'admin', 'lazar')
     const visitor = await browser.newContext({ baseURL: BASE_URL })
     const shop = await visitor.newPage()
+    // zaseban kupac za pomeranje sata: lažni sat zaustavlja i animacije na strani
+    const waiting = await browser.newContext({ baseURL: BASE_URL })
+    const left = await waiting.newPage()
     try {
       const message = 'Radimo popis, porudžbine ponovo primamo u ponedeljak.'
       expect(await choose(page, 'Kratka pauza', message)).toMatchObject({ storeOpen: false, closedReason: 'pauza', closedMessage: message })
@@ -142,17 +146,18 @@ test.describe('pre zvaničnog otvaranja', () => {
       await expect(shop.getByTestId('shop-opening')).toHaveCount(0)
       await shop.goto('/prodavnica/porudzbina')
       await expect(shop.getByTestId('checkout-store-closed')).toContainText(message)
-      await shop.clock.install()
-      await shop.goto('/prodavnica')
-      await expect(bar).toBeVisible()
-      await waitForShopReady(shop)
+      await left.clock.install()
+      await left.goto('/prodavnica')
+      await expect(left.getByTestId('shop-store-closed')).toBeVisible()
+      await waitForShopReady(left)
     } finally {
       // posle otvaranja je svako sledeće zatvaranje pauza, a ne najava otvaranja
       expect(await choose(page, null)).toMatchObject({ storeOpen: true, closedReason: 'pauza', closedMessage: null })
     }
     // kome je strana ostala otvorena, obaveštenje nestaje samo, najkasnije za minut
-    await shop.clock.fastForward(61000)
-    await expect(shop.getByTestId('shop-store-closed')).toHaveCount(0)
+    await left.clock.fastForward(61000)
+    await expect(left.getByTestId('shop-store-closed')).toHaveCount(0)
+    await waiting.close()
     await shop.goto('/prodavnica')
     await expect(shop.getByTestId('shop-store-closed')).toHaveCount(0)
     await expect(shop.getByTestId('shop-opening')).toHaveCount(0)
