@@ -38,11 +38,9 @@ export function LegalPage({
       <div className="mx-auto max-w-3xl">
         <h1 className="text-balance font-display text-[28px] font-semibold leading-tight text-forest-900 sm:text-4xl">{title}</h1>
         <p className="mt-2 font-sans text-[15px] leading-relaxed text-forest-900/75 sm:text-base">{intro}</p>
-        {data.termsVersion ? (
-          <p className="mt-1 font-sans text-sm text-forest-900/60">
-            Poslednja izmena: <time dateTime={data.termsVersion}>{formatDate(data.termsVersion)}</time>
-          </p>
-        ) : null}
+        <p className="mt-1 font-sans text-sm text-forest-900/60">
+          Poslednja izmena: <time dateTime={data.termsVersion}>{formatDate(data.termsVersion)}</time>
+        </p>
         <nav aria-label="Pravne informacije" className="shop-rail mt-4 gap-2 py-1">
           {LEGAL_LINKS.map((link) => tab(link.href, link.label))}
         </nav>

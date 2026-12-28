@@ -35,7 +35,7 @@ export function isOrderStatus(value: string | null | undefined): value is OrderS
 
 // ---------- dnevnik izmena ----------
 
-export const AUDIT_ENTITIES: AuditEntity[] = ['order', 'product', 'category', 'customer', 'staff', 'settings', 'import']
+export const AUDIT_ENTITIES: AuditEntity[] = ['order', 'product', 'category', 'customer', 'staff', 'settings']
 
 export const ENTITY_LABELS: Record<AuditEntity, string> = {
   order: 'Porudžbine',
@@ -74,6 +74,24 @@ const ACTION_LABELS: Record<string, string> = {
   'product.catalog_import': 'Upisan katalog dobavljača',
   'product.price_review': 'Odluka o ceni iz kase',
   'product.stock_sync': 'Stanje usklađeno sa kasom',
+  'order.created': 'Porudžbina primljena',
+  'order.status': 'Promena statusa',
+  'order.details': 'Izmenjeni podaci za isporuku',
+  'order.return': 'Povraćaj',
+  'order.item_missing': 'Stanje artikla u porudžbini',
+  'order.item_weight': 'Izmerena težina',
+  'order.item_replace': 'Zamenjen artikal',
+  'order.item_add': 'Dodat artikal',
+  'order.item_stock': 'Stanje artikla u prodavnici',
+  'order.delivery_fee': 'Cena dostave',
+  'order.receipt': 'Broj fiskalnog računa',
+  'order.cod': 'Otkupnina',
+  'order.courier': 'Podaci o pošiljci',
+  'order.note': 'Interna napomena',
+  'order.assign': 'Zaduženje',
+  'order.link': 'Link za praćenje',
+  'order.privacy': 'Brisanje ličnih podataka',
+  'order.claim': 'Reklamacija',
 }
 
 const VERB_LABELS: Record<string, string> = {
@@ -151,7 +169,9 @@ const FIELD_LABELS: Record<string, string> = {
   username: 'Korisničko ime',
   name: 'Naziv',
   price: 'Cena',
-  oldPrice: 'Stara cena',
+  oldPrice: 'Prethodna cena',
+  compareAtPrice: 'Prethodna cena',
+  promotionPrice: 'Akcijska cena',
   newPrice: 'Nova cena',
   stock: 'Stanje',
   status: 'Status',
@@ -227,6 +247,10 @@ export function describeAuditDetails(details: Record<string, unknown> | null | u
       continue
     }
     if (value !== null && typeof value === 'object' && !Array.isArray(value)) continue
+    if (key === 'message' && typeof value === 'string') {
+      lines.push(value)
+      continue
+    }
     lines.push(`${fieldLabel(key)}: ${formatValue(key, value)}`)
   }
   return lines
@@ -242,22 +266,6 @@ export function auditEntityHref(entity: string, entityId: string | null): string
   if (entity === 'customer') return `/admin/kupci?kupac=${encodeURIComponent(entityId)}`
   if (entity === 'order') return `/admin/porudzbine/${encodeURIComponent(entityId)}`
   return null
-}
-
-// ---------- događaji porudžbine ----------
-
-const EVENT_KIND_LABELS: Record<string, string> = {
-  created: 'Porudžbina primljena',
-  status: 'Promena statusa',
-  item_missing: 'Stanje artikla',
-  item_weight: 'Izmerena težina',
-  courier: 'Podaci o pošiljci',
-  note: 'Interna napomena',
-  assign: 'Zaduženje',
-}
-
-export function eventKindLabel(kind: string): string {
-  return own(EVENT_KIND_LABELS, kind) || capitalize(kind.replace(/_/g, ' '))
 }
 
 export const ACTOR_LABELS: Record<'customer' | 'staff' | 'system', string> = {

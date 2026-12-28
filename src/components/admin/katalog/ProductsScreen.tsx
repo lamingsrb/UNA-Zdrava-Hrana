@@ -580,9 +580,11 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
             onCommit={(next) => savePrice(item, next)}
             onInvalid={(message) => toast.warning('Cena nije sačuvana', message)}
           />
-          {item.compareAtPrice !== null ? (
+          {item.promotionPrice !== null && item.promotionPrice < item.price ? (
+            <p className="mt-1 text-xs font-semibold text-rose-700">Akcijska cena: {formatRsd(item.promotionPrice)}</p>
+          ) : item.compareAtPrice !== null ? (
             <p className="mt-1 hidden text-xs text-forest-900/60 lg:block">
-              Precrtano: <span className="line-through">{formatRsd(item.compareAtPrice)}</span>
+              Prethodna cena: <span className="line-through">{formatRsd(item.compareAtPrice)}</span>
             </p>
           ) : null}
         </td>
@@ -709,6 +711,7 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
                   {STOCK_LABELS[status]}
                 </option>
               ))}
+              <option value="radnja">Samo u radnji</option>
             </Select>
           </div>
           <div className={`col-span-2 min-w-0 sm:col-span-1 ${folded}`}>

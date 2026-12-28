@@ -90,7 +90,7 @@ export function ReadinessPanel({ data, className = '' }: { data: AdminStats; cla
     { label: 'Artikala na sajtu', value: catalog.activeProducts, href: '/admin/proizvodi?status=aktivni' },
     { label: 'Na akciji', value: catalog.activeOffers, href: '/admin/proizvodi?akcije=1' },
     { label: 'Istaknuto', value: catalog.featured, href: '/admin/proizvodi?istaknuto=1' },
-    { label: 'Bez fotografije', value: catalog.activeWithoutPhoto, href: '/admin/proizvodi?foto=bez' },
+    { label: 'Bez fotografije', value: catalog.activeWithoutPhoto, href: '/admin/proizvodi?status=aktivni&foto=bez' },
     { label: 'Trenutno nema', value: catalog.outOfStock, href: '/admin/proizvodi?status=aktivni&stanje=nema' },
     { label: 'Skriveno', value: catalog.inactiveProducts, href: '/admin/proizvodi?status=neaktivni' },
   ]

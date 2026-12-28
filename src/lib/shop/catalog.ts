@@ -20,6 +20,7 @@ import type {
   StockStatus,
   Unit,
 } from './types'
+import { TERMS_VERSION } from './legal-version'
 
 export const CATALOG_TAG = 'shop-catalog'
 export const SETTINGS_TAG = 'shop-settings'
@@ -65,7 +66,6 @@ export interface SettingsRow {
   seller_address: string | null
   seller_email: string | null
   seller_phone: string | null
-  terms_version: string
 }
 
 export function rowToPublicSettings(row: SettingsRow): PublicSettings {
@@ -87,7 +87,7 @@ export function rowToPublicSettings(row: SettingsRow): PublicSettings {
     sellerAddress: row.seller_address,
     sellerEmail: row.seller_email,
     sellerPhone: row.seller_phone,
-    termsVersion: row.terms_version,
+    termsVersion: TERMS_VERSION,
   }
 }
 
@@ -96,7 +96,7 @@ export async function readSettings(db: ShopDb = getSql()): Promise<PublicSetting
   const rows = await db<SettingsRow[]>`
     select store_open, closed_message, announcement, min_order, courier_enabled, pickup_enabled,
            delivery_fee, free_delivery_over, courier_name, delivery_time_text, order_cutoff_text,
-           seller_name, seller_pib, seller_mb, seller_address, seller_email, seller_phone, terms_version
+           seller_name, seller_pib, seller_mb, seller_address, seller_email, seller_phone
     from shop.settings where id = true
   `
   if (!rows[0]) throw new Error('shop.settings nema red (migracija nije primenjena?)')

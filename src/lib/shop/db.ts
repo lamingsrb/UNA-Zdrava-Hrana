@@ -37,6 +37,8 @@ function createSql(url: string): ShopSql {
     idle_timeout: 20,
     connect_timeout: 10,
     max_lifetime: 1800,
+    // jedan zaglavljen upit ne sme da zauzme sve veze i zaustavi prodavnicu
+    connection: { statement_timeout: 15000, idle_in_transaction_session_timeout: 30000 },
     ssl: sslOption(),
     onnotice: () => {},
     types: {

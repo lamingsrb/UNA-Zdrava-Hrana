@@ -4,6 +4,7 @@
 // Server proverava trenutnu lozinku i pravila za novu; njegove poruke stižu na polja
 // currentPassword / newPassword.
 import { useId, useRef, useState, type FormEvent } from 'react'
+import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronDown, KeyRound, Loader2 } from 'lucide-react'
 import { FormNotice, PasswordField } from '@/components/shop/checkout/fields'
@@ -22,10 +23,11 @@ function idFor(key: string): string {
   return IDS[key] || key
 }
 
-export function PasswordForm({ email }: { email: string }) {
+export function PasswordForm({ email, temporary = false }: { email: string; temporary?: boolean }) {
   const reduceMotion = useReducedMotion()
+  const router = useRouter()
   const panelId = useId()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(temporary)
   const [current, setCurrent] = useState('')
   const [next, setNext] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -71,6 +73,7 @@ export function PasswordForm({ email }: { email: string }) {
       setNext('')
       setConfirm('')
       setNotice({ tone: 'success', text: 'Lozinka je promenjena. Sledeći put se prijavite novom lozinkom.' })
+      if (temporary) router.refresh()
     } catch (err) {
       const fields = serverFieldErrors(err)
       const known: FormErrors = {}
@@ -122,7 +125,7 @@ export function PasswordForm({ email }: { email: string }) {
               <PasswordField
                 id="account-pw-current"
                 name="currentPassword"
-                label="Trenutna lozinka"
+                label={temporary ? 'Lozinka koju ste dobili od nas' : 'Trenutna lozinka'}
                 autoComplete="current-password"
                 maxLength={200}
                 required

@@ -43,6 +43,8 @@ export function QuickPhoto({ categories, initialCategory }: { categories: AdminC
   const skippedRef = useRef<Record<number, true>>({})
   const fileRef = useRef<HTMLInputElement>(null)
   const timerRef = useRef(0)
+  /** redni broj izabrane kategorije: odgovor iz prethodne se zanemaruje */
+  const runRef = useRef(0)
 
   const load = useCallback(
     async (cat: number | null, signal?: AbortSignal, resetTotal = false) => {
@@ -75,6 +77,7 @@ export function QuickPhoto({ categories, initialCategory }: { categories: AdminC
   useEffect(() => {
     // prelazak na sledeći proizvod zakazan u prethodnoj kategoriji više ne važi
     window.clearTimeout(timerRef.current)
+    runRef.current += 1
     setPhase('idle')
     setSavedImage(null)
     const controller = new AbortController()
@@ -117,14 +120,18 @@ export function QuickPhoto({ categories, initialCategory }: { categories: AdminC
     if (!file || !current) return
     setError(null)
     setPhase('uploading')
+    const run = runRef.current
     try {
       const form = await photoFormData(file)
       const result = await apiUpload<ProductImageResult>(productImageApiPath(current.id), form)
+      // slika je sačuvana, ali je u međuvremenu izabrana druga kategorija: njen red se ne dira
+      if (run !== runRef.current) return
       setSavedImage(result.imageId)
       setPhase('saved')
       setDone((n) => n + 1)
       timerRef.current = window.setTimeout(advance, reduce ? 600 : ADVANCE_MS)
     } catch (err) {
+      if (run !== runRef.current) return
       setPhase('idle')
       setError(errorMessage(err, 'Fotografija nije sačuvana. Pokušajte ponovo.'))
     }

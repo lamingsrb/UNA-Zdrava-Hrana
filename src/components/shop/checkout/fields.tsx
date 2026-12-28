@@ -3,7 +3,7 @@
 // Polja forme za porudžbinu i nalog kupca. Natpis je u samom polju, iznad upisanog teksta: forma je
 // kraća, a natpis se vidi i kada je polje popunjeno. Tekst je 16 px (iOS tada ne uvećava stranu),
 // pomoćni tekst i greška povezani su preko aria-describedby.
-import { useState, type ReactNode } from 'react'
+import { useState, type FocusEvent, type ReactNode } from 'react'
 import { AlertCircle, Check, Eye, EyeOff } from 'lucide-react'
 
 const BOX = 'relative rounded-2xl border bg-white transition-[border-color,box-shadow] duration-150 focus-within:ring-4'
@@ -67,6 +67,7 @@ export interface TextFieldProps {
   value: string
   onChange: (value: string) => void
   onBlur?: () => void
+  onFocus?: (event: FocusEvent<HTMLInputElement>) => void
   error?: string | null
   hint?: ReactNode
   optional?: boolean
@@ -91,6 +92,7 @@ export function TextField({
   value,
   onChange,
   onBlur,
+  onFocus,
   error,
   hint,
   optional,
@@ -119,6 +121,7 @@ export function TextField({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           onBlur={onBlur}
+          onFocus={onFocus}
           inputMode={inputMode}
           autoComplete={autoComplete}
           autoCapitalize={autoCapitalize}

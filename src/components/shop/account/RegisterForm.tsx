@@ -48,7 +48,7 @@ function validate(values: Values, termsAccepted: boolean): FormErrors {
   }
   const passwordProblem = newPasswordProblem(values.password, values.email.trim())
   if (passwordProblem) found.password = passwordProblem
-  if (!termsAccepted) found.termsAccepted = 'Potrebno je da prihvatite uslove kupovine i politiku privatnosti.'
+  if (!termsAccepted) found.termsAccepted = 'Potrebno je da prihvatite uslove kupovine.'
   return found
 }
 
@@ -222,16 +222,19 @@ export function RegisterForm({ redirectTo, loginHref }: { redirectTo: string; lo
           className="font-semibold text-leaf-800 underline decoration-leaf-300 underline-offset-4 hover:decoration-leaf-700"
         >
           uslove kupovine
-        </Link>{' '}
-        i{' '}
+        </Link>
+        .
+      </CheckboxField>
+      <p className="font-sans text-[13px] leading-relaxed text-forest-900/60">
+        Podatke koristimo samo za vaš nalog i porudžbine.{' '}
         <Link
           href="/prodavnica/privatnost"
           target="_blank"
           className="font-semibold text-leaf-800 underline decoration-leaf-300 underline-offset-4 hover:decoration-leaf-700"
         >
-          politiku privatnosti
+          Kako čuvamo podatke
         </Link>
-      </CheckboxField>
+      </p>
 
       <div aria-hidden="true" className="pointer-events-none absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
         <label htmlFor="register-website">Veb-sajt</label>

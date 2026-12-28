@@ -53,6 +53,8 @@ export default async function ShopLayout({ children }: { children: ReactNode }) 
 
   return (
     <UiProvider>
+      {/* bez ovoga Cloudflare e-adresu u tekstu zameni sa „[email protected]“ dok se skripta ne izvrši */}
+      <span hidden dangerouslySetInnerHTML={{ __html: '<!--email_off-->' }} />
       <a
         href="#sadrzaj"
         className="sr-only z-[100] rounded-xl bg-leaf-700 px-5 py-3 font-sans text-sm font-bold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -69,6 +71,7 @@ export default async function ShopLayout({ children }: { children: ReactNode }) 
       <CartDrawer />
       <CartAddedNotice />
       <ShopTabBar hasOffers={hasOffers} />
+      <span hidden dangerouslySetInnerHTML={{ __html: '<!--/email_off-->' }} />
     </UiProvider>
   )
 }

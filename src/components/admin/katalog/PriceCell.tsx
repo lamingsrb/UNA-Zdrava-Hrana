@@ -29,7 +29,7 @@ export function priceProblem(value: number | null, compareAtPrice: number | null
   if (value <= 0) return 'Cena mora biti veća od nule.'
   if (value > PRODUCT_LIMITS.priceMax) return `Cena može biti najviše ${formatRsd(PRODUCT_LIMITS.priceMax)}.`
   if (compareAtPrice !== null && roundTo(value, 2) >= compareAtPrice) {
-    return `Proizvod ima precrtanu (staru) cenu ${formatRsd(compareAtPrice)}, pa nova mora biti niža. Precrtanu cenu menjate u izmeni proizvoda.`
+    return `Prethodna cena je ${formatRsd(compareAtPrice)}, pa nova mora biti niža. Prethodnu cenu menjate u izmeni proizvoda.`
   }
   return null
 }

@@ -316,7 +316,7 @@ export async function setStaffPassword(
 
 // ---------- kupci ----------
 
-interface CustomerRow {
+export interface CustomerRow {
   id: string
   email: string
   first_name: string
@@ -328,6 +328,7 @@ interface CustomerRow {
   street: string | null
   house_number: string | null
   address_extra: string | null
+  password_temp: boolean
 }
 
 export function toCustomerUser(row: CustomerRow): CustomerUser {
@@ -343,6 +344,7 @@ export function toCustomerUser(row: CustomerRow): CustomerUser {
     street: row.street,
     houseNumber: row.house_number,
     addressExtra: row.address_extra,
+    passwordTemp: row.password_temp,
   }
 }
 
@@ -352,7 +354,7 @@ export const getCustomer = cache(async (): Promise<CustomerUser | null> => {
   const hash = sha256Hex(token)
   const rows = await getSql()<(CustomerRow & { stale: boolean })[]>`
     select c.id, c.email, c.first_name, c.last_name, c.phone, c.address, c.city, c.postal_code,
-           c.street, c.house_number, c.address_extra,
+           c.street, c.house_number, c.address_extra, c.password_temp,
            ss.last_seen_at < now() - interval '5 minutes' as stale
     from shop.sessions ss
     join shop.customers c on c.id = ss.customer_id
@@ -379,7 +381,7 @@ export async function loginCustomer(emailInput: string, password: string, meta: 
   const knownDevice = await guardLogin('customer', email, meta, { ip: 'ci', pair: 'cp', user: 'cu' })
 
   const rows = await getSql()<(CustomerRow & { password_hash: string; active: boolean })[]>`
-    select id, email, first_name, last_name, phone, address, city, postal_code, street, house_number, address_extra,
+    select id, email, first_name, last_name, phone, address, city, postal_code, street, house_number, address_extra, password_temp,
            password_hash, active
     from shop.customers where email = ${email}
   `
@@ -414,7 +416,7 @@ export async function registerCustomer(
       const rows = await tx<CustomerRow[]>`
         insert into shop.customers (email, password_hash, first_name, last_name, phone)
         values (${input.email}, ${hash}, ${input.firstName}, ${input.lastName}, ${input.phone})
-        returning id, email, first_name, last_name, phone, address, city, postal_code, street, house_number, address_extra
+        returning id, email, first_name, last_name, phone, address, city, postal_code, street, house_number, address_extra, password_temp
       `
       const token = await createSession(tx, { type: 'customer', id: rows[0].id }, meta)
       return { row: rows[0], token }
@@ -453,7 +455,7 @@ export async function changeCustomerPassword(
   const hash = await hashPassword(newPassword)
   const token = await withTransaction(async (tx) => {
     await tx`
-      update shop.customers set password_hash = ${hash}, session_valid_after = now() where id = ${customer.id}
+      update shop.customers set password_hash = ${hash}, password_temp = false, session_valid_after = now() where id = ${customer.id}
     `
     await tx`delete from shop.sessions where customer_id = ${customer.id}`
     return createSession(tx, { type: 'customer', id: customer.id }, meta)
@@ -466,7 +468,7 @@ export async function resetCustomerPassword(db: ShopDb, customerId: string): Pro
   const temp = randomToken(9).replace(/[-_]/g, 'x').slice(0, 10)
   const hash = await hashPassword(temp)
   const rows = await db<{ id: string }[]>`
-    update shop.customers set password_hash = ${hash}, session_valid_after = now()
+    update shop.customers set password_hash = ${hash}, password_temp = true, session_valid_after = now()
     where id = ${customerId} returning id
   `
   if (!rows[0]) throw new ShopError('NOT_FOUND', 404, ERROR_MESSAGES.NOT_FOUND)

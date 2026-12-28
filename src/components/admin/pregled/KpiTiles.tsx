@@ -1,6 +1,6 @@
 'use client'
 
-// Pet glavnih brojeva Pregleda: promet, porudžbine, prosečna korpa, prodato artikala i kupci, uz promenu
+// Pet glavnih brojeva Pregleda: poručeno, porudžbine, prosečna korpa, prodato artikala i kupci, uz promenu
 // prema prethodnom periodu i mini-grafikon. Nepoznato je crtica, nikad nula.
 import type { ReactNode } from 'react'
 import { ADMIN } from '@/components/admin/ui'
@@ -36,9 +36,10 @@ export function KpiTiles({ data }: { data: AdminStats }) {
   const tiles: TileDef[] = [
     {
       key: 'revenue',
-      label: 'Promet',
+      label: 'Poručeno',
       kpi: kpis.revenue,
       format: rsd,
+      footer: `Isporučeno: ${rsd(data.delivered)}`,
       spark: series.map((p) => p.revenue),
       wide: true,
     },

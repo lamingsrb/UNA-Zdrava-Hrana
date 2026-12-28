@@ -37,7 +37,7 @@ export interface AdminNavItem {
 }
 
 export const ADMIN_NAV: readonly AdminNavItem[] = [
-  { key: 'pregled', href: '/admin', label: 'Pregled', icon: LayoutDashboard, hint: 'Šta čeka, promet i prodaja' },
+  { key: 'pregled', href: '/admin', label: 'Pregled', icon: LayoutDashboard, hint: 'Šta čeka i šta se prodaje' },
   { key: 'porudzbine', href: '/admin/porudzbine', label: 'Porudžbine', icon: ShoppingBag, hint: 'Ko je šta poručio i dokle je stiglo' },
   { key: 'slanje', href: '/admin/slanje', label: 'Slanje', icon: Truck, hint: 'Paketi, otkupnina i veza sa Poštom' },
   { key: 'proizvodi', href: '/admin/proizvodi', label: 'Proizvodi', icon: Package, hint: 'Cene, opisi, fotografije' },

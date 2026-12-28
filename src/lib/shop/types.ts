@@ -403,6 +403,8 @@ export interface CustomerUser {
   street: string | null
   houseNumber: string | null
   addressExtra: string | null
+  /** lozinku je dala radnja; kupac bira svoju pre nego što nastavi */
+  passwordTemp: boolean
 }
 
 export interface ApiOk<T> {

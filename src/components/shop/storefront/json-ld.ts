@@ -2,6 +2,7 @@
 import { SITE_URL, site } from '@/lib/site'
 import { productImageUrl, productUrl } from '@/lib/shop/urls'
 import type { PublicProduct, StockStatus } from '@/lib/shop/types'
+import type { BreadcrumbItem } from './Breadcrumbs'
 
 const AVAILABILITY: Record<StockStatus, string> = {
   na_stanju: 'https://schema.org/InStock',
@@ -14,7 +15,24 @@ export function absoluteUrl(path: string): string {
   return `${SITE_URL.replace(/\/+$/, '')}${path}`
 }
 
-export function productJsonLd(product: PublicProduct, sku: string | null): Record<string, unknown> {
+/** Ispravan EAN-8, EAN-13 ili UPC. Šifre koje je radnja sama napravila (počinju sa 2) nisu javni barkod. */
+export function publicBarcode(raw: string | null): string | null {
+  if (!raw || !/^(\d{8}|\d{12}|\d{13})$/.test(raw) || (raw.length !== 12 && raw.charAt(0) === '2')) return null
+  const digits = raw.split('').map(Number)
+  const check = digits.pop() as number
+  const sum = digits.reverse().reduce((total, digit, index) => total + digit * (index % 2 === 0 ? 3 : 1), 0)
+  return (10 - (sum % 10)) % 10 === check ? raw : null
+}
+
+export function breadcrumbJsonLd(items: BreadcrumbItem[], ownUrl: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.label, item: absoluteUrl(item.href || ownUrl) })),
+  }
+}
+
+export function productJsonLd(product: PublicProduct, sku: string | null, barcode: string | null = null): Record<string, unknown> {
   const url = absoluteUrl(productUrl(product.slug))
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -23,6 +41,8 @@ export function productJsonLd(product: PublicProduct, sku: string | null): Recor
     url,
   }
   if (sku) data.sku = sku
+  const gtin = publicBarcode(barcode)
+  if (gtin) data.gtin = gtin
   if (product.brand) data.brand = { '@type': 'Brand', name: product.brand }
   if (product.imageId) data.image = absoluteUrl(productImageUrl(product.imageId, 'm'))
   if (product.description) data.description = product.description.slice(0, 1000)

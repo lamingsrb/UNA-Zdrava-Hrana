@@ -695,13 +695,15 @@ export function CheckoutForm({ settings, initialMethod }: { settings: PublicSett
                 Prihvatam{' '}
                 <Link href="/prodavnica/uslovi" target="_blank" className={LEGAL_LINK}>
                   uslove kupovine
-                </Link>{' '}
-                i{' '}
-                <Link href="/prodavnica/privatnost" target="_blank" className={LEGAL_LINK}>
-                  politiku privatnosti
                 </Link>
                 .
               </CheckboxField>
+              <p className="font-sans text-[13px] leading-relaxed text-forest-900/60">
+                Podatke koristimo samo za ovu porudžbinu.{' '}
+                <Link href="/prodavnica/privatnost" target="_blank" className={LEGAL_LINK}>
+                  Kako čuvamo podatke
+                </Link>
+              </p>
 
               <AnimatePresence initial={false}>
                 {formError ? (

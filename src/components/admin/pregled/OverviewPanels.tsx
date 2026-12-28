@@ -82,7 +82,7 @@ export function TopProductsPanel({ data, className = '' }: { data: AdminStats; c
             onChange={setMode}
             ariaLabel="Rangiranje proizvoda"
             options={[
-              { value: 'revenue', label: 'Promet' },
+              { value: 'revenue', label: 'Iznos' },
               { value: 'quantity', label: 'Količina' },
             ]}
           />
@@ -114,7 +114,7 @@ export function TopCategoriesPanel({ data, className = '' }: { data: AdminStats;
   return (
     <section className={`${CARD} ${className}`} aria-labelledby="pregled-kategorije">
       <PanelTitle id="pregled-kategorije" title="Kategorije" inTab />
-      {items.length > 0 ? <BarList items={items} ariaLabel="Kategorije po prometu" /> : <EmptyNote>Još nema prodaje.</EmptyNote>}
+      {items.length > 0 ? <BarList items={items} ariaLabel="Kategorije po iznosu" /> : <EmptyNote>Još nema prodaje.</EmptyNote>}
     </section>
   )
 }

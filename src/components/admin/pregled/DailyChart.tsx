@@ -1,6 +1,6 @@
 'use client'
 
-// Grafikon prometa ili broja porudžbina po danima (po mesecima za 12 meseci), sa prethodnim
+// Grafikon poručenog iznosa ili broja porudžbina po danima (po mesecima za 12 meseci), sa prethodnim
 // periodom kao sivom linijom za poređenje. Krstić prati najbliži dan — mišem, dodirom ili
 // strelicama na tastaturi — a iste vrednosti su i u tabeli ispod grafikona.
 import { motion, useReducedMotion } from 'framer-motion'
@@ -34,7 +34,7 @@ const MARGIN = { top: 22, right: 10, bottom: 30, left: 6 }
 const TOOLTIP_WIDTH = 224
 
 const METRIC_OPTIONS: { value: Metric; label: string }[] = [
-  { value: 'revenue', label: 'Promet' },
+  { value: 'revenue', label: 'Poručeno' },
   { value: 'orders', label: 'Porudžbine' },
 ]
 
@@ -269,7 +269,7 @@ export function DailyChart({
       : ''
 
   // ---------------------------------------------------------------- tekstualni sažetak
-  const metricName = metric === 'revenue' ? 'Promet' : 'Porudžbine'
+  const metricName = metric === 'revenue' ? 'Poručeno' : 'Porudžbine'
   const totalText = metric === 'revenue' ? formatRsd(total) : formatNumber(total)
   const previousText = metric === 'revenue' ? formatRsd(previousTotal) : formatNumber(previousTotal)
   let summary = `${metricName} u ${option.long}: ${totalText}`
@@ -517,7 +517,7 @@ export function DailyChart({
           <div className={`${ADMIN.tableWrap} mt-3 max-h-80 overflow-auto`}>
             <table className={ADMIN.table}>
               <caption className="sr-only">
-                Promet i porudžbine po {isMonth ? 'mesecima' : 'danima'}, {option.long}, uz isti deo prethodnog perioda
+                Poručeno i broj porudžbina po {isMonth ? 'mesecima' : 'danima'}, {option.long}, uz isti deo prethodnog perioda
               </caption>
               <thead>
                 <tr>
@@ -525,13 +525,13 @@ export function DailyChart({
                     {isMonth ? 'Mesec' : 'Dan'}
                   </th>
                   <th scope="col" className={`${ADMIN.th} text-right`}>
-                    Promet
+                    Poručeno
                   </th>
                   <th scope="col" className={`${ADMIN.th} text-right`}>
                     Porudžbine
                   </th>
                   <th scope="col" className={`${ADMIN.th} text-right`}>
-                    Prethodni period: promet
+                    Prethodni period: poručeno
                   </th>
                   <th scope="col" className={`${ADMIN.th} text-right`}>
                     Prethodni period: porudžbine

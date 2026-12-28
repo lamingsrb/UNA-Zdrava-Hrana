@@ -31,6 +31,7 @@ import type {
   Substitution,
   Unit,
 } from './types'
+import { isPieceQuantity, pieceRules } from './piece-rules'
 
 /** Posle ovoliko dana od završetka link za praćenje više ne pokazuje adresu, telefon i e-mail. */
 const REDACT_AFTER_DAYS = 30
@@ -353,6 +354,7 @@ export interface OrderProductRow {
   pos_name: string | null
   unit: Unit
   price: number
+  qty_step: number
   min_qty: number
   max_per_order: number
   stock_status: string
@@ -367,7 +369,7 @@ function isMultipleOf(value: number, step: number): boolean {
 /** Artikli koji su vidljivi u izlogu, sa cenom koja važi u ovom trenutku. */
 export function loadOrderProducts(tx: ShopTx, ids: number[]): Promise<OrderProductRow[]> {
   return tx<OrderProductRow[]>`
-    select p.id, p.sku, p.barcode, p.name, p.pos_name, p.unit, ${effectivePrice(tx)} as price, p.min_qty, p.max_per_order,
+    select p.id, p.sku, p.barcode, p.name, p.pos_name, p.unit, ${effectivePrice(tx)} as price, p.qty_step, p.min_qty, p.max_per_order,
            p.stock_status, p.pickup_only
     from shop.products p
     where p.id in ${tx(ids)}
@@ -481,15 +483,17 @@ export async function createOrder(
       const item = input.items[i]
       const p = byId[item.productId]
       const quantity = roundQty(item.quantity)
-      const min = p.unit === 'kom' ? Math.max(1, Math.ceil(Number(p.min_qty) - 1e-9)) : Number(p.min_qty)
-      const max = Number(p.max_per_order)
-      // kg: dozvoljeno svakih 10 g (100 g, 250 g, 0,5 kg…); kom: cele komade
-      const stepOk = p.unit === 'kom' ? Number.isInteger(quantity) : isMultipleOf(quantity, 0.01)
+      // telefonom radnica sme da upiše i broj van koraka, kad se tako dogovori sa kupcem
+      const pieces = p.unit === 'kom' ? pieceRules(byPhone ? 1 : Number(p.qty_step), Number(p.min_qty), Number(p.max_per_order)) : null
+      const min = pieces ? pieces.min : Number(p.min_qty)
+      const max = pieces ? pieces.max : Number(p.max_per_order)
+      // kg: dozvoljeno svakih 10 g (100 g, 250 g, 0,5 kg…); kom: celi komadi, u koraku koji je vlasnik zadao
+      const stepOk = pieces ? isPieceQuantity(quantity, pieces) : isMultipleOf(quantity, 0.01)
       if (!stepOk || quantity < min - 1e-9 || quantity > max + 1e-9) {
         throw new ShopError(
           'INVALID_CART',
           400,
-          `Količina za „${p.name}" nije ispravna (od ${formatQty(min, p.unit)} do ${formatQty(max, p.unit)}).`,
+          `Količina za „${p.name}" nije ispravna (od ${formatQty(min, p.unit)} do ${formatQty(max, p.unit)}${pieces && pieces.step > 1 ? `, po ${pieces.step}` : ''}).`,
           { reason: 'quantity', productIds: [p.id], min, max },
         )
       }

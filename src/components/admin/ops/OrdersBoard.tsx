@@ -205,6 +205,7 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
         const res = await fetchOrders(filtersRef.current, 0, limit)
         if (keyRef.current !== key) return
         setOrders(res.orders)
+        setLoadedKey(key)
         setHasMore(res.orders.length === limit)
         setCounts(res.counts)
         setError(null)
@@ -278,7 +279,8 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
   })
 
   const showList = orders.length > 0
-  const stale = loading && loadedKey !== filterKey
+  // dok izabrani filter ne stigne (ili ne uspe), na ekranu je još stari spisak i mora da izgleda tako
+  const stale = loadedKey !== filterKey
   const empty = emptyCopy(filters)
 
   return (
@@ -356,12 +358,15 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
       </section>
 
       <section aria-label="Porudžbine" className="mt-4">
-        {error && !showList ? (
-          <div role="alert" className={`${ADMIN.card} flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center`}>
+        {error && (!showList || stale) ? (
+          <div role="alert" className={`${ADMIN.card} mb-3 flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center`}>
             <AlertCircle className="h-6 w-6 shrink-0 text-rose-700" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <p className="font-bold text-forest-900">Porudžbine nisu učitane</p>
-              <p className={`mt-0.5 text-sm ${ADMIN.muted}`}>{error}</p>
+              <p className={`mt-0.5 text-sm ${ADMIN.muted}`}>
+                {error}
+                {showList ? ' Ispod je i dalje prethodni spisak.' : ''}
+              </p>
             </div>
             <Button variant="secondary" onClick={() => void refresh(true)}>
               Pokušaj ponovo
@@ -397,7 +402,7 @@ export function OrdersBoard({ initialFilters }: { initialFilters: OrderFilters }
           <>
             <ul
               data-testid="admin-orders-table"
-              aria-busy={stale}
+              aria-busy={stale && loading}
               className={`${ADMIN.card} divide-y divide-forest-900/[0.06] overflow-hidden transition-opacity duration-200 ${stale ? 'opacity-60' : ''}`}
             >
               {orders.map((order) => (

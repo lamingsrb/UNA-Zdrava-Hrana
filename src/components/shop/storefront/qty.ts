@@ -1,6 +1,7 @@
 // Pravila količine u izlogu (kartica, stranica artikla, korpa) — ista kao serverska ponuda korpe:
-// kom = cele jedinice od max(1, ceil(minQty)); kg = umnožak 0,01 kg od minQty do maxPerOrder.
+// kom = umnožak koraka od minQty naviše (piece-rules.ts); kg = umnožak 0,01 kg od minQty do maxPerOrder.
 // Bez 'use client' — čiste funkcije, bezbedne i za server i za klijent.
+import { fitPieces, pieceRules } from '@/lib/shop/piece-rules'
 import type { Unit } from '@/lib/shop/types'
 
 export interface QtyProduct {
@@ -23,10 +24,7 @@ function round2(value: number): number {
 
 export function qtyRules(product: QtyProduct): QtyRules {
   if (product.unit === 'kom') {
-    const step = Math.max(1, Math.round(product.qtyStep || 1))
-    const min = Math.max(1, Math.ceil((product.minQty || 1) - 1e-9))
-    const max = Math.max(min, Math.floor((product.maxPerOrder || min) + 1e-9))
-    return { unit: 'kom', step, min, max }
+    return { unit: 'kom', ...pieceRules(product.qtyStep, product.minQty, product.maxPerOrder) }
   }
   const step = Math.max(0.01, round2(product.qtyStep || 0.1))
   // minimum se zaokružuje naviše, a maksimum naniže na 10 g — nikad ispod/iznad serverskog pravila
@@ -38,7 +36,8 @@ export function qtyRules(product: QtyProduct): QtyRules {
 /** Zaokruži na dozvoljenu preciznost i ograniči na [min, max]. */
 export function clampQty(value: number, rules: QtyRules): number {
   if (!isFinite(value)) return rules.min
-  let next = rules.unit === 'kom' ? Math.round(value) : round2(value)
+  if (rules.unit === 'kom') return fitPieces(value, rules)
+  let next = round2(value)
   if (next < rules.min) next = rules.min
   if (next > rules.max) next = rules.max
   return next

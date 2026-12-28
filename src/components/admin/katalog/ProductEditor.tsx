@@ -28,6 +28,7 @@ import {
 } from '@/components/admin/ui'
 import { apiDelete, apiGet, apiPatch, apiPost, apiUpload, errorMessage, fieldErrors, isShopApiError } from '@/lib/shop/api-client'
 import { formatDateTime, formatQty, formatRsd } from '@/lib/shop/format'
+import { HOSTING } from '@/lib/shop/hosting'
 import { ProductImage } from '@/components/shop/ui/ProductImage'
 import { slugify } from '@/lib/shop/search'
 import { PRODUCT_TAGS, TAG_LABELS, type ProductTag } from '@/lib/shop/tags'
@@ -54,6 +55,8 @@ import {
   type ProductImageResult,
   type ProductPayload,
 } from './shared'
+
+const SHOP_HOST = (HOSTING.shopOrigin || HOSTING.mainSiteOrigin).replace(/^https?:\/\//, '')
 
 interface FormState {
   name: string
@@ -232,7 +235,7 @@ function buildPayload(form: FormState): { payload: ProductPayload | null; errors
   if (form.compareAtPrice.trim()) {
     compareAtPrice = parseDecimalInput(form.compareAtPrice)
     if (compareAtPrice === null || compareAtPrice <= 0) errors.compareAtPrice = 'Unesite staru cenu kao broj.'
-    else if (price !== null && compareAtPrice <= price) errors.compareAtPrice = 'Stara cena mora biti veća od trenutne cene.'
+    else if (price !== null && compareAtPrice <= price) errors.compareAtPrice = 'Prethodna cena mora biti veća od trenutne.'
   }
 
   const promotionPrice = form.promotionPrice.trim() ? parseDecimalInput(form.promotionPrice) : null
@@ -738,10 +741,10 @@ export function ProductEditor({
                 />
               </Field>
               <Field
-                label="Ranija cena"
+                label="Prethodna cena"
                 htmlFor="p-compare"
                 error={errors.compareAtPrice}
-                hint="Precrtana cena. Mora biti stvarna, najniža u prethodnih 30 dana."
+                hint="Kupac je vidi precrtanu. Mora biti stvarna, najniža u prethodnih 30 dana."
               >
                 <TextInput
                   id="p-compare"
@@ -1060,7 +1063,7 @@ export function ProductEditor({
                 />
               </Field>
               <p className={`mt-2 break-all text-xs ${ADMIN.subtle}`}>
-                unazdravahrana.com{productUrl(form.slug || slugify(form.name, PRODUCT_LIMITS.slugMax) || '…')}
+                {SHOP_HOST}{productUrl(form.slug || slugify(form.name, PRODUCT_LIMITS.slugMax) || '…')}
               </p>
             </Panel>
           </div>

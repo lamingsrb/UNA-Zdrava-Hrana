@@ -230,8 +230,10 @@ export interface AdminStats {
   timeZone: string
   range: StatsRange
   kpis: StatsKpis
-  /** otkazane i vraćene porudžbine u tekućem periodu (ne ulaze u promet) */
+  /** otkazane i vraćene porudžbine u tekućem periodu (ne ulaze u poručeno) */
   cancelled: { cancelled: number; returned: number }
+  /** deo poručenog koji je isporučen ili preuzet */
+  delivered: number
   series: StatsSeriesPoint[]
   pipeline: PipelineCounts
   today: TodayStats
@@ -390,6 +392,7 @@ interface TotalsRow {
   customers_new: number
   cancelled_cur: number
   returned_cur: number
+  delivered_cur: number
   series: unknown
 }
 
@@ -404,7 +407,7 @@ async function queryTotals(sql: ShopDb, period: StatsPeriod): Promise<TotalsRow 
         o.status,
         o.created_at >= b.cur_start as is_cur,
         o.status not in ('otkazana', 'vracena') as valid,
-        coalesce(o.customer_id::text, 'p:' || regexp_replace(o.phone, '[^0-9]', '', 'g')) as who,
+        coalesce('p:' || nullif(regexp_replace(o.phone, '[^0-9]', '', 'g'), ''), o.customer_id::text, o.id::text) as who,
         (case
           when o.created_at >= b.cur_start then date_trunc(b.unit, o.created_at at time zone 'Europe/Belgrade')
           else date_trunc(b.unit, (o.created_at at time zone 'Europe/Belgrade') + b.shift)
@@ -448,7 +451,7 @@ async function queryTotals(sql: ShopDb, period: StatsPeriod): Promise<TotalsRow 
       select distinct who from o where is_cur and valid
     ),
     earlier as (
-      select distinct coalesce(p.customer_id::text, 'p:' || regexp_replace(p.phone, '[^0-9]', '', 'g')) as who
+      select distinct coalesce('p:' || nullif(regexp_replace(p.phone, '[^0-9]', '', 'g'), ''), p.customer_id::text, p.id::text) as who
       from shop.orders p
       cross join b
       where p.created_at < b.cur_start and p.status not in ('otkazana', 'vracena')
@@ -469,6 +472,7 @@ async function queryTotals(sql: ShopDb, period: StatsPeriod): Promise<TotalsRow 
       (select count(*) from cur_who c where not exists (select 1 from earlier e where e.who = c.who))::int as customers_new,
       (select count(*) from o where is_cur and status = 'otkazana')::int as cancelled_cur,
       (select count(*) from o where is_cur and status = 'vracena')::int as returned_cur,
+      (select coalesce(sum(subtotal), 0) from o where is_cur and status = 'isporucena')::float8 as delivered_cur,
       coalesce((select json_agg(s order by s.key) from series s), '[]'::json) as series
     from b
   `
@@ -602,7 +606,7 @@ async function queryBreakdowns(sql: ShopDb, period: StatsPeriod): Promise<Breakd
             coalesce(sum(o.subtotal), 0)::float8 as revenue
           from o
           where o.delivery_method = 'kurir' and btrim(coalesce(o.city, '')) <> ''
-          group by lower(btrim(o.city))
+          group by translate(lower(btrim(o.city)), 'čćšžđ', 'ccszd')
           order by orders desc, revenue desc
           limit 6
         ) t
@@ -735,7 +739,7 @@ async function queryCatalog(sql: ShopDb): Promise<CatalogRow | undefined> {
   const rows = await sql<CatalogRow[]>`
     select
       (select last_capture_at from shop.pezar_price_sync where singleton) as price_capture_at,
-      (select last_capture_at between now() - interval '2 hours' and now() + interval '1 minute'
+      (select last_capture_at between now() - interval '150 minutes' and now() + interval '1 minute'
         from shop.pezar_price_sync where singleton) as price_capture_fresh,
       (select count(*) from shop.products p left join shop.categories c on c.id = p.category_id
         where p.active and (c.id is null or c.active) and p.stock_status <> 'nema'
@@ -965,6 +969,7 @@ export async function getAdminStats(period: StatsPeriod, db: ShopDb = getSql()):
       cancelled: totals ? num(totals.cancelled_cur) : 0,
       returned: totals ? num(totals.returned_cur) : 0,
     },
+    delivered: totals ? money(totals.delivered_cur) : 0,
     series: buildSeries(totals ? totals.series : null),
     pipeline: {
       nova: ops ? num(ops.nova) : 0,

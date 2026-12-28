@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { getProductsByIds, getPublicSettings } from './catalog'
 import { formatQty, formatRsd, roundQty, roundRsd } from './format'
 import type { DeliveryMethod, PublicProduct, PublicSettings } from './types'
+import { fitPieces, isPieceQuantity, pieceRules } from './piece-rules'
 
 export const cartQuoteInputSchema = z
   .object({
@@ -84,8 +85,8 @@ function isMultipleOf(value: number, step: number): boolean {
   return Math.abs(ratio - Math.round(ratio)) < 1e-6
 }
 
-function clampQuantity(quantity: number, unit: PublicProduct['unit'], min: number, max: number): number {
-  let q = unit === 'kom' ? Math.round(quantity) : Math.round(quantity * 100) / 100
+function clampQuantity(quantity: number, min: number, max: number): number {
+  let q = Math.round(quantity * 100) / 100
   if (q < min) q = min
   if (q > max) q = max
   return roundQty(q)
@@ -145,8 +146,9 @@ export async function quoteCart(input: CartQuoteInput): Promise<CartQuote> {
       continue
     }
 
-    const min = product.unit === 'kom' ? Math.max(1, Math.ceil(product.minQty - 1e-9)) : product.minQty
-    const max = product.maxPerOrder
+    const pieces = product.unit === 'kom' ? pieceRules(product.qtyStep, product.minQty, product.maxPerOrder) : null
+    const min = pieces ? pieces.min : product.minQty
+    const max = pieces ? pieces.max : product.maxPerOrder
     if (product.pickupOnly) pickupOnlyProductIds.push(productId)
 
     let problem: CartLineProblem | null = null
@@ -154,10 +156,10 @@ export async function quoteCart(input: CartQuoteInput): Promise<CartQuote> {
     if (product.stockStatus === 'nema') {
       problem = 'out_of_stock'
     } else {
-      const stepOk = product.unit === 'kom' ? Number.isInteger(quantity) : isMultipleOf(quantity, 0.01)
+      const stepOk = pieces ? isPieceQuantity(quantity, pieces) : isMultipleOf(quantity, 0.01)
       if (!stepOk || quantity < min - 1e-9 || quantity > max + 1e-9) {
         problem = 'quantity'
-        suggestedQuantity = clampQuantity(quantity, product.unit, min, max)
+        suggestedQuantity = pieces ? fitPieces(quantity, pieces) : clampQuantity(quantity, min, max)
       } else if (product.pickupOnly && chosen && method === 'kurir') {
         problem = 'pickup_only'
       }

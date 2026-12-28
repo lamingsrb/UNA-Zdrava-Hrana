@@ -3,7 +3,7 @@
 // Mesto i poštanski broj. Kupac ukuca nekoliko slova i izabere mesto, a poštanski broj se upiše sam.
 // Radi i obrnuto: pet cifara popunjava mesto. Ako predlozi ne stignu, oba polja se pišu ručno.
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { apiGet } from '@/lib/shop/api-client'
 import { FIELD_CONTROL, FieldError, FieldLabel, TextField, describedBy, fieldBox } from './fields'
@@ -97,14 +97,20 @@ export function PlaceField({
     if (latest.current.postalCode.trim()) return
     const same = found.filter((place) => plain(place.name) === plain(latest.current.city))
     if (same.length !== 1) return
+    // Upisuje se odmah, pre nego što pregledač prebaci kursor u polje. Ako je kupac već u njemu, broj
+    // ostaje označen: kucanje ga menja umesto da se nadoveže.
+    flushSync(() => fillPostal(same[0].postalCode))
     const input = document.getElementById(postalId)
-    if (input instanceof HTMLInputElement && document.activeElement === input) {
-      // kupac je već u polju: upisan broj ostaje označen, pa ga kucanje menja umesto da se nadoveže
-      flushSync(() => fillPostal(same[0].postalCode))
-      input.select()
-    } else {
-      fillPostal(same[0].postalCode)
-    }
+    if (input instanceof HTMLInputElement && document.activeElement === input) input.select()
+  }
+
+  /** Broj koji smo mi upisali označi se pri ulasku u polje, da ga kucanje zameni. */
+  function enterPostal(event: FocusEvent<HTMLInputElement>) {
+    const input = event.currentTarget
+    if (!input.value || input.value !== filled.current) return
+    window.requestAnimationFrame(() => {
+      if (document.activeElement === input && input.value === filled.current) input.select()
+    })
   }
 
   function typeCity(value: string) {
@@ -240,6 +246,7 @@ export function PlaceField({
         placeholder="34000"
         value={postalCode}
         onChange={typePostal}
+        onFocus={enterPostal}
         error={postalError}
         required={!optional}
       />

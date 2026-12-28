@@ -796,7 +796,9 @@ export const settingsUpdateSchema = z
     courierName: requiredSettingText(80, 'Kurirska služba'),
     /** null = kupac plaća dostavu kuriru po cenovniku kurirske službe */
     deliveryFee: moneyField('Cena dostave', 100000).nullable(),
-    freeDeliveryOver: moneyField('Besplatna dostava od', 10000000).nullable(),
+    freeDeliveryOver: moneyField('Besplatna dostava od', 10000000)
+      .nullable()
+      .refine((value) => value === null || value > 0, { message: 'Upišite iznos veći od nule ili ostavite prazno.' }),
     deliveryTimeText: optionalSettingText(80, 'Rok isporuke'),
     orderCutoffText: optionalSettingText(200, 'Rok za porudžbine'),
     minOrder: moneyField('Minimalna porudžbina', 10000000),
@@ -835,7 +837,7 @@ export async function getAdminSettings(db: ShopDb = getSql()): Promise<AdminSett
     select s.store_open, s.closed_message, s.announcement, s.min_order, s.courier_enabled, s.pickup_enabled,
            s.delivery_fee, s.free_delivery_over, s.courier_name, s.delivery_time_text, s.order_cutoff_text,
            s.seller_name, s.seller_pib, s.seller_mb, s.seller_address, s.seller_email, s.seller_phone,
-           s.terms_version, s.updated_at, u.display_name as updated_by_name
+           s.updated_at, u.display_name as updated_by_name
     from shop.settings s
     left join shop.staff u on u.id = s.updated_by
     where s.id = true
@@ -854,7 +856,7 @@ export async function updateAdminSettings(actor: StaffUser, input: SettingsUpdat
       select store_open, closed_message, announcement, min_order, courier_enabled, pickup_enabled,
              delivery_fee, free_delivery_over, courier_name, delivery_time_text, order_cutoff_text,
              seller_name, seller_pib, seller_mb, seller_address, seller_email, seller_phone,
-             terms_version, updated_at, null::text as updated_by_name
+             updated_at, null::text as updated_by_name
       from shop.settings
       where id = true
       for update

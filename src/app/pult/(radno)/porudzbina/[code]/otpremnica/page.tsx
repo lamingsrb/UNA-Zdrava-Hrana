@@ -6,7 +6,9 @@ import { PultUnavailable } from '@/components/pult/PultUnavailable'
 import { loadPultOrder } from '@/components/pult/load-order'
 import { PackingSlip } from '@/components/pult/print/PackingSlip'
 import { PrintPage } from '@/components/pult/print/PrintPage'
+import { RightsSheet } from '@/components/pult/print/RightsSheet'
 import { PULT_HOME, PULT_LOGIN, pultOrderPath, pultSlipPath } from '@/components/pult/shared'
+import { loadLegalData } from '@/components/shop/legal/legal-data'
 import { getPublicSettings } from '@/lib/shop/catalog'
 import { orderCodeLabel, parseOrderCode } from '@/lib/shop/format'
 
@@ -26,10 +28,11 @@ export default async function PackingSlipPage({ params, searchParams }: { params
   if (result.kind === 'missing') return <OrderMissing code={code} />
 
   // bez podešavanja otpremnica koristi podatke radnje sa sajta
-  const settings = await getPublicSettings().catch(() => null)
+  const [settings, legal] = await Promise.all([getPublicSettings().catch(() => null), loadLegalData()])
   return (
     <PrintPage backHref={pultOrderPath(result.order.code)} backLabel={orderCodeLabel(result.order.code)} auto={searchParams.print === '1'}>
       <PackingSlip order={result.order} settings={settings} />
+      <RightsSheet order={result.order} data={legal} />
     </PrintPage>
   )
 }

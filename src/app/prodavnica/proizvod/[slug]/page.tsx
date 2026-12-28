@@ -5,7 +5,7 @@ import { Store } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { Breadcrumbs, type BreadcrumbItem } from '@/components/shop/storefront/Breadcrumbs'
-import { jsonLdString, productJsonLd } from '@/components/shop/storefront/json-ld'
+import { breadcrumbJsonLd, jsonLdString, productJsonLd } from '@/components/shop/storefront/json-ld'
 import { basePriceLabel, discountPercent, metaDescription, shopSocialMetadata } from '@/components/shop/storefront/labels'
 import { isValidSlug } from '@/components/shop/storefront/list-params'
 import { NotifyWhenBack } from '@/components/shop/storefront/NotifyWhenBack'
@@ -62,14 +62,17 @@ function fallbackDescription(product: PublicProduct): string {
   return `${who}${where}. Poručite online iz prodavnice zdrave hrane UNA u Kragujevcu, uz plaćanje pouzećem.`
 }
 
+/** Kratka pauza prodavnice ne sme da zameni proizvod u pretraživaču. */
+const UNAVAILABLE: Metadata = { title: 'Proizvod', robots: { index: false, follow: true } }
+
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const slug = params.slug
-  if (!isValidSlug(slug) || !isShopConfigured()) return { title: 'Proizvod' }
+  if (!isValidSlug(slug) || !isShopConfigured()) return UNAVAILABLE
   let product: PublicProduct | null = null
   try {
     product = await getProductBySlug(slug)
   } catch {
-    return { title: 'Proizvod' }
+    return UNAVAILABLE
   }
   if (!product) return { title: 'Proizvod nije pronađen', robots: { index: false, follow: true } }
 
@@ -115,7 +118,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <div className="container-shop pb-16 lg:pb-0 lg:pt-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(productJsonLd(product, sku)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString([productJsonLd(product, sku, product.barcode), breadcrumbJsonLd(crumbs, productUrl(product.slug))]) }} />
       <Breadcrumbs items={crumbs} className="hidden lg:block" />
 
       <div
@@ -158,7 +161,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </p>
             {discount !== null && product.compareAtPrice !== null ? (
               <del className="text-base font-semibold text-forest-800/50">
-                <span className="sr-only">Redovna cena: </span>
+                <span className="sr-only">Prethodna cena: </span>
                 {formatRsd(product.compareAtPrice)}
               </del>
             ) : null}

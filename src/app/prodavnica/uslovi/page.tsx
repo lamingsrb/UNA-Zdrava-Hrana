@@ -23,7 +23,7 @@ export default async function TermsPage() {
     <LegalPage
       current={`${SHOP_BASE}/uslovi`}
       title="Uslovi kupovine"
-      intro="Ovi uslovi važe za kupovinu u UNA Online prodavnici na sajtu unazdravahrana.com. Slanjem porudžbine potvrđujete da ste ih pročitali i da ih prihvatate."
+      intro="Ovi uslovi važe za kupovinu u UNA Online prodavnici na sajtu prodavnica.unazdravahrana.com. Slanjem porudžbine potvrđujete da ste ih pročitali i da ih prihvatate."
       data={data}
     >
       <h2>1. Prodavac</h2>
@@ -63,8 +63,8 @@ export default async function TermsPage() {
         broj telefona iz porudžbine.
       </p>
       <p>
-        Porudžbinu smatramo prihvaćenom kada je radnja preuzme u rad (status „U pripremi“). Ako želite da otkažete
-        porudžbinu, pozovite nas što pre. Dok porudžbina nije poslata, otkazivanje je jednostavno.
+        Porudžbinu smatramo prihvaćenom kada je radnja preuzme u rad (status „U pripremi“). Dok je niko nije preuzeo,
+        možete sami da je otkažete na strani za praćenje. Posle toga nas pozovite što pre, dok paket nije poslat.
       </p>
 
       <h2>4. Plaćanje</h2>

@@ -175,7 +175,7 @@ export function ProductCard({ product, scope = 'grid', eager = false }: ProductC
           </span>
           {discount !== null && product.compareAtPrice !== null ? (
             <s className="text-xs font-semibold text-forest-800/50">
-              <span className="sr-only">Stara cena: </span>
+              <span className="sr-only">Prethodna cena: </span>
               {formatRsd(product.compareAtPrice)}
             </s>
           ) : null}

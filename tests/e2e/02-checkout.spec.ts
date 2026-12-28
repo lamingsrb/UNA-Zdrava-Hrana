@@ -82,5 +82,16 @@ test.describe('kasa', () => {
     await expect(postal).toHaveValue('34000')
     await page.keyboard.type('34000')
     await expect(postal).toHaveValue('34000')
+
+    // predlozi su već stigli: broj se upisuje pri izlasku iz mesta, a dodir na polje ga označava
+    await postal.fill('')
+    await page.locator('#checkout-city').fill('')
+    await page.locator('#checkout-city').fill('Kragujevac')
+    await expect(page.getByRole('option').first()).toBeVisible()
+    await postal.click()
+    await expect(postal).toHaveValue('34000')
+    await page.waitForTimeout(100)
+    await page.keyboard.type('11000')
+    await expect(postal).toHaveValue('11000')
   })
 })

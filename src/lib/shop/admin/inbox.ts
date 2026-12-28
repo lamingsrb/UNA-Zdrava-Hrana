@@ -27,7 +27,7 @@ export async function listPriceReviews(db: ShopDb = getSql()): Promise<PriceRevi
     select p.id, p.name, p.slug, p.unit, p.price, r.pos_price, r.pos_unit, r.reason, r.captured_at
     from shop.price_reviews r join shop.products p on p.id = r.product_id
     where r.dismissed_at is null and r.pos_price <> p.price
-    order by p.active desc, abs(r.pos_price - p.price) * greatest(p.popularity, 1) desc, p.id
+    order by p.active desc, abs(r.pos_price - p.price) / greatest(p.price, 1) * greatest(p.popularity, 1) desc, p.id
     limit 200
   `
   return rows.map((r) => ({

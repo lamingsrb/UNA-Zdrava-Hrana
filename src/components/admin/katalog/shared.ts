@@ -408,7 +408,8 @@ export interface AdminProductQuery {
   category: number | 'bez' | null
   status: AdminStatusFilter
   photo: AdminPhotoFilter
-  stock: StockStatus | 'sve'
+  /** 'radnja' = ne šalje se kurirom */
+  stock: StockStatus | 'radnja' | 'sve'
   featured: boolean
   offers?: boolean
   sort: AdminProductSort
@@ -446,7 +447,7 @@ function isSort(value: unknown): value is AdminProductSort {
   return false
 }
 
-/** Parametri: ?q= &kategorija=<id>|bez &status=aktivni|neaktivni &foto=sa|bez &stanje=na_stanju|malo|nema &istaknuto=1 &sort= &strana= &velicina= */
+/** Parametri: ?q= &kategorija=<id>|bez &status=aktivni|neaktivni &foto=sa|bez &stanje=na_stanju|malo|nema|radnja &istaknuto=1 &sort= &strana= &velicina= */
 export function parseAdminProductQuery(get: QueryGetter): AdminProductQuery {
   const q = (get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 100)
 
@@ -463,7 +464,7 @@ export function parseAdminProductQuery(get: QueryGetter): AdminProductQuery {
   const rawPhoto = get('foto')
   const photo: AdminPhotoFilter = rawPhoto === 'sa' || rawPhoto === 'bez' ? rawPhoto : 'sve'
   const rawStock = get('stanje')
-  const stock = STOCK_STATUSES.filter((s) => s === rawStock)[0] || 'sve'
+  const stock: AdminProductQuery['stock'] = rawStock === 'radnja' ? 'radnja' : STOCK_STATUSES.filter((s) => s === rawStock)[0] || 'sve'
   const featured = get('istaknuto') === '1'
   const rawSort = get('sort')
   const sort: AdminProductSort = isSort(rawSort) ? rawSort : 'popularno'
@@ -502,7 +503,7 @@ export function withQueryString(path: string, qs: string): string {
 
 /** Da li je bilo koji filter (osim sortiranja i strane) aktivan. */
 export function hasActiveFilters(query: AdminProductQuery): boolean {
-  return Boolean(query.q) || query.category !== null || query.status !== 'sve' || query.photo !== 'sve' || query.stock !== 'sve' || query.featured
+  return Boolean(query.q) || query.category !== null || query.status !== 'sve' || query.photo !== 'sve' || query.stock !== 'sve' || query.featured || Boolean(query.offers)
 }
 
 /* ---------------------------------------------------------------- brojevi u formama */

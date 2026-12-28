@@ -77,15 +77,26 @@ export async function listAuditLog(
     return w
   }
 
+  // istorija porudžbina stoji uz porudžbinu; ovde se čita zajedno, da „Porudžbine“ ne izgledaju netaknuto
+  const log = () => sql`(
+    select id, actor_name, action, entity, entity_id, details, created_at from shop.audit_log
+    union all
+    select -e.id, case e.actor_type when 'customer' then 'Kupac' when 'staff' then e.actor_name end,
+      'order.' || e.kind, 'order', o.code::text,
+      jsonb_strip_nulls(jsonb_build_object('status', case when e.to_status is not null then jsonb_build_object('from', e.from_status, 'to', e.to_status) end, 'message', e.message)),
+      e.created_at
+    from shop.order_events e join shop.orders o on o.id = e.order_id
+  ) log`
+
   const [rows, counts] = await Promise.all([
     sql<AuditRow[]>`
       select id, actor_name, action, entity, entity_id, details, created_at
-      from shop.audit_log
+      from ${log()}
       where ${where()}
       order by created_at desc, id desc
       limit ${pageSize} offset ${(page - 1) * pageSize}
     `,
-    sql<{ n: number }[]>`select count(*)::int as n from shop.audit_log where ${where()}`,
+    sql<{ n: number }[]>`select count(*)::int as n from ${log()} where ${where()}`,
   ])
 
   return {

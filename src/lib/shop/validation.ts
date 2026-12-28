@@ -241,7 +241,7 @@ export const customerRegisterSchema = z
         return n
       }),
     termsAccepted: z.literal(true, {
-      errorMap: () => ({ message: 'Potrebno je da prihvatite uslove i politiku privatnosti.' }),
+      errorMap: () => ({ message: 'Potrebno je da prihvatite uslove kupovine.' }),
     }),
     website: z.string().max(0, 'Nalog nije napravljen. Osvežite stranicu i pokušajte ponovo.').optional(),
   })

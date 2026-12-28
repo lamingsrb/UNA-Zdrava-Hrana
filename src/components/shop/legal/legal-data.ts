@@ -4,6 +4,7 @@
 import { getPublicSettings } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
 import { courierDisplayName, deliveryFeeSentence, formatPhoneDisplay } from '@/lib/shop/format'
+import { TERMS_VERSION } from '@/lib/shop/legal-version'
 import type { PublicSettings } from '@/lib/shop/types'
 import { site } from '@/lib/site'
 
@@ -31,8 +32,8 @@ export interface LegalData {
   deliveryFee: number | null
   freeDeliveryOver: number | null
   minOrder: number
-  /** datum verzije uslova (YYYY-MM-DD) ili null */
-  termsVersion: string | null
+  /** datum poslednje izmene pravnih strana (YYYY-MM-DD) */
+  termsVersion: string
 }
 
 const GENERIC_COURIER = 'kurirska služba'
@@ -64,7 +65,7 @@ function fromSettings(s: PublicSettings): LegalData {
     deliveryFee: s.deliveryFee,
     freeDeliveryOver: s.freeDeliveryOver,
     minOrder: s.minOrder,
-    termsVersion: s.termsVersion || null,
+    termsVersion: s.termsVersion,
   }
 }
 
@@ -88,7 +89,7 @@ function fallback(): LegalData {
     deliveryFee: null,
     freeDeliveryOver: null,
     minOrder: 0,
-    termsVersion: null,
+    termsVersion: TERMS_VERSION,
   }
 }
 

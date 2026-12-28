@@ -41,8 +41,11 @@ function listTitle(state: ListState): string {
   return 'Cela ponuda'
 }
 
-export function generateMetadata({ searchParams }: ShopHomeProps): Metadata {
+export async function generateMetadata({ searchParams }: ShopHomeProps): Promise<Metadata> {
   const state = readListState(searchParams)
+  // strana „na kratkoj pauzi“ ne sme da zameni prodavnicu u pretraživaču
+  const running = isShopConfigured() && (await getPublicSettings().then(() => true, () => false))
+  if (!running) return { title: 'Online prodavnica', description: DESCRIPTION, robots: { index: false, follow: true } }
   if (state.q || state.akcije || state.oznaka || state.sort) {
     return {
       title: state.q ? `Pretraga: ${state.q}` : listTitle(state),

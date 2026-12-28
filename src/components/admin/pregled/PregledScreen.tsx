@@ -265,7 +265,7 @@ export function PregledScreen({
             ) : null}
             {data.cancelled.cancelled + data.cancelled.returned > 0 ? (
               <p className="px-1 text-sm text-forest-900/60 max-lg:hidden">
-                U promet ne ulaze otkazane ({data.cancelled.cancelled}) i vraćene ({data.cancelled.returned}) porudžbine.
+                U poručeno ne ulaze dostava, otkazane ({data.cancelled.cancelled}) i vraćene ({data.cancelled.returned}) porudžbine.
               </p>
             ) : null}
           </div>

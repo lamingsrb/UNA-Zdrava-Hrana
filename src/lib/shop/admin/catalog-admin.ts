@@ -539,7 +539,7 @@ function resolveSlug(raw: string | undefined, name: string): string {
 function assertProductRules(values: ProductPayload): void {
   const issues: Array<{ path: string; message: string }> = []
   if (values.compareAtPrice !== null && values.compareAtPrice <= values.price) {
-    issues.push({ path: 'compareAtPrice', message: 'Stara cena mora biti veća od trenutne cene.' })
+    issues.push({ path: 'compareAtPrice', message: 'Prethodna cena mora biti veća od trenutne.' })
   }
   if (values.unit === 'kom') {
     if (!isWhole(values.qtyStep)) issues.push({ path: 'qtyStep', message: 'Za prodaju na komad korak mora biti ceo broj.' })
@@ -731,7 +731,8 @@ function baseFilter(db: ShopDb, query: AdminProductQuery, spec: SearchSpec): Fra
   if (search) parts.push(search)
   if (query.category === 'bez') parts.push(db`p.category_id is null`)
   else if (typeof query.category === 'number') parts.push(db`p.category_id = ${query.category}`)
-  if (query.stock !== 'sve') parts.push(db`p.stock_status = ${query.stock}`)
+  if (query.stock === 'radnja') parts.push(db`p.pickup_only`)
+  else if (query.stock !== 'sve') parts.push(db`p.stock_status = ${query.stock}`)
   return and(db, parts)
 }
 
@@ -1044,6 +1045,12 @@ export async function updateProduct(actor: AuditActor, id: number, patch: Produc
       assign(next, 'promotionTo', changes.promotionTo)
       if (changes.tags !== undefined) next.tags = cleanTags(changes.tags)
       if (changes.slug !== undefined) next.slug = resolveSlug(changes.slug, next.name)
+      if (next.active && !current.active && next.slug.indexOf(DRAFT_SLUG) === 0) {
+        if (next.categoryId === null) {
+          throw invalid('categoryId', 'Artikal je iz kase i još nije sređen: upišite naziv za kupca i izaberite kategoriju, pa ga uključite.')
+        }
+        next.slug = await slugForDraft(tx, id, next.name, next.sku)
+      }
       assertProductRules(next)
       if (changes.promotionPrice !== undefined) assertPromotion(next.promotionPrice, next.price)
 
@@ -1113,18 +1120,44 @@ export async function updateProduct(actor: AuditActor, id: number, patch: Produc
   return product
 }
 
+/** Artikal koji je iz kase stigao kao skriven nacrt: naziv sa kase, bez kategorije, privremena adresa. */
+const DRAFT_SLUG = 'pezar-'
+
+/** Čitljiva adresa po nazivu kada nacrt prvi put izlazi u prodavnicu. */
+async function slugForDraft(tx: ShopTx, id: number, name: string, sku: string): Promise<string> {
+  const slug = resolveSlug('', name)
+  const taken = await tx<{ n: number }[]>`
+    select 1 as n from shop.products where slug = ${slug} and id <> ${id}
+    union all
+    select 1 from shop.product_redirects where slug = ${slug} and product_id <> ${id}
+    limit 1`
+  return taken.length ? resolveSlug(`${slug.slice(0, PRODUCT_LIMITS.slugMax - 12)}-${sku.replace(/^0+/, '')}`, name) : slug
+}
+
 export async function bulkUpdateProducts(actor: AuditActor, input: BulkInput): Promise<BulkResult> {
   const ids = input.ids
   const changedIds = await withTransaction(async (tx) => {
     let rows: Array<{ id: number }> = []
     const details: Record<string, unknown> = { operation: input.action }
     switch (input.action) {
-      case 'activate':
+      case 'activate': {
+        const drafts = await tx<{ name: string }[]>`
+          select name from shop.products
+          where id = any(${tx.array(ids)}::int[]) and not active and slug like ${DRAFT_SLUG + '%'}
+          order by id`
+        if (drafts.length) {
+          throw new ShopError(
+            'INVALID_INPUT',
+            400,
+            `Među izabranima su nesređeni artikli iz kase (${drafts.length}), na primer „${drafts[0].name}“. Otvorite svaki, sredite naziv, izaberite kategoriju i uključite ga.`,
+          )
+        }
         rows = await tx<{ id: number }[]>`
           update shop.products set active = true
           where id = any(${tx.array(ids)}::int[]) and not active
           returning id`
         break
+      }
       case 'deactivate':
         rows = await tx<{ id: number }[]>`
           update shop.products set active = false

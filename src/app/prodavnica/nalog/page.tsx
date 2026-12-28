@@ -51,6 +51,23 @@ export default async function AccountPage({ searchParams }: { searchParams: { [k
   }
   if (!customer) redirect(`${LOGIN_URL}?next=${ACCOUNT_URL}`)
 
+  if (customer.passwordTemp) {
+    return (
+      <div className="container-shop max-w-xl pb-8 pt-4 lg:pb-16 lg:pt-10">
+        <div className="flex items-start justify-between gap-4">
+          <h1 className="font-display text-[28px] font-semibold leading-tight text-forest-900 sm:text-4xl">Izaberite svoju lozinku</h1>
+          <LogoutButton className="flex-none" />
+        </div>
+        <p className="mt-2 font-sans text-[15px] leading-relaxed text-forest-900/75">
+          Lozinka koju ste dobili od nas je privremena. Posle promene vidite svoje porudžbine i podatke za dostavu.
+        </p>
+        <section aria-label="Lozinka" className={`mt-4 ${CARD}`}>
+          <PasswordForm email={customer.email} temporary />
+        </section>
+      </div>
+    )
+  }
+
   const details = searchParams.deo === 'podaci'
   const tab = (href: string, label: string, on: boolean) => (
     <Link
