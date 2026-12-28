@@ -1,11 +1,12 @@
 'use client'
 
-// Osvežava serverski prikaz porudžbine na svakih 30 s dok je kartica vidljiva, i odmah kada se
-// kupac vrati na karticu ili se veza vrati. Prikazuje se samo dok porudžbina nije završena.
+// Osvežava serverski prikaz strane dok je kartica vidljiva, i odmah kada se kupac vrati na karticu ili se veza
+// vrati. Ono što je kupac otvorio ili upisao ostaje. Prikazuje se samo dok ima šta da se promeni: porudžbina koja
+// nije završena, prodavnica koja još ne prima porudžbine.
 import { useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 
-export function TrackingAutoRefresh({ intervalMs = 30000 }: { intervalMs?: number }) {
+export function AutoRefresh({ intervalMs = 30000 }: { intervalMs?: number }) {
   const router = useRouter()
   const lastRef = useRef(0)
 

@@ -15,7 +15,7 @@ import {
   waitForShopReady,
 } from './helpers'
 
-const SOON = 'Prodavnica još nije zvanično puštena u rad, pa još ne možete da poručite.'
+const SOON = 'Online prodavnica još nije zvanično puštena u rad i ne prima porudžbine.'
 
 async function saveSettings(page: Page) {
   const saved = page.waitForResponse((res) => res.url().indexOf('/api/admin/podesavanja') >= 0 && res.request().method() === 'PUT')
@@ -44,6 +44,8 @@ test.describe('pre zvaničnog otvaranja', () => {
     await staffLogin(page, 'admin', 'lazar')
     const phone = await browser.newContext({ baseURL: BASE_URL, viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true })
     const shop = await phone.newPage()
+    const desktop = await browser.newContext({ baseURL: BASE_URL })
+    const wide = await desktop.newPage()
     try {
       const saved = await choose(page, 'Uskoro otvaramo')
       expect(saved).toMatchObject({ storeOpen: false, closedReason: 'uskoro', closedMessage: null })
@@ -63,6 +65,19 @@ test.describe('pre zvaničnog otvaranja', () => {
       await shop.goto('/prodavnica')
       await expect(shop.getByTestId('shop-opening').getByRole('heading', { name: 'Još malo pa otvaramo' })).toBeVisible()
       await expect(shop.getByRole('heading', { name: 'Kad otvorimo' })).toBeAttached()
+      // naslov, tekst i dugmad ne smeju da budu odsečeni ni kad je kartica niska, a kolona uska
+      for (const width of [320, 390, 768, 1024, 1100, 1152, 1280]) {
+        await wide.setViewportSize({ width, height: 800 })
+        if (width === 320) await wide.goto('/prodavnica')
+        const cut = await wide.getByTestId('shop-opening').evaluate((card) => {
+          const box = card.getBoundingClientRect()
+          return Array.from(card.querySelectorAll('h2, p, a')).filter((el) => {
+            const r = el.getBoundingClientRect()
+            return r.height > 0 && (r.top < box.top + 8 || r.bottom > box.bottom - 8 || r.right > box.right - 8)
+          }).length
+        })
+        expect(cut, `${width}px`).toBe(0)
+      }
 
       // pretraživač ne dobija ponudu koju niko ne može da kupi preko sajta
       const html = await (await request.get(`/prodavnica/proizvod/${tea.slug}`)).text()
@@ -108,6 +123,7 @@ test.describe('pre zvaničnog otvaranja', () => {
     } finally {
       await choose(page, null)
       await phone.close()
+      await desktop.close()
     }
   })
 
@@ -126,10 +142,17 @@ test.describe('pre zvaničnog otvaranja', () => {
       await expect(shop.getByTestId('shop-opening')).toHaveCount(0)
       await shop.goto('/prodavnica/porudzbina')
       await expect(shop.getByTestId('checkout-store-closed')).toContainText(message)
+      await shop.clock.install()
+      await shop.goto('/prodavnica')
+      await expect(bar).toBeVisible()
+      await waitForShopReady(shop)
     } finally {
       // posle otvaranja je svako sledeće zatvaranje pauza, a ne najava otvaranja
       expect(await choose(page, null)).toMatchObject({ storeOpen: true, closedReason: 'pauza', closedMessage: null })
     }
+    // kome je strana ostala otvorena, obaveštenje nestaje samo, najkasnije za minut
+    await shop.clock.fastForward(61000)
+    await expect(shop.getByTestId('shop-store-closed')).toHaveCount(0)
     await shop.goto('/prodavnica')
     await expect(shop.getByTestId('shop-store-closed')).toHaveCount(0)
     await expect(shop.getByTestId('shop-opening')).toHaveCount(0)

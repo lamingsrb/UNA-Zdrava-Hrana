@@ -12,11 +12,11 @@ import { Bow, Ribbon } from './OpeningRibbon'
 export function OpeningCard({ art }: { art: ArtInput[] }) {
   return (
     <section aria-labelledby="uvod-naslov" data-testid="shop-opening" className="relative isolate overflow-hidden rounded-[26px] bg-gradient-to-br from-[#1F5B3B] to-[#0F2E1E] text-white lg:rounded-[32px]">
-      <div className="relative z-10 flex h-full max-w-[64%] flex-col justify-center p-5 motion-safe:animate-hero-in sm:max-w-[56%] lg:p-12">
-        <h2 id="uvod-naslov" className="font-display text-[25px] font-semibold leading-[1.08] text-balance sm:text-4xl lg:text-[52px] lg:leading-[1.12]">
+      <div className="relative z-10 flex h-full max-w-[64%] flex-col justify-center p-5 motion-safe:animate-hero-in sm:max-w-[56%] lg:p-8 xl:p-12">
+        <h2 id="uvod-naslov" className="font-display text-[25px] font-semibold leading-[1.08] text-balance sm:text-4xl lg:text-[38px] lg:leading-[1.12] xl:text-[52px]">
           Još malo pa otvaramo
         </h2>
-        <p className="mt-2 text-pretty font-sans text-[13px] leading-snug text-white/85 sm:text-base lg:mt-4 lg:max-w-md lg:text-lg">
+        <p className="mt-2 text-pretty font-sans text-[13px] leading-snug text-white/85 sm:text-base lg:mt-4 lg:max-w-md xl:text-lg">
           Police su pune, samo još da vežemo mašnu. Razgledajte slobodno, a do otvaranja svratite u radnju.
         </p>
         <div className="mt-3.5 flex flex-wrap items-center gap-2.5 lg:mt-7">

@@ -10,7 +10,7 @@ import { OrderActions } from '@/components/shop/checkout/OrderActions'
 import { OrderStatusPill } from '@/components/shop/checkout/OrderStatusPill'
 import { OrderSuccessHero } from '@/components/shop/checkout/OrderSuccessHero'
 import { OrderTimeline } from '@/components/shop/checkout/OrderTimeline'
-import { TrackingAutoRefresh } from '@/components/shop/checkout/TrackingAutoRefresh'
+import { AutoRefresh } from '@/components/shop/ui/AutoRefresh'
 import { customerStatusText, isOrderOpen, paymentLabel } from '@/components/shop/checkout/checkout-helpers'
 import { ProductImage } from '@/components/shop/ui/ProductImage'
 import { ShopUnavailable } from '@/components/shop/ui/ShopUnavailable'
@@ -403,7 +403,7 @@ export default async function OrderTrackingPage({
         </aside>
       </div>
 
-      {open ? <TrackingAutoRefresh /> : null}
+      {open ? <AutoRefresh /> : null}
     </div>
   )
 }

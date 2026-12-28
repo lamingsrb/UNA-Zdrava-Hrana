@@ -19,6 +19,7 @@ import { ProductImage } from '@/components/shop/ui/ProductImage'
 import { findMovedSlug, getCartAddOns, getPriceAlternatives, getProductBySlug, getPublicSettings } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
 import { formatDate, formatRsd, keepUnits } from '@/lib/shop/format'
+import { opensSoon } from '@/lib/shop/store-status'
 import { tagLabel } from '@/lib/shop/tags'
 import type { ProductDetail, PublicProduct, PublicSettings, StockStatus } from '@/lib/shop/types'
 import { categoryUrl, productImageUrl, productUrl, SHOP_BASE } from '@/lib/shop/urls'
@@ -56,10 +57,12 @@ async function loadProduct(slug: string): Promise<Loaded> {
   }
 }
 
-function fallbackDescription(product: PublicProduct): string {
+function fallbackDescription(product: PublicProduct, soon: boolean): string {
   const who = product.brand ? `${product.name} (${product.brand})` : product.name
   const where = product.categoryName ? ` iz kategorije ${product.categoryName}` : ''
-  return `${who}${where}. Poručite online iz prodavnice zdrave hrane UNA u Kragujevcu, uz plaćanje pouzećem.`
+  return soon
+    ? `${who}${where}. Pogledajte cenu i sastav u prodavnici zdrave hrane UNA iz Kragujevca. Online poručivanje uskoro.`
+    : `${who}${where}. Poručite online iz prodavnice zdrave hrane UNA u Kragujevcu, uz plaćanje pouzećem.`
 }
 
 /** Kratka pauza prodavnice ne sme da zameni proizvod u pretraživaču. */
@@ -77,7 +80,8 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   if (!product) return { title: 'Proizvod nije pronađen', robots: { index: false, follow: true } }
 
   const url = productUrl(product.slug)
-  const description = metaDescription(product.description || fallbackDescription(product))
+  const settings = await getPublicSettings().catch(() => null)
+  const description = metaDescription(product.description || fallbackDescription(product, opensSoon(settings)))
   const image = product.imageId ? { url: productImageUrl(product.imageId, 'm'), alt: product.name } : null
   return {
     title: product.name,
@@ -186,7 +190,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           {product.pickupOnly ? (
             <p className="mt-3 flex items-start gap-3 rounded-2xl bg-sky-50 px-4 py-3 font-sans text-sm leading-snug text-sky-950" data-testid="shop-pickup-only">
               <Store className="mt-0.5 h-[18px] w-[18px] shrink-0 text-sky-700" aria-hidden="true" />
-              Ovaj artikal ne šaljemo kurirom. Možete ga poručiti i preuzeti u radnji.
+              Ovaj artikal ne šaljemo kurirom. {settings.storeOpen ? 'Možete ga poručiti i preuzeti u radnji.' : 'Možete ga kupiti u radnji.'}
             </p>
           ) : null}
 

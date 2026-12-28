@@ -12,6 +12,7 @@ import { ShopFooter } from '@/components/shop/storefront/ShopFooter'
 import { ShopHeader } from '@/components/shop/storefront/ShopHeader'
 import { ShopTabBar } from '@/components/shop/storefront/ShopTabBar'
 import { StoreNoticeBar } from '@/components/shop/storefront/StoreNoticeBar'
+import { AutoRefresh } from '@/components/shop/ui/AutoRefresh'
 import { getCategories, getPublicSettings, listProducts } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
 import { storeNotice, type StoreNotice } from '@/lib/shop/store-status'
@@ -69,6 +70,8 @@ export default async function ShopLayout({ children }: { children: ReactNode }) 
       </a>
       <div className="min-h-screen bg-canvas">
         <StoreNoticeBar notice={notice} />
+        {/* okvir ostaje isti dok kupac ide sa strane na stranu, pa bi obaveštenje stajalo i posle otvaranja */}
+        {notice ? <AutoRefresh intervalMs={60000} /> : null}
         <ShopHeader categories={categories} hasOffers={hasOffers} />
         <main id="sadrzaj" tabIndex={-1} className="min-h-[62vh] focus:outline-none">
           {children}

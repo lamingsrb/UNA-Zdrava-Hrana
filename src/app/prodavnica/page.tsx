@@ -16,7 +16,7 @@ import { UnavailablePage } from '@/components/shop/storefront/UnavailablePage'
 import { getCategories, getFacets, getPublicSettings, getShelves, listProducts, parseSort } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
 import { formatNumber } from '@/lib/shop/format'
-import { storeNotice } from '@/lib/shop/store-status'
+import { opensSoon, storeNotice } from '@/lib/shop/store-status'
 import { tagLabel } from '@/lib/shop/tags'
 import type { PublicCategory } from '@/lib/shop/types'
 import { CATEGORIES_URL, categoryUrl, SHOP_BASE } from '@/lib/shop/urls'
@@ -47,8 +47,7 @@ export async function generateMetadata({ searchParams }: ShopHomeProps): Promise
   // strana „na kratkoj pauzi“ ne sme da zameni prodavnicu u pretraživaču
   const settings = isShopConfigured() ? await getPublicSettings().catch(() => null) : null
   if (!settings) return { title: 'Online prodavnica', description: DESCRIPTION, robots: { index: false, follow: true } }
-  const notice = storeNotice(settings)
-  const description = notice && notice.reason === 'uskoro' ? DESCRIPTION_SOON : DESCRIPTION
+  const description = opensSoon(settings) ? DESCRIPTION_SOON : DESCRIPTION
   if (state.q || state.akcije || state.oznaka || state.sort) {
     return {
       title: state.q ? `Pretraga: ${state.q}` : listTitle(state),

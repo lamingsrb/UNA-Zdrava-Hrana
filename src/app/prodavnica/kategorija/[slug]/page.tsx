@@ -10,6 +10,7 @@ import { StoreBanner } from '@/components/shop/storefront/StoreBanner'
 import { UnavailablePage } from '@/components/shop/storefront/UnavailablePage'
 import { getCategories, getCategoryBySlug, getFacets, getPublicSettings, listProducts, parseSort } from '@/lib/shop/catalog'
 import { isShopConfigured } from '@/lib/shop/db'
+import { opensSoon } from '@/lib/shop/store-status'
 import type { PublicCategory } from '@/lib/shop/types'
 import { categoryUrl, searchUrl, SHOP_BASE } from '@/lib/shop/urls'
 import { site } from '@/lib/site'
@@ -39,8 +40,10 @@ export async function generateMetadata({ params, searchParams }: CategoryPagePro
   const base = categoryUrl(category.slug)
   const url = state.page > 1 && !filtered ? `${base}?strana=${state.page}` : base
   const title = state.page > 1 ? `${category.name}, strana ${state.page}` : category.name
+  const soon = opensSoon(await getPublicSettings().catch(() => null))
   const description = metaDescription(
-    category.description || `${category.name} u online prodavnici zdrave hrane UNA iz Kragujevca. Šaljemo širom Srbije, plaćanje pouzećem.`,
+    category.description ||
+      `${category.name} u online prodavnici zdrave hrane UNA iz Kragujevca. ${soon ? 'Online poručivanje uskoro.' : 'Šaljemo širom Srbije, plaćanje pouzećem.'}`,
   )
   return {
     title,
