@@ -40,7 +40,7 @@ import {
   type SegmentOption,
 } from '@/components/admin/ui'
 import { apiGet, apiPatch, apiPost, errorMessage, isAbortError } from '@/lib/shop/api-client'
-import { formatNumber, formatRsd, keepUnits, plural } from '@/lib/shop/format'
+import { formatNumber, formatQty, formatRsd, keepUnits, plural } from '@/lib/shop/format'
 import type { StockStatus } from '@/lib/shop/types'
 import { PriceCell } from './PriceCell'
 import { ProductThumb } from './ProductThumb'
@@ -594,6 +594,11 @@ export function ProductsScreen({ initial, initialQuery, categories }: ProductsSc
             name={item.name}
             compact
           />
+          {item.posStock !== null ? (
+            <p className={`mt-1 hidden text-xs tabular-nums lg:block ${item.posStock < 0 ? 'font-semibold text-honey-800' : 'text-forest-900/60'}`}>
+              U kasi {formatQty(item.posStock, item.unit, { grams: false })}
+            </p>
+          ) : null}
         </td>
 
         <td className="col-start-4 row-start-1 flex justify-center lg:table-cell lg:w-16 lg:py-2.5 lg:text-center">

@@ -27,7 +27,7 @@ import {
   useToast,
 } from '@/components/admin/ui'
 import { apiDelete, apiGet, apiPatch, apiPost, apiUpload, errorMessage, fieldErrors, isShopApiError } from '@/lib/shop/api-client'
-import { formatDateTime, formatRsd } from '@/lib/shop/format'
+import { formatDateTime, formatQty, formatRsd } from '@/lib/shop/format'
 import { ProductImage } from '@/components/shop/ui/ProductImage'
 import { slugify } from '@/lib/shop/search'
 import { PRODUCT_TAGS, TAG_LABELS, type ProductTag } from '@/lib/shop/tags'
@@ -947,7 +947,16 @@ export function ProductEditor({
                   label="Samo u radnji"
                   description="Ne šalje se kurirom (npr. mora u frižider)."
                 />
-                <Field label="Stanje" htmlFor="p-stock">
+                <Field
+                  label="Stanje"
+                  htmlFor="p-stock"
+                  aside={product && product.posStock !== null ? `u kasi ${formatQty(product.posStock, product.unit, { grams: false })}` : undefined}
+                  hint={
+                    product && product.posStock !== null && product.posStock < 0
+                      ? 'Kasa je u minusu: roba je primljena pod drugom šifrom.'
+                      : 'Menja se samo kad u kasi roba nestane ili ponovo stigne.'
+                  }
+                >
                   <Select id="p-stock" value={form.stockStatus} onChange={(e) => update('stockStatus', e.target.value as StockStatus)}>
                     {STOCK_STATUSES.map((s) => (
                       <option key={s} value={s}>

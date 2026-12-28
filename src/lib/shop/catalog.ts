@@ -587,6 +587,8 @@ const COMPLEMENTS = new Map<string, readonly string[]>(Object.entries({
   'za-torte-i-proslave': ['brasno-zitarice-testenine', 'zacini-i-dodaci'],
 }))
 
+const ADD_ON_MIN_PRICE = 100
+
 type PairingSource = { category_slug: string | null; recommendation_category_id: number | null }
 
 /** Explicit selections from the product editor come before the store's default category pairings. */
@@ -607,17 +609,21 @@ export async function getCartAddOns(ids: number[], courier: boolean): Promise<Pu
 
   const isCustom = custom.length ? sql`p.category_id in ${sql(custom)}` : sql`false`
   const isSuggested = suggested.length ? sql`c.slug in ${sql(suggested)}` : sql`false`
+  // Uz robu ide prava roba: ispod ove cene su kese, korneti i bombone na komad. Iz svake grupe po najtraženije.
   const rows = await sql<ProductRow[]>`
-    select ${productColumns(sql, false)}
-    from shop.products p
-    join shop.categories c on c.id = p.category_id
-    where ${visibleWhere(sql)}
-      and (${isCustom} or ${isSuggested})
-      and p.id not in ${sql(ids)}
-      and p.stock_status <> 'nema'
-      and ${effectivePrice(sql)} > 0
-      and (not ${courier} or not p.pickup_only)
-    order by (case when ${isCustom} then 0 else 1 end), p.featured desc, (p.image_id is not null) desc, p.popularity desc, p.id
+    select * from (
+      select ${productColumns(sql, false)}, p.popularity, (${isCustom})::int as own,
+             row_number() over (partition by p.category_id order by p.featured desc, (p.image_id is not null) desc, p.popularity desc, p.id) as place
+      from shop.products p
+      join shop.categories c on c.id = p.category_id
+      where ${visibleWhere(sql)}
+        and (${isCustom} or ${isSuggested})
+        and p.id not in ${sql(ids)}
+        and p.stock_status <> 'nema'
+        and ${effectivePrice(sql)} >= ${ADD_ON_MIN_PRICE}
+        and (not ${courier} or not p.pickup_only)
+    ) x
+    order by x.own desc, x.place, x.popularity desc, x.id
     limit 4
   `
   return rows.map(rowToPublicProduct)

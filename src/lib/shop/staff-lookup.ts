@@ -15,6 +15,7 @@ interface StaffProductRow {
   min_qty: number
   qty_step: number
   stock_status: StockStatus
+  pos_stock: number | null
   pickup_only: boolean
   image_id: string | null
   brand: string | null
@@ -26,7 +27,7 @@ const LIMIT = 24
 
 function columns(sql: ShopDb) {
   return sql`
-    p.id, p.name, p.pos_name, p.sku, p.barcode, p.unit, ${effectivePrice(sql)} as price, p.min_qty, p.qty_step, p.stock_status,
+    p.id, p.name, p.pos_name, p.sku, p.barcode, p.unit, ${effectivePrice(sql)} as price, p.min_qty, p.qty_step, p.stock_status, p.pos_stock,
     p.pickup_only, p.image_id, p.brand, c.tone as category_tone, c.icon as category_icon
   `
 }
@@ -43,6 +44,7 @@ function toStaffProduct(r: StaffProductRow): StaffProduct {
     minQty: Number(r.min_qty),
     qtyStep: Number(r.qty_step),
     stockStatus: r.stock_status,
+    posStock: r.pos_stock === null ? null : Number(r.pos_stock),
     pickupOnly: r.pickup_only,
     imageId: r.image_id,
     brand: r.brand,

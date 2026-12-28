@@ -233,6 +233,8 @@ export interface AdminProductListItem {
   active: boolean
   featured: boolean
   stockStatus: StockStatus
+  /** količina iz kase, osvežava se sa cenama */
+  posStock: number | null
   imageId: string | null
   popularity: number
   updatedAt: string

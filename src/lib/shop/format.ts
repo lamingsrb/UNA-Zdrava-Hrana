@@ -50,6 +50,12 @@ export function formatQty(quantity: number, unit: Unit, opts: { grams?: boolean 
   return `${integer.format(Math.round(quantity))} kom`
 }
 
+/** Količina po kasi, za osoblje. Minus znači da se roba vodi pod drugom šifrom, pa broj ništa ne govori. */
+export function formatTillStock(quantity: number | null, unit: Unit): string | null {
+  if (quantity === null || quantity < 0) return null
+  return quantity === 0 ? 'u kasi nema' : `u kasi ${formatQty(quantity, unit, { grams: false })}`
+}
+
 /** Naziv artikla za prikaz: „450 g" se ne lomi na kraju reda. Podaci ostaju kakvi jesu. */
 export function keepUnits(name: string): string {
   return name.replace(/(\d) +(kg|gr|g|mg|ml|dl|cl|l|kom|cm|mm)(?=$|[^a-zčćžšđ])/gi, '$1\u00A0$2')

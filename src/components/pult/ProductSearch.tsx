@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useDebouncedValue } from '@/components/admin/ui'
 import { ProductImage } from '@/components/shop/ui/ProductImage'
 import { apiGet, errorMessage, isAbortError, withQuery } from '@/lib/shop/api-client'
-import { formatRsd, keepUnits } from '@/lib/shop/format'
+import { formatRsd, formatTillStock, keepUnits } from '@/lib/shop/format'
 import type { StaffProduct } from '@/lib/shop/types'
 import { handleAuthError } from './client'
 import { PRODUCTS_API, PULT_FOCUS, PULT_INPUT } from './shared'
@@ -116,6 +116,7 @@ export function ProductSearch({
           <ul className="mt-2 divide-y divide-forest-900/[0.06]">
             {results.map((product) => {
               const none = product.stockStatus === 'nema'
+              const tillStock = formatTillStock(product.posStock, product.unit)
               const added = Boolean(isAdded && isAdded(product.id))
               return (
                 <li key={product.id}>
@@ -139,6 +140,7 @@ export function ProductSearch({
                       <span className="line-clamp-2 text-[15px] font-bold leading-snug text-forest-900">{keepUnits(product.name)}</span>
                       <span className="mt-0.5 block truncate text-[13px] text-forest-900/60">
                         šifra {product.sku}
+                        {!none && tillStock ? <> · {tillStock}</> : null}
                         {none ? <span className="font-bold text-rose-700"> · u prodavnici piše da nema</span> : null}
                         {added ? <span className="font-bold text-leaf-700"> · već je dodat</span> : null}
                       </span>

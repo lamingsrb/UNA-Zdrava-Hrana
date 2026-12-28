@@ -4,6 +4,7 @@
 // Radi i obrnuto: pet cifara popunjava mesto. Ako predlozi ne stignu, oba polja se pišu ručno.
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { apiGet } from '@/lib/shop/api-client'
 import { FIELD_CONTROL, FieldError, FieldLabel, TextField, describedBy, fieldBox } from './fields'
 
@@ -95,7 +96,15 @@ export function PlaceField({
   function matchPostal(found: Place[]) {
     if (latest.current.postalCode.trim()) return
     const same = found.filter((place) => plain(place.name) === plain(latest.current.city))
-    if (same.length === 1) fillPostal(same[0].postalCode)
+    if (same.length !== 1) return
+    const input = document.getElementById(postalId)
+    if (input instanceof HTMLInputElement && document.activeElement === input) {
+      // kupac je već u polju: upisan broj ostaje označen, pa ga kucanje menja umesto da se nadoveže
+      flushSync(() => fillPostal(same[0].postalCode))
+      input.select()
+    } else {
+      fillPostal(same[0].postalCode)
+    }
   }
 
   function typeCity(value: string) {

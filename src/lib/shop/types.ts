@@ -151,6 +151,8 @@ export interface OrderItemView {
   returnedQuantity: number | null
   categoryTone: CategoryTone | null
   categoryIcon: string | null
+  /** količina po kasi; postoji samo u pogledu osoblja */
+  posStock: number | null
 }
 
 /** Pošiljka kako je vide kupac i osoblje. */
@@ -358,6 +360,7 @@ export interface StaffProduct {
   minQty: number
   qtyStep: number
   stockStatus: StockStatus
+  posStock: number | null
   pickupOnly: boolean
   imageId: string | null
   brand: string | null

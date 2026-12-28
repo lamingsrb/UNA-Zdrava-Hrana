@@ -145,6 +145,7 @@ interface ItemRow {
   category_tone: CategoryTone | null
   category_icon: string | null
   weight_g: number | null
+  pos_stock: number | null
 }
 
 interface EventRow {
@@ -193,7 +194,7 @@ async function loadItems(db: ShopDb, orderId: string): Promise<ItemRow[]> {
   return db<ItemRow[]>`
     select i.id, i.product_id, i.position, i.sku, i.barcode, i.name, i.pos_name, i.unit, i.unit_price,
            i.quantity, i.packed_quantity, i.line_total, i.status, i.picked, i.picked_at, i.replaces_item_id,
-           i.returned_quantity, p.image_id, p.weight_g, c.tone as category_tone, c.icon as category_icon
+           i.returned_quantity, p.image_id, p.weight_g, p.pos_stock, c.tone as category_tone, c.icon as category_icon
     from shop.order_items i
     left join shop.products p on p.id = i.product_id
     left join shop.categories c on c.id = p.category_id
@@ -226,6 +227,7 @@ function rowToItem(row: ItemRow): OrderItemView {
     returnedQuantity: num(row.returned_quantity),
     categoryTone: row.category_tone,
     categoryIcon: row.category_icon,
+    posStock: num(row.pos_stock),
   }
 }
 

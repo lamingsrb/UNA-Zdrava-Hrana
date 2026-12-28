@@ -73,6 +73,7 @@ const ACTION_LABELS: Record<string, string> = {
   'customer.activate': 'Uključen nalog kupca',
   'product.catalog_import': 'Upisan katalog dobavljača',
   'product.price_review': 'Odluka o ceni iz kase',
+  'product.stock_sync': 'Stanje usklađeno sa kasom',
 }
 
 const VERB_LABELS: Record<string, string> = {

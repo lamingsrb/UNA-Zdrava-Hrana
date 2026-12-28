@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Check, MoreHorizontal, PackageX, Scale } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ProductImage } from '@/components/shop/ui/ProductImage'
-import { formatQty, formatRsd, keepUnits } from '@/lib/shop/format'
+import { formatQty, formatRsd, formatTillStock, keepUnits } from '@/lib/shop/format'
 import type { OrderItemView } from '@/lib/shop/types'
 import { PULT_FOCUS, parseWeightKg, weightInputValue } from '../shared'
 
@@ -86,6 +86,8 @@ export function OrderItemRow({
   const weightId = `tezina-${item.id}`
   const partial = !kg && item.packedQuantity !== null && item.packedQuantity !== item.quantity
   const posName = item.posName && item.posName !== item.name ? item.posName : null
+  const tillStock = editable && !missing && !item.picked ? formatTillStock(item.posStock, item.unit) : null
+  const tillShort = tillStock !== null && item.posStock !== null && item.posStock < item.quantity
 
   return (
     <li className={`rounded-[22px] ring-1 transition-colors ${missing ? 'bg-rose-50/60 ring-rose-200' : item.picked ? 'bg-leaf-50 ring-leaf-300' : 'bg-white ring-forest-900/[0.07]'}`}>
@@ -134,6 +136,7 @@ export function OrderItemRow({
             <span className="mt-0.5 block text-[13px] leading-snug text-forest-900/60">
               šifra <span className="font-bold tabular-nums text-forest-900/80">{item.sku}</span>
               {posName ? <> · na kasi {posName}</> : null}
+              {tillStock ? <span className={tillShort ? 'font-bold text-honey-900' : ''}> · {tillStock}</span> : null}
             </span>
             {replaces ? <span className="mt-0.5 block text-[13px] font-semibold text-sky-800">umesto: {replaces}</span> : null}
             {missing ? <span className="mt-0.5 block text-[13px] font-bold text-rose-700">Nema, ne naplaćuje se</span> : null}

@@ -67,4 +67,20 @@ test.describe('kasa', () => {
     await expectOrderPlaced(page)
     await expect(page.getByTestId('order-status')).toBeVisible()
   })
+
+  test('poštanski broj koji stigne dok je kupac u polju menja se kucanjem, ne nadovezuje se', async ({ page }) => {
+    await page.route('**/api/prodavnica/mesta?*', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 600))
+      await route.continue()
+    })
+    await addFromSearch(page, PRODUCTS.kom)
+    await page.goto('/prodavnica/porudzbina?nacin=kurir')
+    await expect(page.getByTestId('checkout-form')).toBeVisible()
+    await page.locator('#checkout-city').fill('Kragujevac')
+    const postal = page.locator('#checkout-postal-code')
+    await postal.focus()
+    await expect(postal).toHaveValue('34000')
+    await page.keyboard.type('34000')
+    await expect(postal).toHaveValue('34000')
+  })
 })

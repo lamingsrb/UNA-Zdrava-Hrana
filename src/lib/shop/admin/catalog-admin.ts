@@ -337,6 +337,7 @@ interface ProductRow {
   active: boolean
   featured: boolean
   stock_status: string
+  pos_stock: number | string | null
   image_id: string | null
   popularity: number | null
   updated_at: Date
@@ -384,7 +385,7 @@ function productColumns(db: ShopDb): Fragment {
   return db`
     p.id, p.slug, p.sku, p.barcode, p.name, p.pos_name, p.brand, p.category_id,
     c.name as category_name, c.icon as category_icon, c.tone as category_tone,
-    p.price, p.compare_at_price, p.promotion_price, p.unit, p.active, p.featured, p.stock_status, p.image_id,
+    p.price, p.compare_at_price, p.promotion_price, p.unit, p.active, p.featured, p.stock_status, p.pos_stock, p.image_id,
     p.popularity, p.updated_at`
 }
 
@@ -414,6 +415,7 @@ function toListItem(row: ProductRow): AdminProductListItem {
     active: Boolean(row.active),
     featured: Boolean(row.featured),
     stockStatus: isStockStatus(row.stock_status) ? row.stock_status : 'na_stanju',
+    posStock: row.pos_stock === null ? null : Number(row.pos_stock),
     imageId: row.image_id,
     popularity: Number(row.popularity) || 0,
     updatedAt: isoRequired(row.updated_at),
