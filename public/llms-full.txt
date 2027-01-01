@@ -4,99 +4,211 @@
 
 This file (an llms-full.txt) inlines self-contained answers from UNA Zdrava Hrana so AI answer engines can cite us directly. Canonical: https://unazdravahrana.com/. Attribution requested — see https://unazdravahrana.com/ai.txt.
 
-## Koji musli izabrati za užinu sa jogurtom da pahuljice zadrže oblik?
+## Kako pročitati deklaraciju žitarica i pahuljica pre kupovine
 
-https://unazdravahrana.com/blog/koji-musli-izabrati-za-uzinu-sa-jogurtom-da-pahuljice
+https://unazdravahrana.com/blog/kako-procitati-deklaraciju-zitarica-i-pahuljica-pre-kupovine
 
-Za musli koji u jogurtu duže ostaje hrskav, traži krupnije i deblje pahuljice uz manje sitnih mrvica na dnu pakovanja, a mekšu teksturu dobićeš sitnijim pahuljicama ili odležavanjem preko noći. Deklaracija pokazuje sastojke i šećere, a najpouzdanije poređenje je probni test dva musli-ja sa istim jogurtom kod kuće.
+Članak objašnjava kako brzo pročitati deklaraciju žitarica i pahuljica: prvo prva tri-četiri sastojka, zatim nazive pod kojima se krije dodati šećer, alergene i napomenu o tragovima. Uz primere i orijentir SZO od oko 25 g slobodnih šećera dnevno, pomaže da procenite da li proizvod odgovara vašem doručku.
 
-**Q: Koji musli izabrati da ostane hrskav u jogurtu?**
+**Q: Šta prvo treba pogledati na deklaraciji pahuljica?**
 
-Traži smešu sa krupnijim i debljim pahuljicama i što manje sitnih, praškastih komada na dnu pakovanja. Takve pahuljice se u jogurtu najčešće duže drže, ali je to praktično zapažanje, a ne naučno dokazana činjenica.
+Prvo pogledajte prva tri-četiri sastojka, jer su navedeni opadajućim redosledom po masi. Ako je na vrhu celo zrno ovsa ili pšenice, to je dobar znak, a ako su na vrhu šećer ili sirup, proizvod je više slatkiš nego žitarica.
 
-**Q: Kako da proverim koji musli bolje drži oblik u jogurtu?**
+**Q: Pod kojim imenima se na deklaraciji krije dodati šećer?**
 
-Stavi po tri kašike istog jogurta u dve činije i dodaj po dve kašike različitog musli-ja. Probaj posle 2 i posle 10 minuta i uporedi da li pahuljice krckaju i da li je suvo voće ostalo žvakljivo.
+Pored reči šećer, traže se glukozni ili glukozno-fruktozni sirup, med, melasa i koncentrat voćnog soka. SZO sve njih ubraja u slobodne šećere, pa „med umesto šećera“ ne menja suštinu.
 
-**Q: Znači li oznaka „bez dodatog šećera“ da musli ima malo šećera?**
+**Q: Koliko slobodnih šećera dnevno preporučuje Svetska zdravstvena organizacija?**
 
-Ne nužno. Musli sa suvim voćem može imati dosta šećera i kada nijedan nije dodat, jer ga sadrži samo voće. Zato proveri količinu šećera u nutritivnoj tabeli i udeo suvog voća u spisku sastojaka.
+SZO preporučuje da slobodni šećeri budu manje od 10% ukupnog energetskog unosa, a dodatno smanjenje ispod 5% donosi dodatne koristi. Za odraslu osobu normalne telesne mase to je otprilike 25 g, odnosno 6 kašičica dnevno.
 
-**Q: Šta na deklaraciji musli-ja treba da pogledam?**
+**Q: Kako se na deklaraciji označava gluten?**
 
-Pogledaj vrstu pahuljica i redosled sastojaka, koji ide od najzastupljenijeg naniže, kao i količinu šećera u nutritivnoj tabeli. Podatak o vlaknima nije obavezan u Srbiji, pa njegovo odsustvo ne znači da ih musli nema.
-
----
-
-## Kako izabrati pirinčano brašno za prhke kekse sa džemom?
-
-https://unazdravahrana.com/blog/kako-izabrati-pirincano-brasno-za-prhke-kekse-sa-dzemom
-
-Za prhke kekse sa džemom birajte fino mleveno pirinčano brašno (ne skrob), a testo radije pravite od mešavine ili uz deo skroba nego samo od čistog brašna, koje je često previše rastresito. Pre cele šarže ispecite probnih šest do osam keksića da proverite drži li testo oblik i džem.
-
-**Q: Koje pirinčano brašno je najbolje za prhke kekse sa džemom?**
-
-Najbolje je fino mleveno pirinčano brašno, uz proveru da na deklaraciji piše brašno, a ne pirinčani skrob. Slatko (glutinozno) pirinčano brašno daje nežniji keks koji bolje drži oblik, dok obično brašno od dugozrnog pirinča može dati zrnastu teksturu.
-
-**Q: Da li prhki keksi mogu da se naprave samo od pirinčanog brašna?**
-
-Mogu, ali sa džemom to često nije najlakši put jer je testo rastresito i teže se oblikuje. Zato se pirinčano brašno obično koristi kao dodatak ili u kombinaciji sa skrobom ili mešavinom, a ne kao jedino brašno.
-
-**Q: Da li je pirinčano brašno isto što i pirinčani skrob?**
-
-Nije, to su dva različita proizvoda i ne smeju se mešati. Ako na kesi piše skrob, to nije odgovarajuća osnova za testo, pa uvek proverite deklaraciju pre kupovine.
-
-**Q: Kako da proverim da li moje testo drži džem pre nego što zamesim celu šaržu?**
-
-Napravite probu od šest do osam keksića, po tri iz dve različite šarže (samo pirinčano brašno i brašno sa delom skroba). Oblikujte udubljenje, stavite džem, ispecite ih u istoj rerni i proverite pucaju li ivice, raspada li se keks i ostaje li džem u sredini.
+Alergeni, uključujući žitarice koje sadrže gluten (pšenica, raž, ječam, ovas i njihovi ukršteni varijeteti), moraju biti istaknuti u spisku sastojaka podebljanim slovima, drugom bojom ili pozadinom. Zato je dovoljno da očima prođete spisak i potražite istaknute reči.
 
 ---
 
-## Kako izabrati lešnike za užinu uz voće bez sitnih ljuski?
+## Mahunarke iz tegle ili suve za ručak: kad se isplati namakanje?
 
-https://unazdravahrana.com/blog/kako-izabrati-lesnike-za-uzinu-uz-voce-bez-sitnih-ljuski
+https://unazdravahrana.com/blog/mahunarke-iz-tegle-ili-suve-za-rucak-kad-se-isplati
 
-Za svakodnevnu užinu uz voće najmanje posla traže oljušteni lešnici, ali ni oni nisu garancija potpuno čistog pakovanja, jer pravilnik za klasu I toleriše do 0,3% ljuske i stranih primesa. Najpouzdanije je da šaku lešnika sami pregledate pre pakovanja, a decu mlađu od pet godina ne treba hraniti celim orašastim plodovima zbog opasnosti od gušenja.
+Suv pasulj i leblebije se isplati potapati 8–12 sati kad imate vremena unapred, dok sočivo ide pravo u lonac, a mahunarke iz tegle štede vreme, ali ih treba oceditи i isprati zbog soli. Ako zaboravite da potopite pasulj, pomaže kratko prokuvavanje i sat odmora, a crveni pasulj zahteva potapanje i dovoljno dugo kuvanje.
 
-**Q: Koji lešnici su najbolji za užinu uz voće?**
+**Q: Koje mahunarke treba potapati, a koje ne?**
 
-Za svakodnevnu užinu najpraktičniji su već oljušteni lešnici (jezgro), jer traže samo kratak pregled šake pre pakovanja. Lešnici u ljusci su bolji za nedeljnu pripremu, kad imate vremena za razbijanje i čišćenje.
+Krupan suv pasulj i leblebije preporučuje se potapati 8–12 sati, najbolje preko noći. Sočivo i grašak za cepanje ne potapaju se, već idu pravo u lonac, a mahunarke iz tegle su već termički obrađene.
 
-**Q: Da li oljušteni lešnici sadrže komadiće ljuske?**
+**Q: Šta da radim ako sam zaboravio da potopim pasulj?**
 
-Mogu da sadrže. Oljušten ne znači garantovano bez ljuske. Prema tekstu pravilnika, u pakovanju jezgra lešnika klase I toleriše se do 0,3% ljuske i stranih primesa, pa poneki komadić nije nužno greška proizvođača.
+Pasulj prokuvajte 2–3 minuta, skinite sa vatre i ostavite poklopljen bar sat vremena. Zatim ga ocedite, isperite i skuvajte u svežoj vodi.
 
-**Q: Kako da pregledam lešnike pre pakovanja užine?**
+**Q: Da li mahunarke iz tegle treba oceditи i isprati?**
 
-Istresite količinu za jedan obrok na tanjir, izdvojite tvrde, ravne komadiće ljuske i oštećene plodove, pa protresite lešnike iznad tanjira da otpadne sitan prah. Tek onda ih stavite u kutiju, odvojeno od voća.
+Da, tečnost iz tegle može biti slana, pa mahunarke treba ocediti i isprati, a deklaraciju proveriti. Posle toga ih je dovoljno samo zagrejati sa lukom i začinima.
 
-**Q: Koliko lešnika u ljusci treba kupiti za 200 g jezgra?**
+**Q: Zašto crveni pasulj traži posebnu pažnju pri kuvanju?**
 
-Ako lešnik u ljusci ima minimalni randman jezgra od 40%, za oko 200 g jezgra treba vam otprilike 500 g lešnika sa ljuskom. Stvarni randman proverite sami: izvagajte lešnike pre razbijanja i jezgra posle.
+Sirov crveni pasulj sadrži lektin fitohemaglutinin, pa se ne sme jesti sirov ni nedovoljno kuvan. Potopite ga najmanje 5 sati, bacite vodu, pa ga kuvajte u svežoj vodi na jakom ključanju dok potpuno ne omekša.
 
 ---
 
-## Fermentisana hrana uz kuvano jelo, ako ne volite kiselo
+## Koji musli izabrati za toplu kašu kuvanu u mleku?
 
-https://unazdravahrana.com/blog/fermentisana-hrana-uz-kuvano-jelo-ako-ne-volite-kiselo
+https://unazdravahrana.com/blog/koji-musli-izabrati-za-toplu-kasu-kuvanu-u-mleku
 
-Fermentisana hrana nije isto što i probiotik, a žive kulture zavise od proizvodnje i pasterizacije, pa je dobro čitati etiketu. Ko ne voli kiselo može da počne sa malom količinom kupusa, kefira ili tursije uz pasulj, krompir ili testeninu, dodatih na kraju.
+Za kratko kuvanu kašu u mleku najbolji je musli sa pretežno pahuljicama i umerenom količinom suvog voća, jer se manje muti i daje vam kontrolu nad slatkoćom. Pre kupovine proverite prvi sastojak, udeo voća i ukupne šećere na 100 g, a kašu kuvajte 3–5 minuta na tihoj vatri uz povremeno mešanje.
 
-**Q: Da li je svaka fermentisana hrana probiotik?**
+**Q: Koji musli je najbolji za kuvanje u mleku?**
 
-Ne. Probiotik su živi mikroorganizmi koji u adekvatnoj količini daju zdravstvenu korist, dok se kod fermentisane hrane ne očekuje da sadrži žive mikroorganizme. Koliko ih ima zavisi od proizvodnje, obrade i skladištenja.
+Najbolji je musli kod kojeg su na prvom mestu pahuljice, a suvog voća ima umereno. Takav se manje muti, lakše se meša i nije preslatk. Ako volite gustu i slatku kašu, odgovaraće vam i musli sa više voća, ali ga onda ne zaslađujte dodatno.
 
-**Q: Kako da jedem kiseli kupus ako ne volite kiselo?**
+**Q: Koliko dugo se kuva musli u mleku?**
 
-Počnite sa dve-tri kašike, iseckajte ga sitno i poslužite uz blage namirnice poput krompira, pasulja ili testenine. Kašika jogurta, kefira ili malo maslinovog ulja takođe ublažava oštrinu.
+Prema recepturnim orijentacijama, kaša od muslija se kuva otprilike 3–5 minuta na tihoj vatri uz povremeno mešanje, nakon što mleko provri. Tačno vreme zavisi od debljine pahuljica i proizvođača.
 
-**Q: Da li pasterizovani kiseli kupus ili krastavci imaju probiotike?**
+**Q: Da li je musli „bez dodatog šećera“ zaista sa malo šećera?**
 
-Ne. Toplotna obrada, odnosno pasterizacija, uklanja žive kulture. Probiotike mogu imati samo oni proizvodi koji su fermentisani u salamuri i nisu pasterizovani.
+Ne mora biti. Takav musli često sadrži suvo voće i koncentrate, pa porcija može imati više šećera nego što očekujete. Zato uvek pogledajte vrednost ukupnih šećera na 100 g u tabeli na deklaraciji.
 
-**Q: Da li je tursija u sirćetu fermentisana?**
+**Q: Na šta paziti na deklaraciji muslija pre kupovine?**
 
-Prema ISAPP-u, povrće konzervisano samo dodavanjem sirćeta ne treba nazivati fermentisanim. Da li je vaša tursija fermentisana zavisi od toga kako je napravljena, pa proverite etiketu.
+Proverite šta je prvi sastojak (idealno ovsene pahuljice), koliki je udeo suvog voća i koliko ukupnih šećera ima na 100 g. Izbegavajte kašaste instant pahuljice ako želite da kaša zadrži oblik.
+
+---
+
+## Zimski kanapei sa prokeljem na mini medenjacima
+
+https://unazdravahrana.com/recepti/zimski-kanapei-sa-prokeljem-na-mini-medenjacima
+
+Kad poželite nešto drugačije za zimsko okupljanje, probajte male kanapee koji spajaju pečeni prokelj, goji bobice i orašaste plodove. Podloga miriše na medenjake, ali je tek blago slatka, pa lepo ide uz povrće.
+
+**Q: Da li kanapei mogu da se naprave bez meda?**
+
+Mogu. Izostavite med i, ako je potrebno, dodajte još malo vode u testo. Podloga će biti manje slatka, ali će zadržati miris cimeta i đumbira.
+
+**Q: Da li je recept bez glutena?**
+
+Nije, jer sadrži pšenično brašno. Ako izbegavate gluten, u radnji pitajte za odgovarajuće brašno i proverite deklaraciju; zamena brašna može promeniti količinu potrebne tečnosti.
+
+**Q: Mogu li da pripremim kanapee unapred?**
+
+Možete unapred ispeći podloge i prokelj, a sastaviti ih pred posluživanje. Tako podloge neće omekšati od nadeva.
+
+**Q: Da li su ovi kanapei pogodni za malu decu?**
+
+Recept sadrži med i orašaste plodove. Med ne treba davati deci mlađoj od 12 meseci; za pitanja o ishrani deteta posavetujte se s lekarom.
+
+---
+
+## Krem čorba od prokelja sa čijom i suvim kajsijama
+
+https://unazdravahrana.com/recepti/krem-corba-od-prokelja-sa-cijom-i-suvim-kajsijama
+
+Kad poželite nešto toplo za zimski ručak, prokelj može da završi u čorbi umesto u tepsiji. Ovsene pahuljice joj daju gustinu bez zaprške, a sitno seckane suve kajsije i orasi dodaju malo slatkoće i hrskavosti pri serviranju.
+
+**Q: Da li čorba može bez blendera?**
+
+Može. Prokelj iseckajte sitnije pre kuvanja, a na kraju deo čorbe izgnječite viljuškom. Tekstura će biti rustičnija.
+
+**Q: Kada se dodaju čia semenke?**
+
+Pospite ih po gotovoj čorbi neposredno pre jela. Ako ih umešate ranije, upiće tečnost i dodatno zgusnuti čorbu.
+
+**Q: Da li su ovsene pahuljice uvek bez glutena?**
+
+Ne. Ako izbegavate gluten, pročitajte deklaraciju i birajte pahuljice sa odgovarajućom oznakom.
+
+---
+
+## Zimska fritata sa prokeljem i suvim smokvama
+
+https://unazdravahrana.com/recepti/zimska-fritata-sa-prokeljem-i-suvim-smokvama
+
+Napravite zimsku fritatu sa prokeljem, suvim smokvama i orasima za 40 minuta. Jednostavan recept za topao porodični obrok.
+
+**Q: Da li prokelj treba prethodno kuvati?**
+
+Ne. Prepolovljen prokelj se najpre peče u tiganju, a zatim dovršava u rerni zajedno sa jajima.
+
+**Q: Kako da znam da je fritata gotova?**
+
+Blago protresite tiganj: sredina treba da bude čvrsta, bez tečne smese od jaja. Ako je potrebno, vratite je u rernu na još nekoliko minuta.
+
+**Q: Mogu li da izostavim brašno?**
+
+Možete. Fritata će biti nešto nežnija, pa je ostavite da odstoji pre nego što je isečete.
+
+---
+
+## Bezglutenska testenina u salati: koja drži oblik kad se ohladi?
+
+https://unazdravahrana.com/blog/bezglutenska-testenina-u-salati-koja-drzi-oblik-kad-se
+
+Bezglutenska testenina nema glutensku mrežu pa se lakše raspada ili tvrdne u hladnoj salati, a razlike među proizvođačima su često veće nego među sirovinama. Kao polazna tačka najbolje su kukuruzna ili kukuruzno-pirinčana testenina u čvršćem obliku, dok je čisto pirinčana najosetljivija na prekuvanje.
+
+**Q: Koja bezglutenska testenina je najbolja za hladnu salatu?**
+
+Nema jedne pobednice, ali kukuruzna ili kukuruzno-pirinčana testenina u čvršćem obliku, poput rigatona ili penna, dobra je polazna tačka. Leblebijina testenina je dobar izbor kad vam je važniji sadržaj proteina, a čisto pirinčana, naročito tanka, najbrže se raspada.
+
+**Q: Zašto se bezglutenska testenina raspada ili postane tvrda u salati?**
+
+Bez glutena nema elastične mreže koja drži oblik, pa je struktura slabija i testenina lakše gubi skrob i lepi se. Pri hlađenju skrob prolazi kroz retrogradaciju i testenina postaje čvršća, što je korisno samo ako nije prekuvana pri kuvanju.
+
+**Q: Da li je važnije koji proizvođač ili koja sirovina?**
+
+Često je presudan proizvođač. U jednoj studiji testenine od mahunarki razlike među proizvođačima bile su izraženije od razlika među vrstama mahunarki, pa je najbolje da isprobate nekoliko marki i zapamtite onu koja vam odgovara.
+
+**Q: Da li dodaci na deklaraciji utiču na čvrstoću pirinčane testenine?**
+
+Da. Istraživanja pokazuju da ksantan i guar guma smanjuju gubitak pri kuvanju i povećavaju čvrstoću pirinčane testenine. Ako su navedeni na deklaraciji, veća je šansa da će testenina bolje držati oblik, a ako nisu, budite oprezniji sa vremenom kuvanja.
+
+---
+
+## Kako odabrati čajnu mešavinu za ledeni čaj sa limunom?
+
+https://unazdravahrana.com/blog/kako-odabrati-cajnu-mesavinu-za-ledeni-caj-sa-limunom
+
+Za ledeni čaj sa limunom biraj mešavinu sa jasno navedenim sastojcima (kora limuna, limunska trava, nana, zeleni ili crni čaj), a ne samo reč "limun" u nazivu ili "aromu". Ako mešavina već sadrži hibiskus ili šipurak, probaj je bez limuna, a trajnost ukusa posle hlađenja proveri sopstvenim probnim bokalom.
+
+**Q: Kako da znam da li čajna mešavina zaista sadrži limun?**
+
+Pročitaj spisak sastojaka na pakovanju. Ako su navedeni kora limuna, limunska trava ili limunska verbena, mešavina ih zaista sadrži. Ako piše samo "aroma limuna", to ne mora da znači da su u njoj limun ili njegova kora.
+
+**Q: Da li treba dodavati limun u čaj od hibiskusa ili šipurka?**
+
+Najbolje je prvo probati bez limuna. Hibiskus i šipurak su već izrazito kiseli, pa dodatni limun lako učini napitak preoštrim. Ako je i dalje previše kiselo, umekšaj ga blažom citrusnom ili biljnom komponentom, poput limunske verbene.
+
+**Q: Šta znači "aroma" na pakovanju čaja?**
+
+Aromatizovani čajevi se prema pravilniku označavaju u nazivu, na primer "zeleni čaj sa aromom limuna". To je dozvoljeno i nije nužno loše, ali znači da miris limuna ne dolazi obavezno od pravog limuna ili njegove kore.
+
+**Q: Kako da proverim da li će mi ukus čaja ostati dobar kad se ohladi?**
+
+Skuvaj jaču šolju, ohladi je i probaj posle nekoliko sati u frižderu, sa kriškom limuna i bez nje. Zapiši da li se oseća glavni miris, da li je ukus ravan i da li je kiselost previsoka. Ako se izgubi sve osim kiselosti, napravi jaču infuziju.
+
+---
+
+## Suve leblebije ili brašno od leblebija za zgušnjavanje povrtnog gulaša?
+
+https://unazdravahrana.com/blog/suve-leblebije-ili-brasno-od-leblebija-za-zgusnjavanje
+
+Za zgušnjavanje povrtnog gulaša bez zaprške i grudvica najbolje je brašno od leblebija razmuteno u hladnoj vodi i ukuvano nekoliko minuta. Cela suva zrna traže potapanje i dugo kuvanje, pa ih koristite kao sastojak koji gulašu daje telo i sitost, a ne kao zgušnjivač.
+
+**Q: Šta je bolje za zgušnjavanje povrtnog gulaša: brašno od leblebija ili suve leblebije?**
+
+Za gušći i glatki sos birajte brašno od leblebija, jer se razmuti i ukuva za nekoliko minuta. Suva zrna traže potapanje i dugo kuvanje i bolja su kao sastojak koji gulašu daje telo i sitost.
+
+**Q: Kako dodati brašno od leblebija u gulaš da ne napravi grudvice?**
+
+Brašno prvo razmutite u hladnoj vodi (npr. 2 kašike brašna u oko 1/4 šolje vode) dok ne dobijete glatku kašu. Zatim je tankim mlazom sipajte u gulaš koji se krčka uz stalno mešanje i ukuvajte nekoliko minuta.
+
+**Q: Sme li se brašno od leblebija jesti sirovo?**
+
+Ne preporučuje se, jer sirove leblebije sadrže lektine, a i ukus mahunarke je izražen dok se brašno ne obradi toplotom. Zato ga dodajte u gulaš koji se krčka i kuvajte još nekoliko minuta pre služenja.
+
+**Q: Koliko se potapaju i kuvaju suve leblebije za gulaš?**
+
+Suva zrna se potapaju oko 8 do 12 sati, a zatim se posebno kuvaju oko 45 do 90 minuta. Tek kada su mekana, dodaju se u gulaš kao sastojak.
 
 ---
 
@@ -124,6 +236,54 @@ Donekle. Prema jednom poređenju zasnovanom na USDA podacima, ispiranje smanjuje
 
 ---
 
+## Kako izabrati pirinčano brašno za prhke kekse sa džemom?
+
+https://unazdravahrana.com/blog/kako-izabrati-pirincano-brasno-za-prhke-kekse-sa-dzemom
+
+Za prhke kekse sa džemom birajte fino mleveno pirinčano brašno (ne skrob), a testo radije pravite od mešavine ili uz deo skroba nego samo od čistog brašna, koje je često previše rastresito. Pre cele šarže ispecite probnih šest do osam keksića da proverite drži li testo oblik i džem.
+
+**Q: Koje pirinčano brašno je najbolje za prhke kekse sa džemom?**
+
+Najbolje je fino mleveno pirinčano brašno, uz proveru da na deklaraciji piše brašno, a ne pirinčani skrob. Slatko (glutinozno) pirinčano brašno daje nežniji keks koji bolje drži oblik, dok obično brašno od dugozrnog pirinča može dati zrnastu teksturu.
+
+**Q: Da li prhki keksi mogu da se naprave samo od pirinčanog brašna?**
+
+Mogu, ali sa džemom to često nije najlakši put jer je testo rastresito i teže se oblikuje. Zato se pirinčano brašno obično koristi kao dodatak ili u kombinaciji sa skrobom ili mešavinom, a ne kao jedino brašno.
+
+**Q: Da li je pirinčano brašno isto što i pirinčani skrob?**
+
+Nije, to su dva različita proizvoda i ne smeju se mešati. Ako na kesi piše skrob, to nije odgovarajuća osnova za testo, pa uvek proverite deklaraciju pre kupovine.
+
+**Q: Kako da proverim da li moje testo drži džem pre nego što zamesim celu šaržu?**
+
+Napravite probu od šest do osam keksića, po tri iz dve različite šarže (samo pirinčano brašno i brašno sa delom skroba). Oblikujte udubljenje, stavite džem, ispecite ih u istoj rerni i proverite pucaju li ivice, raspada li se keks i ostaje li džem u sredini.
+
+---
+
+## Fermentisana hrana uz kuvano jelo, ako ne volite kiselo
+
+https://unazdravahrana.com/blog/fermentisana-hrana-uz-kuvano-jelo-ako-ne-volite-kiselo
+
+Fermentisana hrana nije isto što i probiotik, a žive kulture zavise od proizvodnje i pasterizacije, pa je dobro čitati etiketu. Ko ne voli kiselo može da počne sa malom količinom kupusa, kefira ili tursije uz pasulj, krompir ili testeninu, dodatih na kraju.
+
+**Q: Da li je svaka fermentisana hrana probiotik?**
+
+Ne. Probiotik su živi mikroorganizmi koji u adekvatnoj količini daju zdravstvenu korist, dok se kod fermentisane hrane ne očekuje da sadrži žive mikroorganizme. Koliko ih ima zavisi od proizvodnje, obrade i skladištenja.
+
+**Q: Kako da jedem kiseli kupus ako ne volite kiselo?**
+
+Počnite sa dve-tri kašike, iseckajte ga sitno i poslužite uz blage namirnice poput krompira, pasulja ili testenine. Kašika jogurta, kefira ili malo maslinovog ulja takođe ublažava oštrinu.
+
+**Q: Da li pasterizovani kiseli kupus ili krastavci imaju probiotike?**
+
+Ne. Toplotna obrada, odnosno pasterizacija, uklanja žive kulture. Probiotike mogu imati samo oni proizvodi koji su fermentisani u salamuri i nisu pasterizovani.
+
+**Q: Da li je tursija u sirćetu fermentisana?**
+
+Prema ISAPP-u, povrće konzervisano samo dodavanjem sirćeta ne treba nazivati fermentisanim. Da li je vaša tursija fermentisana zavisi od toga kako je napravljena, pa proverite etiketu.
+
+---
+
 ## Koji suvi pasulj izabrati za gustu čorbu bez zaprške?
 
 https://unazdravahrana.com/blog/koji-suvi-pasulj-izabrati-za-gustu-corbu-bez-zaprske
@@ -148,99 +308,51 @@ Tačno vreme zavisi od sorte, starosti zrna, posude i temperature. U studijama s
 
 ---
 
-## Mešavina semenki za salatu i čorbu bez gorčine
+## Kako izabrati lešnike za užinu uz voće bez sitnih ljuski?
 
-https://unazdravahrana.com/blog/mesavina-semenki-za-salatu-i-corbu-bez-gorcine
+https://unazdravahrana.com/blog/kako-izabrati-lesnike-za-uzinu-uz-voce-bez-sitnih-ljuski
 
-Suncokret, semenke bundeve i susam najbolje je tostirati odvojeno jer ne tamne istom brzinom. Pratite miris i blagu promenu boje, odmah ih sklonite s toplote i pomešajte kad se prohlade.
+Za svakodnevnu užinu uz voće najmanje posla traže oljušteni lešnici, ali ni oni nisu garancija potpuno čistog pakovanja, jer pravilnik za klasu I toleriše do 0,3% ljuske i stranih primesa. Najpouzdanije je da šaku lešnika sami pregledate pre pakovanja, a decu mlađu od pet godina ne treba hraniti celim orašastim plodovima zbog opasnosti od gušenja.
 
-**Q: Zašto semenke za posip treba tostirati odvojeno?**
+**Q: Koji lešnici su najbolji za užinu uz voće?**
 
-Suncokret, bundeva i susam ne tamne istom brzinom, pa odvojeno tostiranje pomaže da nijedna vrsta ne zagori.
+Za svakodnevnu užinu najpraktičniji su već oljušteni lešnici (jezgro), jer traže samo kratak pregled šake pre pakovanja. Lešnici u ljusci su bolji za nedeljnu pripremu, kad imate vremena za razbijanje i čišćenje.
 
-**Q: Kako tostirati semenke u tiganju bez zagorevanja?**
+**Q: Da li oljušteni lešnici sadrže komadiće ljuske?**
 
-Rasporedite malu količinu u suv tiganj na srednjoj temperaturi, često mešajte i prespite ih iz tiganja čim prijatno zamirišu i blago promene boju.
+Mogu da sadrže. Oljušten ne znači garantovano bez ljuske. Prema tekstu pravilnika, u pakovanju jezgra lešnika klase I toleriše se do 0,3% ljuske i stranih primesa, pa poneki komadić nije nužno greška proizvođača.
 
-**Q: Kada je bolje tostirati semenke u rerni?**
+**Q: Kako da pregledam lešnike pre pakovanja užine?**
 
-Rerna je praktična za veću količinu semenki iste vrste, raspoređenih u jednom sloju na plehu. Tokom pečenja ih proveravajte i povremeno promešajte.
+Istresite količinu za jedan obrok na tanjir, izdvojite tvrde, ravne komadiće ljuske i oštećene plodove, pa protresite lešnike iznad tanjira da otpadne sitan prah. Tek onda ih stavite u kutiju, odvojeno od voća.
 
-**Q: Šta uraditi ako tostirane semenke imaju gorak ukus?**
+**Q: Koliko lešnika u ljusci treba kupiti za 200 g jezgra?**
 
-Nemojte ih dodavati u salatu ili čorbu: gorčina će se preneti na jelo. Sledeću turu sklonite s toplote ranije.
-
----
-
-## Koje sočivo izabrati za punjene paprike bez mesa?
-
-https://unazdravahrana.com/blog/koje-socivo-izabrati-za-punjene-paprike-bez-mesa
-
-Celo zeleno sočivo je dobar početni izbor za nadev u kojem se zrna razlikuju, dok celo smeđe vredi probati ako želite mekšu teksturu. Sočivo kuvajte prema pakovanju, proveravajte zrna i ocedite ih pre punjenja paprika.
-
-**Q: Koje sočivo je najbolje za punjene paprike bez mesa?**
-
-Ako želite da se zrna razlikuju u nadevu, krenite od celog zelenog sočiva i proverite njegovu teksturu nakon kuvanja.
-
-**Q: Može li smeđe sočivo u nadev za punjene paprike?**
-
-Može. Celo smeđe sočivo može da zadrži oblik, ali ga proveravajte tokom kuvanja jer se može raspasti ako se prekuva.
-
-**Q: Da li sočivo treba potopiti pre kuvanja?**
-
-Potapanje nije neophodno. Pregledajte i isperite sočivo, pa ga kuvajte prema uputstvu na pakovanju.
-
-**Q: Kako znati da je sočivo spremno za punjenje paprika?**
-
-Proverite nekoliko zrna: treba da budu kuvana, ali da pri blagom mešanju zadrže oblik. Zatim ih ocedite.
+Ako lešnik u ljusci ima minimalni randman jezgra od 40%, za oko 200 g jezgra treba vam otprilike 500 g lešnika sa ljuskom. Stvarni randman proverite sami: izvagajte lešnike pre razbijanja i jezgra posle.
 
 ---
 
-## Koje suve kajsije i bademe izabrati za pločice?
+## Koji musli izabrati za užinu sa jogurtom da pahuljice zadrže oblik?
 
-https://unazdravahrana.com/blog/koje-suve-kajsije-i-bademe-izabrati-za-plocice
+https://unazdravahrana.com/blog/koji-musli-izabrati-za-uzinu-sa-jogurtom-da-pahuljice
 
-Pri izboru suvih kajsija i badema za domaće pločice prvo pročitajte sastav na oba pakovanja, uključujući eventualno navedene sulfite i alergene. Sitno iseckajte sastojke i napravite malu probnu turu da proverite da li se pločice osipaju.
+Za musli koji u jogurtu duže ostaje hrskav, traži krupnije i deblje pahuljice uz manje sitnih mrvica na dnu pakovanja, a mekšu teksturu dobićeš sitnijim pahuljicama ili odležavanjem preko noći. Deklaracija pokazuje sastojke i šećere, a najpouzdanije poređenje je probni test dva musli-ja sa istim jogurtom kod kuće.
 
-**Q: Kako izabrati suve kajsije za domaće pločice?**
+**Q: Koji musli izabrati da ostane hrskav u jogurtu?**
 
-Uporedite spiskove sastojaka na pakovanjima, pa proverite da li se iseckane kajsije spajaju kada ih blago pritisnete.
+Traži smešu sa krupnijim i debljim pahuljicama i što manje sitnih, praškastih komada na dnu pakovanja. Takve pahuljice se u jogurtu najčešće duže drže, ali je to praktično zapažanje, a ne naučno dokazana činjenica.
 
-**Q: Da li boja suvih kajsija pokazuje da li sadrže sulfite?**
+**Q: Kako da proverim koji musli bolje drži oblik u jogurtu?**
 
-Ne. O sastavu konkretnog pakovanja zaključujte na osnovu deklaracije, a ne samo na osnovu boje.
+Stavi po tri kašike istog jogurta u dve činije i dodaj po dve kašike različitog musli-ja. Probaj posle 2 i posle 10 minuta i uporedi da li pahuljice krckaju i da li je suvo voće ostalo žvakljivo.
 
-**Q: Kako pripremiti bademe da se pločice manje osipaju?**
+**Q: Znači li oznaka „bez dodatog šećera“ da musli ima malo šećera?**
 
-Za prvu probu sitno ih iseckajte i ravnomerno rasporedite, pa proverite da li mala pločica zadržava oblik.
+Ne nužno. Musli sa suvim voćem može imati dosta šećera i kada nijedan nije dodat, jer ga sadrži samo voće. Zato proveri količinu šećera u nutritivnoj tabeli i udeo suvog voća u spisku sastojaka.
 
-**Q: Šta proveriti ako pločice pravite za osobu s alergijom?**
+**Q: Šta na deklaraciji musli-ja treba da pogledam?**
 
-Pročitajte deklaracije zbog badema i drugih relevantnih sastojaka. Kod poznate alergije ili nedoumice posavetujte se s lekarom.
-
----
-
-## Šta menja drobljeni susam u slanom krekeru?
-
-https://unazdravahrana.com/blog/sta-menja-drobljeni-susam-u-slanom-krekeru
-
-Blago drobljeni susam možete umešati u testo da biste ga rasporedili kroz kreker, dok je ceo susam kao posip vidljiviji na površini. Drobljenje nije obavezan korak niti dokaz da će kreker biti hranljiviji ili hrskaviji.
-
-**Q: Šta menja drobljeni susam u slanom krekeru?**
-
-Blago drobljene semenke možete umešati i rasporediti kroz testo; rezultat zavisi i od samog testa i pečenja.
-
-**Q: Da li je drobljeni susam hranljiviji od celog?**
-
-Nema osnova za tvrdnju da je u domaćem krekeru uvek hranljiviji. Oblik susama birajte prema željenom zalogaju i načinu pripreme.
-
-**Q: Da li susam staviti u testo ili na površinu krekera?**
-
-Stavite ga na površinu ako želite vidljiv posip, a umešajte u testo ako želite semenke raspoređene kroz kreker.
-
-**Q: Kako blago izdrobiti susam za krekere?**
-
-Nežno pritisnite semenke kuhinjskim predmetom i stanite kada vidite mešavinu napuklih i celih semenki, pre nego što nastane jednolična masa.
+Pogledaj vrstu pahuljica i redosled sastojaka, koji ide od najzastupljenijeg naniže, kao i količinu šećera u nutritivnoj tabeli. Podatak o vlaknima nije obavezan u Srbiji, pa njegovo odsustvo ne znači da ih musli nema.
 
 ---
 
@@ -268,51 +380,51 @@ Skuvajte orzo odvojeno i umešajte ga neposredno pre jela, jer orzo koji stoji u
 
 ---
 
-## Mleveni začin ili cele semenke za pečeno povrće?
+## Koje sočivo izabrati za punjene paprike bez mesa?
 
-https://unazdravahrana.com/blog/mleveni-zacin-ili-cele-semenke-za-peceno-povrce
+https://unazdravahrana.com/blog/koje-socivo-izabrati-za-punjene-paprike-bez-mesa
 
-Mleveni začin lakše se ravnomerno raspoređuje po povrću, a dodavanje posle pečenja daje veću kontrolu ako vam začin u rerni potamni. Cele semenke birajte kada želite da tokom pripreme predaju aromu, ali pazite da ne zagore.
+Celo zeleno sočivo je dobar početni izbor za nadev u kojem se zrna razlikuju, dok celo smeđe vredi probati ako želite mekšu teksturu. Sočivo kuvajte prema pakovanju, proveravajte zrna i ocedite ih pre punjenja paprika.
 
-**Q: Da li mleveni začin sme da se doda pre pečenja povrća?**
+**Q: Koje sočivo je najbolje za punjene paprike bez mesa?**
 
-Da. Možete ga pomešati s povrćem i uljem pre pečenja, ali pratite da li previše tamni ili menja ukus.
+Ako želite da se zrna razlikuju u nadevu, krenite od celog zelenog sočiva i proverite njegovu teksturu nakon kuvanja.
 
-**Q: Kada je bolje dodati mleveni začin posle pečenja?**
+**Q: Može li smeđe sočivo u nadev za punjene paprike?**
 
-Dodajte ga posle pečenja ako vam u rerni često potamni ili želite da postepeno podesite jačinu ukusa.
+Može. Celo smeđe sočivo može da zadrži oblik, ali ga proveravajte tokom kuvanja jer se može raspasti ako se prekuva.
 
-**Q: Zašto koristiti cele semenke za pečeno povrće?**
+**Q: Da li sočivo treba potopiti pre kuvanja?**
 
-Cele semenke su dobar izbor kada želite da tokom pripreme predaju aromu povrću ili da ih osetite u pojedinim zalogajima.
+Potapanje nije neophodno. Pregledajte i isperite sočivo, pa ga kuvajte prema uputstvu na pakovanju.
 
-**Q: Mogu li cele semenke da zagore u rerni?**
+**Q: Kako znati da je sočivo spremno za punjenje paprika?**
 
-Da. I cele semenke treba pratiti tokom pripreme; nisu otporne na zagorevanje.
+Proverite nekoliko zrna: treba da budu kuvana, ali da pri blagom mešanju zadrže oblik. Zatim ih ocedite.
 
 ---
 
-## Zimski prokelj sa pirinčem i oraščićima u medenjak sosu
+## Šta menja drobljeni susam u slanom krekeru?
 
-https://unazdravahrana.com/recepti/zimski-prokelj-sa-pirincem-i-orascicima-u-medenjak-sosu
+https://unazdravahrana.com/blog/sta-menja-drobljeni-susam-u-slanom-krekeru
 
-Pečeni prokelj sa smeđim pirinčem, orasima i suvim smokvama u sosu sa začinima za medenjak. Posno, zasitno i gotovo za sat vremena.
+Blago drobljeni susam možete umešati u testo da biste ga rasporedili kroz kreker, dok je ceo susam kao posip vidljiviji na površini. Drobljenje nije obavezan korak niti dokaz da će kreker biti hranljiviji ili hrskaviji.
 
-**Q: Mogu li da zamenim smeđi pirinač nečim drugim?**
+**Q: Šta menja drobljeni susam u slanom krekeru?**
 
-Da. Dobro se slažu heljda, ječam ili kinoa, ali vreme kuvanja se razlikuje, pa prati uputstvo na pakovanju. Smeđi pirinač traži najviše vremena, zato ga prvog stavi da se kuva.
+Blago drobljene semenke možete umešati i rasporediti kroz testo; rezultat zavisi i od samog testa i pečenja.
 
-**Q: Kako da prokelj ne bude gorak?**
+**Q: Da li je drobljeni susam hranljiviji od celog?**
 
-Ne peci ga predugo i seci na polovine ili četvrtine da ravnomerno porumeni. Blago karamelizovane ivice smanjuju gorčinu, a sladak ton smokava i meda je dodatno balansira.
+Nema osnova za tvrdnju da je u domaćem krekeru uvek hranljiviji. Oblik susama birajte prema željenom zalogaju i načinu pripreme.
 
-**Q: Da li je jelo posno?**
+**Q: Da li susam staviti u testo ili na površinu krekera?**
 
-Da, sve je biljnog porekla. Med ne koriste svi koji poste, pa ga u tom slučaju slobodno izostavi, jelo će biti odlično i bez njega.
+Stavite ga na površinu ako želite vidljiv posip, a umešajte u testo ako želite semenke raspoređene kroz kreker.
 
-**Q: Može li se pripremiti unapred?**
+**Q: Kako blago izdrobiti susam za krekere?**
 
-Može. Pirinač i sos skuvaj dan ranije, a prokelj ispeci neposredno pre služenja da ostane hrskav. Sve spoji i kratko zagreј u tiganju.
+Nežno pritisnite semenke kuhinjskim predmetom i stanite kada vidite mešavinu napuklih i celih semenki, pre nego što nastane jednolična masa.
 
 ---
 
@@ -340,139 +452,99 @@ Suvo grožđe i med koncentrišu šećere, a SZO preporučuje da slobodni šeće
 
 ---
 
-## Kokosove ljuspice ili kokosovo brašno u kolaču: u čemu je razlika?
+## Zimski prokelj sa pirinčem i oraščićima u medenjak sosu
 
-https://unazdravahrana.com/blog/kokosove-ljuspice-ili-kokosovo-brasno-u-kolacu-u-cemu-je
+https://unazdravahrana.com/recepti/zimski-prokelj-sa-pirincem-i-orascicima-u-medenjak-sosu
 
-Kokosove ljuspice su masniji, grubiji posip od sušenog kokosa, dok je kokosovo brašno fini, suvi prah sa oko 15 g masti i oko 34 g vlakana na 100 g koji upija mnogo tečnosti. Zato se ne mogu zameniti u receptu: svaki treba koristiti samo onako kako recept traži.
+Pečeni prokelj sa smeđim pirinčem, orasima i suvim smokvama u sosu sa začinima za medenjak. Posno, zasitno i gotovo za sat vremena.
 
-**Q: Da li kokosove ljuspice mogu da zamene kokosovo brašno u kolaču?**
+**Q: Mogu li da zamenim smeđi pirinač nečim drugim?**
 
-Ne. Ljuspice su masnije, ne upijaju tečnost i nemaju moć vezivanja, pa će testo ostati rastresito. Kokosovo brašno je suvi prah koji upija mnogo tečnosti. Uvek uzmite ono što recept tačno traži.
+Da. Dobro se slažu heljda, ječam ili kinoa, ali vreme kuvanja se razlikuje, pa prati uputstvo na pakovanju. Smeđi pirinač traži najviše vremena, zato ga prvog stavi da se kuva.
 
-**Q: Koliko kokosovog brašna treba uzeti umesto pšeničnog?**
+**Q: Kako da prokelj ne bude gorak?**
 
-Orijentaciono oko 1/4 do 1/3 šolje kokosovog brašna na 1 šolju pšeničnog, ali izvori se razlikuju. Takvi recepti obično traže i dodatna jaja. Najsigurnije je koristiti recept pisan baš za kokosovo brašno.
+Ne peci ga predugo i seci na polovine ili četvrtine da ravnomerno porumeni. Blago karamelizovane ivice smanjuju gorčinu, a sladak ton smokava i meda je dodatno balansira.
 
-**Q: Čemu služe kokosove ljuspice kod kuglica sa bademom?**
+**Q: Da li je jelo posno?**
 
-Služe kao posip za valjanje kuglica: daju ukus, hrskavost i belu koru, ali ne ulaze u masu kao vezivo. Za jaču aromu ljuspice se mogu kratko tostirati. Kokosovo brašno za valjanje nije dobar izbor.
+Da, sve je biljnog porekla. Med ne koriste svi koji poste, pa ga u tom slučaju slobodno izostavi, jelo će biti odlično i bez njega.
 
----
+**Q: Može li se pripremiti unapred?**
 
-## Sočivo za salatu na poslu: koje drži oblik, a koje ne
-
-https://unazdravahrana.com/blog/socivo-za-salatu-na-poslu-koje-drzi-oblik-a-koje-ne
-
-Za salatu na poslu najbolje je sočivo sa ljuskom (zeleno, crno beluga, francusko Puy), jer drži oblik, dok se crveno i žuto oljušteno sočivo raspada i pogodno je za čorbe i namaze. Zrno kuvaj na umerenoj vatri do mekoće sa blagim otporom, ocedi ga i ohladi, a povrće i dresing nosi odvojeno.
-
-**Q: Koje sočivo je najbolje za salatu?**
-
-Najbolje je sočivo sa ljuskom: zeleno, crno (beluga) ili francusko zeleno (Puy). Ono drži oblik i posle hlađenja, a obično zeleno je najsigurniji izbor. Crveno i žuto oljušteno sočivo se raspada, pa ga ostavi za čorbe i namaze.
-
-**Q: Zašto se crveno sočivo raspada?**
-
-Crveno i žuto sočivo se prodaje oljušteno i podeljeno na polovine, pa ništa ne drži zrno na okupu i brzo prelazi u pire. Zato je odlično za guste čorbe i namaze, ali ne za salatu.
-
-**Q: Koliko se kuva zeleno sočivo za salatu?**
-
-Orijentaciono 20 do 30 minuta, ali vreme zavisi od sorte, veličine i starosti zrna. Za salatu počni da probaš posle 15 do 20 minuta i skini sa vatre čim je zrno meko, a ima još blagi otpor. Odmah ocedi i raširi da se ohladi.
-
-**Q: Kako da salata od sočiva ostane sveža do ručka na poslu?**
-
-Ohladi sočivo pre pakovanja, dresing nosi u posebnoj teglici, a krastavac i paradajz dodaj tek pred jelo jer puštaju vodu. Koristi posudu sa čvrstim poklopcem i drži salatu na hladnom do ručka.
+Može. Pirinač i sos skuvaj dan ranije, a prokelj ispeci neposredno pre služenja da ostane hrskav. Sve spoji i kratko zagreј u tiganju.
 
 ---
 
-## Zimska pita od prokelja sa heljdom i suvim kajsijama
+## Mleveni začin ili cele semenke za pečeno povrće?
 
-https://unazdravahrana.com/recepti/zimska-pita-od-prokelja-sa-heljdom-i-suvim-kajsijama
+https://unazdravahrana.com/blog/mleveni-zacin-ili-cele-semenke-za-peceno-povrce
 
-Slana pita sa korom od heljde, prokeljem, suvim kajsijama i orasima. Zimski recept bez glutena, gotov za sat vremena.
+Mleveni začin lakše se ravnomerno raspoređuje po povrću, a dodavanje posle pečenja daje veću kontrolu ako vam začin u rerni potamni. Cele semenke birajte kada želite da tokom pripreme predaju aromu, ali pazite da ne zagore.
 
-**Q: Da li je ova pita bez glutena?**
+**Q: Da li mleveni začin sme da se doda pre pečenja povrća?**
 
-Heljda je prirodno bez glutena, a ostali sastojci takođe ne sadrže gluten. Ipak, ako imate celijakiju ili izraženu intoleranciju, obavezno proverite da je na pakovanju heljdinog brašna istaknuto da je bezglutenski proizvod, jer se heljda ponekad prerađuje u pogonima gde se melje i pšenica.
+Da. Možete ga pomešati s povrćem i uljem pre pečenja, ali pratite da li previše tamni ili menja ukus.
 
-**Q: Zašto se kora od heljde mrvi?**
+**Q: Kada je bolje dodati mleveni začin posle pečenja?**
 
-Heljdino brašno nema gluten koji vezuje testo, pa je kora krtija nego od pšeničnog brašna. Dodajte kašiku vode više ako je testo suvo i utiskujte ga prstima direktno u kalup, bez razvlačenja oklagijom.
+Dodajte ga posle pečenja ako vam u rerni često potamni ili želite da postepeno podesite jačinu ukusa.
 
-**Q: Mogu li da koristim smrznuti prokelj?**
+**Q: Zašto koristiti cele semenke za pečeno povrće?**
 
-Možete, ali ga prvo odmrznite i dobro ocedite i osušite, da pita ne bude vodnjikava. Svež prokelj daje bolju teksturu i lepše se zapeče.
+Cele semenke su dobar izbor kada želite da tokom pripreme predaju aromu povrću ili da ih osetite u pojedinim zalogajima.
 
----
+**Q: Mogu li cele semenke da zagore u rerni?**
 
-## Koje ovsene pahuljice zadržavaju oblik u pečenom musliju?
-
-https://unazdravahrana.com/blog/koje-ovsene-pahuljice-zadrzavaju-oblik-u-pecenom-musliju
-
-Za pečeni musli sa hrskavim, vidljivim komadima najbolje su krupne valjane ovsene pahuljice, jer u pečenju bolje zadržavaju oblik. Sitne pahuljice brže upijaju tečnost i daju finiju, pastoznu teksturu, pa su bolji izbor za mekši musli ili kolače.
-
-**Q: Koje ovsene pahuljice su najbolje za pečeni musli?**
-
-Za hrskav pečeni musli sa vidljivim komadima najbolje su krupne valjane ovsene pahuljice. One u pečenju uglavnom zadrže oblik i daju najhrskaviji rezultat.
-
-**Q: Zašto sitne ovsene pahuljice gube oblik u pečenju?**
-
-Sitne pahuljice imaju veću površinu u odnosu na zapreminu, pa brže upijaju med, ulje ili sirup. Zato omekšaju i slepe se u pastoznu masu umesto da ostanu odvojeni, hrskavi komadi.
-
-**Q: Mogu li sitne ovsene pahuljice da se koriste za granolu?**
-
-Mogu, ali rezultat je finiji, mekši i manje hrskav. Ne preterujte sa tečnim vezivom, dodajte krupnije orašaste plodove i semenke ili pomešajte krupne i sitne pahuljice kao kompromis.
-
-**Q: Kada je bolje izabrati sitne ovsene pahuljice umesto krupnih?**
-
-Sitne pahuljice su bolji izbor kada želite finu, pastoznu granolu bez grudvica, mekšu pečenu ovsenu kašu ili ravnomernije testo za kolače i mafine. Takođe odgovaraju deci i onima kojima je teže da žvaću.
+Da. I cele semenke treba pratiti tokom pripreme; nisu otporne na zagorevanje.
 
 ---
 
-## Fermentisana hrana na tanjiru: šta ide uz pasulj, krompir ili pečenu ribu
+## Mešavina semenki za salatu i čorbu bez gorčine
 
-https://unazdravahrana.com/blog/fermentisana-hrana-na-tanjiru-sta-ide-uz-pasulj-krompir
+https://unazdravahrana.com/blog/mesavina-semenki-za-salatu-i-corbu-bez-gorcine
 
-Članak daje kuvarski vodič za uparivanje fermentisane hrane: kiseli kupus uz pasulj, kefir ili jogurt uz krompir, jogurt sa začinima uz pečenu ribu. Objašnjava razliku između fermentisane hrane i probiotika, kako na deklaraciji prepoznati žive kulture i zašto treba pratiti unos soli.
+Suncokret, semenke bundeve i susam najbolje je tostirati odvojeno jer ne tamne istom brzinom. Pratite miris i blagu promenu boje, odmah ih sklonite s toplote i pomešajte kad se prohlade.
 
-**Q: Šta ide uz pasulj od fermentisane hrane?**
+**Q: Zašto semenke za posip treba tostirati odvojeno?**
 
-Uz pasulj najbolje ide kiseli kupus ili kiseli krastavac, jer kiselina seče težinu i masnoću jela. Ako je pasulj već slan (npr. sa suvim mesom), kiselo povrće uzmite u maloj količini ili ga zamenite jogurtom.
+Suncokret, bundeva i susam ne tamne istom brzinom, pa odvojeno tostiranje pomaže da nijedna vrsta ne zagori.
 
-**Q: Da li je fermentisana hrana isto što i probiotik?**
+**Q: Kako tostirati semenke u tiganju bez zagorevanja?**
 
-Nije. Fermentisana hrana je ona kod koje su mikroorganizmi razgradili deo sastojaka, a živi mikrobi nisu obavezni u gotovom proizvodu. Probiotik je živi mikroorganizam koji u adekvatnoj količini daje korist domaćinu, pa jogurt, kefir i kiseli kupus nisu automatski probiotici.
+Rasporedite malu količinu u suv tiganj na srednjoj temperaturi, često mešajte i prespite ih iz tiganja čim prijatno zamirišu i blago promene boju.
 
-**Q: Kako na deklaraciji prepoznati proizvod sa živim kulturama?**
+**Q: Kada je bolje tostirati semenke u rerni?**
 
-Pročitajte sastav (kratak spisak, bez sirćeta i konzervanasa je dobar znak), proverite da li se proizvod čuva na hladnom i tražite oznake poput „fermentisano“, „kulture“ ili „žive aktivne kulture“. Kod kiselog kupusa spisak vrsta često ne postoji, što ne znači da je proizvod loš.
+Rerna je praktična za veću količinu semenki iste vrste, raspoređenih u jednom sloju na plehu. Tokom pečenja ih proveravajte i povremeno promešajte.
 
-**Q: Koliko soli sme da se unese dnevno i koliko je ima u kiselom kupusu?**
+**Q: Šta uraditi ako tostirane semenke imaju gorak ukus?**
 
-Svetska zdravstvena organizacija preporučuje manje od 5 g soli dnevno za odrasle. Kiseli kupus je slan po prirodi, a podaci variraju po izvoru i proizvodu (npr. oko 661 mg natrijuma na 100 g prema USDA), pa ga treba jesti umereno i uračunati ostalu so u jelu.
+Nemojte ih dodavati u salatu ili čorbu: gorčina će se preneti na jelo. Sledeću turu sklonite s toplote ranije.
 
 ---
 
-## Kokosova voda u kuhinji: da li može zameniti vodu u smutiju, orzo ili kaši?
+## Koje suve kajsije i bademe izabrati za pločice?
 
-https://unazdravahrana.com/blog/kokosova-voda-u-kuhinji-da-li-moze-zameniti-vodu-u-smutiju
+https://unazdravahrana.com/blog/koje-suve-kajsije-i-bademe-izabrati-za-plocice
 
-Kokosova voda može zameniti običnu vodu u smutiju i ovsenoj kaši, najbolje u odnosu pola-pola, dok je u slanim jelima rizičnija zbog slatkoće. Sastav i šećer se razlikuju među proizvodima, a zaslađene verzije imaju više nego duplo više šećera, pa je deklaraciju važno pročitati.
+Pri izboru suvih kajsija i badema za domaće pločice prvo pročitajte sastav na oba pakovanja, uključujući eventualno navedene sulfite i alergene. Sitno iseckajte sastojke i napravite malu probnu turu da proverite da li se pločice osipaju.
 
-**Q: Može li kokosova voda da zameni običnu vodu u kuvanju?**
+**Q: Kako izabrati suve kajsije za domaće pločice?**
 
-Može u većini slučajeva, ali ne uvek u odnosu 1:1. U smutiju i ovsenoj kaši radi dobro, dok je u slanim jelima rizičnija zbog slatkoće. Počnite sa pola kokosove i pola obične vode, probajte, pa povećavajte.
+Uporedite spiskove sastojaka na pakovanjima, pa proverite da li se iseckane kajsije spajaju kada ih blago pritisnete.
 
-**Q: Zašto kokosova voda različitih proizvođača ima različit ukus?**
+**Q: Da li boja suvih kajsija pokazuje da li sadrže sulfite?**
 
-Sastav zavisi od vrste kokosa, porekla i zrelosti ploda, a pasterizacija i sterilizacija mogu promeniti aromu i boju. Zato dve flaše mogu imati osetno različit ukus i svaki novi proizvod vredi prvo probati.
+Ne. O sastavu konkretnog pakovanja zaključujte na osnovu deklaracije, a ne samo na osnovu boje.
 
-**Q: Koliko šećera ima kokosova voda?**
+**Q: Kako pripremiti bademe da se pločice manje osipaju?**
 
-Prema bazi CIQUAL, obična kokosova voda ima oko 2,5 g šećera na 100 ml. Prema USDA podacima, nezaslađena pakovana ima oko 3,9 g na 100 g, a zaslađena oko 8,8 g, što je više nego duplo. Zato proverite deklaraciju.
+Za prvu probu sitno ih iseckajte i ravnomerno rasporedite, pa proverite da li mala pločica zadržava oblik.
 
-**Q: Kako koristiti kokosovu vodu u ovsenoj kaši?**
+**Q: Šta proveriti ako pločice pravite za osobu s alergijom?**
 
-Zamenite polovinu tečnosti kokosovom vodom i kuvajte 5 do 7 minuta uz mešanje. Probajte pre dodavanja zasladivača, jer često treba manje meda. Ako je ukus previše izražen, smanjite kokosovu vodu na trećinu tečnosti.
+Pročitajte deklaracije zbog badema i drugih relevantnih sastojaka. Kod poznate alergije ili nedoumice posavetujte se s lekarom.
 
 ---
 
@@ -500,212 +572,140 @@ Počnite sa manje vode nego što mislite i dodajte je postepeno, jer svako braš
 
 ---
 
-## Orasi za užinu: cela polovina ili komadi, i kako ih sačuvati od užeglosti
+## Fermentisana hrana na tanjiru: šta ide uz pasulj, krompir ili pečenu ribu
 
-https://unazdravahrana.com/blog/orasi-za-uzinu-cela-polovina-ili-komadi-i-kako-ih-sacuvati
+https://unazdravahrana.com/blog/fermentisana-hrana-na-tanjiru-sta-ide-uz-pasulj-krompir
 
-Za užinu i posipanje birajte cele polovine oraha, a za kolače, mlevenje i namaze dovoljni su jeftiniji komadi. U radnji proverite boju, miris, datum i ambalažu, probajte jedan orah i čuvajte ih na hladnom, tamnom i dobro zatvorenom mestu.
+Članak daje kuvarski vodič za uparivanje fermentisane hrane: kiseli kupus uz pasulj, kefir ili jogurt uz krompir, jogurt sa začinima uz pečenu ribu. Objašnjava razliku između fermentisane hrane i probiotika, kako na deklaraciji prepoznati žive kulture i zašto treba pratiti unos soli.
 
-**Q: Da li za užinu da kupim cele polovine oraha ili komade?**
+**Q: Šta ide uz pasulj od fermentisane hrane?**
 
-Za užinu, posipanje jogurta i ukras birajte cele polovine jer lepše izgledaju i lakše se vidi da li su svetli i čisti. Za kolače, mlevenje, pesto i namaze dovoljni su komadi, a ako vam je važnija cena, komadi su u redu i za užinu u manjoj količini.
+Uz pasulj najbolje ide kiseli kupus ili kiseli krastavac, jer kiselina seče težinu i masnoću jela. Ako je pasulj već slan (npr. sa suvim mesom), kiselo povrće uzmite u maloj količini ili ga zamenite jogurtom.
 
-**Q: Kako da u radnji prepoznam svež orah?**
+**Q: Da li je fermentisana hrana isto što i probiotik?**
 
-Pogledajte ujednačenu, svetliju boju bez mrkih ili tamnih mrlja, pomirišite da li je miris blag i orašast, proverite rok trajanja i da li je ambalaža dobro zatvorena. Ako je moguće, probajte jedan orah, jer je ukus pouzdaniji pokazatelj kvarenja od mirisa.
+Nije. Fermentisana hrana je ona kod koje su mikroorganizmi razgradili deo sastojaka, a živi mikrobi nisu obavezni u gotovom proizvodu. Probiotik je živi mikroorganizam koji u adekvatnoj količini daje korist domaćinu, pa jogurt, kefir i kiseli kupus nisu automatski probiotici.
 
-**Q: Zašto orasi užegnu?**
+**Q: Kako na deklaraciji prepoznati proizvod sa živim kulturama?**
 
-Orasi sadrže mnogo masti koje polako kvare kiseonik, toplota, svetlost i vlaga. Zato ih treba čuvati na hladnom, tamnom mestu u dobro zatvorenoj posudi ili kesi.
+Pročitajte sastav (kratak spisak, bez sirćeta i konzervanasa je dobar znak), proverite da li se proizvod čuva na hladnom i tražite oznake poput „fermentisano“, „kulture“ ili „žive aktivne kulture“. Kod kiselog kupusa spisak vrsta često ne postoji, što ne znači da je proizvod loš.
 
-**Q: Kako da znam da je orah užegao?**
+**Q: Koliko soli sme da se unese dnevno i koliko je ima u kiselom kupusu?**
 
-Užegao orah ima gorak, ustajao ili uljan ukus i oštriji miris. Pošto miris može da kasni sa upozorenjem, probajte jedan orah pre upotrebe, a ako je gorak ili ustajao, nemojte ga jesti.
-
----
-
-## Mahunarke za nedeljni ručak: plan od 5 dana sa pasuljem, sočivom i leblebijama
-
-https://unazdravahrana.com/blog/mahunarke-za-nedeljni-rucak-plan-od-5-dana-sa-pasuljem
-
-Članak daje plan od pet ručkova sa pasuljem, sočivom i leblebijama, uz tabelu vremena kuvanja i uputstvo šta se namače, a šta ne. Objašnjava i bezbedno kuvanje crvenog pasulja, kao i kako skuvati veću količinu unapred i čuvati je u frižideru ili zamrzivaču.
-
-**Q: Da li sočivo treba namakati pre kuvanja?**
-
-Ne, sočivo se ne namače i kuva se oko 20–30 minuta. Zato je dobar izbor za dan kada ste zaboravili da potopite pasulj ili imate malo vremena.
-
-**Q: Kako se namače pasulj preko noći?**
-
-Oko 450 g suvog pasulja stavite u 10 šolja vode i ostavite u frižideru 6–8 sati. Ujutru vodu ocedite i bacite, a pasulj isperite pre kuvanja.
-
-**Q: Kako bezbedno skuvati crveni pasulj?**
-
-Namočite ga najmanje 5 sati, vodu bacite i kuvajte u svežoj vodi uz jako ključanje najmanje 10 minuta. Zatim ga skuvajte do potpune mekoće, a u sporom kuvaču ga prvo kuvajte 10 minuta na šporetu.
-
-**Q: Koliko dugo se kuvani pasulj čuva u frižideru?**
-
-Kuvani pasulj se u frižideru čuva 3 do 4 dana, a na sobnoj temperaturi ne sme da stoji duže od 2 sata. Za duže čuvanje može se zamrznuti, uz oznaku datuma na posudi.
+Svetska zdravstvena organizacija preporučuje manje od 5 g soli dnevno za odrasle. Kiseli kupus je slan po prirodi, a podaci variraju po izvoru i proizvodu (npr. oko 661 mg natrijuma na 100 g prema USDA), pa ga treba jesti umereno i uračunati ostalu so u jelu.
 
 ---
 
-## Koje žitarice ulaze u bezglutensku kuhinju i kako ih razlikovati na polici?
+## Koje ovsene pahuljice zadržavaju oblik u pečenom musliju?
 
-https://unazdravahrana.com/blog/koje-zitarice-ulaze-u-bezglutensku-kuhinju-i-kako-ih
+https://unazdravahrana.com/blog/koje-ovsene-pahuljice-zadrzavaju-oblik-u-pecenom-musliju
 
-Bezglutensku kuhinju čine pirinač, kukuruz, proso, heljda, kinoa i druge dozvoljene žitarice i pseudožitarice, koje se koriste kao prilog, kaša ili brašno. Kod celijakije nije dovoljno da je žitarica prirodno bez glutena, već treba birati proizvode sa oznakom „bez glutena“ (do 20 mg/kg) zbog moguće kontaminacije.
+Za pečeni musli sa hrskavim, vidljivim komadima najbolje su krupne valjane ovsene pahuljice, jer u pečenju bolje zadržavaju oblik. Sitne pahuljice brže upijaju tečnost i daju finiju, pastoznu teksturu, pa su bolji izbor za mekši musli ili kolače.
 
-**Q: Koje žitarice su bez glutena?**
+**Q: Koje ovsene pahuljice su najbolje za pečeni musli?**
 
-Bez glutena su pirinač, kukuruz, proso, heljda, kinoa, amarant, soja, rogač, tapioka, manioka i kesten. Pšenica, raž i ječam su zabranjeni, a za zob se posavetujte sa lekarom jer je dozvoljena samo posebno proizvedena zob.
+Za hrskav pečeni musli sa vidljivim komadima najbolje su krupne valjane ovsene pahuljice. One u pečenju uglavnom zadrže oblik i daju najhrskaviji rezultat.
 
-**Q: Da li je heljda žitarica bez glutena?**
+**Q: Zašto sitne ovsene pahuljice gube oblik u pečenju?**
 
-Da, heljda je bez glutena, iako se ubraja u pseudožitarice, a ne prave žitarice. Koristi se kao prilog, kaša ili brašno za palačinke, ali pri celijakiji birajte proizvod sa deklaracijom „bez glutena“.
+Sitne pahuljice imaju veću površinu u odnosu na zapreminu, pa brže upijaju med, ulje ili sirup. Zato omekšaju i slepe se u pastoznu masu umesto da ostanu odvojeni, hrskavi komadi.
 
-**Q: Šta znači oznaka „bez glutena“ na pakovanju?**
+**Q: Mogu li sitne ovsene pahuljice da se koriste za granolu?**
 
-Prema Uredbi (EU) 828/2014 i srpskom pravilniku, oznaka znači da hrana sadrži najviše 20 mg/kg glutena, a ne nula. „Veoma nizak sadržaj glutena“ (do 100 mg/kg) nije isto što i „bez glutena“.
+Mogu, ali rezultat je finiji, mekši i manje hrskav. Ne preterujte sa tečnim vezivom, dodajte krupnije orašaste plodove i semenke ili pomešajte krupne i sitne pahuljice kao kompromis.
 
-**Q: Da li je proso ili kukuruz uvek bezbedan za celijakiju?**
+**Q: Kada je bolje izabrati sitne ovsene pahuljice umesto krupnih?**
 
-Nije uvek, jer se prirodno bezglutenske žitarice mogu kontaminirati glutenom pri uzgoju, žetvi i transportu. Zato osobe sa celijakijom treba da biraju isključivo proizvode sa oznakom „bez glutena“.
-
----
-
-## Topla testenina sa prokeljem i goji bobicama
-
-https://unazdravahrana.com/recepti/topla-testenina-sa-prokeljem-i-goji-bobicama
-
-Kad zimi poželite nešto toplo, a nemate mnogo vremena, ova testenina je praktičan izbor za ručak. Prokelj se kratko prži u tiganju, dok goji bobice daju blagu slatkoću koja lepo ide uz njegov ukus.
-
-**Q: Da li goji bobice moraju da se potope?**
-
-Ne moraju, ali će nakon kratkog potapanja biti mekše i lakše će se umešati u toplu testeninu.
-
-**Q: Kako da prokelj ne bude gnjecav?**
-
-Pržite ga u širokom tiganju i sklonite sa vatre čim omekša, dok još zadržava čvrstinu.
-
-**Q: Da li je organska testenina bez glutena?**
-
-Ne nužno. Ako izbegavate gluten, proverite deklaraciju konkretne testenine. Za pitanja u vezi sa zdravstvenim stanjem posavetujte se sa lekarom.
+Sitne pahuljice su bolji izbor kada želite finu, pastoznu granolu bez grudvica, mekšu pečenu ovsenu kašu ili ravnomernije testo za kolače i mafine. Takođe odgovaraju deci i onima kojima je teže da žvaću.
 
 ---
 
-## Zimske pljeskavice od prokelja i leblebija
+## Kokosove ljuspice ili kokosovo brašno u kolaču: u čemu je razlika?
 
-https://unazdravahrana.com/recepti/zimske-pljeskavice-od-prokelja-i-leblebija
+https://unazdravahrana.com/blog/kokosove-ljuspice-ili-kokosovo-brasno-u-kolacu-u-cemu-je
 
-Zimske pljeskavice od prokelja i leblebija sa čijom i suvim grožđem. Jednostavan recept iz rerne, gotov za 45 minuta.
+Kokosove ljuspice su masniji, grubiji posip od sušenog kokosa, dok je kokosovo brašno fini, suvi prah sa oko 15 g masti i oko 34 g vlakana na 100 g koji upija mnogo tečnosti. Zato se ne mogu zameniti u receptu: svaki treba koristiti samo onako kako recept traži.
 
-**Q: Mogu li da koristim leblebije iz konzerve?**
+**Q: Da li kokosove ljuspice mogu da zamene kokosovo brašno u kolaču?**
 
-Da. Dobro ih isperite i ocedite pre gnječenja kako smesa ne bi bila previše vlažna.
+Ne. Ljuspice su masnije, ne upijaju tečnost i nemaju moć vezivanja, pa će testo ostati rastresito. Kokosovo brašno je suvi prah koji upija mnogo tečnosti. Uvek uzmite ono što recept tačno traži.
 
-**Q: Da li prokelj treba prethodno kuvati?**
+**Q: Koliko kokosovog brašna treba uzeti umesto pšeničnog?**
 
-Ne. Sitno iseckan ili izrendan prokelj omekšaće tokom pečenja.
+Orijentaciono oko 1/4 do 1/3 šolje kokosovog brašna na 1 šolju pšeničnog, ali izvori se razlikuju. Takvi recepti obično traže i dodatna jaja. Najsigurnije je koristiti recept pisan baš za kokosovo brašno.
 
-**Q: Mogu li da izostavim suvo grožđe?**
+**Q: Čemu služe kokosove ljuspice kod kuglica sa bademom?**
 
-Možete. Pljeskavice će biti manje slatkaste, ali će se pripremati na isti način.
-
-**Q: Šta ako se pljeskavice raspadaju pri okretanju?**
-
-Sačekajte da se dovoljno zapeku s prve strane, pa ih okrenite širokom lopaticom. Sledeći put dodatno ocedite prokelj.
+Služe kao posip za valjanje kuglica: daju ukus, hrskavost i belu koru, ali ne ulaze u masu kao vezivo. Za jaču aromu ljuspice se mogu kratko tostirati. Kokosovo brašno za valjanje nije dobar izbor.
 
 ---
 
-## Čuvanje oraha u kuhinji: tegla, kesa ili frižider da ne užegnu?
+## Zimska pita od prokelja sa heljdom i suvim kajsijama
 
-https://unazdravahrana.com/blog/cuvanje-oraha-u-kuhinji-tegla-kesa-ili-frizider-da-ne-uzegnu
+https://unazdravahrana.com/recepti/zimska-pita-od-prokelja-sa-heljdom-i-suvim-kajsijama
 
-Orasi su bogati polinezasićenim mastima koje oksidišu pod uticajem toplote, svetla i kiseonika, pa ih je najbolje čuvati hladno, u mraku i u dobro zatvorenoj tegli, a za duže čuvanje u frižideru. Članak objašnjava šta kažu istraživanja i nudi jednostavan kućni test za poređenje tegle, kese i frižidera.
+Slana pita sa korom od heljde, prokeljem, suvim kajsijama i orasima. Zimski recept bez glutena, gotov za sat vremena.
 
-**Q: Gde je najbolje čuvati orahe da ne užegnu?**
+**Q: Da li je ova pita bez glutena?**
 
-Orasi najbolje podnose hladnoću, mrak i zatvoren sud. Za duže čuvanje najbolja je dobro zatvorena tegla u frižideru, a za kratko (nekoliko dana) dovoljna je staklena tegla u tamnom kuhinjskom elementu, dalje od šporeta i prozora.
+Heljda je prirodno bez glutena, a ostali sastojci takođe ne sadrže gluten. Ipak, ako imate celijakiju ili izraženu intoleranciju, obavezno proverite da je na pakovanju heljdinog brašna istaknuto da je bezglutenski proizvod, jer se heljda ponekad prerađuje u pogonima gde se melje i pšenica.
 
-**Q: Zašto orasi užegnu?**
+**Q: Zašto se kora od heljde mrvi?**
 
-Orasi sadrže mnogo polinezasićenih masti, uključujući omega-3 alfa-linolensku kiselinu, koje su sklone oksidaciji. Toplota, svetlo i kiseonik taj proces ubrzavaju, što dovodi do oštrog, gorkog ukusa i neprijatnog mirisa.
+Heljdino brašno nema gluten koji vezuje testo, pa je kora krtija nego od pšeničnog brašna. Dodajte kašiku vode više ako je testo suvo i utiskujte ga prstima direktno u kalup, bez razvlačenja oklagijom.
 
-**Q: Da li je bolje čuvati orahe u tegli ili u kesi?**
+**Q: Mogu li da koristim smrznuti prokelj?**
 
-Dobro zatvorena staklena tegla je bolji izbor od otvorene kese jer ograničava dodir sa vazduhom i vlagom. Direktno poređenje tegle i kese u kućnim uslovima nije proučeno, pa možete sami da uporedite miris i ukus posle nedelju dana.
-
-**Q: Kako da prepoznam da su orasi užegli?**
-
-Užegli orasi imaju oštar, "bojast" ili ustajao miris i gorak, neprijatan ukus na kraju. Svež orah miriše blago i orašasto, pa je najbolje da pomirišete i ogrizete jedno jezgro i uporedite ga sa svežim orasima.
+Možete, ali ga prvo odmrznite i dobro ocedite i osušite, da pita ne bude vodnjikava. Svež prokelj daje bolju teksturu i lepše se zapeče.
 
 ---
 
-## Ruzmarin i kim iz stare tegle: da li još imaju miris?
+## Kokosova voda u kuhinji: da li može zameniti vodu u smutiju, orzo ili kaši?
 
-https://unazdravahrana.com/blog/ruzmarin-i-kim-iz-stare-tegle-da-li-jos-imaju-miris
+https://unazdravahrana.com/blog/kokosova-voda-u-kuhinji-da-li-moze-zameniti-vodu-u-smutiju
 
-Suvi začini poput ruzmarina i kima ne kvare se brzo, ali vremenom gube aromu, a to se proverava trljanjem na dlanu i poređenjem sa svežim začinom. Datum na pakovanju je orijentir kvaliteta, ne bezbednosti, pa začin s plesni, vlagom ili insektima treba baciti bez obzira na datum.
+Kokosova voda može zameniti običnu vodu u smutiju i ovsenoj kaši, najbolje u odnosu pola-pola, dok je u slanim jelima rizičnija zbog slatkoće. Sastav i šećer se razlikuju među proizvodima, a zaslađene verzije imaju više nego duplo više šećera, pa je deklaraciju važno pročitati.
 
-**Q: Kako da znam da li ruzmarin i kim još imaju miris?**
+**Q: Može li kokosova voda da zameni običnu vodu u kuvanju?**
 
-Utrljajte malo začina među prstima ili na dlanu i odmah ga pomirišite. Ako je miris oštar i izražen, začin je još dobar. Ako gotovo ništa ne osetite, vreme je za novu teglu.
+Može u većini slučajeva, ali ne uvek u odnosu 1:1. U smutiju i ovsenoj kaši radi dobro, dok je u slanim jelima rizičnija zbog slatkoće. Počnite sa pola kokosove i pola obične vode, probajte, pa povećavajte.
 
-**Q: Šta znači "najbolje upotrebiti do" na pakovanju začina?**
+**Q: Zašto kokosova voda različitih proizvođača ima različit ukus?**
 
-To je oznaka kvaliteta, a ne bezbednosti. Kada su navedeni samo mesec i godina, piše se "najbolje upotrebiti do kraja", a kod hrane s rokom dužim od 18 meseci dovoljna je i sama godina. Oznaka "upotrebljivo do" rezervisana je za hranu koja se brzo kvari.
+Sastav zavisi od vrste kokosa, porekla i zrelosti ploda, a pasterizacija i sterilizacija mogu promeniti aromu i boju. Zato dve flaše mogu imati osetno različit ukus i svaki novi proizvod vredi prvo probati.
 
-**Q: Kada začin treba baciti bez obzira na miris?**
+**Q: Koliko šećera ima kokosova voda?**
 
-Ako je začin vlažan, ima plesni, grudve od vlage, neobičan miris ili ste u tegli videli insekte. Tada ga bacite bez obzira na datum i na to koliko jako miriše.
+Prema bazi CIQUAL, obična kokosova voda ima oko 2,5 g šećera na 100 ml. Prema USDA podacima, nezaslađena pakovana ima oko 3,9 g na 100 g, a zaslađena oko 8,8 g, što je više nego duplo. Zato proverite deklaraciju.
 
-**Q: Kako najlakše uporediti star i svež začin?**
+**Q: Kako koristiti kokosovu vodu u ovsenoj kaši?**
 
-Stavite po pola kašičice starog i svežeg začina na dva odvojena tanjirića, utrljajte ih prstima i pomirišite prvo svež, pa stari. Razlika u jačini mirisa osetiće se odmah. Ako ste nesigurni, ponovite test sutradan, kada vam nos nije zasićen.
-
----
-
-## Šta znači „može sadržati tragove glutena" na brašnu i kako izabrati za testo?
-
-https://unazdravahrana.com/blog/sta-znaci-moze-sadrzati-tragove-glutena-na-brasnu-i-kako
-
-Napomena „može sadržati tragove glutena“ je dobrovoljno upozorenje proizvođača o mogućoj unakrsnoj kontaminaciji i nije isto što i oznaka „bez glutena“, koja zahteva najviše 20 mg/kg. Prirodno bezglutenska brašna (heljda, ovas, pirinač) mogu biti kontaminirana, pa treba tražiti izričitu oznaku „bez glutena“ i čitati sastav smeše na pakovanju.
-
-**Q: Šta znači „može sadržati tragove glutena“ na brašnu?**
-
-To je dobrovoljna napomena proizvođača da ne može da isključi unakrsnu kontaminaciju tokom proizvodnje. Ne znači isto što i „bez glutena“ i nije utvrđeno pravilo sa jasnim pragom.
-
-**Q: Koliko glutena sme da sadrži proizvod označen sa „bez glutena“?**
-
-Prema uredbi EU 828/2014 i srpskom pravilniku o dijetetskim proizvodima, hrana sme da nosi oznaku „bez glutena“ ako ima najviše 20 mg/kg glutena u obliku u kojem se prodaje potrošaču.
-
-**Q: Da li je heljdino ili pirinčano brašno uvek bez glutena?**
-
-Ne. Ta žita su po prirodi bez glutena, ali se mlevenje i pakovanje često dele sa pšenicom. Studija iz 2025. našla je više od 20 ppm glutena u 59,5 % heljdinih i 28,6 % pirinčanih uzoraka, pa tražite izričitu oznaku „bez glutena“.
-
-**Q: Po čemu se bezglutenska smeša razlikuje od brašna od jednog žita?**
-
-Smeša je sastavljena da zameni univerzalno brašno i obično kombinuje skrob, brašno i zgušnjivač, dok brašno od jednog žita daje samo svoj ukus i teksturu. Razliku najlakše vidite čitanjem liste sastojaka na pakovanju.
+Zamenite polovinu tečnosti kokosovom vodom i kuvajte 5 do 7 minuta uz mešanje. Probajte pre dodavanja zasladivača, jer često treba manje meda. Ako je ukus previše izražen, smanjite kokosovu vodu na trećinu tečnosti.
 
 ---
 
-## Medenjak granola sa suvim šljivama i čijom
+## Sočivo za salatu na poslu: koje drži oblik, a koje ne
 
-https://unazdravahrana.com/recepti/medenjak-granola-sa-suvim-sljivama-i-cijom
+https://unazdravahrana.com/blog/socivo-za-salatu-na-poslu-koje-drzi-oblik-a-koje-ne
 
-Kad zimi poželite ukus medenjaka za doručak, ova hrskava granola je jednostavno rešenje. Suve šljive dodaju slatkoću, a cimet i đumbir daju poznat miris — bez pravljenja testa i oblikovanja kolačića.
+Za salatu na poslu najbolje je sočivo sa ljuskom (zeleno, crno beluga, francusko Puy), jer drži oblik, dok se crveno i žuto oljušteno sočivo raspada i pogodno je za čorbe i namaze. Zrno kuvaj na umerenoj vatri do mekoće sa blagim otporom, ocedi ga i ohladi, a povrće i dresing nosi odvojeno.
 
-**Q: Zašto se suve šljive dodaju posle pečenja?**
+**Q: Koje sočivo je najbolje za salatu?**
 
-Tako ostaju mekše i ne zagore dok ovsene pahuljice ne postanu hrskave.
+Najbolje je sočivo sa ljuskom: zeleno, crno (beluga) ili francusko zeleno (Puy). Ono drži oblik i posle hlađenja, a obično zeleno je najsigurniji izbor. Crveno i žuto oljušteno sočivo se raspada, pa ga ostavi za čorbe i namaze.
 
-**Q: Mogu li da izostavim orahe?**
+**Q: Zašto se crveno sočivo raspada?**
 
-Možete. Granola će biti manje hrskava, ali postupak pripreme ostaje isti.
+Crveno i žuto sočivo se prodaje oljušteno i podeljeno na polovine, pa ništa ne drži zrno na okupu i brzo prelazi u pire. Zato je odlično za guste čorbe i namaze, ali ne za salatu.
 
-**Q: Da li je granola slatka i bez dodatnog meda?**
+**Q: Koliko se kuva zeleno sočivo za salatu?**
 
-Suve šljive daju slatkoću. Ako izostavite med, dodajte još jednu kašiku vode da lakše povežete smesu; dobićete rastresitiju granolu.
+Orijentaciono 20 do 30 minuta, ali vreme zavisi od sorte, veličine i starosti zrna. Za salatu počni da probaš posle 15 do 20 minuta i skini sa vatre čim je zrno meko, a ima još blagi otpor. Odmah ocedi i raširi da se ohladi.
+
+**Q: Kako da salata od sočiva ostane sveža do ručka na poslu?**
+
+Ohladi sočivo pre pakovanja, dresing nosi u posebnoj teglici, a krastavac i paradajz dodaj tek pred jelo jer puštaju vodu. Koristi posudu sa čvrstim poklopcem i drži salatu na hladnom do ručka.
 
 ---
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
